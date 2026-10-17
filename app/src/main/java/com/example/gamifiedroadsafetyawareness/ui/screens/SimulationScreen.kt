@@ -52,8 +52,20 @@ fun SimulationScreen(
     onSubmitDecision: ((DecisionOption) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val scenarios = remember { ChatScenarios.all }
+    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
+    var sessionSeed by remember { mutableLongStateOf(System.currentTimeMillis()) }
+
+    val scenarios = remember(sessionSeed, appConfig.randomizeQuestions) {
+        if (appConfig.randomizeQuestions) ChatScenarios.all.shuffled() else ChatScenarios.all
+    }
     val totalScenarios = scenarios.size
+
+    val scenarioOptionPermutations = remember(scenarios, appConfig.randomizeChoices, sessionSeed) {
+        scenarios.associate { sc ->
+            val indices = sc.options.indices.toList()
+            sc.scenarioNumber to (if (appConfig.randomizeChoices) indices.shuffled() else indices)
+        }
+    }
 
     // Language selection state (exclusive to Assessment/Simulation session)
     var sessionLanguage by remember { mutableStateOf<String?>(null) }
@@ -76,8 +88,12 @@ fun SimulationScreen(
 
     val isFilipino = sessionLanguage == "fil" || sessionLanguage == "tl"
     val rawScenario = scenarios.getOrElse(currentScenarioIndex) { scenarios.first() }
-    val currentScenario = remember(currentScenarioIndex, isFilipino) {
+    val currentScenario = remember(currentScenarioIndex, isFilipino, rawScenario) {
         SimulationLocalization.getLocalizedScenario(rawScenario, isFilipino)
+    }
+    val optPermutation = scenarioOptionPermutations[currentScenario.scenarioNumber] ?: currentScenario.options.indices.toList()
+    val displayedScenarioOptions = remember(currentScenario, optPermutation) {
+        optPermutation.mapNotNull { currentScenario.options.getOrNull(it) }
     }
 
     fun requestExit() {
@@ -107,6 +123,7 @@ fun SimulationScreen(
                 onLanguageSelected = { sessionLanguage = it },
                 onStartConfirmed = { lang ->
                     sessionLanguage = lang
+                    sessionSeed = System.currentTimeMillis()
                     isSessionStarted = true
                 },
                 onCancel = onBackClick
@@ -120,6 +137,7 @@ fun SimulationScreen(
                 incorrectScenarios = incorrectScenarios,
                 isFilipino = isFilipino,
                 onRetake = {
+                    sessionSeed = System.currentTimeMillis()
                     currentScenarioIndex = 0
                     selectedOption = null
                     isDecisionSubmitted = false
@@ -255,7 +273,7 @@ fun SimulationScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // 5. 4 CHOICES (A, B, C, D)
-                currentScenario.options.forEachIndexed { index, option ->
+                displayedScenarioOptions.forEachIndexed { index, option ->
                     val optionLetter = when (index) {
                         0 -> "A"
                         1 -> "B"

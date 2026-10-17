@@ -13,8 +13,8 @@ data class AppConfig(
     val dailyStreakMultiplier: Float = 1.25f,
     val quizAttemptLimit: Int = 0, // 0 = Unlimited, 1, 2, 3, etc.
     val quizTimerSeconds: Int = 20, // 0 = No timer, 15, 20, 30, etc.
-    val randomizeQuestions: Boolean = false,
-    val randomizeChoices: Boolean = false,
+    val randomizeQuestions: Boolean = true,
+    val randomizeChoices: Boolean = true,
     val showCorrectAnswers: Boolean = true,
     val allowQuizRetake: Boolean = true,
     val minScoreForXp: Int = 50, // Minimum % required to award XP

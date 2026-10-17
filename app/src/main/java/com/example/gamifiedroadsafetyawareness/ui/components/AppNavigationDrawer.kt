@@ -140,7 +140,7 @@ fun AppNavigationDrawer(
 
                                 Column {
                                     Text(
-                                        text = if (currentUserRole == UserRole.ADMIN) "Road Safety Admin" else "Road Safety Hub",
+                                        text = if (currentUserRole.isAdminRole) "Road Safety Admin" else "Road Safety Hub",
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 17.sp,
@@ -149,7 +149,7 @@ fun AppNavigationDrawer(
                                         color = PureWhite
                                     )
                                     Text(
-                                        text = if (currentUserRole == UserRole.ADMIN) "System Command Center" else "Traffic Education & Awareness",
+                                        text = if (currentUserRole.isAdminRole) "System Command Center" else "Traffic Education & Awareness",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = PureWhite.copy(alpha = 0.7f)
                                     )
@@ -193,7 +193,7 @@ fun AppNavigationDrawer(
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
-                                        imageVector = if (currentUserRole == UserRole.ADMIN) {
+                                        imageVector = if (currentUserRole.isAdminRole) {
                                             Icons.Rounded.AdminPanelSettings
                                         } else {
                                             Icons.Rounded.Person
@@ -215,7 +215,7 @@ fun AppNavigationDrawer(
 
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = displayName.ifBlank { "Administrator" },
+                                    text = displayName.ifBlank { if (currentUserRole == UserRole.SUPER_ADMIN) "Super Administrator" else "Administrator" },
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 15.sp
@@ -225,7 +225,7 @@ fun AppNavigationDrawer(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = if (username.isNotBlank()) "@$username" else "@admin",
+                                    text = if (username.isNotBlank()) "@$username" else if (currentUserRole == UserRole.SUPER_ADMIN) "@superadmin" else "@admin",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = PureWhite.copy(alpha = 0.7f),
                                     maxLines = 1,
@@ -236,16 +236,23 @@ fun AppNavigationDrawer(
                             // Role Pill
                             Surface(
                                 shape = RoundedCornerShape(10.dp),
-                                color = if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.2f) else PoliceBlue.copy(alpha = 0.5f),
-                                border = BorderStroke(1.dp, if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.5f) else PureWhite.copy(alpha = 0.3f))
+                                color = if (currentUserRole == UserRole.SUPER_ADMIN) androidx.compose.ui.graphics.Color(0xFF6B21A8).copy(alpha = 0.4f)
+                                        else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.2f)
+                                        else PoliceBlue.copy(alpha = 0.5f),
+                                border = BorderStroke(1.dp,
+                                    if (currentUserRole == UserRole.SUPER_ADMIN) BadgeGold
+                                    else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.5f)
+                                    else PureWhite.copy(alpha = 0.3f))
                             ) {
                                 Text(
-                                    text = if (currentUserRole == UserRole.ADMIN) "ADMIN" else "LEARNER",
+                                    text = if (currentUserRole == UserRole.SUPER_ADMIN) "SUPER ADMIN"
+                                           else if (currentUserRole == UserRole.ADMIN) "ADMIN"
+                                           else "LEARNER",
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontWeight = FontWeight.Bold,
                                         letterSpacing = 0.6.sp
                                     ),
-                                    color = if (currentUserRole == UserRole.ADMIN) BadgeGold else PureWhite,
+                                    color = if (currentUserRole.isAdminRole) BadgeGold else PureWhite,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
@@ -255,9 +262,9 @@ fun AppNavigationDrawer(
             }
 
             // ────────────────────────────────────────────────────────────────
-            // ADMIN NAVIGATION STRUCTURE
+            // ADMIN NAVIGATION STRUCTURE (Identical for ADMIN and SUPER ADMIN)
             // ────────────────────────────────────────────────────────────────
-            if (currentUserRole == UserRole.ADMIN) {
+            if (currentUserRole.isAdminRole) {
 
                 // ── SECTION: COMMAND ─────────────────────────────────────────
                 SidebarSectionHeader(title = "COMMAND")

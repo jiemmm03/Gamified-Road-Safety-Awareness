@@ -38,6 +38,8 @@ class AuthManager(context: Context) {
         // Default credentials
         const val DEFAULT_ADMIN_USER = "admin"
         const val DEFAULT_ADMIN_PASS = "admin123"
+        const val DEFAULT_SUPER_ADMIN_USER = "superadmin"
+        const val DEFAULT_SUPER_ADMIN_PASS = "admin123"
         const val DEFAULT_USER_USER = "user"
         const val DEFAULT_USER_PASS = "user123"
 
@@ -60,11 +62,13 @@ class AuthManager(context: Context) {
 
     private fun seedDefaultAccounts() {
         if (!prefs.getBoolean(KEY_SEEDED, false)) {
-            registerAccount(DEFAULT_ADMIN_USER, DEFAULT_ADMIN_PASS, UserRole.ADMIN, "Administrator")
+            registerAccount(DEFAULT_ADMIN_USER, DEFAULT_ADMIN_PASS, UserRole.ADMIN, "Traffic Officer")
+            registerAccount(DEFAULT_SUPER_ADMIN_USER, DEFAULT_SUPER_ADMIN_PASS, UserRole.SUPER_ADMIN, "Super Administrator")
             registerAccount(DEFAULT_USER_USER, DEFAULT_USER_PASS, UserRole.USER, "Juan D.")
             // S-03: Flag seeded accounts for forced password change on first login
             userPrefs.edit()
                 .putBoolean("${DEFAULT_ADMIN_USER}_must_change_password", true)
+                .putBoolean("${DEFAULT_SUPER_ADMIN_USER}_must_change_password", true)
                 .putBoolean("${DEFAULT_USER_USER}_must_change_password", true)
                 .apply()
             prefs.edit().putBoolean(KEY_SEEDED, true).apply()

@@ -60,8 +60,8 @@ fun ProfileScreen(
         "Unknown"
     }
 
-    val roleColor = if (role == UserRole.ADMIN) MaterialTheme.colorScheme.secondary else EmeraldGreen
-    val roleBgColor = if (role == UserRole.ADMIN) MaterialTheme.colorScheme.secondaryContainer else EmeraldGreen.copy(alpha = 0.1f)
+    val roleColor = if (role.isAdminRole) MaterialTheme.colorScheme.secondary else EmeraldGreen
+    val roleBgColor = if (role.isAdminRole) MaterialTheme.colorScheme.secondaryContainer else EmeraldGreen.copy(alpha = 0.1f)
     val initials = displayName.trim().split(" ").filter { it.isNotBlank() }
         .take(2)
         .mapNotNull { it.firstOrNull()?.uppercaseChar() }

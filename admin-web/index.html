@@ -82,81 +82,93 @@
                 <span class="nav-label">Dashboard</span>
             </button>
             <button class="nav-item font-navigation" data-tab="users" id="nav-users">
-                <span class="material-icons-round">badge</span>
-                <span class="nav-label">User Management</span>
+                <span class="material-icons-round">people_alt</span>
+                <span class="nav-label">Users</span>
                 <span class="nav-badge font-badge" id="badge-users">0</span>
             </button>
             <button class="nav-item font-navigation" data-tab="modules" id="nav-modules">
-                <span class="material-icons-round">school</span>
-                <span class="nav-label">Traffic Curriculum</span>
+                <span class="material-icons-round">menu_book</span>
+                <span class="nav-label">Modules</span>
                 <span class="nav-badge font-badge" id="badge-modules">3</span>
             </button>
             <button class="nav-item font-navigation" data-tab="quizzes" id="nav-quizzes">
-                <span class="material-icons-round">quiz</span>
-                <span class="nav-label">Driver Assessment Bank</span>
+                <span class="material-icons-round">help_outline</span>
+                <span class="nav-label">Question Bank</span>
                 <span class="nav-badge font-badge" id="badge-quizzes">0</span>
+            </button>
+            <button class="nav-item font-navigation" data-tab="assessments" id="nav-assessments">
+                <span class="material-icons-round">assignment_turned_in</span>
+                <span class="nav-label">Assessments</span>
+                <span class="nav-badge font-badge" id="badge-assessments">0</span>
             </button>
             <button class="nav-item font-navigation" data-tab="scenarios" id="nav-scenarios">
                 <span class="material-icons-round">warning_amber</span>
-                <span class="nav-label">Hazard Decision Trials</span>
+                <span class="nav-label">Simulation</span>
                 <span class="nav-badge font-badge" id="badge-scenarios">5</span>
             </button>
             <button class="nav-item font-navigation" data-tab="gamification" id="nav-gamification">
+                <span class="material-icons-round">military_tech</span>
+                <span class="nav-label">Gamification</span>
+            </button>
+            <button class="nav-item font-navigation" data-tab="leaderboard" id="nav-leaderboard">
                 <span class="material-icons-round">emoji_events</span>
-                <span class="nav-label">Ranks &amp; Medals</span>
+                <span class="nav-label">Leaderboard</span>
             </button>
             <button class="nav-item font-navigation" data-tab="ai-activity" id="nav-ai-activity">
-                <span class="material-icons-round">psychology</span>
-                <span class="nav-label">AI Traffic Tutor</span>
+                <span class="material-icons-round">smart_toy</span>
+                <span class="nav-label">AI Assistant</span>
                 <span class="nav-badge font-badge" id="badge-ai">0</span>
-            </button>
-            <button class="nav-item font-navigation" data-tab="devices" id="nav-devices">
-                <span class="material-icons-round">devices</span>
-                <span class="nav-label">Device Fleet</span>
-                <span class="nav-badge font-badge" id="badge-devices">0</span>
-            </button>
-            <button class="nav-item font-navigation" data-tab="logins" id="nav-logins">
-                <span class="material-icons-round">fingerprint</span>
-                <span class="nav-label">Access Logs</span>
-                <span class="nav-badge font-badge" id="badge-logins">0</span>
             </button>
             <button class="nav-item font-navigation" data-tab="analytics" id="nav-analytics">
                 <span class="material-icons-round">analytics</span>
-                <span class="nav-label">Safety Analytics</span>
+                <span class="nav-label">Reports &amp; Analytics</span>
             </button>
-            <button class="nav-item font-navigation" data-tab="audit" id="nav-audit">
-                <span class="material-icons-round">policy</span>
-                <span class="nav-label">Security Audit Ledger</span>
-                <span class="nav-badge font-badge" id="badge-audit">0</span>
+            <button class="nav-item font-navigation" data-tab="logins" id="nav-logins">
+                <span class="material-icons-round">fingerprint</span>
+                <span class="nav-label">Activity Logs</span>
+                <span class="nav-badge font-badge" id="badge-logins">0</span>
+            </button>
+            <button class="nav-item font-navigation" data-tab="notifications" id="nav-notifications">
+                <span class="material-icons-round">notifications_active</span>
+                <span class="nav-label">Notifications</span>
+                <span class="nav-badge font-badge" id="badge-notifications">1</span>
             </button>
             <button class="nav-item font-navigation" data-tab="settings" id="nav-settings">
                 <span class="material-icons-round">tune</span>
-                <span class="nav-label">System Protocols</span>
+                <span class="nav-label">System Settings</span>
+            </button>
+            <button class="nav-item font-navigation" data-tab="profile" id="nav-profile">
+                <span class="material-icons-round">account_circle</span>
+                <span class="nav-label">Profile</span>
+            </button>
+            <button class="nav-item font-navigation nav-item-logout" data-tab="logout" id="nav-logout" onclick="openAdminLogoutModal()">
+                <span class="material-icons-round" style="color:#EF4444;">logout</span>
+                <span class="nav-label" style="color:#FCA5A5;">Logout</span>
             </button>
         </nav>
 
         <div class="sidebar-footer">
-            <div class="admin-session-box" id="admin-session-box">
-                <div class="admin-avatar-mini">
-                    <span class="material-icons-round">account_balance</span>
+            <div class="admin-session-box" id="admin-session-box" onclick="switchTab('profile')" style="cursor:pointer;" title="View Administrator Profile & Access Parity">
+                <div class="admin-avatar-mini" id="admin-avatar-box">
+                    <span class="material-icons-round" id="admin-avatar-icon">shield_person</span>
                 </div>
                 <div class="admin-info-mini">
-                    <span class="admin-role-title font-caption">System Administrator</span>
-                    <span class="admin-username font-body-sm" id="current-admin-name">admin</span>
+                    <span class="admin-role-title font-caption" id="sidebar-admin-role">Super Administrator (SUPER ADMIN)</span>
+                    <span class="admin-username font-body-sm" id="current-admin-name">superadmin</span>
                 </div>
             </div>
             <div class="connection-status" id="connection-status">
                 <span class="status-dot pulse"></span>
                 <span class="status-text font-caption">Secure Cloud Node Active</span>
             </div>
-            <div class="sidebar-version font-caption">Dagami Leyte Edition · v4.0 Official</div>
+            <div class="sidebar-version font-caption">Dagami Leyte Edition · 100% Feature Parity Official</div>
         </div>
     </aside>
 
     <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
     <main class="main-content" id="main-content">
 
-        <!-- ═══════════════════════ TOP HEADER BAR & PORTAL SWITCHER ═══════════════════════ -->
+        <!-- ═══════════════════════ TOP HEADER BAR & ROLE IDENTIFIER ═══════════════════════ -->
         <header class="top-bar">
             <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
                 <span class="material-icons-round">menu</span>
@@ -167,12 +179,18 @@
             </div>
             
             <div class="top-bar-actions">
+                <!-- Dynamic Administrator Badge Display -->
+                <div class="header-admin-pill" id="header-admin-pill" onclick="switchTab('profile')" title="Click to view Administrator Profile & Role Parity" style="cursor:pointer;">
+                    <span class="material-icons-round" id="header-admin-icon" style="color:var(--badge-gold-bright);font-size:18px;">verified_user</span>
+                    <span class="font-body-sm font-weight-semibold" id="header-admin-user" style="color:var(--text-primary);">superadmin</span>
+                    <span class="role-tag super-admin font-badge" id="header-admin-badge">SUPER ADMIN</span>
+                </div>
                 <button class="btn btn-download-apk font-button" onclick="showAppInstallModal()"
                     title="Install RoadSafe AI Mobile App">
                     <span class="material-icons-round">install_mobile</span>
                     <span class="btn-text">Install App</span>
                 </button>
-                <button class="refresh-btn" id="refresh-btn" title="Refresh Live Data">
+                <button class="refresh-btn" id="refresh-btn" title="Refresh Live Data" onclick="refreshAllLiveData()">
                     <span class="material-icons-round">refresh</span>
                 </button>
                 <button class="btn btn-secondary font-button" id="btn-admin-logout" onclick="openAdminLogoutModal()"
@@ -603,9 +621,9 @@
 
         <!-- ═══════════ TAB 1: ADMIN DASHBOARD OVERVIEW ═══════════ -->
         <section class="tab-content active" id="tab-dashboard">
-            <!-- 13. SYSTEM OVERVIEW CARDS (6 STATISTICAL CARDS) -->
-            <!-- 13. SYSTEM OVERVIEW CARDS (6 STATISTICAL INTERACTIVE NAVIGATION CARDS) -->
-            <div class="admin-system-metrics-grid" role="region" aria-label="Key System Metrics and Navigation">
+            <!-- 13. SYSTEM OVERVIEW CARDS (12 STATISTICAL INTERACTIVE NAVIGATION CARDS) -->
+            <div class="admin-system-metrics-grid" role="region" aria-label="Key System Metrics and Navigation" style="grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:14px;margin-bottom:18px;">
+                <!-- 1. Total Users -->
                 <div class="metric-card metric-devices clickable-stat-card" id="card-stat-total-users"
                     role="button" tabindex="0" data-nav="users" onclick="navigateToUsers()"
                     title="Click to navigate to Registered Driver Directory"
@@ -616,11 +634,12 @@
                         <span class="metric-label font-label">TOTAL USERS</span>
                         <span class="metric-caption font-caption">Registered driver accounts</span>
                     </div>
-                    <div class="metric-action-arrow" title="Open User Directory">
+                    <div class="metric-action-arrow" title="Open Users">
                         <span class="material-icons-round">arrow_forward</span>
                     </div>
                 </div>
 
+                <!-- 2. Active Users -->
                 <div class="metric-card metric-online clickable-stat-card" id="card-stat-active-users"
                     role="button" tabindex="0" data-nav="active-users" onclick="navigateToActiveUsers()"
                     title="Click to view Active Users and Real-Time Driver Activity"
@@ -629,13 +648,114 @@
                     <div class="metric-info">
                         <span class="metric-value font-statistic" id="metric-online">0</span>
                         <span class="metric-label font-label">ACTIVE USERS</span>
-                        <span class="metric-caption font-caption">Live presence &amp; active sessions</span>
+                        <span class="metric-caption font-caption">Live active sessions</span>
                     </div>
                     <div class="metric-action-arrow" title="View Active Users">
                         <span class="material-icons-round">arrow_forward</span>
                     </div>
                 </div>
 
+                <!-- 3. New Users -->
+                <div class="metric-card clickable-stat-card" id="card-stat-new-users"
+                    role="button" tabindex="0" data-nav="users" onclick="navigateToUsers()"
+                    title="Click to view recently registered accounts"
+                    style="border-color:rgba(56,189,248,0.3);">
+                    <div class="metric-icon-wrap" style="background:rgba(56,189,248,0.15);color:#38BDF8;"><span class="material-icons-round">person_add</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-new-users" style="color:#38BDF8;">0</span>
+                        <span class="metric-label font-label">NEW USERS</span>
+                        <span class="metric-caption font-caption">Recent 30-day joins</span>
+                    </div>
+                    <div class="metric-action-arrow"><span class="material-icons-round">arrow_forward</span></div>
+                </div>
+
+                <!-- 4. Completed Modules -->
+                <div class="metric-card clickable-stat-card" id="card-stat-completed-modules"
+                    role="button" tabindex="0" data-nav="modules" onclick="navigateToModules()"
+                    title="Click to view module completions"
+                    style="border-color:rgba(16,185,129,0.3);">
+                    <div class="metric-icon-wrap" style="background:rgba(16,185,129,0.15);color:var(--emerald-green);"><span class="material-icons-round">task_alt</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-completed-modules" style="color:var(--emerald-green);">0</span>
+                        <span class="metric-label font-label">COMPLETED MODULES</span>
+                        <span class="metric-caption font-caption">Curriculum completions</span>
+                    </div>
+                    <div class="metric-action-arrow"><span class="material-icons-round">arrow_forward</span></div>
+                </div>
+
+                <!-- 5. Quiz Attempts -->
+                <div class="metric-card metric-quizzes clickable-stat-card" id="card-stat-quiz-attempts"
+                    role="button" tabindex="0" data-nav="quiz-attempts" onclick="navigateToQuizAttempts()"
+                    title="Click to navigate to Quiz Attempts & Assessment History"
+                    aria-label="Quiz Attempts: View completed assessments and submissions">
+                    <div class="metric-icon-wrap"><span class="material-icons-round">quiz</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-total-quizzes">0</span>
+                        <span class="metric-label font-label">QUIZ ATTEMPTS</span>
+                        <span class="metric-caption font-caption">Exams evaluated</span>
+                    </div>
+                    <div class="metric-action-arrow" title="View Quiz Attempts">
+                        <span class="material-icons-round">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- 6. Assessment Attempts -->
+                <div class="metric-card clickable-stat-card" id="card-stat-assessment-attempts"
+                    role="button" tabindex="0" data-nav="assessments" onclick="switchTab('assessments')"
+                    title="Click to view all driver assessment submissions"
+                    style="border-color:rgba(245,158,11,0.3);">
+                    <div class="metric-icon-wrap" style="background:rgba(245,158,11,0.15);color:#F59E0B;"><span class="material-icons-round">assignment</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-assessment-attempts" style="color:#F59E0B;">0</span>
+                        <span class="metric-label font-label">ASSESSMENTS</span>
+                        <span class="metric-caption font-caption">Graded driver submissions</span>
+                    </div>
+                    <div class="metric-action-arrow"><span class="material-icons-round">arrow_forward</span></div>
+                </div>
+
+                <!-- 7. Total XP -->
+                <div class="metric-card clickable-stat-card" id="card-stat-total-xp"
+                    role="button" tabindex="0" data-nav="gamification" onclick="switchTab('gamification')"
+                    title="Click to view Gamification & XP Economy"
+                    style="border-color:rgba(245,197,66,0.35);">
+                    <div class="metric-icon-wrap" style="background:rgba(245,197,66,0.15);color:var(--badge-gold-bright);"><span class="material-icons-round">bolt</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-total-xp" style="color:var(--badge-gold-bright);">0 XP</span>
+                        <span class="metric-label font-label">TOTAL XP</span>
+                        <span class="metric-caption font-caption">Earned points economy</span>
+                    </div>
+                    <div class="metric-action-arrow"><span class="material-icons-round">arrow_forward</span></div>
+                </div>
+
+                <!-- 8. Active Streaks -->
+                <div class="metric-card clickable-stat-card" id="card-stat-active-streaks"
+                    role="button" tabindex="0" data-nav="gamification" onclick="switchTab('gamification')"
+                    title="Click to view active driver learning streaks"
+                    style="border-color:rgba(239,68,68,0.3);">
+                    <div class="metric-icon-wrap" style="background:rgba(239,68,68,0.15);color:#EF4444;"><span class="material-icons-round">local_fire_department</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-active-streaks" style="color:#EF4444;">0</span>
+                        <span class="metric-label font-label">ACTIVE STREAKS</span>
+                        <span class="metric-caption font-caption">Daily learning habit</span>
+                    </div>
+                    <div class="metric-action-arrow"><span class="material-icons-round">arrow_forward</span></div>
+                </div>
+
+                <!-- 9. Current Rankings / Top Driver -->
+                <div class="metric-card clickable-stat-card" id="card-stat-current-rank"
+                    role="button" tabindex="0" data-nav="leaderboard" onclick="switchTab('leaderboard')"
+                    title="Click to view Municipal Leaderboard & Rankings"
+                    style="border-color:rgba(168,85,247,0.35);">
+                    <div class="metric-icon-wrap" style="background:rgba(168,85,247,0.15);color:#C084FC;"><span class="material-icons-round">emoji_events</span></div>
+                    <div class="metric-info">
+                        <span class="metric-value font-statistic" id="metric-top-rank" style="font-size:18px;color:#C084FC;">#1 Driver</span>
+                        <span class="metric-label font-label">TOP RANKING</span>
+                        <span class="metric-caption font-caption" id="metric-top-rank-sub">Leading learner</span>
+                    </div>
+                    <div class="metric-action-arrow"><span class="material-icons-round">arrow_forward</span></div>
+                </div>
+
+                <!-- 10. Total Modules -->
                 <div class="metric-card metric-modules clickable-stat-card" id="card-stat-total-modules"
                     role="button" tabindex="0" data-nav="modules" onclick="navigateToModules()"
                     title="Click to navigate to Road Safety Curriculum & Module Management"
@@ -651,10 +771,11 @@
                     </div>
                 </div>
 
+                <!-- 11. Question Bank -->
                 <div class="metric-card metric-quiz-banks clickable-stat-card" id="card-stat-total-questions"
                     role="button" tabindex="0" data-nav="questions" onclick="navigateToQuestionBank()"
-                    title="Click to navigate to Driver Assessment Question Bank (60 Questions)"
-                    aria-label="Total Questions: View 60 assessment questions by module and difficulty">
+                    title="Click to navigate to Driver Assessment Question Bank"
+                    aria-label="Total Questions: View assessment questions">
                     <div class="metric-icon-wrap"><span class="material-icons-round">inventory_2</span></div>
                     <div class="metric-info">
                         <span class="metric-value font-statistic" id="metric-total-questions">60</span>
@@ -666,21 +787,7 @@
                     </div>
                 </div>
 
-                <div class="metric-card metric-quizzes clickable-stat-card" id="card-stat-quiz-attempts"
-                    role="button" tabindex="0" data-nav="quiz-attempts" onclick="navigateToQuizAttempts()"
-                    title="Click to navigate to Quiz Attempts & Assessment History"
-                    aria-label="Quiz Attempts: View completed assessments and submissions">
-                    <div class="metric-icon-wrap"><span class="material-icons-round">quiz</span></div>
-                    <div class="metric-info">
-                        <span class="metric-value font-statistic" id="metric-total-quizzes">0</span>
-                        <span class="metric-label font-label">QUIZ ATTEMPTS</span>
-                        <span class="metric-caption font-caption">Assessments completed</span>
-                    </div>
-                    <div class="metric-action-arrow" title="View Quiz Attempts">
-                        <span class="material-icons-round">arrow_forward</span>
-                    </div>
-                </div>
-
+                <!-- 12. Completion Rate -->
                 <div class="metric-card metric-alerts clickable-stat-card" id="card-stat-completion-rate"
                     role="button" tabindex="0" data-nav="completion-rate" onclick="navigateToCompletionAnalytics()"
                     title="Click to navigate to Performance & Completion Analytics"
@@ -689,11 +796,36 @@
                     <div class="metric-info">
                         <span class="metric-value font-statistic" id="metric-passing-rate">78.4%</span>
                         <span class="metric-label font-label">COMPLETION RATE</span>
-                        <span class="metric-caption font-caption">Overall passing benchmark</span>
+                        <span class="metric-caption font-caption">Passing benchmark</span>
                     </div>
                     <div class="metric-action-arrow" title="View Analytics">
                         <span class="material-icons-round">arrow_forward</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- System Notifications Broadcast Banner -->
+            <div class="card notification-broadcast-card" id="dash-broadcast-card" style="margin-bottom:20px;background:linear-gradient(135deg, rgba(0,56,168,0.2), rgba(10,22,43,0.9));border:1px solid var(--badge-gold-border);border-radius:12px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="width:38px;height:38px;border-radius:50%;background:rgba(245,197,66,0.15);display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,197,66,0.4);flex-shrink:0;">
+                        <span class="material-icons-round" style="color:var(--badge-gold-bright);font-size:22px;">campaign</span>
+                    </div>
+                    <div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <strong style="color:#FFFFFF;font-size:13px;letter-spacing:0.3px;">SYSTEM BROADCAST NOTIFICATION</strong>
+                            <span class="live-dot pulse" style="background:var(--emerald-green);"></span>
+                            <span class="font-badge" style="color:var(--emerald-green);font-size:10px;">LIVE TO MOBILE</span>
+                        </div>
+                        <p class="font-body-sm" id="dash-broadcast-text" style="color:var(--text-secondary);margin:2px 0 0;font-size:13px;">
+                            Dagami MPS Official Advisory: Drive safely and follow municipal speed limits in school zones.
+                        </p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-secondary font-button-sm" onclick="switchTab('notifications')" style="padding:6px 12px;font-size:11px;display:inline-flex;align-items:center;gap:4px;">
+                        <span class="material-icons-round" style="font-size:14px;">notifications_active</span>
+                        <span>Manage Notifications</span>
+                    </button>
                 </div>
             </div>
 
@@ -789,13 +921,17 @@
                         <span class="material-icons-round" style="color:#64748B;">cloud_off</span>
                         <span>Offline</span>
                     </button>
+                    <button class="chip font-button" data-filter="superadmin">
+                        <span class="material-icons-round" style="color:#C084FC;">verified_user</span>
+                        <span>Super Admins</span>
+                    </button>
                     <button class="chip font-button" data-filter="admin">
                         <span class="material-icons-round" style="color:#60A5FA;">admin_panel_settings</span>
                         <span>Admins</span>
                     </button>
                     <button class="chip font-button" data-filter="user">
                         <span class="material-icons-round" style="color:#F59E0B;">sports_motorsports</span>
-                        <span>Users</span>
+                        <span>Drivers / Learners</span>
                     </button>
                     <button class="chip font-button" data-filter="male">
                         <span class="material-icons-round" style="color:#38BDF8;">male</span>
@@ -1363,7 +1499,7 @@
                                     <strong>Randomize Question Order</strong>
                                     <span>Shuffle questions on each quiz session to prevent rote memorization</span>
                                 </div>
-                                <input type="checkbox" id="setting-toggle-randomize-questions">
+                                <input type="checkbox" id="setting-toggle-randomize-questions" checked>
                                 <span class="toggle-slider"></span>
                             </label>
 
@@ -1372,7 +1508,7 @@
                                     <strong>Randomize Answer Choices (A, B, C, D)</strong>
                                     <span>Shuffle choice ordering dynamically per question</span>
                                 </div>
-                                <input type="checkbox" id="setting-toggle-randomize-choices">
+                                <input type="checkbox" id="setting-toggle-randomize-choices" checked>
                                 <span class="toggle-slider"></span>
                             </label>
 
@@ -1839,6 +1975,394 @@
                 </div>
             </div>
         </section>
+
+        <!-- ═══════════ TAB: ASSESSMENTS & RESULTS REVIEW ═══════════ -->
+        <section class="tab-content" id="tab-assessments">
+            <div class="gamification-summary-grid" style="margin-bottom:20px;">
+                <div class="gamif-summary-card">
+                    <div class="gamif-summary-icon" style="background:rgba(16,185,129,0.15);color:var(--emerald-green);">
+                        <span class="material-icons-round">fact_check</span>
+                    </div>
+                    <div class="gamif-summary-content">
+                        <span class="gamif-summary-label font-caption">TOTAL ASSESSMENTS</span>
+                        <div class="gamif-summary-val font-statistic" id="assess-stat-total">0</div>
+                        <span class="gamif-summary-sub font-caption" style="color:var(--text-muted);">Recorded Submissions</span>
+                    </div>
+                </div>
+                <div class="gamif-summary-card">
+                    <div class="gamif-summary-icon" style="background:rgba(59,130,246,0.15);color:var(--info-blue);">
+                        <span class="material-icons-round">verified</span>
+                    </div>
+                    <div class="gamif-summary-content">
+                        <span class="gamif-summary-label font-caption">OVERALL PASS RATE</span>
+                        <div class="gamif-summary-val font-statistic" id="assess-stat-pass-rate" style="color:var(--emerald-green);">0%</div>
+                        <span class="gamif-summary-sub font-caption" style="color:var(--text-muted);">Score ≥ 70% Benchmark</span>
+                    </div>
+                </div>
+                <div class="gamif-summary-card">
+                    <div class="gamif-summary-icon" style="background:rgba(212,175,55,0.15);color:var(--badge-gold-bright);">
+                        <span class="material-icons-round">speed</span>
+                    </div>
+                    <div class="gamif-summary-content">
+                        <span class="gamif-summary-label font-caption">AVERAGE SCORE</span>
+                        <div class="gamif-summary-val font-statistic" id="assess-stat-avg-score">0 / 20</div>
+                        <span class="gamif-summary-sub font-caption" style="color:var(--text-muted);">Across All Modules</span>
+                    </div>
+                </div>
+                <div class="gamif-summary-card">
+                    <div class="gamif-summary-icon" style="background:rgba(245,158,11,0.15);color:#F59E0B);">
+                        <span class="material-icons-round">stars</span>
+                    </div>
+                    <div class="gamif-summary-content">
+                        <span class="gamif-summary-label font-caption">PERFECT SCORES</span>
+                        <div class="gamif-summary-val font-statistic" id="assess-stat-perfect" style="color:#F59E0B;">0</div>
+                        <span class="gamif-summary-sub font-caption" style="color:var(--text-muted);">100% Correct Results</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-toolbar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                <div class="search-box" style="flex:1;min-width:260px;">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" id="search-assessments" class="font-body"
+                        placeholder="Search assessments by driver name, ID, or module topic…">
+                </div>
+                <div class="filter-chips" id="assessments-filter-chips">
+                    <button class="chip active font-button" data-assess-filter="all">All Submissions</button>
+                    <button class="chip font-button" data-assess-filter="passed">
+                        <span class="material-icons-round" style="color:#10B981;font-size:16px;">check_circle</span>
+                        <span>Passed (≥70%)</span>
+                    </button>
+                    <button class="chip font-button" data-assess-filter="failed">
+                        <span class="material-icons-round" style="color:#EF4444;font-size:16px;">cancel</span>
+                        <span>Needs Review (&lt;70%)</span>
+                    </button>
+                    <button class="chip font-button" data-assess-filter="perfect">
+                        <span class="material-icons-round" style="color:#F59E0B;font-size:16px;">emoji_events</span>
+                        <span>Perfect (100%)</span>
+                    </button>
+                </div>
+                <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+                    <button class="btn btn-secondary font-button-sm" onclick="exportAssessmentRecordsCSV()"
+                        style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid rgba(255,255,255,0.15);">
+                        <span class="material-icons-round" style="font-size:16px;">download</span>
+                        <span>Export CSV</span>
+                    </button>
+                    <button class="btn btn-danger font-button-sm" onclick="openResetQuizPerformanceModal()"
+                        style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg, #DC2626, #991B1B);color:#FFFFFF;border:1px solid rgba(220,38,38,0.5);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700;box-shadow:0 2px 8px rgba(220,38,38,0.3);white-space:nowrap;">
+                        <span class="material-icons-round" style="font-size:16px;">restart_alt</span>
+                        <span>Reset Records</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-list" id="assessments-list" style="margin-top:16px;"></div>
+        </section>
+
+        <!-- ═══════════ TAB: LEADERBOARD & MUNICIPAL RANKINGS ═══════════ -->
+        <section class="tab-content" id="tab-leaderboard">
+            <!-- Municipal Podium Display -->
+            <div class="leaderboard-podium" id="leaderboard-podium" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;margin-bottom:24px;">
+                <!-- Populated dynamically by JS -->
+            </div>
+
+            <div class="tab-toolbar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                <div class="search-box" style="flex:1;min-width:260px;">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" id="search-leaderboard-page" class="font-body"
+                        placeholder="Search driver by name, handle, or rank…">
+                </div>
+                <div class="filter-chips" id="leaderboard-page-filter-chips">
+                    <button class="chip active font-button" data-lb-filter="all">All Learners</button>
+                    <button class="chip font-button" data-lb-filter="top10">🏆 Top 10</button>
+                    <button class="chip font-button" data-lb-filter="level5">🎖️ Level 5+</button>
+                    <button class="chip font-button" data-lb-filter="streaks">🔥 Active Streaks</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+                    <label class="font-caption" style="color:var(--text-muted);white-space:nowrap;">Sort by:</label>
+                    <select id="leaderboard-page-sort-select" class="form-input font-body-sm" style="padding:6px 10px;width:auto;">
+                        <option value="xp-desc">Total XP (Highest First)</option>
+                        <option value="level-desc">Level (Highest First)</option>
+                        <option value="streak-desc">Streak (Longest First)</option>
+                        <option value="name-asc">Driver Name (A–Z)</option>
+                    </select>
+                    <button class="btn btn-danger font-button-sm" onclick="openResetLeaderboardModal()"
+                        style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg, #DC2626, #991B1B);color:#FFFFFF;border:1px solid rgba(220,38,38,0.5);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:700;box-shadow:0 2px 8px rgba(220,38,38,0.3);white-space:nowrap;">
+                        <span class="material-icons-round" style="font-size:16px;">restart_alt</span>
+                        <span>Reset Leaderboard</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-list" id="leaderboard-full-list" style="margin-top:16px;"></div>
+        </section>
+
+        <!-- ═══════════ TAB: NOTIFICATIONS & BROADCAST CENTER ═══════════ -->
+        <section class="tab-content" id="tab-notifications">
+            <div style="display:grid;grid-template-columns:1fr;gap:20px;">
+                <!-- Dispatch Announcement Card -->
+                <div class="card" style="border:1px solid var(--badge-gold-border);background:linear-gradient(135deg, rgba(10,22,43,0.9), rgba(15,31,56,0.9));">
+                    <div class="card-header" style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <span class="material-icons-round" style="color:var(--badge-gold-bright);font-size:24px;">campaign</span>
+                            <h3 class="font-h3" style="color:#FFFFFF;margin:0;">Publish Broadcast Announcement &amp; Road Alert</h3>
+                        </div>
+                        <span class="role-tag admin font-badge" style="background:rgba(0,56,168,0.25);color:#93C5FD;border:1px solid rgba(96,165,250,0.3);">
+                            LIVE DRIVER BROADCAST
+                        </span>
+                    </div>
+                    <div class="card-body" style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+                        <p class="font-body-sm" style="color:var(--text-secondary);margin:0;">
+                            Dispatched announcements immediately appear on driver mobile dashboards and push notification streams across the Dagami municipality.
+                        </p>
+                        <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;">
+                            <div class="form-row">
+                                <label class="font-label">Announcement Title *</label>
+                                <input type="text" id="notif-input-title" class="form-input font-body" placeholder="e.g. Dagami Road Safety Week 2026 Advisory" required>
+                            </div>
+                            <div class="form-row">
+                                <label class="font-label">Notification Category *</label>
+                                <select id="notif-input-category" class="form-input font-body">
+                                    <option value="advisory" selected>📢 Road Safety Advisory</option>
+                                    <option value="emergency">🚨 Traffic / Weather Alert</option>
+                                    <option value="curriculum">📚 New Learning Module Available</option>
+                                    <option value="system">⚙️ System Maintenance Notice</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <label class="font-label">Announcement Content / Message *</label>
+                            <textarea id="notif-input-body" class="form-input font-body" rows="3" placeholder="Enter full announcement details for all registered drivers and officers..." required></textarea>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                            <div style="display:flex;align-items:center;gap:8px;">
+                                <label class="custom-toggle-row" style="margin:0;padding:6px 12px;background:rgba(255,255,255,0.04);border-radius:8px;">
+                                    <input type="checkbox" id="notif-input-pinned" checked>
+                                    <span class="toggle-slider"></span>
+                                    <span class="font-caption" style="color:#FFFFFF;margin-left:6px;">Pin Banner on Driver Dashboard</span>
+                                </label>
+                            </div>
+                            <button class="btn btn-primary font-button" onclick="sendBroadcastNotification()" style="background:linear-gradient(135deg, #0038A8 0%, #D4AF37 130%);border-color:var(--badge-gold);padding:8px 20px;">
+                                <span class="material-icons-round">send</span>
+                                <span>Publish Announcement</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Stream / History -->
+                <div class="card">
+                    <div class="card-header" style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <span class="material-icons-round" style="color:var(--info-blue);font-size:22px;">notifications_active</span>
+                            <h3 class="font-h3" style="color:#FFFFFF;margin:0;">Dispatched Announcements Stream</h3>
+                        </div>
+                        <span class="font-caption" style="color:var(--text-muted);" id="notifications-count-badge">0 Announcements</span>
+                    </div>
+                    <div class="data-list" id="notifications-stream-list" style="padding:10px 0;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ TAB: ADMINISTRATOR PROFILE & PARITY VERIFICATION ═══════════ -->
+        <section class="tab-content" id="tab-profile">
+            <div style="display:grid;grid-template-columns:1fr;gap:24px;">
+                <!-- Profile Card -->
+                <div class="card admin-profile-card">
+                    <div class="card-body" style="padding:24px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+                        <div class="admin-avatar-large" style="width:72px;height:72px;border-radius:18px;background:linear-gradient(135deg, #0038A8, #7C3AED);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,56,168,0.4);border:2px solid var(--badge-gold-border);">
+                            <span class="material-icons-round" style="font-size:36px;color:#FFFFFF;" id="profile-card-avatar-icon">shield_person</span>
+                        </div>
+                        <div style="flex:1;min-width:240px;">
+                            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                                <h2 class="font-h2" style="color:#FFFFFF;margin:0;" id="profile-card-name">Administrator</h2>
+                                <span class="header-admin-pill" id="profile-card-role-pill">
+                                    <span class="material-icons-round" style="font-size:16px;">admin_panel_settings</span>
+                                    <span id="profile-card-role-text">ADMIN</span>
+                                </span>
+                                <span class="role-tag parity-badge font-badge">
+                                    <span class="material-icons-round" style="font-size:12px;">lock</span>
+                                    <span>100% PARITY CERTIFIED</span>
+                                </span>
+                            </div>
+                            <div style="display:flex;gap:16px;flex-wrap:wrap;color:var(--text-secondary);margin-top:8px;font-size:13px;">
+                                <span>👤 Username: <strong style="color:#FFFFFF;" id="profile-card-username">admin</strong></span>
+                                <span>🏛️ Jurisdiction: <strong style="color:#FFFFFF;">Municipality of Dagami, Leyte</strong></span>
+                                <span>🌐 Platform: <strong style="color:#FFFFFF;">Command Web Portal</strong></span>
+                                <span>⏱️ Active Session: <strong style="color:var(--emerald-green);" id="profile-card-session-time">Verified Active</strong></span>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary font-button" onclick="openAdminLogoutModal()" style="border-color:rgba(239,68,68,0.5);color:#FCA5A5;">
+                                <span class="material-icons-round">logout</span>
+                                <span>Sign Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 100% Feature Parity Verification Matrix -->
+                <div class="card" style="border:1px solid rgba(192,132,252,0.3);background:linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,27,75,0.7));">
+                    <div class="card-header" style="padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;">
+                        <div style="display:flex;align-items:center;gap:12px;">
+                            <span class="material-icons-round" style="color:var(--super-admin-purple,#C084FC);font-size:26px;">balance</span>
+                            <div>
+                                <h3 class="font-h3" style="color:#FFFFFF;margin:0;">Full System Access &amp; Feature Parity Matrix</h3>
+                                <span class="font-caption" style="color:#CBD5E1;">Guaranteed Equal Functional Access for ADMIN and SUPER ADMIN roles</span>
+                            </div>
+                        </div>
+                        <span class="role-tag super-admin font-badge">
+                            EQUAL ARCHITECTURE CONFIRMED
+                        </span>
+                    </div>
+                    <div class="card-body" style="padding:24px;">
+                        <p class="font-body-sm" style="color:var(--text-secondary);margin-bottom:18px;line-height:1.6;">
+                            In accordance with municipal administrative architecture requirements, all 15 operational command modules, monitoring telemetry functions, CRUD controls, and reset capabilities are identically accessible to both <strong>ADMIN</strong> and <strong>SUPER ADMIN</strong> accounts.
+                        </p>
+                        <div style="overflow-x:auto;">
+                            <table class="parity-matrix-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+                                <thead>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.1);text-align:left;color:var(--text-muted);">
+                                        <th style="padding:10px 14px;">System Module / Tool</th>
+                                        <th style="padding:10px 14px;">Admin Capabilities</th>
+                                        <th style="padding:10px 14px;color:#60A5FA;">ADMIN Role</th>
+                                        <th style="padding:10px 14px;color:#C084FC;">SUPER ADMIN Role</th>
+                                        <th style="padding:10px 14px;text-align:center;">Parity Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">📊 Dashboard Overview</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">12 telemetry KPI cards, broadcast banner, real-time activity</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">👥 User Management</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Register driver/officer, edit, delete, activate/deactivate, profile inspect</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full CRUD</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full CRUD</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">📚 Module Management</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Add, edit, delete, publish/unpublish, mobile availability switch</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full CRUD</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full CRUD</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">❓ Question Bank</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Add question, edit question, delete question, manage options &amp; answers</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full CRUD</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full CRUD</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">📝 Assessments &amp; Results</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Submissions monitor, score records, answer review, retake reset</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">🚦 Visual 20-Item Simulation</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Launch interactive road test, scenario repository, decision evaluation</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Control</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Control</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">🎖️ Gamification Economy</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">XP adjustment, level management, badge catalog, streak &amp; rank reset</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Authorized Controls</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Authorized Controls</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">🏆 Municipal Leaderboard</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Podium standings, verified citizen ranks, cycle archival &amp; reset</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">🤖 RoadSafe AI Assistant</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">User query monitoring, prompt logs, AI telemetry &amp; tutor config</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">📈 Reports &amp; Analytics</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Level distribution, mastery charts, executive summary CSV export</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">📜 Activity &amp; Audit Logs</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Real user identities, exact Manila timestamps, security audit ledger</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Access</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">📢 Notifications &amp; Alerts</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Broadcast announcement publisher, banner pinned notices, advisory logs</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Control</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Control</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">⚙️ System Settings</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">Mobile config, XP economy, English/Tagalog toggles, maintenance mode</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Controls</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Controls</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:10px 14px;font-weight:600;color:#FFFFFF;">💾 Data Backup &amp; Recovery</td>
+                                        <td style="padding:10px 14px;color:var(--text-secondary);">JSON system database export, restore validation, cloud snapshot</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Utility</td>
+                                        <td style="padding:10px 14px;color:#10B981;">✅ Full Utility</td>
+                                        <td style="padding:10px 14px;text-align:center;"><span class="tag-badge gold font-badge">100% IDENTICAL</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backup & Recovery Card -->
+                <div class="card" style="border:1px solid var(--border-subtle);">
+                    <div class="card-header" style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <span class="material-icons-round" style="color:var(--badge-gold-bright);font-size:22px;">cloud_sync</span>
+                            <h3 class="font-h3" style="color:#FFFFFF;margin:0;">System Data Management, Backup &amp; Recovery</h3>
+                        </div>
+                        <span class="font-caption" style="color:var(--text-muted);">Encrypted JSON Format</span>
+                    </div>
+                    <div class="card-body" style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+                        <p class="font-body-sm" style="color:var(--text-secondary);margin:0;">
+                            Authorized administrators can generate a full database snapshot containing driver accounts, progress standings, question bank items, and audit records.
+                        </p>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+                            <button class="btn btn-primary font-button" onclick="downloadSystemBackup()" style="display:inline-flex;align-items:center;gap:8px;">
+                                <span class="material-icons-round">download</span>
+                                <span>Download Full System Backup (.JSON)</span>
+                            </button>
+                            <label class="btn btn-secondary font-button" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+                                <span class="material-icons-round">upload_file</span>
+                                <span>Validate / Restore Backup</span>
+                                <input type="file" id="input-restore-backup" accept=".json" style="display:none;" onchange="triggerRestoreBackup(event)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         </div><!-- End of admin-portal-container -->
     </main>
 
@@ -2078,6 +2602,7 @@
                             <select id="reg-role" class="form-input font-body-sm" style="width:100%;" required onchange="window.updateRegRolePreview(this.value)" oninput="window.updateRegRolePreview(this.value)">
                                 <option value="user" selected>Driver / Learner (USER)</option>
                                 <option value="admin">Traffic Officer (ADMIN)</option>
+                                <option value="super_admin">Super Administrator (SUPER ADMIN)</option>
                             </select>
                             <div id="reg-role-hint" class="font-caption" style="margin-top:6px;padding:6px 10px;border-radius:6px;background:rgba(0,56,168,0.25);color:#93C5FD;display:flex;align-items:center;gap:8px;border:1px solid rgba(96,165,250,0.3);transition:all 0.2s ease;">
                                 <span class="material-icons-round" style="font-size:16px;color:#60A5FA;">sports_motorsports</span>

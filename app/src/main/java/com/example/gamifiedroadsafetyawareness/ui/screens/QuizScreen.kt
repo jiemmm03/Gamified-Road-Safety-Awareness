@@ -79,10 +79,20 @@ fun QuizScreen(
 
     val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
 
-    val activeQuestions = remember(quizId, appConfig.randomizeQuestions) {
+    var sessionSeed by remember { mutableLongStateOf(System.currentTimeMillis()) }
+
+    val activeQuestions = remember(quizId, appConfig.randomizeQuestions, sessionSeed) {
         val raw = quiz.questions
         val pool = if (appConfig.randomizeQuestions) raw.shuffled() else raw
-        if (pool.size > 20) pool.take(20) else pool
+        val distinctPool = pool.distinctBy { it.id }
+        if (distinctPool.size > 20) distinctPool.take(20) else distinctPool
+    }
+
+    val questionChoicePermutations = remember(activeQuestions, appConfig.randomizeChoices, sessionSeed) {
+        activeQuestions.associate { q ->
+            val indices = q.options.indices.toList()
+            q.id to (if (appConfig.randomizeChoices) indices.shuffled() else indices)
+        }
     }
 
     // Language selection state (exclusive to Quiz/Assessment session)
@@ -314,6 +324,7 @@ fun QuizScreen(
                 onLanguageSelected = { sessionLanguage = it },
                 onStartConfirmed = { lang ->
                     sessionLanguage = lang
+                    sessionSeed = System.currentTimeMillis()
                     startedAtMillis = System.currentTimeMillis()
                     isSessionStarted = true
                 },
@@ -345,9 +356,9 @@ fun QuizScreen(
         val currentQuestionText = if (isFilipino && question.questionFil.isNotBlank()) question.questionFil else question.question
         val currentOptionsList = if (isFilipino && question.optionsFil.isNotEmpty()) question.optionsFil else question.options
 
-        val shuffledOptions = remember(currentQuestionIndex, isFilipino, appConfig.randomizeChoices) {
-            val indexed = currentOptionsList.mapIndexed { index, text -> index to text }
-            if (appConfig.randomizeChoices) indexed.shuffled() else indexed
+        val permutation = questionChoicePermutations[question.id] ?: question.options.indices.toList()
+        val displayedOptions = permutation.map { originalIndex ->
+            originalIndex to currentOptionsList.getOrElse(originalIndex) { "" }
         }
         val runningTotalXp = (startingProgress?.totalXp ?: 0) + comboXpEarned
         val displayLevel = startingProgress?.currentLevel ?: 1
@@ -471,7 +482,7 @@ fun QuizScreen(
 
                 // ── Answer Choices ───────────────────────────────────────────
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    shuffledOptions.forEachIndexed { displayIndex, (originalIndex, optionText) ->
+                    displayedOptions.forEachIndexed { displayIndex, (originalIndex, optionText) ->
                         val isSelected = selectedOptionIndex == originalIndex
                         val isCorrect = originalIndex == question.correctAnswerIndex
                         val state = when {
@@ -482,7 +493,7 @@ fun QuizScreen(
                         }
 
                         QuizOptionRow(
-                            label = choiceLabels[displayIndex],
+                            label = choiceLabels.getOrElse(displayIndex) { "${displayIndex + 1}" },
                             text = optionText,
                             state = state,
                             enabled = !isAnswered,

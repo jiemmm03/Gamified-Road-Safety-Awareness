@@ -722,7 +722,8 @@ class FirebaseSyncManager {
                 .mapNotNull { doc ->
                     val userId = doc.safeString("userId", "Anonymous")
                     val role = doc.safeString("role", "").lowercase()
-                    if (userId.equals("admin", ignoreCase = true) || role == "admin" || role == "officer") {
+                    if (userId.equals("admin", ignoreCase = true) || userId.equals("superadmin", ignoreCase = true) ||
+                        role == "admin" || role == "officer" || role == "super_admin" || role == "superadmin") {
                         null
                     } else {
                         doc
@@ -1167,8 +1168,8 @@ class FirebaseSyncManager {
             dailyStreakMultiplier = (doc.get("dailyStreakMultiplier") as? Number)?.toFloat() ?: 1.25f,
             quizAttemptLimit = doc.safeInt("quizAttemptLimit", 0),
             quizTimerSeconds = doc.safeInt("quizTimerSeconds", 20),
-            randomizeQuestions = doc.safeBoolean("randomizeQuestions", false),
-            randomizeChoices = doc.safeBoolean("randomizeChoices", false),
+            randomizeQuestions = doc.safeBoolean("randomizeQuestions", true),
+            randomizeChoices = doc.safeBoolean("randomizeChoices", true),
             showCorrectAnswers = doc.safeBoolean("showCorrectAnswers", true),
             allowQuizRetake = doc.safeBoolean("allowQuizRetake", true),
             minScoreForXp = doc.safeInt("minScoreForXp", 50),
@@ -1287,13 +1288,14 @@ class FirebaseSyncManager {
                 // Fallback: the built-in "admin" account may have been created before
                 // syncRegisteredUser existed, so its Firestore users/{admin} document
                 // might not exist yet. Accept it and auto-provision the document.
-                if (normalizedAdmin == "admin") {
-                    Log.d(tag, "resetCloudLeaderboard: built-in admin account has no Firestore doc (role='$role'). Auto-provisioning.")
+                if (normalizedAdmin == "admin" || normalizedAdmin == "superadmin") {
+                    Log.d(tag, "resetCloudLeaderboard: built-in $normalizedAdmin account has no Firestore doc (role='$role'). Auto-provisioning.")
                     try {
+                        val assignedRole = if (normalizedAdmin == "superadmin") "super_admin" else "admin"
                         val provisionData = hashMapOf<String, Any>(
                             "username" to normalizedAdmin,
                             "displayName" to adminDisplayName,
-                            "role" to "admin",
+                            "role" to assignedRole,
                             "isOnline" to true,
                             "isActive" to true,
                             "createdAt" to FieldValue.serverTimestamp(),
@@ -1309,7 +1311,7 @@ class FirebaseSyncManager {
                     }
                 } else {
                     Log.w(tag, "resetCloudLeaderboard blocked: '$adminUsername' has role='$role'")
-                    return RankingResetResult.Failure("Access denied. Only admin accounts may reset rankings.")
+                    return RankingResetResult.Failure("Access denied. Only admin and super admin accounts may reset rankings.")
                 }
             }
         } catch (e: Exception) {

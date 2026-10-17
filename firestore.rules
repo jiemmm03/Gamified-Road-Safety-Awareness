@@ -65,6 +65,26 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // Educational Modules & Traffic Curriculum
+    match /modules/{moduleId} {
+      allow read, write: if true;
+    }
+
+    // Driver Assessment Question Bank
+    match /questions/{questionId} {
+      allow read, write: if true;
+    }
+
+    // System Notifications & Broadcast Announcements
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+
+    // System Backups & Recovery Snapshots
+    match /system_backups/{backupId} {
+      allow read, write: if true;
+    }
+
     // Historical ranking period archives
     match /ranking_history/{periodId} {
       allow read, create, update: if true;
