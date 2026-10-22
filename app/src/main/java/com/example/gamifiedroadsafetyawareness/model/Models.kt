@@ -44,7 +44,10 @@ data class QuizQuestion(
     // English original (never replacing it). Same order/meaning as `question`/`options`.
     val questionFil: String = "",
     val optionsFil: List<String> = emptyList()
-)
+) {
+    val answerIds: List<String>
+        get() = options.indices.map { "${id}:$it" }
+}
 
 data class Quiz(
     val id: String,

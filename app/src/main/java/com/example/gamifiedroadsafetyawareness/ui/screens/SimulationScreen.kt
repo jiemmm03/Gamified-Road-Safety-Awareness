@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +44,8 @@ import com.example.gamifiedroadsafetyawareness.ui.components.SessionLanguageSele
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.security.SecureRandom
+import kotlin.random.Random
 
 @Composable
 fun SimulationScreen(
@@ -53,24 +56,35 @@ fun SimulationScreen(
     modifier: Modifier = Modifier
 ) {
     val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
-    var sessionSeed by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var sessionSeed by rememberSaveable { mutableLongStateOf(0L) }
+    var attemptRandomizeQuestions by rememberSaveable { mutableStateOf(appConfig.randomizeQuestions) }
+    var attemptRandomizeChoices by rememberSaveable { mutableStateOf(appConfig.randomizeChoices) }
+    var isSessionStarted by rememberSaveable { mutableStateOf(false) }
 
-    val scenarios = remember(sessionSeed, appConfig.randomizeQuestions) {
-        if (appConfig.randomizeQuestions) ChatScenarios.all.shuffled() else ChatScenarios.all
+    val shouldRandomizeQuestions = if (isSessionStarted) attemptRandomizeQuestions else appConfig.randomizeQuestions
+    val shouldRandomizeChoices = if (isSessionStarted) attemptRandomizeChoices else appConfig.randomizeChoices
+    val randomizedAttempt = remember(sessionSeed, shouldRandomizeQuestions, shouldRandomizeChoices) {
+        QuizRandomizationEngine.generateAttempt(
+            questions = ChatScenarios.all,
+            questionId = SimulationScenario::id,
+            answerIds = { scenario -> scenario.options.map { it.id } },
+            correctAnswerId = { scenario -> scenario.options.single { it.isCorrect }.id },
+            randomizeQuestions = shouldRandomizeQuestions,
+            randomizeAnswers = shouldRandomizeChoices,
+            random = if (sessionSeed == 0L) Random.Default else Random(sessionSeed)
+        )
+    }
+    val scenariosById = remember { ChatScenarios.all.associateBy { it.id } }
+    val scenarios = remember(randomizedAttempt, scenariosById) {
+        randomizedAttempt.mapNotNull { scenariosById[it.questionId] }
     }
     val totalScenarios = scenarios.size
-
-    val scenarioOptionPermutations = remember(scenarios, appConfig.randomizeChoices, sessionSeed) {
-        scenarios.associate { sc ->
-            val indices = sc.options.indices.toList()
-            sc.scenarioNumber to (if (appConfig.randomizeChoices) indices.shuffled() else indices)
-        }
+    val scenarioOptionOrders = remember(randomizedAttempt) {
+        randomizedAttempt.associate { it.questionId to it.answerOrder }
     }
 
     // Language selection state (exclusive to Assessment/Simulation session)
     var sessionLanguage by remember { mutableStateOf<String?>(null) }
-    var isSessionStarted by remember { mutableStateOf(false) }
-
     var currentScenarioIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<DecisionOption?>(null) }
     var isDecisionSubmitted by remember { mutableStateOf(false) }
@@ -91,9 +105,9 @@ fun SimulationScreen(
     val currentScenario = remember(currentScenarioIndex, isFilipino, rawScenario) {
         SimulationLocalization.getLocalizedScenario(rawScenario, isFilipino)
     }
-    val optPermutation = scenarioOptionPermutations[currentScenario.scenarioNumber] ?: currentScenario.options.indices.toList()
-    val displayedScenarioOptions = remember(currentScenario, optPermutation) {
-        optPermutation.mapNotNull { currentScenario.options.getOrNull(it) }
+    val answerOrder = scenarioOptionOrders[currentScenario.id] ?: currentScenario.options.map { it.id }
+    val displayedScenarioOptions = remember(currentScenario, answerOrder) {
+        answerOrder.mapNotNull { answerId -> currentScenario.options.firstOrNull { it.id == answerId } }
     }
 
     fun requestExit() {
@@ -123,7 +137,9 @@ fun SimulationScreen(
                 onLanguageSelected = { sessionLanguage = it },
                 onStartConfirmed = { lang ->
                     sessionLanguage = lang
-                    sessionSeed = System.currentTimeMillis()
+                    attemptRandomizeQuestions = appConfig.randomizeQuestions
+                    attemptRandomizeChoices = appConfig.randomizeChoices
+                    sessionSeed = SecureRandom().nextLong()
                     isSessionStarted = true
                 },
                 onCancel = onBackClick
@@ -137,7 +153,9 @@ fun SimulationScreen(
                 incorrectScenarios = incorrectScenarios,
                 isFilipino = isFilipino,
                 onRetake = {
-                    sessionSeed = System.currentTimeMillis()
+                    attemptRandomizeQuestions = appConfig.randomizeQuestions
+                    attemptRandomizeChoices = appConfig.randomizeChoices
+                    sessionSeed = SecureRandom().nextLong()
                     currentScenarioIndex = 0
                     selectedOption = null
                     isDecisionSubmitted = false

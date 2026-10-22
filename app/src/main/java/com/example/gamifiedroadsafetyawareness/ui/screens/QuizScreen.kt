@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +57,8 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.security.SecureRandom
+import kotlin.random.Random
 
 @Composable
 fun QuizScreen(
@@ -79,30 +82,45 @@ fun QuizScreen(
 
     val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
 
-    var sessionSeed by remember { mutableLongStateOf(System.currentTimeMillis()) }
-
-    val activeQuestions = remember(quizId, appConfig.randomizeQuestions, sessionSeed) {
-        val raw = quiz.questions
-        val pool = if (appConfig.randomizeQuestions) raw.shuffled() else raw
-        val distinctPool = pool.distinctBy { it.id }
-        if (distinctPool.size > 20) distinctPool.take(20) else distinctPool
-    }
-
-    val questionChoicePermutations = remember(activeQuestions, appConfig.randomizeChoices, sessionSeed) {
-        activeQuestions.associate { q ->
-            val indices = q.options.indices.toList()
-            q.id to (if (appConfig.randomizeChoices) indices.shuffled() else indices)
-        }
-    }
-
     // Language selection state (exclusive to Quiz/Assessment session)
     var sessionLanguage by remember { mutableStateOf<String?>(appConfig.defaultQuizLanguage) }
-    var isSessionStarted by remember { mutableStateOf(false) }
+    var isSessionStarted by rememberSaveable(quizId) { mutableStateOf(false) }
+    var sessionSeed by rememberSaveable(quizId) { mutableLongStateOf(0L) }
+    var attemptRandomizeQuestions by rememberSaveable(quizId) { mutableStateOf(appConfig.randomizeQuestions) }
+    var attemptRandomizeChoices by rememberSaveable(quizId) { mutableStateOf(appConfig.randomizeChoices) }
+
+    val eligibleQuestions = remember(quizId) { quiz.questions }
+    val shouldRandomizeQuestions = if (isSessionStarted) attemptRandomizeQuestions else appConfig.randomizeQuestions
+    val shouldRandomizeChoices = if (isSessionStarted) attemptRandomizeChoices else appConfig.randomizeChoices
+    val randomizedAttempt = remember(quizId, sessionSeed, shouldRandomizeQuestions, shouldRandomizeChoices) {
+        QuizRandomizationEngine.generateAttempt(
+            questions = eligibleQuestions,
+            requiredCount = minOf(20, eligibleQuestions.size),
+            questionId = QuizQuestion::id,
+            answerIds = QuizQuestion::answerIds,
+            correctAnswerId = { question -> question.answerIds.getOrNull(question.correctAnswerIndex) ?: "" },
+            randomizeQuestions = shouldRandomizeQuestions,
+            randomizeAnswers = shouldRandomizeChoices,
+            random = if (sessionSeed == 0L) Random.Default else Random(sessionSeed)
+        )
+    }
+    val questionsById = remember(eligibleQuestions) { eligibleQuestions.associateBy { it.id } }
+    val activeQuestions = remember(randomizedAttempt, questionsById) {
+        randomizedAttempt.mapNotNull { questionsById[it.questionId] }
+    }
+    val questionChoicePermutations = remember(randomizedAttempt) {
+        randomizedAttempt.associate { randomized ->
+            val question = questionsById[randomized.questionId]
+            randomized.questionId to randomized.answerOrder.mapNotNull { answerId ->
+                question?.answerIds?.indexOf(answerId)?.takeIf { it >= 0 }
+            }
+        }
+    }
 
     var currentQuestionIndex by remember { mutableStateOf(0) }
     var score by remember { mutableStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
-    var selectedOptionIndex by remember { mutableStateOf(-1) }
+    var selectedOptionId by remember { mutableStateOf("") }
     var isAnswered by remember { mutableStateOf(false) }
     var timeLeftSeconds by remember { mutableStateOf(if (appConfig.quizTimerSeconds > 0) appConfig.quizTimerSeconds else 20) }
 
@@ -192,7 +210,7 @@ fun QuizScreen(
         if (isFinished || !isSessionStarted) return@LaunchedEffect
         val questionTimer = appConfig.quizTimerSeconds
         timeLeftSeconds = if (questionTimer > 0) questionTimer else 999
-        selectedOptionIndex = -1
+        selectedOptionId = ""
         isAnswered = false
 
         if (questionTimer > 0) {
@@ -324,7 +342,9 @@ fun QuizScreen(
                 onLanguageSelected = { sessionLanguage = it },
                 onStartConfirmed = { lang ->
                     sessionLanguage = lang
-                    sessionSeed = System.currentTimeMillis()
+                    attemptRandomizeQuestions = appConfig.randomizeQuestions
+                    attemptRandomizeChoices = appConfig.randomizeChoices
+                    sessionSeed = SecureRandom().nextLong()
                     startedAtMillis = System.currentTimeMillis()
                     isSessionStarted = true
                 },
@@ -360,6 +380,7 @@ fun QuizScreen(
         val displayedOptions = permutation.map { originalIndex ->
             originalIndex to currentOptionsList.getOrElse(originalIndex) { "" }
         }
+        val correctAnswerId = question.answerIds.getOrNull(question.correctAnswerIndex).orEmpty()
         val runningTotalXp = (startingProgress?.totalXp ?: 0) + comboXpEarned
         val displayLevel = startingProgress?.currentLevel ?: 1
 
@@ -483,8 +504,9 @@ fun QuizScreen(
                 // ── Answer Choices ───────────────────────────────────────────
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     displayedOptions.forEachIndexed { displayIndex, (originalIndex, optionText) ->
-                        val isSelected = selectedOptionIndex == originalIndex
-                        val isCorrect = originalIndex == question.correctAnswerIndex
+                        val answerId = question.answerIds.getOrElse(originalIndex) { "" }
+                        val isSelected = selectedOptionId == answerId
+                        val isCorrect = answerId == correctAnswerId
                         val state = when {
                             isAnswered && isCorrect && (appConfig.showCorrectAnswers || isSelected) -> QuizOptionState.CORRECT
                             isAnswered && isSelected && !isCorrect -> QuizOptionState.INCORRECT
@@ -498,7 +520,7 @@ fun QuizScreen(
                             state = state,
                             enabled = !isAnswered,
                             onClick = {
-                                selectedOptionIndex = originalIndex
+                                selectedOptionId = answerId
                                 isAnswered = true
                                 val topic = RoadSafetyTopic.classify(question.question, question.options)
                                 val explanationText = if (isFilipino && topic.explanationFil.isNotBlank()) topic.explanationFil else topic.explanation
@@ -538,7 +560,7 @@ fun QuizScreen(
                                         questionId = question.id,
                                         questionNumber = currentQuestionIndex + 1,
                                         questionText = currentQuestionText,
-                                        selectedOptionIndex = originalIndex,
+                                        selectedOptionIndex = question.answerIds.indexOf(selectedOptionId),
                                         correctOptionIndex = question.correctAnswerIndex,
                                         selectedAnswerText = selectedAnswerText,
                                         correctAnswerText = correctAnswerText,
@@ -560,7 +582,7 @@ fun QuizScreen(
                 // ── Clear Answer Feedback Box ────────────────────────────────
                 if (isAnswered) {
                     Spacer(modifier = Modifier.height(16.dp))
-                    val isUserCorrect = selectedOptionIndex == question.correctAnswerIndex
+                    val isUserCorrect = selectedOptionId == correctAnswerId
                     val topic = RoadSafetyTopic.classify(question.question, question.options)
                     val explanationText = if (isFilipino && topic.explanationFil.isNotBlank()) topic.explanationFil else topic.explanation
                     val safetyTipText = if (isFilipino && topic.safetyTipFil.isNotBlank()) topic.safetyTipFil else topic.safetyTip
@@ -591,7 +613,7 @@ fun QuizScreen(
                                     Text(
                                         text = if (isUserCorrect) {
                                             if (isFilipino) "Tamang Sagot!" else "Correct Answer!"
-                                        } else if (selectedOptionIndex == -1) {
+                                        } else if (selectedOptionId.isBlank()) {
                                             if (isFilipino) "Ubos na ang Oras!" else "Time's Up!"
                                         } else {
                                             if (isFilipino) "Maling Sagot" else "Incorrect"
