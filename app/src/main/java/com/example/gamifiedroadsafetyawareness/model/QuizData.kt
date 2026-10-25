@@ -1,5 +1,7 @@
 ﻿package com.example.gamifiedroadsafetyawareness.model
 
+import com.example.gamifiedroadsafetyawareness.R
+
 /**
  * Road Signage Quiz – RoadSafe AI (Municipality of Dagami, Leyte)
  *
@@ -29,7 +31,16 @@ object QuizData {
                 options = listOf("Slow down and proceed if clear","Come to a complete stop, then go when safe","Sound your horn and continue","Accelerate through the intersection"),
                 correctAnswerIndex = 1,
                 questionFil = "Nakakita ka ng pulang octagonal na STOP sign sa interseksyon. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Magbagal at magpatuloy kung malinis","Ganap na huminto, saka pumunta kapag ligtas","Bumusina at magpatuloy","Bilisan ang takbo sa interseksyon")
+                optionsFil = listOf("Magbagal at magpatuloy kung malinis","Ganap na huminto, saka pumunta kapag ligtas","Bumusina at magpatuloy","Bilisan ang takbo sa interseksyon"),
+                imageRes = R.drawable.sign_stop,
+                imageDescription = "Octagonal red STOP sign",
+                imageDescriptionFil = "Octagonal na pulang STOP sign",
+                explanation = "Under R.A. 4136, a STOP sign requires a driver to bring the vehicle to a full, complete halt at the stop line before proceeding when safe.",
+                explanationFil = "Ayon sa R.A. 4136, ang STOP sign ay nag-aatas sa drayber na ganap na huminto sa stop line bago magpatuloy kapag ligtas na.",
+                safetyTip = "Never perform a rolling stop. Even if the road looks clear, come to a complete standstill for at least 3 seconds.",
+                safetyTipFil = "Huwag magsagawa ng rolling stop. Kahit mukhang malinis ang kalsada, ganap na huminto nang hindi bababa sa 3 segundo.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 2,
@@ -37,7 +48,16 @@ object QuizData {
                 options = listOf("Stop completely in all situations","Yield priority to traffic on the main road","Overtake the vehicle in front","Increase speed to merge quickly"),
                 correctAnswerIndex = 1,
                 questionFil = "May nakalagay na GIVE WAY sign (pababang tatsulok na may pulang hangganan). Ano ang kinakailangan nito?",
-                optionsFil = listOf("Ganap na huminto sa lahat ng sitwasyon","Magbigay-daan sa trapiko sa pangunahing kalsada","I-overtake ang sasakyan sa harap","Bilisan para mabilis na makapasok")
+                optionsFil = listOf("Ganap na huminto sa lahat ng sitwasyon","Magbigay-daan sa trapiko sa pangunahing kalsada","I-overtake ang sasakyan sa harap","Bilisan para mabilis na makapasok"),
+                imageRes = R.drawable.sign_give_way,
+                imageDescription = "Inverted triangle GIVE WAY sign",
+                imageDescriptionFil = "Baligtad na tatsulok na GIVE WAY sign",
+                explanation = "A GIVE WAY (Yield) sign requires drivers to yield the right-of-way to vehicles and pedestrians on the priority road.",
+                explanationFil = "Ang GIVE WAY sign ay nag-aatas sa mga drayber na magbigay-daan sa mga sasakyan at pedestrian sa pangunahing kalsada.",
+                safetyTip = "Slow down early and be prepared to stop if oncoming traffic has the right-of-way.",
+                safetyTipFil = "Magdahan-dahan nang maaga at maging handang huminto kung may paparating na trapiko na may karapatan sa daan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 3,
@@ -45,7 +65,16 @@ object QuizData {
                 options = listOf("Parking is not allowed here","Vehicles must not enter this road or lane","The road is under construction","Overtaking is prohibited"),
                 correctAnswerIndex = 1,
                 questionFil = "May bilugang pulang palatandaan na may puting pahalang na bar na nagsasabing NO ENTRY. Ano ang ibig sabihin nito?",
-                optionsFil = listOf("Hindi pinapayagan ang pagparada dito","Hindi dapat pumasok ang mga sasakyan sa kalsadang ito","Nasa ilalim ng konstruksiyon ang kalsada","Ipinagbabawal ang pag-overtake")
+                optionsFil = listOf("Hindi pinapayagan ang pagparada dito","Hindi dapat pumasok ang mga sasakyan sa kalsadang ito","Nasa ilalim ng konstruksiyon ang kalsada","Ipinagbabawal ang pag-overtake"),
+                imageRes = R.drawable.sign_no_entry,
+                imageDescription = "Red circle with horizontal white bar NO ENTRY sign",
+                imageDescriptionFil = "Pulang bilog na may puting bar na NO ENTRY sign",
+                explanation = "A NO ENTRY sign strictly prohibits any vehicle from proceeding past the sign into that road or lane.",
+                explanationFil = "Ang NO ENTRY sign ay mahigpit na nagbabawal sa anumang sasakyan na pumasok sa kalsada o linyang iyon.",
+                safetyTip = "Always observe signs at one-way entrances to prevent head-on collisions.",
+                safetyTipFil = "Laging tingnan ang mga karatula sa pasukan ng mga one-way upang maiwasan ang salpukan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 4,
@@ -53,7 +82,16 @@ object QuizData {
                 options = listOf("Park for a maximum of 5 minutes only","Park only during nighttime","Not park in that location at all","Park on the left side of the road instead"),
                 correctAnswerIndex = 2,
                 questionFil = "May bilugang palatandaan na may X sa letra P na ibig sabihin ay NO PARKING. Ano ang dapat gawin ng driver?",
-                optionsFil = listOf("Pumarada nang hanggang 5 minuto lamang","Pumarada sa gabi lamang","Huwag pumarada sa lugar na iyon","Pumarada sa kaliwang bahagi ng kalsada")
+                optionsFil = listOf("Pumarada nang hanggang 5 minuto lamang","Pumarada sa gabi lamang","Huwag pumarada sa lugar na iyon","Pumarada sa kaliwang bahagi ng kalsada"),
+                imageRes = R.drawable.sign_no_parking,
+                imageDescription = "NO PARKING regulatory sign with crossed P",
+                imageDescriptionFil = "NO PARKING na karatula na may ekis sa letrang P",
+                explanation = "NO PARKING prohibits leaving a vehicle stationary, except briefly for picking up or discharging passengers.",
+                explanationFil = "Ipinagbabawal ng NO PARKING ang pag-iwan sa sasakyan, maliban sa mabilisang pagsakay o pagbaba ng pasahero.",
+                safetyTip = "Never leave your car unattended in a NO PARKING zone to keep emergency and traffic lanes clear.",
+                safetyTipFil = "Huwag iwanan ang sasakyan sa lugar na bawal pumarada upang manatiling bukas ang daloy ng trapiko.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 5,
@@ -61,7 +99,16 @@ object QuizData {
                 options = listOf("Turning right at the intersection","Making a U-turn at that location","Slowing down on the road","Stopping to pick up a passenger"),
                 correctAnswerIndex = 1,
                 questionFil = "May bilugang palatandaan na nagpapakita ng U-shaped arrow na may pulang linya na ibig sabihin ay NO U-TURN. Ano ang ipinagbabawal?",
-                optionsFil = listOf("Kumanan sa interseksyon","Gumawa ng U-turn sa lugar na iyon","Magbagal sa daan","Huminto para sumasakay")
+                optionsFil = listOf("Kumanan sa interseksyon","Gumawa ng U-turn sa lugar na iyon","Magbagal sa daan","Huminto para sumasakay"),
+                imageRes = R.drawable.sign_no_u_turn,
+                imageDescription = "NO U-TURN regulatory sign with red slash",
+                imageDescriptionFil = "NO U-TURN na karatula na may pulang pahilis",
+                explanation = "A NO U-TURN sign legally forbids reversing direction at that intersection, opening, or roadway stretch.",
+                explanationFil = "Ang NO U-TURN sign ay nagbabawal sa pag-ikot pabalik sa interseksyon o bahaging iyon ng kalsada.",
+                safetyTip = "Proceed to the next authorized U-turn slot or block instead of attempting an illegal turn.",
+                safetyTipFil = "Magpatuloy sa susunod na pinapayagang U-turn slot o kanto kaysa magpumilit sa bawal na pag-ikot.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 6,
@@ -69,7 +116,16 @@ object QuizData {
                 options = listOf("Driving on the left lane","Parking on the left side","Turning left at that junction","Passing another vehicle on the left"),
                 correctAnswerIndex = 2,
                 questionFil = "May bilugang palatandaan na may kaliwang arrow na may pulang linya na ibig sabihin ay NO LEFT TURN. Ano ang ipinagbabawal nito?",
-                optionsFil = listOf("Magmaneho sa kaliwang linya","Pumarada sa kaliwang bahagi","Kumaliwa sa junction na iyon","Lumampas sa kaliwa ng isa pang sasakyan")
+                optionsFil = listOf("Magmaneho sa kaliwang linya","Pumarada sa kaliwang bahagi","Kumaliwa sa junction na iyon","Lumampas sa kaliwa ng isa pang sasakyan"),
+                imageRes = R.drawable.sign_no_left_turn,
+                imageDescription = "NO LEFT TURN regulatory sign",
+                imageDescriptionFil = "NO LEFT TURN na regulasyong karatula",
+                explanation = "A NO LEFT TURN sign mandates that drivers cannot turn left into the adjoining road or property.",
+                explanationFil = "Ipinagbabawal ng NO LEFT TURN sign ang pagliko pakaliwa patungo sa katabing kalsada.",
+                safetyTip = "Make three consecutive right turns around the block (box turn) to reach your destination safely.",
+                safetyTipFil = "Magsagawa ng box turn sa paligid ng kanto upang ligtas na makarating sa iyong patutunguhan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 7,
@@ -77,7 +133,16 @@ object QuizData {
                 options = listOf("Driving on the right side of the road","Overtaking on the right","Turning right at that junction","Parking on the right"),
                 correctAnswerIndex = 2,
                 questionFil = "May bilugang palatandaan na may kanang arrow na may pulang linya na ibig sabihin ay NO RIGHT TURN. Anong aksyon ang ipinagbabawal nito?",
-                optionsFil = listOf("Magmaneho sa kanang bahagi ng kalsada","Mag-overtake sa kanan","Kumanan sa junction na iyon","Pumarada sa kanan")
+                optionsFil = listOf("Magmaneho sa kanang bahagi ng kalsada","Mag-overtake sa kanan","Kumanan sa junction na iyon","Pumarada sa kanan"),
+                imageRes = R.drawable.sign_no_right_turn,
+                imageDescription = "NO RIGHT TURN regulatory sign",
+                imageDescriptionFil = "NO RIGHT TURN na regulasyong karatula",
+                explanation = "A NO RIGHT TURN sign prohibits right turns, frequently to prevent entering one-way streets or high-hazard zones.",
+                explanationFil = "Ipinagbabawal ng NO RIGHT TURN sign ang pagliko pakanan upang maiwasan ang pagsalubong sa trapiko.",
+                safetyTip = "Follow straight ahead or turn left if permitted, and find the next legal turn.",
+                safetyTipFil = "Magpatuloy nang diretso o kumaliwa kung pinapayagan, at maghanap ng susunod na ligal na likuan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 8,
@@ -85,7 +150,16 @@ object QuizData {
                 options = listOf("Vehicles may travel in both directions","Only pedestrians may use this road","Traffic must travel only in the direction shown","The road is closed to all vehicles"),
                 correctAnswerIndex = 2,
                 questionFil = "May parihaba na asul na palatandaan na may puting arrow na nakaturo sa isang direksyon na nagpapakita ng ONE WAY. Ano ang ibig sabihin nito?",
-                optionsFil = listOf("Maaaring maglakbay ang mga sasakyan sa magkabilang direksyon","Sa pedestrian lamang ang kalsadang ito","Ang trapiko ay dapat maglakbay lamang sa direksyong ipinapakita","Sarado ang kalsada sa lahat ng sasakyan")
+                optionsFil = listOf("Maaaring maglakbay ang mga sasakyan sa magkabilang direksyon","Sa pedestrian lamang ang kalsadang ito","Ang trapiko ay dapat maglakbay lamang sa direksyong ipinapakita","Sarado ang kalsada sa lahat ng sasakyan"),
+                imageRes = R.drawable.sign_one_way,
+                imageDescription = "ONE WAY directional arrow sign",
+                imageDescriptionFil = "ONE WAY na karatula na may palaso",
+                explanation = "A ONE WAY sign indicates vehicular traffic moves strictly in one single direction along that thoroughfare.",
+                explanationFil = "Ipinapahiwatig ng ONE WAY sign na ang lahat ng sasakyan ay dapat tumakbo sa iisang direksyon lamang.",
+                safetyTip = "Scan all lanes and ensure your vehicle is aligned in the correct flow direction.",
+                safetyTipFil = "Tingnan ang lahat ng linya at tiyaking nakatugma ang iyong sasakyan sa tamang direksyon ng trapiko.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 9,
@@ -93,7 +167,16 @@ object QuizData {
                 options = listOf("You must drive at exactly 40 km/h","The minimum speed on this road is 40 km/h","The maximum permitted speed is 40 km/h","The road is 40 meters wide"),
                 correctAnswerIndex = 2,
                 questionFil = "May bilugang palatandaan na may pulang hangganan na nagpapakita ng bilang na 40 ay SPEED LIMIT sign. Ano ang sinasabi nito sa iyo?",
-                optionsFil = listOf("Dapat kang magmaneho nang eksakto sa 40 km/h","Ang pinakamababang bilis sa kalsadang ito ay 40 km/h","Ang pinakamataas na pinapayagang bilis ay 40 km/h","Ang kalsada ay 40 metro ang lapad")
+                optionsFil = listOf("Dapat kang magmaneho nang eksakto sa 40 km/h","Ang pinakamababang bilis sa kalsadang ito ay 40 km/h","Ang pinakamataas na pinapayagang bilis ay 40 km/h","Ang kalsada ay 40 metro ang lapad"),
+                imageRes = R.drawable.sign_speed_limit_60,
+                imageDescription = "SPEED LIMIT 60 km/h regulatory sign",
+                imageDescriptionFil = "SPEED LIMIT 60 km/h na karatula",
+                explanation = "A circular red sign with 60 designates the maximum legal driving speed under normal conditions is 60 km/h.",
+                explanationFil = "Ang pulang bilog na may 60 ay nagtatakda na ang pinakamataas na bilis na pinapayagan ay 60 km/h.",
+                safetyTip = "Reduce speed below 60 km/h during heavy rain, night driving, or heavy pedestrian traffic.",
+                safetyTipFil = "Bawasan ang bilis sa ilalim ng 60 km/h sa oras ng ulan, gabi, o maramihang tumatawid na tao.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 10,
@@ -101,7 +184,16 @@ object QuizData {
                 options = listOf("Honk your horn to warn pedestrians","Speed up to pass before pedestrians cross","Slow down and be ready to stop for pedestrians","Drive on the opposite lane to avoid the crossing"),
                 correctAnswerIndex = 2,
                 questionFil = "May babalang palatandaan na nagpapakita ng pedestrian figure na nakalagay bago ang crosswalk. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Bumusina para babalaan ang mga pedestrian","Bilisan para makalagpas bago tumawid ang mga pedestrian","Magbagal at maging handa na huminto para sa mga pedestrian","Magmaneho sa kabilang linya para maiwasan ang tawiran")
+                optionsFil = listOf("Bumusina para babalaan ang mga pedestrian","Bilisan para makalagpas bago tumawid ang mga pedestrian","Magbagal at maging handa na huminto para sa mga pedestrian","Magmaneho sa kabilang linya para maiwasan ang tawiran"),
+                imageRes = R.drawable.sign_pedestrian_crossing,
+                imageDescription = "Pedestrian crosswalk warning and informative sign",
+                imageDescriptionFil = "Karatula ng tawiran ng mga tao (pedestrian crossing)",
+                explanation = "A Pedestrian Crossing sign warns drivers of an upcoming zebra crossing where pedestrians have right-of-way.",
+                explanationFil = "Ang Pedestrian Crossing sign ay nagbababala sa mga drayber sa darating na tawiran kung saan dapat magbigay-daan.",
+                safetyTip = "Always slow down approaching crosswalks and yield immediately to anyone stepping onto the zebra stripes.",
+                safetyTipFil = "Laging magbagal bago ang pedestrian lane at agad magbigay-daan sa sinumang tumatawid.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 11,
@@ -109,7 +201,16 @@ object QuizData {
                 options = listOf("Stop the vehicle and wait for the school bell","Reduce speed and watch for children near the road","Honk twice before passing the school","Drive on the rightmost lane only"),
                 correctAnswerIndex = 1,
                 questionFil = "May dilaw na babalang palatandaan na nagpapakita ng dalawang bata at ang mga salitang SCHOOL ZONE. Ano ang kinakailangan ng palatandaang ito?",
-                optionsFil = listOf("Ihinto ang sasakyan at hintayin ang kampana ng paaralan","Bawasan ang bilis at bantayan ang mga batang malapit sa kalsada","Bumusina nang dalawang beses bago dumaan sa paaralan","Magmaneho sa pinakakanang linya lamang")
+                optionsFil = listOf("Ihinto ang sasakyan at hintayin ang kampana ng paaralan","Bawasan ang bilis at bantayan ang mga batang malapit sa kalsada","Bumusina nang dalawang beses bago dumaan sa paaralan","Magmaneho sa pinakakanang linya lamang"),
+                imageRes = R.drawable.sign_school_zone,
+                imageDescription = "SCHOOL ZONE pentagonal warning sign",
+                imageDescriptionFil = "SCHOOL ZONE na pentagonal na babalang karatula",
+                explanation = "A SCHOOL ZONE sign warns of children entering or leaving schools and requires maximum caution and lower speed.",
+                explanationFil = "Ang SCHOOL ZONE sign ay nagbababala sa presensya ng mga mag-aaral at nag-aatas ng mababang bilis.",
+                safetyTip = "Keep speed at 20 km/h or below during school hours and watch out for running children.",
+                safetyTipFil = "Panatilihin ang bilis sa 20 km/h o mas mababa sa oras ng klase at mag-ingat sa mga batang tumatakbo.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 12,
@@ -117,7 +218,16 @@ object QuizData {
                 options = listOf("Drive faster to pass quickly and avoid disturbing patients","Avoid sounding the horn and reduce speed in the area","Park directly in front of the hospital entrance","Use hazard lights while passing the hospital"),
                 correctAnswerIndex = 1,
                 questionFil = "May palatandaan na nagpapakita ng pulang krus o ang salitang HOSPITAL sa kalsada. Ano ang dapat gawin ng driver?",
-                optionsFil = listOf("Magmaneho nang mas mabilis para mabilis na makalagpas","Iwasang bumusina at bawasan ang bilis sa lugar","Pumarada mismo sa harap ng pintuan ng ospital","Gamitin ang hazard lights habang dumadaan sa ospital")
+                optionsFil = listOf("Magmaneho nang mas mabilis para mabilis na makalagpas","Iwasang bumusina at bawasan ang bilis sa lugar","Pumarada mismo sa harap ng pintuan ng ospital","Gamitin ang hazard lights habang dumadaan sa ospital"),
+                imageRes = R.drawable.sign_hospital,
+                imageDescription = "HOSPITAL zone informative sign with white H",
+                imageDescriptionFil = "Karatula ng OSPITAL na may puting H",
+                explanation = "A Hospital sign indicates a medical facility is ahead; drivers must keep noise low and refrain from unnecessary horn blowing.",
+                explanationFil = "Ang Hospital sign ay nagpapahiwatig ng pasilidad medikal; bawal mag-ingay at bumusina nang walang dahilan.",
+                safetyTip = "Do not sound your horn near medical facilities to protect recovering patients.",
+                safetyTipFil = "Huwag bumusina malapit sa mga ospital upang hindi maabala ang mga pasyente.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 13,
@@ -125,7 +235,16 @@ object QuizData {
                 options = listOf("Driving two vehicles at the same time","Parking next to another vehicle","Passing or overtaking another vehicle in that zone","Using the horn while another vehicle is beside you"),
                 correctAnswerIndex = 2,
                 questionFil = "May bilugang palatandaan na nagpapakita ng dalawang sasakyan na magkasiping na may pulang linya na ibig sabihin ay NO OVERTAKING. Ano ang ipinagbabawal nito?",
-                optionsFil = listOf("Pagmamaneho ng dalawang sasakyan nang sabay","Pagparada sa tabi ng isa pang sasakyan","Paglagpas o pag-overtake sa isa pang sasakyan sa zone na iyon","Paggamit ng busina habang may sasakyan sa tabi mo")
+                optionsFil = listOf("Pagmamaneho ng dalawang sasakyan nang sabay","Pagparada sa tabi ng isa pang sasakyan","Paglagpas o pag-overtake sa isa pang sasakyan sa zone na iyon","Paggamit ng busina habang may sasakyan sa tabi mo"),
+                imageRes = R.drawable.sign_no_overtaking,
+                imageDescription = "NO OVERTAKING regulatory sign with two cars",
+                imageDescriptionFil = "NO OVERTAKING na karatula na may dalawang sasakyan",
+                explanation = "A NO OVERTAKING sign forbids passing other vehicles due to limited sight distance, curves, or road hazards.",
+                explanationFil = "Ipinagbabawal ng NO OVERTAKING sign ang pag-overtake dahil sa limitadong paningin o mga kurbada.",
+                safetyTip = "Stay in your lane and maintain a safe following distance until passing is officially permitted.",
+                safetyTipFil = "Manatili sa iyong linya at panatilihin ang ligtas na distansya hanggang sa payagan ang pag-overtake.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 14,
@@ -133,7 +252,16 @@ object QuizData {
                 options = listOf("Accelerate to get through the slippery section faster","Drive in the center of the road","Reduce speed and avoid sudden braking or sharp steering","Switch on your hazard lights and stop immediately"),
                 correctAnswerIndex = 2,
                 questionFil = "May tatsulok na dilaw na babalang palatandaan na nagpapakita ng isang sasakyan na nagsa-skid na ibig sabihin ay SLIPPERY ROAD. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Bilisan para mabilis na makalagpas sa madulas na seksyon","Magmaneho sa gitna ng kalsada","Bawasan ang bilis at iwasang biglang magpreno o biglang kumabig","I-on ang hazard lights at huminto agad")
+                optionsFil = listOf("Bilisan para mabilis na makalagpas sa madulas na seksyon","Magmaneho sa gitna ng kalsada","Bawasan ang bilis at iwasang biglang magpreno o biglang kumabig","I-on ang hazard lights at huminto agad"),
+                imageRes = R.drawable.sign_slippery_road,
+                imageDescription = "SLIPPERY ROAD yellow warning sign with skid marks",
+                imageDescriptionFil = "SLIPPERY ROAD na dilaw na babalang karatula",
+                explanation = "A Slippery Road sign alerts drivers that the pavement surface has low traction, especially when wet or muddy.",
+                explanationFil = "Ang Slippery Road sign ay nagbababala na madulas ang kalsada lalo na kapag basa o maputik.",
+                safetyTip = "Avoid abrupt braking or sharp turns which can cause hydroplaning or spin-outs.",
+                safetyTipFil = "Iwasan ang biglaang pagpreno o matalim na pagliko na maaaring magdulot ng pagdulas.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 15,
@@ -141,7 +269,16 @@ object QuizData {
                 options = listOf("Speed up to pass the work zone quickly","Reduce speed and follow any temporary signs or flaggers","Honk repeatedly to warn the workers","Drive on the sidewalk to avoid the work zone"),
                 correctAnswerIndex = 1,
                 questionFil = "May tatsulok na babalang palatandaan na nagpapakita ng manggagawa na may pala na ibig sabihin ay ROAD WORKS AHEAD. Ano ang tamang tugon?",
-                optionsFil = listOf("Bilisan para mabilis na makalagpas sa lugar ng trabaho","Bawasan ang bilis at sundin ang anumang pansamantalang palatandaan o flagger","Bumusina nang paulit-ulit para babalaan ang mga manggagawa","Magmaneho sa bangketa para maiwasan ang work zone")
+                optionsFil = listOf("Bilisan para mabilis na makalagpas sa lugar ng trabaho","Bawasan ang bilis at sundin ang anumang pansamantalang palatandaan o flagger","Bumusina nang paulit-ulit para babalaan ang mga manggagawa","Magmaneho sa bangketa para maiwasan ang work zone"),
+                imageRes = R.drawable.sign_road_works,
+                imageDescription = "ROAD WORKS orange warning sign with worker silhouette",
+                imageDescriptionFil = "ROAD WORKS na babalang karatula na may manggagawa",
+                explanation = "A Road Works sign alerts drivers to construction, road maintenance, and highway personnel on or near the carriageway.",
+                explanationFil = "Ang Road Works sign ay nagbababala sa konstruksiyon o mga manggagawa sa kalsada.",
+                safetyTip = "Slow down immediately and watch for flaggers, cones, and construction machinery.",
+                safetyTipFil = "Magbagal agad at magmatyag sa mga flagger, cone, at mabibigat na kagamitan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 16,
@@ -149,7 +286,16 @@ object QuizData {
                 options = listOf("Make a left turn at the next intersection","Drive to the left side of the road at all times","Pass the obstacle or island on its left side","Park your vehicle on the left"),
                 correctAnswerIndex = 2,
                 questionFil = "May bilugang asul na palatandaan na may puting arrow na nakaturo sa kaliwa ng isang hadlang na ibig sabihin ay KEEP LEFT. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Kumaliwa sa susunod na interseksyon","Magmaneho sa kaliwang bahagi ng kalsada sa lahat ng oras","Lampasan ang hadlang o island sa kaliwang bahagi nito","Iparada ang iyong sasakyan sa kaliwa")
+                optionsFil = listOf("Kumaliwa sa susunod na interseksyon","Magmaneho sa kaliwang bahagi ng kalsada sa lahat ng oras","Lampasan ang hadlang o island sa kaliwang bahagi nito","Iparada ang iyong sasakyan sa kaliwa"),
+                imageRes = R.drawable.sign_keep_left,
+                imageDescription = "KEEP LEFT mandatory blue directional sign",
+                imageDescriptionFil = "KEEP LEFT na mandatoring asul na karatula",
+                explanation = "A KEEP LEFT sign directs drivers to pass only on the left side of a traffic island, median, or divider.",
+                explanationFil = "Ang KEEP LEFT sign ay nag-autos sa mga drayber na dumaan lamang sa kaliwang bahagi ng isla o harang.",
+                safetyTip = "Steer smoothly to the left side of the road obstruction well before the obstacle.",
+                safetyTipFil = "Lumipat nang maayos sa kaliwang bahagi ng harang bago makarating dito.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 17,
@@ -157,7 +303,16 @@ object QuizData {
                 options = listOf("You may turn left or right as preferred","You must continue straight; no turns are permitted here","Stop and wait for a green light","Reverse the vehicle"),
                 correctAnswerIndex = 1,
                 questionFil = "May bilugang asul na palatandaan na may puting arrow na nakaturo pataas na ibig sabihin ay STRAIGHT AHEAD ONLY. Ano ang dapat mong gawin sa puntong ito?",
-                optionsFil = listOf("Maaari kang kumaliwa o kumanan ayon sa kagustuhan","Dapat kang dumiretso; hindi pinapayagan ang anumang pagliko dito","Huminto at maghintay ng berdeng ilaw","I-reverse ang sasakyan")
+                optionsFil = listOf("Maaari kang kumaliwa o kumanan ayon sa kagustuhan","Dapat kang dumiretso; hindi pinapayagan ang anumang pagliko dito","Huminto at maghintay ng berdeng ilaw","I-reverse ang sasakyan"),
+                imageRes = R.drawable.sign_straight_ahead,
+                imageDescription = "STRAIGHT AHEAD ONLY mandatory blue arrow sign",
+                imageDescriptionFil = "STRAIGHT AHEAD ONLY na asul na karatula",
+                explanation = "A Straight Ahead Only sign obligates all vehicles to proceed forward without making left or right turns.",
+                explanationFil = "Inaatasan ng Straight Ahead Only sign ang mga sasakyan na magpatuloy nang diretso nang hindi lumiliko.",
+                safetyTip = "Do not attempt a turn when this sign is posted; plan your route ahead.",
+                safetyTipFil = "Huwag lumiko kapag may ganitong karatula; planuhin ang iyong ruta nang maaga.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 18,
@@ -165,7 +320,16 @@ object QuizData {
                 options = listOf("Flash your headlights to warn the children","Slow down significantly and be prepared to stop","Continue at normal speed since children should know the rules","Sound your horn continuously until past the area"),
                 correctAnswerIndex = 1,
                 questionFil = "May tatsulok na dilaw na palatandaan na nagpapakita ng dalawang bata malapit sa gilid ng kalsada na nagbababala ng mga bata na tumatawid. Ano ang dapat mong gawin?",
-                optionsFil = listOf("I-flash ang iyong headlights para babalaan ang mga bata","Magbagal nang malaki at maging handa na huminto","Magpatuloy sa normal na bilis dahil dapat malaman ng mga bata ang mga patakaran","Bumusina nang tuloy-tuloy hanggang makalagpas sa lugar")
+                optionsFil = listOf("I-flash ang iyong headlights para babalaan ang mga bata","Magbagal nang malaki at maging handa na huminto","Magpatuloy sa normal na bilis dahil dapat malaman ng mga bata ang mga patakaran","Bumusina nang tuloy-tuloy hanggang makalagpas sa lugar"),
+                imageRes = R.drawable.sign_children_crossing,
+                imageDescription = "CHILDREN CROSSING yellow warning sign",
+                imageDescriptionFil = "CHILDREN CROSSING na babalang karatula",
+                explanation = "A Children Crossing warning sign alerts drivers to playgrounds, parks, or residential areas where children frequently cross.",
+                explanationFil = "Nagbababala ang Children Crossing sign sa mga lugar kung saan madalas tumawid ang mga bata.",
+                safetyTip = "Cover your brake pedal and scan the sidewalks for unpredictable child movements.",
+                safetyTipFil = "Ihanda ang paa sa preno at magmatyag sa bangketa para sa biglaang pagtakbo ng mga bata.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 19,
@@ -173,7 +337,16 @@ object QuizData {
                 options = listOf("On expressways where high speed is required","Near hospitals, schools, or quiet zones","At bus terminals where passengers board","On mountain roads to reduce echo"),
                 correctAnswerIndex = 1,
                 questionFil = "May bilugang palatandaan na nagpapakita ng simbolo ng busina na may pulang linya na ibig sabihin ay NO HORN. Saan karaniwang nakapaskil ang palatandaang ito?",
-                optionsFil = listOf("Sa mga expressway kung saan kailangan ng mataas na bilis","Malapit sa mga ospital, paaralan, o tahimik na lugar","Sa mga terminal ng bus kung saan sumasakay ang mga pasahero","Sa mga bundok na kalsada para mabawasan ang alingawngaw")
+                optionsFil = listOf("Sa mga expressway kung saan kailangan ng mataas na bilis","Malapit sa mga ospital, paaralan, o tahimik na lugar","Sa mga terminal ng bus kung saan sumasakay ang mga pasahero","Sa mga bundok na kalsada para mabawasan ang alingawngaw"),
+                imageRes = R.drawable.sign_no_horn,
+                imageDescription = "NO BLOWING OF HORN regulatory sign",
+                imageDescriptionFil = "NO BLOWING OF HORN na regulasyong karatula",
+                explanation = "A NO BLOWING OF HORN sign forbids horn usage, typically placed near schools, hospitals, churches, or courts.",
+                explanationFil = "Ipinagbabawal ng NO HORN sign ang pagbusina malapit sa mga ospital, paaralan, o simbahan.",
+                safetyTip = "Rely on defensive driving and low speeds instead of using the horn in quiet zones.",
+                safetyTipFil = "Umasa sa maingat na pagmamaneho sa halip na bumusina sa mga tahimik na sona.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 20,
@@ -181,7 +354,16 @@ object QuizData {
                 options = listOf("Permanent residence in your vehicle at that spot","Parking your vehicle in the designated area","Parking for motorcycles only","Loading and unloading of goods only"),
                 correctAnswerIndex = 1,
                 questionFil = "May parihabang asul na palatandaan na may puting letra P na ibig sabihin ay PARKING PERMITTED. Ano ang pinapayagan ng palatandaang ito?",
-                optionsFil = listOf("Permanenteng paninirahan sa iyong sasakyan sa lugar na iyon","Pagparada ng iyong sasakyan sa itinalagang lugar","Pagparada para sa mga motorsiklo lamang","Paglulan at pagbaba ng mga kalakal lamang")
+                optionsFil = listOf("Permanenteng paninirahan sa iyong sasakyan sa lugar na iyon","Pagparada ng iyong sasakyan sa itinalagang lugar","Pagparada para sa mga motorsiklo lamang","Paglulan at pagbaba ng mga kalakal lamang"),
+                imageRes = R.drawable.sign_parking_permitted,
+                imageDescription = "PARKING PERMITTED blue informative sign",
+                imageDescriptionFil = "PARKING PERMITTED na asul na karatula",
+                explanation = "A Parking Permitted sign marks an area officially designated for legal vehicle parking.",
+                explanationFil = "Ang Parking Permitted sign ay nagpapakita ng ligal na lugar kung saan maaaring pumarada.",
+                safetyTip = "Park within the painted bay markings and ensure your vehicle does not obstruct sidewalk ramps.",
+                safetyTipFil = "Pumarada sa loob ng mga linya at huwag humarang sa mga daanan ng pedestrian.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             )
         )
     )
@@ -200,7 +382,16 @@ object QuizData {
                 options = listOf("Sound your horn and proceed without stopping","Yield and wait until the main road is clear before entering","Enter the main road quickly to keep traffic flowing","Flash your headlights and proceed"),
                 correctAnswerIndex = 1,
                 questionFil = "Nasa maliit na kalsada ka na papalapit sa T-junction na may GIVE WAY sign. May sasakyan na nagmamaneho sa pangunahing kalsada. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Bumusina at magpatuloy nang hindi humihinto","Magbigay-daan at maghintay hanggang malinis ang pangunahing kalsada bago pumasok","Pumasok nang mabilis sa pangunahing kalsada para mapanatili ang daloy ng trapiko","I-flash ang iyong headlights at magpatuloy")
+                optionsFil = listOf("Bumusina at magpatuloy nang hindi humihinto","Magbigay-daan at maghintay hanggang malinis ang pangunahing kalsada bago pumasok","Pumasok nang mabilis sa pangunahing kalsada para mapanatili ang daloy ng trapiko","I-flash ang iyong headlights at magpatuloy"),
+                imageRes = R.drawable.sign_stop,
+                imageDescription = "Octagonal red STOP sign",
+                imageDescriptionFil = "Octagonal na pulang STOP sign",
+                explanation = "Under R.A. 4136, a STOP sign requires a driver to bring the vehicle to a full, complete halt at the stop line before proceeding when safe.",
+                explanationFil = "Ayon sa R.A. 4136, ang STOP sign ay nag-aatas sa drayber na ganap na huminto sa stop line bago magpatuloy kapag ligtas na.",
+                safetyTip = "Never perform a rolling stop. Even if the road looks clear, come to a complete standstill for at least 3 seconds.",
+                safetyTipFil = "Huwag magsagawa ng rolling stop. Kahit mukhang malinis ang kalsada, ganap na huminto nang hindi bababa sa 3 segundo.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 2,
@@ -208,7 +399,16 @@ object QuizData {
                 options = listOf("Maintain 35 km/h as it is already below the national highway limit","Slow down to 20 km/h and watch carefully for children","Slow down only if you see children on the road","Drive through quickly to spend less time near the school"),
                 correctAnswerIndex = 1,
                 questionFil = "Nagmamaneho ka sa 35 km/h at pumapasok ka sa SCHOOL ZONE kung saan nagpapakita ang palatandaan ng 20 km/h na speed limit. Ano ang dapat mong gawin agad?",
-                optionsFil = listOf("Panatilihin ang 35 km/h dahil mababa na ito sa national highway limit","Magbagal sa 20 km/h at maingat na bantayan ang mga bata","Magbagal lamang kung makakita ng mga bata sa kalsada","Mabilis na dumaan para mas kaunting oras sa malapit ng paaralan")
+                optionsFil = listOf("Panatilihin ang 35 km/h dahil mababa na ito sa national highway limit","Magbagal sa 20 km/h at maingat na bantayan ang mga bata","Magbagal lamang kung makakita ng mga bata sa kalsada","Mabilis na dumaan para mas kaunting oras sa malapit ng paaralan"),
+                imageRes = R.drawable.sign_give_way,
+                imageDescription = "Inverted triangle GIVE WAY sign",
+                imageDescriptionFil = "Baligtad na tatsulok na GIVE WAY sign",
+                explanation = "A GIVE WAY (Yield) sign requires drivers to yield the right-of-way to vehicles and pedestrians on the priority road.",
+                explanationFil = "Ang GIVE WAY sign ay nag-aatas sa mga drayber na magbigay-daan sa mga sasakyan at pedestrian sa pangunahing kalsada.",
+                safetyTip = "Slow down early and be prepared to stop if oncoming traffic has the right-of-way.",
+                safetyTipFil = "Magdahan-dahan nang maaga at maging handang huminto kung may paparating na trapiko na may karapatan sa daan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 3,
@@ -216,7 +416,16 @@ object QuizData {
                 options = listOf("Continue at your current speed; pedestrians must wait for a gap","Sound your horn to signal the pedestrian to wait","Slow down and stop to allow the pedestrian to cross safely","Flash your headlights and continue"),
                 correctAnswerIndex = 2,
                 questionFil = "Papalapit ka sa minarkahang pedestrian crossing at nakakita ng isang tao na naghihintay sa gilid para tumawid. Walang traffic light. Ano ang tamang aksyon?",
-                optionsFil = listOf("Magpatuloy sa iyong kasalukuyang bilis; ang mga pedestrian ay dapat maghintay ng pagkakataon","Bumusina para i-signal ang pedestrian na maghintay","Magbagal at huminto para payagan ang pedestrian na tumawid nang ligtas","I-flash ang iyong headlights at magpatuloy")
+                optionsFil = listOf("Magpatuloy sa iyong kasalukuyang bilis; ang mga pedestrian ay dapat maghintay ng pagkakataon","Bumusina para i-signal ang pedestrian na maghintay","Magbagal at huminto para payagan ang pedestrian na tumawid nang ligtas","I-flash ang iyong headlights at magpatuloy"),
+                imageRes = R.drawable.sign_no_entry,
+                imageDescription = "Red circle with horizontal white bar NO ENTRY sign",
+                imageDescriptionFil = "Pulang bilog na may puting bar na NO ENTRY sign",
+                explanation = "A NO ENTRY sign strictly prohibits any vehicle from proceeding past the sign into that road or lane.",
+                explanationFil = "Ang NO ENTRY sign ay mahigpit na nagbabawal sa anumang sasakyan na pumasok sa kalsada o linyang iyon.",
+                safetyTip = "Always observe signs at one-way entrances to prevent head-on collisions.",
+                safetyTipFil = "Laging tingnan ang mga karatula sa pasukan ng mga one-way upang maiwasan ang salpukan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 4,
@@ -224,7 +433,16 @@ object QuizData {
                 options = listOf("You may drive in either direction on this road","You must drive only in the direction the arrow indicates","The right lane is reserved for buses only","You must make a right turn at the next junction"),
                 correctAnswerIndex = 1,
                 questionFil = "Lumiko ka sa isang kalsada at nakakita ng ONE WAY sign na may arrow na nakaturo sa kanan. Ano ang sinasabi nito sa iyo?",
-                optionsFil = listOf("Maaari kang magmaneho sa alinmang direksyon sa kalsadang ito","Dapat kang magmaneho lamang sa direksyong itinuturo ng arrow","Ang kanang linya ay nakalaan para sa mga bus lamang","Dapat kang kumanan sa susunod na junction")
+                optionsFil = listOf("Maaari kang magmaneho sa alinmang direksyon sa kalsadang ito","Dapat kang magmaneho lamang sa direksyong itinuturo ng arrow","Ang kanang linya ay nakalaan para sa mga bus lamang","Dapat kang kumanan sa susunod na junction"),
+                imageRes = R.drawable.sign_no_parking,
+                imageDescription = "NO PARKING regulatory sign with crossed P",
+                imageDescriptionFil = "NO PARKING na karatula na may ekis sa letrang P",
+                explanation = "NO PARKING prohibits leaving a vehicle stationary, except briefly for picking up or discharging passengers.",
+                explanationFil = "Ipinagbabawal ng NO PARKING ang pag-iwan sa sasakyan, maliban sa mabilisang pagsakay o pagbaba ng pasahero.",
+                safetyTip = "Never leave your car unattended in a NO PARKING zone to keep emergency and traffic lanes clear.",
+                safetyTipFil = "Huwag iwanan ang sasakyan sa lugar na bawal pumarada upang manatiling bukas ang daloy ng trapiko.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 5,
@@ -232,7 +450,16 @@ object QuizData {
                 options = listOf("Overtake quickly because the rain makes it hard for others to see you","Stay behind the slow vehicle and respect the no-overtaking restriction","Overtake if you think no vehicle is coming from the opposite direction","Drive on the shoulder to pass the slow vehicle"),
                 correctAnswerIndex = 1,
                 questionFil = "Nasa NO OVERTAKING zone ka at malakas ang ulan, na nagpapababa ng visibility. May mabagal na sasakyan sa harap. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Mag-overtake nang mabilis dahil mahirap kang makita ng iba sa ulan","Manatili sa likod ng mabagal na sasakyan at respetuhin ang no-overtaking na pagbabawal","Mag-overtake kung sa tingin mo walang paparating na sasakyan","Magmaneho sa shoulder para malagpasan ang mabagal na sasakyan")
+                optionsFil = listOf("Mag-overtake nang mabilis dahil mahirap kang makita ng iba sa ulan","Manatili sa likod ng mabagal na sasakyan at respetuhin ang no-overtaking na pagbabawal","Mag-overtake kung sa tingin mo walang paparating na sasakyan","Magmaneho sa shoulder para malagpasan ang mabagal na sasakyan"),
+                imageRes = R.drawable.sign_no_u_turn,
+                imageDescription = "NO U-TURN regulatory sign with red slash",
+                imageDescriptionFil = "NO U-TURN na karatula na may pulang pahilis",
+                explanation = "A NO U-TURN sign legally forbids reversing direction at that intersection, opening, or roadway stretch.",
+                explanationFil = "Ang NO U-TURN sign ay nagbabawal sa pag-ikot pabalik sa interseksyon o bahaging iyon ng kalsada.",
+                safetyTip = "Proceed to the next authorized U-turn slot or block instead of attempting an illegal turn.",
+                safetyTipFil = "Magpatuloy sa susunod na pinapayagang U-turn slot o kanto kaysa magpumilit sa bawal na pag-ikot.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 6,
@@ -240,7 +467,16 @@ object QuizData {
                 options = listOf("Keep at 60 km/h since it is the normal road limit","Reduce to 30 km/h before reaching the work zone","Slow down only if workers are visible","Sound your horn and pass at your current speed"),
                 correctAnswerIndex = 1,
                 questionFil = "May nakalagay na ROAD WORKS sign, kasunod ng pansamantalang speed limit sign na nagpapakita ng 30 km/h. Nagmamaneho ka sa 60 km/h. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Manatili sa 60 km/h dahil iyon ang normal na limit ng kalsada","Bawasan sa 30 km/h bago maabot ang work zone","Magbagal lamang kung nakikita ang mga manggagawa","Bumusina at dumaan sa iyong kasalukuyang bilis")
+                optionsFil = listOf("Manatili sa 60 km/h dahil iyon ang normal na limit ng kalsada","Bawasan sa 30 km/h bago maabot ang work zone","Magbagal lamang kung nakikita ang mga manggagawa","Bumusina at dumaan sa iyong kasalukuyang bilis"),
+                imageRes = R.drawable.sign_no_left_turn,
+                imageDescription = "NO LEFT TURN regulatory sign",
+                imageDescriptionFil = "NO LEFT TURN na regulasyong karatula",
+                explanation = "A NO LEFT TURN sign mandates that drivers cannot turn left into the adjoining road or property.",
+                explanationFil = "Ipinagbabawal ng NO LEFT TURN sign ang pagliko pakaliwa patungo sa katabing kalsada.",
+                safetyTip = "Make three consecutive right turns around the block (box turn) to reach your destination safely.",
+                safetyTipFil = "Magsagawa ng box turn sa paligid ng kanto upang ligtas na makarating sa iyong patutunguhan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 7,
@@ -248,7 +484,16 @@ object QuizData {
                 options = listOf("Accelerate into the curve to maintain control through momentum","Brake hard inside the curve to slow down","Slow down before reaching the curve to a safe speed","Move to the opposite lane for a wider turning arc"),
                 correctAnswerIndex = 2,
                 questionFil = "Isang babalang palatandaan ang nagpapakita ng matalas na kurbada sa kanan sa unahan. Papalapit ka sa 70 km/h. Ano ang tamang aksyon?",
-                optionsFil = listOf("Bilisan ang pagpasok sa kurbada para mapanatili ang kontrol sa pamamagitan ng momentum","Biglang magpreno sa loob ng kurbada para magbagal","Magbagal bago maabot ang kurbada sa ligtas na bilis","Lumipat sa kabilang linya para sa mas malawak na kurba")
+                optionsFil = listOf("Bilisan ang pagpasok sa kurbada para mapanatili ang kontrol sa pamamagitan ng momentum","Biglang magpreno sa loob ng kurbada para magbagal","Magbagal bago maabot ang kurbada sa ligtas na bilis","Lumipat sa kabilang linya para sa mas malawak na kurba"),
+                imageRes = R.drawable.sign_no_right_turn,
+                imageDescription = "NO RIGHT TURN regulatory sign",
+                imageDescriptionFil = "NO RIGHT TURN na regulasyong karatula",
+                explanation = "A NO RIGHT TURN sign prohibits right turns, frequently to prevent entering one-way streets or high-hazard zones.",
+                explanationFil = "Ipinagbabawal ng NO RIGHT TURN sign ang pagliko pakanan upang maiwasan ang pagsalubong sa trapiko.",
+                safetyTip = "Follow straight ahead or turn left if permitted, and find the next legal turn.",
+                safetyTipFil = "Magpatuloy nang diretso o kumaliwa kung pinapayagan, at maghanap ng susunod na ligal na likuan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 8,
@@ -256,7 +501,16 @@ object QuizData {
                 options = listOf("Speed up to reach the narrow section first and claim priority","Sound your horn and proceed without slowing","Slow down, keep left, and be ready to give way if needed","Drive in the centre of the road to stay visible"),
                 correctAnswerIndex = 2,
                 questionFil = "Isang babalang palatandaan ang nagpapakita na ang kalsada ay magkikitid sa unahan at may paparating na sasakyan. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Bilisan para maabot nang una ang makitid na seksyon at mag-angkin ng priyoridad","Bumusina at magpatuloy nang hindi nagbabagal","Magbagal, manatiling kaliwa, at maging handang magbigay-daan kung kailangan","Magmaneho sa gitna ng kalsada para manatiling nakikita")
+                optionsFil = listOf("Bilisan para maabot nang una ang makitid na seksyon at mag-angkin ng priyoridad","Bumusina at magpatuloy nang hindi nagbabagal","Magbagal, manatiling kaliwa, at maging handang magbigay-daan kung kailangan","Magmaneho sa gitna ng kalsada para manatiling nakikita"),
+                imageRes = R.drawable.sign_one_way,
+                imageDescription = "ONE WAY directional arrow sign",
+                imageDescriptionFil = "ONE WAY na karatula na may palaso",
+                explanation = "A ONE WAY sign indicates vehicular traffic moves strictly in one single direction along that thoroughfare.",
+                explanationFil = "Ipinapahiwatig ng ONE WAY sign na ang lahat ng sasakyan ay dapat tumakbo sa iisang direksyon lamang.",
+                safetyTip = "Scan all lanes and ensure your vehicle is aligned in the correct flow direction.",
+                safetyTipFil = "Tingnan ang lahat ng linya at tiyaking nakatugma ang iyong sasakyan sa tamang direksyon ng trapiko.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 9,
@@ -264,7 +518,16 @@ object QuizData {
                 options = listOf("Overtake the slow vehicle since it is causing a road hazard","Cross the solid line carefully if you can see the road is clear","Stay behind the slow vehicle and do not cross the solid line","Use the shoulder to pass when no pedestrians are present"),
                 correctAnswerIndex = 2,
                 questionFil = "Ang kalsada ay may matibay na puting centre line kasama ang NO OVERTAKING sign. May mabagal na sasakyan sa harap. Ano ang dapat mong gawin?",
-                optionsFil = listOf("I-overtake ang mabagal na sasakyan dahil nagdudulot ito ng panganib sa kalsada","Tumawid sa matibay na linya nang maingat kung makikita mong malinis ang kalsada","Manatili sa likod ng mabagal na sasakyan at huwag tumawid sa matibay na linya","Gamitin ang shoulder para makalagpas kapag walang pedestrian")
+                optionsFil = listOf("I-overtake ang mabagal na sasakyan dahil nagdudulot ito ng panganib sa kalsada","Tumawid sa matibay na linya nang maingat kung makikita mong malinis ang kalsada","Manatili sa likod ng mabagal na sasakyan at huwag tumawid sa matibay na linya","Gamitin ang shoulder para makalagpas kapag walang pedestrian"),
+                imageRes = R.drawable.sign_speed_limit_60,
+                imageDescription = "SPEED LIMIT 60 km/h regulatory sign",
+                imageDescriptionFil = "SPEED LIMIT 60 km/h na karatula",
+                explanation = "A circular red sign with 60 designates the maximum legal driving speed under normal conditions is 60 km/h.",
+                explanationFil = "Ang pulang bilog na may 60 ay nagtatakda na ang pinakamataas na bilis na pinapayagan ay 60 km/h.",
+                safetyTip = "Reduce speed below 60 km/h during heavy rain, night driving, or heavy pedestrian traffic.",
+                safetyTipFil = "Bawasan ang bilis sa ilalim ng 60 km/h sa oras ng ulan, gabi, o maramihang tumatawid na tao.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 10,
@@ -272,7 +535,16 @@ object QuizData {
                 options = listOf("Speed up to cross before the barrier comes fully down","Overtake vehicles stopping at the crossing to check if a train is coming","Stop well before the barrier and wait until the train passes and the barrier rises","Drive around the barrier on the shoulder if your vehicle is small enough"),
                 correctAnswerIndex = 2,
                 questionFil = "Nakakakita ka ng railway crossing warning sign at nakakarinig ng kampana. Bumababa ang boom barrier. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Bilisan para makatawid bago bumagsak ang barrier","I-overtake ang mga sasakyang humihinto sa tawiran para suriin kung may paparating na tren","Huminto nang malayo bago ang barrier at maghintay hanggang makalagpas ang tren at umakyat ang barrier","Magmaneho sa paligid ng barrier sa shoulder kung sapat ang liit ng iyong sasakyan")
+                optionsFil = listOf("Bilisan para makatawid bago bumagsak ang barrier","I-overtake ang mga sasakyang humihinto sa tawiran para suriin kung may paparating na tren","Huminto nang malayo bago ang barrier at maghintay hanggang makalagpas ang tren at umakyat ang barrier","Magmaneho sa paligid ng barrier sa shoulder kung sapat ang liit ng iyong sasakyan"),
+                imageRes = R.drawable.sign_pedestrian_crossing,
+                imageDescription = "Pedestrian crosswalk warning and informative sign",
+                imageDescriptionFil = "Karatula ng tawiran ng mga tao (pedestrian crossing)",
+                explanation = "A Pedestrian Crossing sign warns drivers of an upcoming zebra crossing where pedestrians have right-of-way.",
+                explanationFil = "Ang Pedestrian Crossing sign ay nagbababala sa mga drayber sa darating na tawiran kung saan dapat magbigay-daan.",
+                safetyTip = "Always slow down approaching crosswalks and yield immediately to anyone stepping onto the zebra stripes.",
+                safetyTipFil = "Laging magbagal bago ang pedestrian lane at agad magbigay-daan sa sinumang tumatawid.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 11,
@@ -280,7 +552,16 @@ object QuizData {
                 options = listOf("Proceed slowly; the sign is approximate","Do not enter; find an alternative route","Partially deflate your tyres to lower the vehicle height","Flash your headlights and drive through carefully"),
                 correctAnswerIndex = 1,
                 questionFil = "Isang palatandaan sa isang tulay ang nagpapakita ng height restriction na 3.5 m. Ang iyong truck ay 3.8 m ang taas. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Magpatuloy nang dahan-dahan; ang palatandaan ay tinatayang halaga lamang","Huwag pumasok; humanap ng alternatibong ruta","Bahagyang tanggalin ang hangin ng iyong mga gulong para mapababa ang taas ng sasakyan","I-flash ang iyong headlights at maingat na dumaan")
+                optionsFil = listOf("Magpatuloy nang dahan-dahan; ang palatandaan ay tinatayang halaga lamang","Huwag pumasok; humanap ng alternatibong ruta","Bahagyang tanggalin ang hangin ng iyong mga gulong para mapababa ang taas ng sasakyan","I-flash ang iyong headlights at maingat na dumaan"),
+                imageRes = R.drawable.sign_school_zone,
+                imageDescription = "SCHOOL ZONE pentagonal warning sign",
+                imageDescriptionFil = "SCHOOL ZONE na pentagonal na babalang karatula",
+                explanation = "A SCHOOL ZONE sign warns of children entering or leaving schools and requires maximum caution and lower speed.",
+                explanationFil = "Ang SCHOOL ZONE sign ay nagbababala sa presensya ng mga mag-aaral at nag-aatas ng mababang bilis.",
+                safetyTip = "Keep speed at 20 km/h or below during school hours and watch out for running children.",
+                safetyTipFil = "Panatilihin ang bilis sa 20 km/h o mas mababa sa oras ng klase at mag-ingat sa mga batang tumatakbo.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 12,
@@ -288,7 +569,16 @@ object QuizData {
                 options = listOf("Braking distance is shorter because rain cleans the tyres","Braking distance is the same as on a dry road","Braking distance increases significantly on a wet surface","Braking distance decreases because the road is smooth when wet"),
                 correctAnswerIndex = 2,
                 questionFil = "Pumapasok ka sa isang kalsada na may nakalagay na SLIPPERY ROAD sign pagkatapos ng malakas na ulan. Paano nito naaapektuhan ang iyong braking distance?",
-                optionsFil = listOf("Ang braking distance ay mas maikli dahil nilinis ng ulan ang mga gulong","Ang braking distance ay katulad ng sa tuyong kalsada","Ang braking distance ay malaki ang pagtaas sa basang ibabaw","Ang braking distance ay bumababa dahil maayos ang kalsada kapag basa")
+                optionsFil = listOf("Ang braking distance ay mas maikli dahil nilinis ng ulan ang mga gulong","Ang braking distance ay katulad ng sa tuyong kalsada","Ang braking distance ay malaki ang pagtaas sa basang ibabaw","Ang braking distance ay bumababa dahil maayos ang kalsada kapag basa"),
+                imageRes = R.drawable.sign_hospital,
+                imageDescription = "HOSPITAL zone informative sign with white H",
+                imageDescriptionFil = "Karatula ng OSPITAL na may puting H",
+                explanation = "A Hospital sign indicates a medical facility is ahead; drivers must keep noise low and refrain from unnecessary horn blowing.",
+                explanationFil = "Ang Hospital sign ay nagpapahiwatig ng pasilidad medikal; bawal mag-ingay at bumusina nang walang dahilan.",
+                safetyTip = "Do not sound your horn near medical facilities to protect recovering patients.",
+                safetyTipFil = "Huwag bumusina malapit sa mga ospital upang hindi maabala ang mga pasyente.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 13,
@@ -296,7 +586,16 @@ object QuizData {
                 options = listOf("Use the left lane and go straight anyway","Move to a lane whose arrow permits going straight","Straddle both lanes to maintain your options","Make a U-turn and find another route"),
                 correctAnswerIndex = 1,
                 questionFil = "Sa isang interseksyon, ang mga arrow ng linya ay nagpapakita na ang kaliwang linya ay nakaturo lamang sa kanan. Gusto mong dumiretso. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Gamitin ang kaliwang linya at dumiretso naman","Lumipat sa isang linya na ang arrow ay nagpapahintulot na dumiretso","Sumakay sa magkabilang linya para mapanatili ang iyong mga pagpipilian","Gumawa ng U-turn at humanap ng ibang ruta")
+                optionsFil = listOf("Gamitin ang kaliwang linya at dumiretso naman","Lumipat sa isang linya na ang arrow ay nagpapahintulot na dumiretso","Sumakay sa magkabilang linya para mapanatili ang iyong mga pagpipilian","Gumawa ng U-turn at humanap ng ibang ruta"),
+                imageRes = R.drawable.sign_no_overtaking,
+                imageDescription = "NO OVERTAKING regulatory sign with two cars",
+                imageDescriptionFil = "NO OVERTAKING na karatula na may dalawang sasakyan",
+                explanation = "A NO OVERTAKING sign forbids passing other vehicles due to limited sight distance, curves, or road hazards.",
+                explanationFil = "Ipinagbabawal ng NO OVERTAKING sign ang pag-overtake dahil sa limitadong paningin o mga kurbada.",
+                safetyTip = "Stay in your lane and maintain a safe following distance until passing is officially permitted.",
+                safetyTipFil = "Manatili sa iyong linya at panatilihin ang ligtas na distansya hanggang sa payagan ang pag-overtake.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 14,
@@ -304,7 +603,16 @@ object QuizData {
                 options = listOf("Drive at exactly 80 km/h as it is the legal limit","Increase speed to 100 km/h to pass through the storm faster","Reduce speed well below 80 km/h to suit the poor conditions","Stop on the highway shoulder and wait for the storm to end"),
                 correctAnswerIndex = 2,
                 questionFil = "Ang nakalagay na speed limit sa highway ay 80 km/h. Sa panahon ng malakas na bagyo, mababang-mababa ang visibility. Ano ang angkop na aksyon?",
-                optionsFil = listOf("Magmaneho nang eksakto sa 80 km/h dahil iyon ang legal na limit","Dagdagan ang bilis sa 100 km/h para mas mabilis na makalabas ng bagyo","Bawasan ang bilis nang malayo sa ibaba ng 80 km/h para angkop sa masamang kondisyon","Huminto sa shoulder ng highway at maghintay hanggang matapos ang bagyo")
+                optionsFil = listOf("Magmaneho nang eksakto sa 80 km/h dahil iyon ang legal na limit","Dagdagan ang bilis sa 100 km/h para mas mabilis na makalabas ng bagyo","Bawasan ang bilis nang malayo sa ibaba ng 80 km/h para angkop sa masamang kondisyon","Huminto sa shoulder ng highway at maghintay hanggang matapos ang bagyo"),
+                imageRes = R.drawable.sign_slippery_road,
+                imageDescription = "SLIPPERY ROAD yellow warning sign with skid marks",
+                imageDescriptionFil = "SLIPPERY ROAD na dilaw na babalang karatula",
+                explanation = "A Slippery Road sign alerts drivers that the pavement surface has low traction, especially when wet or muddy.",
+                explanationFil = "Ang Slippery Road sign ay nagbababala na madulas ang kalsada lalo na kapag basa o maputik.",
+                safetyTip = "Avoid abrupt braking or sharp turns which can cause hydroplaning or spin-outs.",
+                safetyTipFil = "Iwasan ang biglaang pagpreno o matalim na pagliko na maaaring magdulot ng pagdulas.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 15,
@@ -312,7 +620,16 @@ object QuizData {
                 options = listOf("Yes, U-turns are always allowed if no vehicle is coming","Yes, but only if you do it quickly","No, making a U-turn on a one-way road is prohibited","Only if a traffic officer signals you to do so"),
                 correctAnswerIndex = 2,
                 questionFil = "Nasa ONE WAY road ka at nalampasan mo ang iyong turn. Maaari ka bang gumawa ng U-turn dito para bumalik?",
-                optionsFil = listOf("Oo, ang mga U-turn ay palaging pinapayagan kung walang paparating na sasakyan","Oo, ngunit mabilis lamang kung gagawin mo ito","Hindi, ang paggawa ng U-turn sa isang one-way road ay ipinagbabawal","Lamang kung ang isang traffic officer ay nagsi-signal sa iyo na gawin ito")
+                optionsFil = listOf("Oo, ang mga U-turn ay palaging pinapayagan kung walang paparating na sasakyan","Oo, ngunit mabilis lamang kung gagawin mo ito","Hindi, ang paggawa ng U-turn sa isang one-way road ay ipinagbabawal","Lamang kung ang isang traffic officer ay nagsi-signal sa iyo na gawin ito"),
+                imageRes = R.drawable.sign_road_works,
+                imageDescription = "ROAD WORKS orange warning sign with worker silhouette",
+                imageDescriptionFil = "ROAD WORKS na babalang karatula na may manggagawa",
+                explanation = "A Road Works sign alerts drivers to construction, road maintenance, and highway personnel on or near the carriageway.",
+                explanationFil = "Ang Road Works sign ay nagbababala sa konstruksiyon o mga manggagawa sa kalsada.",
+                safetyTip = "Slow down immediately and watch for flaggers, cones, and construction machinery.",
+                safetyTipFil = "Magbagal agad at magmatyag sa mga flagger, cone, at mabibigat na kagamitan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 16,
@@ -320,7 +637,16 @@ object QuizData {
                 options = listOf("Park for up to 10 minutes on either side","Double-park temporarily with hazard lights on","Brief stopping to drop off a passenger without obstructing traffic may be allowed, but check local rules","Ignore the sign since the stop will be very short"),
                 correctAnswerIndex = 2,
                 questionFil = "May nakalagay na NO PARKING sign sa magkabilang bahagi ng kalsada. Kailangan mong magbaba ng pasahero nang mabilis. Ano ang pinapayagan?",
-                optionsFil = listOf("Pumarada nang hanggang 10 minuto sa alinmang bahagi","Double-park pansamantala na may nakabukas na hazard lights","Ang maikling paghinto para magbaba ng pasahero nang hindi humaharang sa trapiko ay maaaring pinapayagan, ngunit suriin ang lokal na patakaran","Huwag pansinin ang palatandaan dahil magiging napakaikli ng paghinto")
+                optionsFil = listOf("Pumarada nang hanggang 10 minuto sa alinmang bahagi","Double-park pansamantala na may nakabukas na hazard lights","Ang maikling paghinto para magbaba ng pasahero nang hindi humaharang sa trapiko ay maaaring pinapayagan, ngunit suriin ang lokal na patakaran","Huwag pansinin ang palatandaan dahil magiging napakaikli ng paghinto"),
+                imageRes = R.drawable.sign_keep_left,
+                imageDescription = "KEEP LEFT mandatory blue directional sign",
+                imageDescriptionFil = "KEEP LEFT na mandatoring asul na karatula",
+                explanation = "A KEEP LEFT sign directs drivers to pass only on the left side of a traffic island, median, or divider.",
+                explanationFil = "Ang KEEP LEFT sign ay nag-autos sa mga drayber na dumaan lamang sa kaliwang bahagi ng isla o harang.",
+                safetyTip = "Steer smoothly to the left side of the road obstruction well before the obstacle.",
+                safetyTipFil = "Lumipat nang maayos sa kaliwang bahagi ng harang bago makarating dito.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 17,
@@ -328,7 +654,16 @@ object QuizData {
                 options = listOf("Stay in the right lane and force your way through the work zone","Merge safely into the left lane before the closure point","Stop in the right lane and wait for the workers to clear the lane","Drive on the road shoulder to bypass both lanes"),
                 correctAnswerIndex = 1,
                 questionFil = "Ang mga road works sign ay nagpapahiwatig na ang kanang linya ay sarado sa unahan at isang merge-left sign ang nakalagay. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Manatili sa kanang linya at pilitin ang pagdaan sa work zone","Ligtas na pagsasamahin sa kaliwang linya bago ang closure point","Huminto sa kanang linya at maghintay para malinis ng mga manggagawa ang linya","Magmaneho sa shoulder ng kalsada para lampasan ang magkabilang linya")
+                optionsFil = listOf("Manatili sa kanang linya at pilitin ang pagdaan sa work zone","Ligtas na pagsasamahin sa kaliwang linya bago ang closure point","Huminto sa kanang linya at maghintay para malinis ng mga manggagawa ang linya","Magmaneho sa shoulder ng kalsada para lampasan ang magkabilang linya"),
+                imageRes = R.drawable.sign_straight_ahead,
+                imageDescription = "STRAIGHT AHEAD ONLY mandatory blue arrow sign",
+                imageDescriptionFil = "STRAIGHT AHEAD ONLY na asul na karatula",
+                explanation = "A Straight Ahead Only sign obligates all vehicles to proceed forward without making left or right turns.",
+                explanationFil = "Inaatasan ng Straight Ahead Only sign ang mga sasakyan na magpatuloy nang diretso nang hindi lumiliko.",
+                safetyTip = "Do not attempt a turn when this sign is posted; plan your route ahead.",
+                safetyTipFil = "Huwag lumiko kapag may ganitong karatula; planuhin ang iyong ruta nang maaga.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 18,
@@ -336,7 +671,16 @@ object QuizData {
                 options = listOf("You, because you arrived at the same time","The vehicle already circulating inside the roundabout","The larger vehicle regardless of position","Whoever honks first"),
                 correctAnswerIndex = 1,
                 questionFil = "Papalapit ka sa isang roundabout at nakakita ng GIVE WAY sign sa entry. Mayroong isa pang sasakyan na umiikot sa loob ng roundabout. Sino ang may priyoridad?",
-                optionsFil = listOf("Ikaw, dahil halos sabay kayong dumating","Ang sasakyan na umiikot na sa loob ng roundabout","Ang mas malaking sasakyan anuman ang posisyon","Kung sino ang unang bumusina")
+                optionsFil = listOf("Ikaw, dahil halos sabay kayong dumating","Ang sasakyan na umiikot na sa loob ng roundabout","Ang mas malaking sasakyan anuman ang posisyon","Kung sino ang unang bumusina"),
+                imageRes = R.drawable.sign_children_crossing,
+                imageDescription = "CHILDREN CROSSING yellow warning sign",
+                imageDescriptionFil = "CHILDREN CROSSING na babalang karatula",
+                explanation = "A Children Crossing warning sign alerts drivers to playgrounds, parks, or residential areas where children frequently cross.",
+                explanationFil = "Nagbababala ang Children Crossing sign sa mga lugar kung saan madalas tumawid ang mga bata.",
+                safetyTip = "Cover your brake pedal and scan the sidewalks for unpredictable child movements.",
+                safetyTipFil = "Ihanda ang paa sa preno at magmatyag sa bangketa para sa biglaang pagtakbo ng mga bata.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 19,
@@ -344,7 +688,16 @@ object QuizData {
                 options = listOf("No, overtaking is always prohibited on two-lane roads","Yes, provided you can complete the manoeuvre safely within the clear distance","Only if you are driving a motorcycle","Only at night when traffic is minimal"),
                 correctAnswerIndex = 1,
                 questionFil = "Isang naka-dash na puting centre line at walang NO OVERTAKING sign ang nakalagay. Ang kalsada sa unahan ay malinis para sa 300 m. Ligtas at legal ba na mag-overtake?",
-                optionsFil = listOf("Hindi, ang pag-overtake ay palaging ipinagbabawal sa dalawang linya na kalsada","Oo, basta makumpleto mo ang manoeuvre nang ligtas sa loob ng malinaw na distansya","Lamang kung nagmamaneho ka ng motorsiklo","Lamang sa gabi kapag minimal ang trapiko")
+                optionsFil = listOf("Hindi, ang pag-overtake ay palaging ipinagbabawal sa dalawang linya na kalsada","Oo, basta makumpleto mo ang manoeuvre nang ligtas sa loob ng malinaw na distansya","Lamang kung nagmamaneho ka ng motorsiklo","Lamang sa gabi kapag minimal ang trapiko"),
+                imageRes = R.drawable.sign_no_horn,
+                imageDescription = "NO BLOWING OF HORN regulatory sign",
+                imageDescriptionFil = "NO BLOWING OF HORN na regulasyong karatula",
+                explanation = "A NO BLOWING OF HORN sign forbids horn usage, typically placed near schools, hospitals, churches, or courts.",
+                explanationFil = "Ipinagbabawal ng NO HORN sign ang pagbusina malapit sa mga ospital, paaralan, o simbahan.",
+                safetyTip = "Rely on defensive driving and low speeds instead of using the horn in quiet zones.",
+                safetyTipFil = "Umasa sa maingat na pagmamaneho sa halip na bumusina sa mga tahimik na sona.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 20,
@@ -352,7 +705,16 @@ object QuizData {
                 options = listOf("Proceed because you now have the green light","Honk to alert the pedestrian to hurry","Wait for the pedestrian to finish crossing before proceeding","Slowly drive around the pedestrian"),
                 correctAnswerIndex = 2,
                 questionFil = "Naging berde ang traffic light para sa mga sasakyan, ngunit may pedestrian pa ring tumatawid sa minarkahang crosswalk. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Magpatuloy dahil mayroon ka nang berdeng ilaw","Bumusina para alertuhin ang pedestrian na magmadali","Maghintay para matapos ng pedestrian ang pagtawid bago magpatuloy","Dahan-dahang magmaneho sa paligid ng pedestrian")
+                optionsFil = listOf("Magpatuloy dahil mayroon ka nang berdeng ilaw","Bumusina para alertuhin ang pedestrian na magmadali","Maghintay para matapos ng pedestrian ang pagtawid bago magpatuloy","Dahan-dahang magmaneho sa paligid ng pedestrian"),
+                imageRes = R.drawable.sign_parking_permitted,
+                imageDescription = "PARKING PERMITTED blue informative sign",
+                imageDescriptionFil = "PARKING PERMITTED na asul na karatula",
+                explanation = "A Parking Permitted sign marks an area officially designated for legal vehicle parking.",
+                explanationFil = "Ang Parking Permitted sign ay nagpapakita ng ligal na lugar kung saan maaaring pumarada.",
+                safetyTip = "Park within the painted bay markings and ensure your vehicle does not obstruct sidewalk ramps.",
+                safetyTipFil = "Pumarada sa loob ng mga linya at huwag humarang sa mga daanan ng pedestrian.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             )
         )
     )
@@ -371,7 +733,16 @@ object QuizData {
                 options = listOf("Slow down, check pedestrians, then turn left quickly before they finish","Come to a complete stop, yield to all pedestrians, then proceed straight or right only","Sound your horn to clear the pedestrians, then turn left","Ignore the STOP sign since pedestrians already have priority"),
                 correctAnswerIndex = 1,
                 questionFil = "Nakarating ka sa isang interseksyon kung saan mayroong STOP sign, NO LEFT TURN sign, at mga pedestrian na tumatawid sa unahan. Ano ang dapat mong gawin muna?",
-                optionsFil = listOf("Magbagal, suriin ang mga pedestrian, pagkatapos kumaliwa nang mabilis bago matapos ang pagtawid","Ganap na huminto, magbigay-daan sa lahat ng pedestrian, pagkatapos magpatuloy nang diretso o kumanan lamang","Bumusina para palayasin ang mga pedestrian, pagkatapos kumaliwa","Huwag pansinin ang STOP sign dahil may priyoridad na ang mga pedestrian")
+                optionsFil = listOf("Magbagal, suriin ang mga pedestrian, pagkatapos kumaliwa nang mabilis bago matapos ang pagtawid","Ganap na huminto, magbigay-daan sa lahat ng pedestrian, pagkatapos magpatuloy nang diretso o kumanan lamang","Bumusina para palayasin ang mga pedestrian, pagkatapos kumaliwa","Huwag pansinin ang STOP sign dahil may priyoridad na ang mga pedestrian"),
+                imageRes = R.drawable.sign_stop,
+                imageDescription = "Octagonal red STOP sign",
+                imageDescriptionFil = "Octagonal na pulang STOP sign",
+                explanation = "Under R.A. 4136, a STOP sign requires a driver to bring the vehicle to a full, complete halt at the stop line before proceeding when safe.",
+                explanationFil = "Ayon sa R.A. 4136, ang STOP sign ay nag-aatas sa drayber na ganap na huminto sa stop line bago magpatuloy kapag ligtas na.",
+                safetyTip = "Never perform a rolling stop. Even if the road looks clear, come to a complete standstill for at least 3 seconds.",
+                safetyTipFil = "Huwag magsagawa ng rolling stop. Kahit mukhang malinis ang kalsada, ganap na huminto nang hindi bababa sa 3 segundo.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 2,
@@ -379,7 +750,16 @@ object QuizData {
                 options = listOf("Overtake using your high-beam headlights to see far ahead","Sound your horn repeatedly until the slow driver gives way","Stay behind the slow vehicle and respect the no-overtaking restriction","Drive on the road shoulder to pass the vehicle at a safe gap"),
                 correctAnswerIndex = 2,
                 questionFil = "Gabi na. Nasa NO OVERTAKING zone ka sa isang rural na kalsada. Ang sasakyan sa unahan ay gumagalaw sa 20 km/h at kailangan mong maabot ang iyong destinasyon nang agaraan. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Mag-overtake gamit ang iyong high-beam headlights para matiyak na makita mo nang malayo sa unahan","Bumusina nang paulit-ulit hanggang magbigay-daan ang mabagal na driver","Manatili sa likod ng mabagal na sasakyan at respetuhin ang no-overtaking na pagbabawal","Magmaneho sa shoulder ng kalsada para malagpasan ang sasakyan sa isang ligtas na agwat")
+                optionsFil = listOf("Mag-overtake gamit ang iyong high-beam headlights para matiyak na makita mo nang malayo sa unahan","Bumusina nang paulit-ulit hanggang magbigay-daan ang mabagal na driver","Manatili sa likod ng mabagal na sasakyan at respetuhin ang no-overtaking na pagbabawal","Magmaneho sa shoulder ng kalsada para malagpasan ang sasakyan sa isang ligtas na agwat"),
+                imageRes = R.drawable.sign_give_way,
+                imageDescription = "Inverted triangle GIVE WAY sign",
+                imageDescriptionFil = "Baligtad na tatsulok na GIVE WAY sign",
+                explanation = "A GIVE WAY (Yield) sign requires drivers to yield the right-of-way to vehicles and pedestrians on the priority road.",
+                explanationFil = "Ang GIVE WAY sign ay nag-aatas sa mga drayber na magbigay-daan sa mga sasakyan at pedestrian sa pangunahing kalsada.",
+                safetyTip = "Slow down early and be prepared to stop if oncoming traffic has the right-of-way.",
+                safetyTipFil = "Magdahan-dahan nang maaga at maging handang huminto kung may paparating na trapiko na may karapatan sa daan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 3,
@@ -387,7 +767,16 @@ object QuizData {
                 options = listOf("The ONE WAY sign - proceed because the road is clear","Your own judgment - proceed slowly","The flagger's instruction - stop and wait until signalled to go","Sound your horn and proceed at 10 km/h"),
                 correctAnswerIndex = 2,
                 questionFil = "May TEMPORARY ONE WAY sign sa isang road works zone, ngunit may flagger na kumakaway sa iyo na huminto. Ang kalsada ay mukhang malinis sa iyong direksyon. Ano ang may priyoridad?",
-                optionsFil = listOf("Ang ONE WAY sign - magpatuloy dahil malinis ang kalsada","Ang iyong sariling pagpapasya - magpatuloy nang dahan-dahan","Ang instruksyon ng flagger - huminto at maghintay hanggang ma-signal na lumakad","Bumusina at magpatuloy sa 10 km/h")
+                optionsFil = listOf("Ang ONE WAY sign - magpatuloy dahil malinis ang kalsada","Ang iyong sariling pagpapasya - magpatuloy nang dahan-dahan","Ang instruksyon ng flagger - huminto at maghintay hanggang ma-signal na lumakad","Bumusina at magpatuloy sa 10 km/h"),
+                imageRes = R.drawable.sign_no_entry,
+                imageDescription = "Red circle with horizontal white bar NO ENTRY sign",
+                imageDescriptionFil = "Pulang bilog na may puting bar na NO ENTRY sign",
+                explanation = "A NO ENTRY sign strictly prohibits any vehicle from proceeding past the sign into that road or lane.",
+                explanationFil = "Ang NO ENTRY sign ay mahigpit na nagbabawal sa anumang sasakyan na pumasok sa kalsada o linyang iyon.",
+                safetyTip = "Always observe signs at one-way entrances to prevent head-on collisions.",
+                safetyTipFil = "Laging tingnan ang mga karatula sa pasukan ng mga one-way upang maiwasan ang salpukan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 4,
@@ -395,7 +784,16 @@ object QuizData {
                 options = listOf("Maintain 60 km/h since that is the legal speed limit","Accelerate slightly to maintain control through the curve","Brake sharply inside the curve to slow down","Slow down before the curve to well below 60 km/h given the wet conditions"),
                 correctAnswerIndex = 3,
                 questionFil = "Isang SHARP CURVE sign at isang SLIPPERY ROAD sign ang nakalagay bago ang isang kurbada. Ang kalsada ay basa mula sa ulan. Papalapit ka sa nakalagay na 60 km/h na limit. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Panatilihin ang 60 km/h dahil iyon ang legal na speed limit","Bilisan nang bahagya para mapanatili ang kontrol sa kurbada","Biglang magpreno sa loob ng kurbada para magbagal","Magbagal bago ang kurbada sa mas mababa sa 60 km/h dahil sa basang kondisyon")
+                optionsFil = listOf("Panatilihin ang 60 km/h dahil iyon ang legal na speed limit","Bilisan nang bahagya para mapanatili ang kontrol sa kurbada","Biglang magpreno sa loob ng kurbada para magbagal","Magbagal bago ang kurbada sa mas mababa sa 60 km/h dahil sa basang kondisyon"),
+                imageRes = R.drawable.sign_no_parking,
+                imageDescription = "NO PARKING regulatory sign with crossed P",
+                imageDescriptionFil = "NO PARKING na karatula na may ekis sa letrang P",
+                explanation = "NO PARKING prohibits leaving a vehicle stationary, except briefly for picking up or discharging passengers.",
+                explanationFil = "Ipinagbabawal ng NO PARKING ang pag-iwan sa sasakyan, maliban sa mabilisang pagsakay o pagbaba ng pasahero.",
+                safetyTip = "Never leave your car unattended in a NO PARKING zone to keep emergency and traffic lanes clear.",
+                safetyTipFil = "Huwag iwanan ang sasakyan sa lugar na bawal pumarada upang manatiling bukas ang daloy ng trapiko.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 5,
@@ -403,7 +801,16 @@ object QuizData {
                 options = listOf("Drive around the barriers if the closure looks temporary","Wait in front of the barrier until workers remove it","Follow the DETOUR sign arrow to the right and use the alternative route","Reverse on the road until you find a different turning point"),
                 correctAnswerIndex = 2,
                 questionFil = "Nakakita ka ng ROAD CLOSED sign na humaharang sa iyong ruta at isang DETOUR sign na may arrow na nakaturo sa kanan. Ano ang tamang aksyon?",
-                optionsFil = listOf("Magmaneho sa paligid ng mga hadlang kung mukhang pansamantala ang closure","Maghintay sa harap ng hadlang hanggang alisin ng mga manggagawa","Sundin ang DETOUR sign arrow papunta sa kanan at gamitin ang alternatibong ruta","Mag-reverse sa kalsada hanggang makahanap ng ibang turning point")
+                optionsFil = listOf("Magmaneho sa paligid ng mga hadlang kung mukhang pansamantala ang closure","Maghintay sa harap ng hadlang hanggang alisin ng mga manggagawa","Sundin ang DETOUR sign arrow papunta sa kanan at gamitin ang alternatibong ruta","Mag-reverse sa kalsada hanggang makahanap ng ibang turning point"),
+                imageRes = R.drawable.sign_no_u_turn,
+                imageDescription = "NO U-TURN regulatory sign with red slash",
+                imageDescriptionFil = "NO U-TURN na karatula na may pulang pahilis",
+                explanation = "A NO U-TURN sign legally forbids reversing direction at that intersection, opening, or roadway stretch.",
+                explanationFil = "Ang NO U-TURN sign ay nagbabawal sa pag-ikot pabalik sa interseksyon o bahaging iyon ng kalsada.",
+                safetyTip = "Proceed to the next authorized U-turn slot or block instead of attempting an illegal turn.",
+                safetyTipFil = "Magpatuloy sa susunod na pinapayagang U-turn slot o kanto kaysa magpumilit sa bawal na pag-ikot.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 6,
@@ -411,7 +818,16 @@ object QuizData {
                 options = listOf("Drive through carefully because the NO STOPPING sign gives you priority","Stop and yield to the pedestrian; pedestrian safety overrides the no-stopping restriction in this context","Honk twice and proceed since stopping is prohibited","Swerve around the pedestrian without stopping"),
                 correctAnswerIndex = 1,
                 questionFil = "May isang pedestrian na tumatawid sa minarkahang crosswalk sa isang zone na may nakalagay na NO STOPPING sign. Ano ang dapat mong gawin?",
-                optionsFil = listOf("Maingat na magmaneho dahil ang NO STOPPING sign ay nagbibigay sa iyo ng priyoridad","Huminto at magbigay-daan sa pedestrian; ang kaligtasan ng pedestrian ay nangingibabaw sa no-stopping na pagbabawal sa kontekstong ito","Bumusina nang dalawang beses at magpatuloy dahil ipinagbabawal ang paghinto","Lumiko sa paligid ng pedestrian nang hindi humihinto")
+                optionsFil = listOf("Maingat na magmaneho dahil ang NO STOPPING sign ay nagbibigay sa iyo ng priyoridad","Huminto at magbigay-daan sa pedestrian; ang kaligtasan ng pedestrian ay nangingibabaw sa no-stopping na pagbabawal sa kontekstong ito","Bumusina nang dalawang beses at magpatuloy dahil ipinagbabawal ang paghinto","Lumiko sa paligid ng pedestrian nang hindi humihinto"),
+                imageRes = R.drawable.sign_no_left_turn,
+                imageDescription = "NO LEFT TURN regulatory sign",
+                imageDescriptionFil = "NO LEFT TURN na regulasyong karatula",
+                explanation = "A NO LEFT TURN sign mandates that drivers cannot turn left into the adjoining road or property.",
+                explanationFil = "Ipinagbabawal ng NO LEFT TURN sign ang pagliko pakaliwa patungo sa katabing kalsada.",
+                safetyTip = "Make three consecutive right turns around the block (box turn) to reach your destination safely.",
+                safetyTipFil = "Magsagawa ng box turn sa paligid ng kanto upang ligtas na makarating sa iyong patutunguhan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 7,
@@ -419,7 +835,16 @@ object QuizData {
                 options = listOf("Drive through slowly in first gear","Accelerate quickly to reduce time in the water","Do not enter; turn around and find a safe alternative route","Sound your horn and proceed at normal speed"),
                 correctAnswerIndex = 2,
                 questionFil = "May nakalagay na FLOOD PRONE AREA sign at makikita mo ang tubig sa kalsada sa unahan. Ang lalim ay hindi alam. Ano ang pinakaligtas na aksyon?",
-                optionsFil = listOf("Magmaneho nang dahan-dahan sa first gear","Bilisan nang mabilis para mabawasan ang oras sa tubig","Huwag pumasok; bumalik at humanap ng ligtas na alternatibong ruta","Bumusina at magpatuloy sa normal na bilis")
+                optionsFil = listOf("Magmaneho nang dahan-dahan sa first gear","Bilisan nang mabilis para mabawasan ang oras sa tubig","Huwag pumasok; bumalik at humanap ng ligtas na alternatibong ruta","Bumusina at magpatuloy sa normal na bilis"),
+                imageRes = R.drawable.sign_no_right_turn,
+                imageDescription = "NO RIGHT TURN regulatory sign",
+                imageDescriptionFil = "NO RIGHT TURN na regulasyong karatula",
+                explanation = "A NO RIGHT TURN sign prohibits right turns, frequently to prevent entering one-way streets or high-hazard zones.",
+                explanationFil = "Ipinagbabawal ng NO RIGHT TURN sign ang pagliko pakanan upang maiwasan ang pagsalubong sa trapiko.",
+                safetyTip = "Follow straight ahead or turn left if permitted, and find the next legal turn.",
+                safetyTipFil = "Magpatuloy nang diretso o kumaliwa kung pinapayagan, at maghanap ng susunod na ligal na likuan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 8,
@@ -427,7 +852,16 @@ object QuizData {
                 options = listOf("Yes, because your vehicle height equals the posted clearance exactly","No, because your bus could still be unsafe due to load shift or tyre pressure variations","Yes, but only at very low speed","Only if no other vehicle is on the bridge at the same time"),
                 correctAnswerIndex = 1,
                 questionFil = "Ang isang tulay ay may clearance sign na nagpapakita ng 4.0 m. Ang iyong bus ay eksakto ring 4.0 m ang taas. Ligtas ba na magpatuloy?",
-                optionsFil = listOf("Oo, dahil ang taas ng iyong sasakyan ay katumbas ng nakalagay na clearance","Hindi, dahil ang iyong bus ay maaaring hindi pa rin ligtas dahil sa pagbabago ng load o presyon ng gulong","Oo, ngunit sa napakababang bilis lamang","Lamang kung walang ibang sasakyan sa tulay nang sabay")
+                optionsFil = listOf("Oo, dahil ang taas ng iyong sasakyan ay katumbas ng nakalagay na clearance","Hindi, dahil ang iyong bus ay maaaring hindi pa rin ligtas dahil sa pagbabago ng load o presyon ng gulong","Oo, ngunit sa napakababang bilis lamang","Lamang kung walang ibang sasakyan sa tulay nang sabay"),
+                imageRes = R.drawable.sign_one_way,
+                imageDescription = "ONE WAY directional arrow sign",
+                imageDescriptionFil = "ONE WAY na karatula na may palaso",
+                explanation = "A ONE WAY sign indicates vehicular traffic moves strictly in one single direction along that thoroughfare.",
+                explanationFil = "Ipinapahiwatig ng ONE WAY sign na ang lahat ng sasakyan ay dapat tumakbo sa iisang direksyon lamang.",
+                safetyTip = "Scan all lanes and ensure your vehicle is aligned in the correct flow direction.",
+                safetyTipFil = "Tingnan ang lahat ng linya at tiyaking nakatugma ang iyong sasakyan sa tamang direksyon ng trapiko.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 9,
@@ -435,7 +869,16 @@ object QuizData {
                 options = listOf("Go straight, turn right, or make a U-turn","Travel only in the direction the ONE WAY sign indicates (left); U-turns are prohibited","Turn right or make a U-turn only","Any direction since you are on a minor road"),
                 correctAnswerIndex = 1,
                 questionFil = "Sa isang interseksyon nakikita mo: isang GIVE WAY sign, isang ONE WAY sign na nakaturo sa kaliwa, at isang NO U-TURN sign. Aling mga manoeuvre ang pinapayagan pagkatapos magbigay-daan sa trapiko?",
-                optionsFil = listOf("Dumiretso, kumanan, o gumawa ng U-turn","Maglakbay lamang sa direksyong itinuturo ng ONE WAY sign (kaliwa); ang mga U-turn ay ipinagbabawal","Kumanan o gumawa ng U-turn lamang","Anumang direksyon dahil nasa maliit na kalsada ka")
+                optionsFil = listOf("Dumiretso, kumanan, o gumawa ng U-turn","Maglakbay lamang sa direksyong itinuturo ng ONE WAY sign (kaliwa); ang mga U-turn ay ipinagbabawal","Kumanan o gumawa ng U-turn lamang","Anumang direksyon dahil nasa maliit na kalsada ka"),
+                imageRes = R.drawable.sign_speed_limit_60,
+                imageDescription = "SPEED LIMIT 60 km/h regulatory sign",
+                imageDescriptionFil = "SPEED LIMIT 60 km/h na karatula",
+                explanation = "A circular red sign with 60 designates the maximum legal driving speed under normal conditions is 60 km/h.",
+                explanationFil = "Ang pulang bilog na may 60 ay nagtatakda na ang pinakamataas na bilis na pinapayagan ay 60 km/h.",
+                safetyTip = "Reduce speed below 60 km/h during heavy rain, night driving, or heavy pedestrian traffic.",
+                safetyTipFil = "Bawasan ang bilis sa ilalim ng 60 km/h sa oras ng ulan, gabi, o maramihang tumatawid na tao.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 10,
@@ -443,7 +886,16 @@ object QuizData {
                 options = listOf("Overtake using your hazard lights so other drivers can see you","Remain behind the slow vehicle; do not overtake in restricted and low-visibility conditions","Overtake on the left shoulder since there is no oncoming traffic visible","Flash your headlights until the slow driver moves aside"),
                 correctAnswerIndex = 1,
                 questionFil = "Ang makapal na hamog ay nagpapababa ng visibility sa 30 m. Nasa NO OVERTAKING zone ka. Ang sasakyan sa harap ay gumagalaw lamang sa 15 km/h. Nahuhuli ka na. Ano ang tamang desisyon?",
-                optionsFil = listOf("Mag-overtake gamit ang iyong hazard lights para makita ka ng ibang mga driver","Manatili sa likod ng mabagal na sasakyan; huwag mag-overtake sa restricted at mababang-visibility na kondisyon","Mag-overtake sa kaliwang shoulder dahil walang nakikitang paparating na trapiko","I-flash ang iyong headlights hanggang lumayo ang mabagal na driver")
+                optionsFil = listOf("Mag-overtake gamit ang iyong hazard lights para makita ka ng ibang mga driver","Manatili sa likod ng mabagal na sasakyan; huwag mag-overtake sa restricted at mababang-visibility na kondisyon","Mag-overtake sa kaliwang shoulder dahil walang nakikitang paparating na trapiko","I-flash ang iyong headlights hanggang lumayo ang mabagal na driver"),
+                imageRes = R.drawable.sign_pedestrian_crossing,
+                imageDescription = "Pedestrian crosswalk warning and informative sign",
+                imageDescriptionFil = "Karatula ng tawiran ng mga tao (pedestrian crossing)",
+                explanation = "A Pedestrian Crossing sign warns drivers of an upcoming zebra crossing where pedestrians have right-of-way.",
+                explanationFil = "Ang Pedestrian Crossing sign ay nagbababala sa mga drayber sa darating na tawiran kung saan dapat magbigay-daan.",
+                safetyTip = "Always slow down approaching crosswalks and yield immediately to anyone stepping onto the zebra stripes.",
+                safetyTipFil = "Laging magbagal bago ang pedestrian lane at agad magbigay-daan sa sinumang tumatawid.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 11,
@@ -451,7 +903,16 @@ object QuizData {
                 options = listOf("40 km/h because the road is wide","30 km/h as a compromise between the signs and road width","20 km/h or slower, as required by the posted school zone limit","Any speed as long as you avoid hitting the children"),
                 correctAnswerIndex = 2,
                 questionFil = "Tatlong palatandaan ang nakalagay nang magkasama: SCHOOL ZONE, CHILDREN CROSSING, at SPEED LIMIT 20 km/h. Oras ng uwian. May mga bata sa bangketa. Ano ang angkop na bilis?",
-                optionsFil = listOf("40 km/h dahil malawak ang kalsada","30 km/h bilang kompromiso sa pagitan ng mga palatandaan at lapad ng kalsada","20 km/h o mas mabagal, ayon sa nakalagay na school zone limit","Anumang bilis basta iwasang tamaan ang mga bata")
+                optionsFil = listOf("40 km/h dahil malawak ang kalsada","30 km/h bilang kompromiso sa pagitan ng mga palatandaan at lapad ng kalsada","20 km/h o mas mabagal, ayon sa nakalagay na school zone limit","Anumang bilis basta iwasang tamaan ang mga bata"),
+                imageRes = R.drawable.sign_school_zone,
+                imageDescription = "SCHOOL ZONE pentagonal warning sign",
+                imageDescriptionFil = "SCHOOL ZONE na pentagonal na babalang karatula",
+                explanation = "A SCHOOL ZONE sign warns of children entering or leaving schools and requires maximum caution and lower speed.",
+                explanationFil = "Ang SCHOOL ZONE sign ay nagbababala sa presensya ng mga mag-aaral at nag-aatas ng mababang bilis.",
+                safetyTip = "Keep speed at 20 km/h or below during school hours and watch out for running children.",
+                safetyTipFil = "Panatilihin ang bilis sa 20 km/h o mas mababa sa oras ng klase at mag-ingat sa mga batang tumatakbo.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 12,
@@ -459,7 +920,16 @@ object QuizData {
                 options = listOf("Maintain 50 km/h since it is already below the limit","Accelerate to 60 km/h to maintain stability","Reduce speed further and avoid braking harshly once in the curve","Stop on the road shoulder and wait for the rain to stop"),
                 correctAnswerIndex = 2,
                 questionFil = "Ang nakalagay na limit ay 60 km/h. Ang mga palatandaan ay nagbababala ng matalas na kaliwang kurbada at madulas na kalsada sa unahan. Umuulan. Nagmamaneho ka sa 50 km/h. Ano ang dapat mong gawin bago ang kurbada?",
-                optionsFil = listOf("Panatilihin ang 50 km/h dahil mas mababa na ito sa limit","Bilisan sa 60 km/h para mapanatili ang katatagan","Bawasan pa ang bilis at iwasang magpreno nang marahas kapag nasa kurbada na","Huminto sa road shoulder at maghintay na tumigil ang ulan")
+                optionsFil = listOf("Panatilihin ang 50 km/h dahil mas mababa na ito sa limit","Bilisan sa 60 km/h para mapanatili ang katatagan","Bawasan pa ang bilis at iwasang magpreno nang marahas kapag nasa kurbada na","Huminto sa road shoulder at maghintay na tumigil ang ulan"),
+                imageRes = R.drawable.sign_hospital,
+                imageDescription = "HOSPITAL zone informative sign with white H",
+                imageDescriptionFil = "Karatula ng OSPITAL na may puting H",
+                explanation = "A Hospital sign indicates a medical facility is ahead; drivers must keep noise low and refrain from unnecessary horn blowing.",
+                explanationFil = "Ang Hospital sign ay nagpapahiwatig ng pasilidad medikal; bawal mag-ingay at bumusina nang walang dahilan.",
+                safetyTip = "Do not sound your horn near medical facilities to protect recovering patients.",
+                safetyTipFil = "Huwag bumusina malapit sa mga ospital upang hindi maabala ang mga pasyente.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 13,
@@ -467,7 +937,16 @@ object QuizData {
                 options = listOf("The vehicle in the adjacent (continuing) lane must yield to you","You must yield and merge safely into the continuing lane","Both vehicles must stop and negotiate","The smaller vehicle yields to the larger vehicle"),
                 correctAnswerIndex = 1,
                 questionFil = "Isang LANE ENDS sign ang nagpapahiwatig na ang iyong linya ay nagsasama sa katabi na linya. Ang mga sasakyan ay nagmamaneho sa katabi na linya. Sino ang dapat magbigay-daan?",
-                optionsFil = listOf("Ang sasakyan sa katabi na (nagpapatuloy na) linya ay dapat magbigay-daan sa iyo","Dapat kang magbigay-daan at ligtas na pagsasamahin sa nagpapatuloy na linya","Ang parehong sasakyan ay dapat huminto at makipag-usap","Ang mas maliit na sasakyan ay nagbibigay-daan sa mas malaking sasakyan")
+                optionsFil = listOf("Ang sasakyan sa katabi na (nagpapatuloy na) linya ay dapat magbigay-daan sa iyo","Dapat kang magbigay-daan at ligtas na pagsasamahin sa nagpapatuloy na linya","Ang parehong sasakyan ay dapat huminto at makipag-usap","Ang mas maliit na sasakyan ay nagbibigay-daan sa mas malaking sasakyan"),
+                imageRes = R.drawable.sign_no_overtaking,
+                imageDescription = "NO OVERTAKING regulatory sign with two cars",
+                imageDescriptionFil = "NO OVERTAKING na karatula na may dalawang sasakyan",
+                explanation = "A NO OVERTAKING sign forbids passing other vehicles due to limited sight distance, curves, or road hazards.",
+                explanationFil = "Ipinagbabawal ng NO OVERTAKING sign ang pag-overtake dahil sa limitadong paningin o mga kurbada.",
+                safetyTip = "Stay in your lane and maintain a safe following distance until passing is officially permitted.",
+                safetyTipFil = "Manatili sa iyong linya at panatilihin ang ligtas na distansya hanggang sa payagan ang pag-overtake.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 14,
@@ -475,7 +954,16 @@ object QuizData {
                 options = listOf("Leave the vehicle without any warning devices since parking is prohibited","Turn on hazard lights, place warning triangles if available, and call for assistance","Push the vehicle onto the pavement to clear the road","Leave the vehicle and return during daylight to recover it"),
                 correctAnswerIndex = 1,
                 questionFil = "Sa gabi, ang iyong sasakyan ay nasiraan sa isang NO PARKING zone. Hindi mo maaalis ang kotse. Ano ang tamang aksyon?",
-                optionsFil = listOf("Iwanan ang sasakyan nang walang anumang warning device dahil ipinagbabawal ang pagparada","I-on ang hazard lights, maglagay ng mga warning triangle kung mayroon, at tumawag para sa tulong","Itulak ang sasakyan papunta sa bangketa para malinis ang kalsada","Iwanan ang sasakyan at bumalik sa magandang liwanag para bawiin ito")
+                optionsFil = listOf("Iwanan ang sasakyan nang walang anumang warning device dahil ipinagbabawal ang pagparada","I-on ang hazard lights, maglagay ng mga warning triangle kung mayroon, at tumawag para sa tulong","Itulak ang sasakyan papunta sa bangketa para malinis ang kalsada","Iwanan ang sasakyan at bumalik sa magandang liwanag para bawiin ito"),
+                imageRes = R.drawable.sign_slippery_road,
+                imageDescription = "SLIPPERY ROAD yellow warning sign with skid marks",
+                imageDescriptionFil = "SLIPPERY ROAD na dilaw na babalang karatula",
+                explanation = "A Slippery Road sign alerts drivers that the pavement surface has low traction, especially when wet or muddy.",
+                explanationFil = "Ang Slippery Road sign ay nagbababala na madulas ang kalsada lalo na kapag basa o maputik.",
+                safetyTip = "Avoid abrupt braking or sharp turns which can cause hydroplaning or spin-outs.",
+                safetyTipFil = "Iwasan ang biglaang pagpreno o matalim na pagliko na maaaring magdulot ng pagdulas.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 15,
@@ -483,7 +971,16 @@ object QuizData {
                 options = listOf("Yes, carefully drive alongside the queuing vehicles to see if the gate is rising","Yes, if you cannot hear a train sound","No, overtaking at a railway crossing is prohibited; wait for the gate to rise","Only if your vehicle is shorter than the queuing vehicles"),
                 correctAnswerIndex = 2,
                 questionFil = "Sarado ang gate ng isang railway crossing. Dalawang sasakyan na ang naka-queue sa unahan mo. Sa tingin mo ay nakalagpas na ang tren ngunit hindi pa bumabangon ang gate. Maaari ka bang mag-overtake ng mga nakapaila na sasakyan para suriin?",
-                optionsFil = listOf("Oo, maingat na magmaneho kasabay ng mga nakapaila na sasakyan para makita kung bumabangon ang gate","Oo, kung hindi ka marinig ng tunog ng tren","Hindi, ang pag-overtake sa isang railway crossing ay ipinagbabawal; maghintay hanggang bumangon ang gate","Lamang kung mas maikli ang iyong sasakyan kaysa sa mga nakapaila na sasakyan")
+                optionsFil = listOf("Oo, maingat na magmaneho kasabay ng mga nakapaila na sasakyan para makita kung bumabangon ang gate","Oo, kung hindi ka marinig ng tunog ng tren","Hindi, ang pag-overtake sa isang railway crossing ay ipinagbabawal; maghintay hanggang bumangon ang gate","Lamang kung mas maikli ang iyong sasakyan kaysa sa mga nakapaila na sasakyan"),
+                imageRes = R.drawable.sign_road_works,
+                imageDescription = "ROAD WORKS orange warning sign with worker silhouette",
+                imageDescriptionFil = "ROAD WORKS na babalang karatula na may manggagawa",
+                explanation = "A Road Works sign alerts drivers to construction, road maintenance, and highway personnel on or near the carriageway.",
+                explanationFil = "Ang Road Works sign ay nagbababala sa konstruksiyon o mga manggagawa sa kalsada.",
+                safetyTip = "Slow down immediately and watch for flaggers, cones, and construction machinery.",
+                safetyTipFil = "Magbagal agad at magmatyag sa mga flagger, cone, at mabibigat na kagamitan.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 16,
@@ -491,7 +988,16 @@ object QuizData {
                 options = listOf("60 km/h because that is the permanent limit","40 km/h as a compromise","20 km/h as posted by the temporary sign","Any speed below 60 km/h"),
                 correctAnswerIndex = 2,
                 questionFil = "Sa loob ng isang road works zone, isang pansamantalang palatandaan ang nagpapakita ng SPEED LIMIT 20 km/h at ang mga manggagawa ay nakikita sa kalsada. Ang normal na limit ng kalsada ay 60 km/h. Anong bilis ang dapat mong sundin?",
-                optionsFil = listOf("60 km/h dahil iyon ang permanenteng limit","40 km/h bilang kompromiso","20 km/h ayon sa nakalagay na pansamantalang palatandaan","Anumang bilis na mas mababa sa 60 km/h")
+                optionsFil = listOf("60 km/h dahil iyon ang permanenteng limit","40 km/h bilang kompromiso","20 km/h ayon sa nakalagay na pansamantalang palatandaan","Anumang bilis na mas mababa sa 60 km/h"),
+                imageRes = R.drawable.sign_keep_left,
+                imageDescription = "KEEP LEFT mandatory blue directional sign",
+                imageDescriptionFil = "KEEP LEFT na mandatoring asul na karatula",
+                explanation = "A KEEP LEFT sign directs drivers to pass only on the left side of a traffic island, median, or divider.",
+                explanationFil = "Ang KEEP LEFT sign ay nag-autos sa mga drayber na dumaan lamang sa kaliwang bahagi ng isla o harang.",
+                safetyTip = "Steer smoothly to the left side of the road obstruction well before the obstacle.",
+                safetyTipFil = "Lumipat nang maayos sa kaliwang bahagi ng harang bago makarating dito.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 17,
@@ -499,7 +1005,16 @@ object QuizData {
                 options = listOf("Continue driving quickly until you reach the end of the road","Stop immediately, switch on hazard lights, then reverse carefully to exit","Drive on the pavement to avoid oncoming traffic","Sound your horn and force oncoming vehicles to stop"),
                 correctAnswerIndex = 1,
                 questionFil = "Nagkamaling pumasok ka sa isang ONE WAY road sa maling direksyon at nakakita ng NO ENTRY sign na nakaharap sa iyo. Ano ang pinakaligtas na aksyon?",
-                optionsFil = listOf("Magpatuloy nang mabilis hanggang marating ang dulo ng kalsada","Huminto agad, i-on ang hazard lights, pagkatapos maingat na mag-reverse para lumabas","Magmaneho sa bangketa para maiwasan ang paparating na trapiko","Bumusina at pilitin ang mga paparating na sasakyan na huminto")
+                optionsFil = listOf("Magpatuloy nang mabilis hanggang marating ang dulo ng kalsada","Huminto agad, i-on ang hazard lights, pagkatapos maingat na mag-reverse para lumabas","Magmaneho sa bangketa para maiwasan ang paparating na trapiko","Bumusina at pilitin ang mga paparating na sasakyan na huminto"),
+                imageRes = R.drawable.sign_straight_ahead,
+                imageDescription = "STRAIGHT AHEAD ONLY mandatory blue arrow sign",
+                imageDescriptionFil = "STRAIGHT AHEAD ONLY na asul na karatula",
+                explanation = "A Straight Ahead Only sign obligates all vehicles to proceed forward without making left or right turns.",
+                explanationFil = "Inaatasan ng Straight Ahead Only sign ang mga sasakyan na magpatuloy nang diretso nang hindi lumiliko.",
+                safetyTip = "Do not attempt a turn when this sign is posted; plan your route ahead.",
+                safetyTipFil = "Huwag lumiko kapag may ganitong karatula; planuhin ang iyong ruta nang maaga.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 18,
@@ -507,7 +1022,16 @@ object QuizData {
                 options = listOf("Right only","Straight only (if the road continues) or left only","Any direction because you have already stopped","Right and U-turn are both permitted"),
                 correctAnswerIndex = 1,
                 questionFil = "Sa isang T-junction nakakita ka ng STOP sign at isang NO RIGHT TURN sign. Pagkatapos huminto at magbigay-daan, sa aling direksyon(es) ka maaaring pumunta?",
-                optionsFil = listOf("Kanan lamang","Diretso lamang (kung nagpapatuloy ang kalsada) o kaliwa lamang","Anumang direksyon dahil huminto ka na","Ang kanan at U-turn ay parehong pinapayagan")
+                optionsFil = listOf("Kanan lamang","Diretso lamang (kung nagpapatuloy ang kalsada) o kaliwa lamang","Anumang direksyon dahil huminto ka na","Ang kanan at U-turn ay parehong pinapayagan"),
+                imageRes = R.drawable.sign_children_crossing,
+                imageDescription = "CHILDREN CROSSING yellow warning sign",
+                imageDescriptionFil = "CHILDREN CROSSING na babalang karatula",
+                explanation = "A Children Crossing warning sign alerts drivers to playgrounds, parks, or residential areas where children frequently cross.",
+                explanationFil = "Nagbababala ang Children Crossing sign sa mga lugar kung saan madalas tumawid ang mga bata.",
+                safetyTip = "Cover your brake pedal and scan the sidewalks for unpredictable child movements.",
+                safetyTipFil = "Ihanda ang paa sa preno at magmatyag sa bangketa para sa biglaang pagtakbo ng mga bata.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 19,
@@ -515,7 +1039,16 @@ object QuizData {
                 options = listOf("Speed up to pass all hazards quickly","Assess whether it is safe to proceed; if continuing, slow to a very low speed, give maximum space to pedestrians, and be ready to stop if the road is flooded","Honk continuously to warn pedestrians, then drive through the flood","Stop only for the flooding; pedestrians on road edges are not a concern"),
                 correctAnswerIndex = 1,
                 questionFil = "Nahaharap ka sa tatlong sabay-sabay na panganib: isang FLOOD PRONE AREA sign na may nakikitang tubig, isang NARROW ROAD sign, at mga pedestrian na naglalakad sa gilid ng kalsada. Ano ang tamang diskarte?",
-                optionsFil = listOf("Bilisan para mabilis na malagpasan ang lahat ng panganib","Suriin kung ligtas na magpatuloy; kung magpapatuloy, magbagal sa napakababang bilis, magbigay ng maximum na espasyo sa mga pedestrian, at maging handa na huminto kung ang kalsada ay nabaha","Bumusina nang tuloy-tuloy para babalaan ang mga pedestrian, pagkatapos dumaan sa baha","Huminto lamang para sa pagbaha; ang mga pedestrian sa gilid ng kalsada ay hindi alalahanin")
+                optionsFil = listOf("Bilisan para mabilis na malagpasan ang lahat ng panganib","Suriin kung ligtas na magpatuloy; kung magpapatuloy, magbagal sa napakababang bilis, magbigay ng maximum na espasyo sa mga pedestrian, at maging handa na huminto kung ang kalsada ay nabaha","Bumusina nang tuloy-tuloy para babalaan ang mga pedestrian, pagkatapos dumaan sa baha","Huminto lamang para sa pagbaha; ang mga pedestrian sa gilid ng kalsada ay hindi alalahanin"),
+                imageRes = R.drawable.sign_no_horn,
+                imageDescription = "NO BLOWING OF HORN regulatory sign",
+                imageDescriptionFil = "NO BLOWING OF HORN na regulasyong karatula",
+                explanation = "A NO BLOWING OF HORN sign forbids horn usage, typically placed near schools, hospitals, churches, or courts.",
+                explanationFil = "Ipinagbabawal ng NO HORN sign ang pagbusina malapit sa mga ospital, paaralan, o simbahan.",
+                safetyTip = "Rely on defensive driving and low speeds instead of using the horn in quiet zones.",
+                safetyTipFil = "Umasa sa maingat na pagmamaneho sa halip na bumusina sa mga tahimik na sona.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             ),
             QuizQuestion(
                 id = 20,
@@ -523,7 +1056,16 @@ object QuizData {
                 options = listOf("60 km/h - permanent signs always override temporary signs","30 km/h - the temporary sign applies within the road works zone and takes precedence there","45 km/h - average of both signs","Any speed below 60 km/h since both signs are advisory"),
                 correctAnswerIndex = 1,
                 questionFil = "Isang permanenteng palatandaan ay nagpapakita ng SPEED LIMIT 60 km/h. Isang pansamantalang road works sign ay nagpapakita ng SPEED LIMIT 30 km/h. Nakikita ang mga manggagawa. Aling limit ang naaangkop?",
-                optionsFil = listOf("60 km/h - ang mga permanenteng palatandaan ay palaging nangingibabaw sa mga pansamantalang palatandaan","30 km/h - ang pansamantalang palatandaan ay naaangkop sa loob ng road works zone at ito ang nangingibabaw doon","45 km/h - average ng parehong palatandaan","Anumang bilis na mas mababa sa 60 km/h dahil advisory lamang ang parehong palatandaan")
+                optionsFil = listOf("60 km/h - ang mga permanenteng palatandaan ay palaging nangingibabaw sa mga pansamantalang palatandaan","30 km/h - ang pansamantalang palatandaan ay naaangkop sa loob ng road works zone at ito ang nangingibabaw doon","45 km/h - average ng parehong palatandaan","Anumang bilis na mas mababa sa 60 km/h dahil advisory lamang ang parehong palatandaan"),
+                imageRes = R.drawable.sign_parking_permitted,
+                imageDescription = "PARKING PERMITTED blue informative sign",
+                imageDescriptionFil = "PARKING PERMITTED na asul na karatula",
+                explanation = "A Parking Permitted sign marks an area officially designated for legal vehicle parking.",
+                explanationFil = "Ang Parking Permitted sign ay nagpapakita ng ligal na lugar kung saan maaaring pumarada.",
+                safetyTip = "Park within the painted bay markings and ensure your vehicle does not obstruct sidewalk ramps.",
+                safetyTipFil = "Pumarada sa loob ng mga linya at huwag humarang sa mga daanan ng pedestrian.",
+                officialReference = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+                verificationStatus = "VERIFIED"
             )
         )
     )

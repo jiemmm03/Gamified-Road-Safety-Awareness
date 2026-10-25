@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M60,10 C32.4,10 10,32.4 10,60 C10,87.6 32.4,110 60,110 C87.6,110 110,87.6 110,60 C110,32.4 87.6,10 60,10 Z" />
+    <!-- Revolving Circular Arrows -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="7"
+        android:fillColor="#00000000"
+        android:pathData="M42,46 A24,24 0 0,1 78,46 M78,74 A24,24 0 0,1 42,74 M36,60 A24,24 0 0,1 60,36" />
+    <!-- Arrow heads -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M84,42 L72,36 L76,50 Z M46,84 L38,72 L52,74 Z M36,36 L48,46 L34,48 Z" />
+</vector>

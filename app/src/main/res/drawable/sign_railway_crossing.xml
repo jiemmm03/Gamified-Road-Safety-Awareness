@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Steam Train Locomotive Silhouette -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M32,74 L88,74 L88,64 L80,64 L80,46 L60,46 L60,56 L44,56 L44,48 L36,48 L36,64 L32,64 Z M42,78 A6,6 0 1,1 42,66 A6,6 0 1,1 42,78 Z M60,78 A6,6 0 1,1 60,66 A6,6 0 1,1 60,78 Z M78,78 A6,6 0 1,1 78,66 A6,6 0 1,1 78,78 Z" />
+    <!-- Track line -->
+    <path
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="4"
+        android:pathData="M24,86 L96,86" />
+</vector>

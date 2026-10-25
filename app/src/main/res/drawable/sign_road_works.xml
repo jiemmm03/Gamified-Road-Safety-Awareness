@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Orange Diamond -->
+    <path
+        android:fillColor="#FB8C00"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Worker Head -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M48,38 A6,6 0 1,1 48,26 A6,6 0 1,1 48,38 Z" />
+    <!-- Worker Body & Shovel -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M42,42 L58,42 L66,58 L54,78 L64,92 L54,92 L46,80 L38,92 L28,92 L42,66 L38,54 Z" />
+    <!-- Shovel -->
+    <path
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="4"
+        android:pathData="M54,54 L84,84" />
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M80,80 L92,86 L86,94 L76,86 Z" />
+</vector>

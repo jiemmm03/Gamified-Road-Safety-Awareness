@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Octagon Red Background -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M35,8 L85,8 L112,35 L112,85 L85,112 L35,112 L8,85 L8,35 Z" />
+    <!-- White Octagon Inner Border -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:pathData="M37,13 L83,13 L107,37 L107,83 L83,107 L37,107 L13,83 L13,37 Z" />
+    <!-- Letter S -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,48 L27,48 C25,48 24,50 24,52 C24,56 38,56 38,64 C38,69 33,72 26,72 C21,72 17,70 17,66 L23,66 C23,68 25,69 27,69 C29,69 31,68 31,65 C31,61 17,60 17,53 C17,47 22,45 28,45 C33,45 37,47 38,48 Z" />
+    <!-- Letter T -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43,45 L61,45 L61,51 L55,51 L55,72 L49,72 L49,51 L43,51 Z" />
+    <!-- Letter O -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M73,45 C66,45 61,51 61,58.5 C61,66 66,72 73,72 C80,72 85,66 85,58.5 C85,51 80,45 73,45 Z M73,51 C76,51 78,54 78,58.5 C78,63 76,66 73,66 C70,66 68,63 68,58.5 C68,54 70,51 73,51 Z" />
+    <!-- Letter P -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M89,45 L100,45 C105,45 108,48 108,53 C108,58 105,61 100,61 L95,61 L95,72 L89,72 Z M95,50 L95,56 L99,56 C101,56 102,55 102,53 C102,51 101,50 99,50 Z" />
+</vector>

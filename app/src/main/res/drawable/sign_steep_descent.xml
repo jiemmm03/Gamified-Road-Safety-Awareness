@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Ramp -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M24,84 L96,84 L96,56 Z" />
+    <!-- Car on Slope -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M36,66 L42,54 L56,50 L64,60 L68,62 L64,72 L36,72 Z" />
+    <!-- 10% label indicator -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M36,44 L44,44 L44,48 L40,48 L40,56 L36,56 Z M48,46 A3,3 0 1,1 48,40 A3,3 0 1,1 48,46 Z M56,54 A3,3 0 1,1 56,48 A3,3 0 1,1 56,54 Z M48,56 L56,40" />
+</vector>

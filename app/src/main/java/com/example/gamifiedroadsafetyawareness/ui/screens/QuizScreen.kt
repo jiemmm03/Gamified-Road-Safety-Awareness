@@ -5,6 +5,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,7 +31,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -122,8 +125,12 @@ fun QuizScreen(
     var currentQuestionIndex by remember { mutableStateOf(0) }
     var score by remember { mutableStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
-    var selectedOptionId by remember { mutableStateOf("") }
-    var isAnswered by remember { mutableStateOf(false) }
+
+    // Per-question tracking for selection, submission, and deduplicated scoring
+    val userSelectedAnswers = remember { mutableStateMapOf<Int, String>() }
+    val submittedQuestions = remember { mutableStateMapOf<Int, Boolean>() }
+    val scoredQuestions = remember { mutableStateSetOf<Int>() }
+
     var timeLeftSeconds by remember { mutableStateOf(if (appConfig.quizTimerSeconds > 0) appConfig.quizTimerSeconds else 20) }
 
     var comboStreak by remember { mutableIntStateOf(0) }
@@ -147,7 +154,7 @@ fun QuizScreen(
 
     val isFilipino = sessionLanguage == "fil" || sessionLanguage == "tl"
 
-    val hasProgress = isSessionStarted && !isFinished && (currentQuestionIndex > 0 || isAnswered)
+    val hasProgress = isSessionStarted && !isFinished && (currentQuestionIndex > 0 || submittedQuestions.isNotEmpty() || userSelectedAnswers.isNotEmpty())
     var showExitConfirm by remember { mutableStateOf(false) }
     fun requestExit() {
         if (hasProgress) showExitConfirm = true else onNavigateBack()
@@ -210,55 +217,52 @@ fun QuizScreen(
 
     LaunchedEffect(currentQuestionIndex, isFinished, isSessionStarted, appConfig.quizTimerSeconds) {
         if (isFinished || !isSessionStarted) return@LaunchedEffect
+        val timedOutQuestion = activeQuestions.getOrNull(currentQuestionIndex) ?: return@LaunchedEffect
+        if (submittedQuestions[timedOutQuestion.id] == true) return@LaunchedEffect
+
         val questionTimer = appConfig.quizTimerSeconds
         timeLeftSeconds = if (questionTimer > 0) questionTimer else 999
-        selectedOptionId = ""
-        isAnswered = false
 
         if (questionTimer > 0) {
-            while (timeLeftSeconds > 0 && !isAnswered) {
+            while (timeLeftSeconds > 0 && submittedQuestions[timedOutQuestion.id] != true) {
                 delay(1000L)
-                if (!isAnswered) {
+                if (submittedQuestions[timedOutQuestion.id] != true) {
                     timeLeftSeconds--
                 }
             }
         }
-        if (!isAnswered && !isFinished && questionTimer > 0) {
-            isAnswered = true
+        if (submittedQuestions[timedOutQuestion.id] != true && !isFinished && questionTimer > 0) {
+            submittedQuestions[timedOutQuestion.id] = true
             hadAnyTimeout = true
             comboStreak = 0
             currentMultiplier = 1.0f
-            val timedOutQuestion = activeQuestions[currentQuestionIndex]
-            val timedOutTopic = RoadSafetyTopic.classify(timedOutQuestion.question, timedOutQuestion.options)
-            val currentQuestionText = if (isFilipino && timedOutQuestion.questionFil.isNotBlank()) timedOutQuestion.questionFil else timedOutQuestion.question
-            val currentOptions = if (isFilipino && timedOutQuestion.optionsFil.isNotEmpty()) timedOutQuestion.optionsFil else timedOutQuestion.options
-            val explanationText = if (isFilipino && timedOutTopic.explanationFil.isNotBlank()) timedOutTopic.explanationFil else timedOutTopic.explanation
-            val safetyTipText = if (isFilipino && timedOutTopic.safetyTipFil.isNotBlank()) timedOutTopic.safetyTipFil else timedOutTopic.safetyTip
+            if (timedOutQuestion.id !in scoredQuestions) {
+                scoredQuestions.add(timedOutQuestion.id)
+                val timedOutTopic = RoadSafetyTopic.classify(timedOutQuestion.question, timedOutQuestion.options)
+                val currentQuestionText = if (isFilipino && timedOutQuestion.questionFil.isNotBlank()) timedOutQuestion.questionFil else timedOutQuestion.question
+                val currentOptions = if (isFilipino && timedOutQuestion.optionsFil.isNotEmpty()) timedOutQuestion.optionsFil else timedOutQuestion.options
+                val explanationText = if (isFilipino && timedOutQuestion.explanationFil.isNotBlank()) timedOutQuestion.explanationFil else if (timedOutQuestion.explanation.isNotBlank()) timedOutQuestion.explanation else timedOutTopic.explanation
+                val safetyTipText = if (isFilipino && timedOutQuestion.safetyTipFil.isNotBlank()) timedOutQuestion.safetyTipFil else if (timedOutQuestion.safetyTip.isNotBlank()) timedOutQuestion.safetyTip else timedOutTopic.safetyTip
 
-            answerLog.add(
-                QuestionAnswerRecord(
-                    questionId = timedOutQuestion.id,
-                    questionNumber = currentQuestionIndex + 1,
-                    questionText = currentQuestionText,
-                    selectedOptionIndex = -1,
-                    correctOptionIndex = timedOutQuestion.correctAnswerIndex,
-                    selectedAnswerText = if (isFilipino) "Walang Sagot" else "Unanswered",
-                    correctAnswerText = currentOptions.getOrElse(timedOutQuestion.correctAnswerIndex) { "" },
-                    isCorrect = false,
-                    pointsEarned = 0,
-                    xpEarned = 0,
-                    explanation = explanationText,
-                    safetyTip = safetyTipText,
-                    difficulty = quiz.moduleType.name,
-                    topic = timedOutTopic.name,
-                    answeredAt = System.currentTimeMillis()
+                answerLog.add(
+                    QuestionAnswerRecord(
+                        questionId = timedOutQuestion.id,
+                        questionNumber = currentQuestionIndex + 1,
+                        questionText = currentQuestionText,
+                        selectedOptionIndex = -1,
+                        correctOptionIndex = timedOutQuestion.correctAnswerIndex,
+                        selectedAnswerText = if (isFilipino) "Walang Sagot" else "Unanswered",
+                        correctAnswerText = currentOptions.getOrElse(timedOutQuestion.correctAnswerIndex) { "" },
+                        isCorrect = false,
+                        pointsEarned = 0,
+                        xpEarned = 0,
+                        explanation = explanationText,
+                        safetyTip = safetyTipText,
+                        difficulty = quiz.moduleType.name,
+                        topic = timedOutTopic.name,
+                        answeredAt = System.currentTimeMillis()
+                    )
                 )
-            )
-            delay(800L)
-            if (currentQuestionIndex < activeQuestions.size - 1) {
-                currentQuestionIndex++
-            } else {
-                isFinished = true
             }
         }
     }
@@ -374,6 +378,8 @@ fun QuizScreen(
         }
     } else {
         val question = activeQuestions[currentQuestionIndex]
+        val selectedOptionId = userSelectedAnswers[question.id] ?: ""
+        val isAnswered = submittedQuestions[question.id] == true
         val choiceLabels = listOf("A", "B", "C", "D", "E", "F")
         val currentQuestionText = if (isFilipino && question.questionFil.isNotBlank()) question.questionFil else question.question
         val currentOptionsList = if (isFilipino && question.optionsFil.isNotEmpty()) question.optionsFil else question.options
@@ -485,12 +491,43 @@ fun QuizScreen(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // ── Question Card ────────────────────────────────────────────
+                // ── Question Card with Verified Road Sign Image ─────────────
                 AppCard(
                     modifier = Modifier.fillMaxWidth(),
                     elevation = 4
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
+                        // Official Road-Sign Image Display
+                        if (question.imageRes != null) {
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(140.dp),
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+                            ) {
+                                Box(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = question.imageRes),
+                                        contentDescription = if (isFilipino && question.imageDescriptionFil.isNotBlank()) {
+                                            question.imageDescriptionFil
+                                        } else {
+                                            question.imageDescription.ifBlank { "Road safety sign" }
+                                        },
+                                        modifier = Modifier
+                                            .padding(10.dp)
+                                            .fillMaxHeight(),
+                                        contentScale = ContentScale.Fit
+                                    )
+                                }
+                            }
+                            Spacer(modifier = Modifier.height(14.dp))
+                        }
+
                         Text(
                             text = currentQuestionText,
                             style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp),
@@ -498,6 +535,16 @@ fun QuizScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 25.sp
                         )
+
+                        if (!isFilipino && question.questionFil.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = question.questionFil,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                lineHeight = 18.sp
+                            )
+                        }
                     }
                 }
 
@@ -519,64 +566,104 @@ fun QuizScreen(
                         QuizOptionRow(
                             label = choiceLabels.getOrElse(displayIndex) { "${displayIndex + 1}" },
                             text = optionText,
+                            textFil = if (!isFilipino && question.optionsFil.isNotEmpty()) question.optionsFil.getOrElse(originalIndex) { "" } else "",
                             state = state,
                             enabled = !isAnswered,
                             onClick = {
-                                selectedOptionId = answerId
-                                isAnswered = true
-                                val topic = RoadSafetyTopic.classify(question.question, question.options)
-                                val explanationText = if (isFilipino && topic.explanationFil.isNotBlank()) topic.explanationFil else topic.explanation
-                                val safetyTipText = if (isFilipino && topic.safetyTipFil.isNotBlank()) topic.safetyTipFil else topic.safetyTip
-                                val selectedAnswerText = currentOptionsList.getOrElse(originalIndex) { "" }
-                                val correctAnswerText = currentOptionsList.getOrElse(question.correctAnswerIndex) { "" }
+                                if (!isAnswered) {
+                                    userSelectedAnswers[question.id] = answerId
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                }
+                            }
+                        )
+                    }
+                }
 
-                                var questionXp = 0
-                                if (isCorrect) {
-                                    score++
-                                    comboStreak++
-                                    bestComboStreak = maxOf(bestComboStreak, comboStreak)
-                                    val milestoneBonus = GamificationConstants.STREAK_BONUS_TABLE[comboStreak] ?: 0
-                                    currentMultiplier = GamificationConstants.multiplierForStreak(comboStreak)
-                                    questionXp = ((GamificationConstants.QuizXp.CORRECT_ANSWER + milestoneBonus) * currentMultiplier).toInt()
-                                    comboXpEarned += questionXp
-                                    rewardText = when {
-                                        milestoneBonus > 0 -> if (isFilipino) "🔥 $comboStreak Sunod-sunod na Tama! +$questionXp XP" else "🔥 $comboStreak Answer Streak! +$questionXp XP"
-                                        currentMultiplier > 1f -> if (isFilipino) "✅ Tama! +$questionXp XP (${currentMultiplier}×)" else "✅ Correct! +$questionXp XP (${currentMultiplier}×)"
-                                        else -> if (isFilipino) "✅ Tama! +$questionXp XP" else "✅ Correct! +$questionXp XP"
-                                    }
-                                    rewardKey++
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                } else {
-                                    comboStreak = 0
-                                    currentMultiplier = 1.0f
-                                    rewardText = if (isFilipino) "❌ Naputol ang streak!" else "❌ Streak broken!"
-                                    rewardKey++
-                                    if (username.isNotBlank() && xpManager != null) {
-                                        coroutineScope.launch {
-                                            xpManager.recordMissedTopic(username, topic.name)
+                // ── Check Answer Action (before submission) ───────────────────
+                if (!isAnswered) {
+                    Spacer(modifier = Modifier.height(18.dp))
+                    Button(
+                        onClick = {
+                            if (selectedOptionId.isNotBlank() && !isAnswered) {
+                                submittedQuestions[question.id] = true
+                                val isCorrect = selectedOptionId == correctAnswerId
+                                if (question.id !in scoredQuestions) {
+                                    scoredQuestions.add(question.id)
+                                    val topic = RoadSafetyTopic.classify(question.question, question.options)
+                                    val explanationText = if (isFilipino && question.explanationFil.isNotBlank()) question.explanationFil else if (question.explanation.isNotBlank()) question.explanation else topic.explanation
+                                    val safetyTipText = if (isFilipino && question.safetyTipFil.isNotBlank()) question.safetyTipFil else if (question.safetyTip.isNotBlank()) question.safetyTip else topic.safetyTip
+                                    val selectedAnswerText = currentOptionsList.getOrElse(question.answerIds.indexOf(selectedOptionId)) { "" }
+                                    val correctAnswerText = currentOptionsList.getOrElse(question.correctAnswerIndex) { "" }
+
+                                    var questionXp = 0
+                                    if (isCorrect) {
+                                        score++
+                                        comboStreak++
+                                        bestComboStreak = maxOf(bestComboStreak, comboStreak)
+                                        val milestoneBonus = GamificationConstants.STREAK_BONUS_TABLE[comboStreak] ?: 0
+                                        currentMultiplier = GamificationConstants.multiplierForStreak(comboStreak)
+                                        questionXp = ((GamificationConstants.QuizXp.CORRECT_ANSWER + milestoneBonus) * currentMultiplier).toInt()
+                                        comboXpEarned += questionXp
+                                        rewardText = when {
+                                            milestoneBonus > 0 -> if (isFilipino) "🔥 $comboStreak Sunod-sunod na Tama! +$questionXp XP" else "🔥 $comboStreak Answer Streak! +$questionXp XP"
+                                            currentMultiplier > 1f -> if (isFilipino) "✅ Tama! +$questionXp XP (${currentMultiplier}×)" else "✅ Correct! +$questionXp XP (${currentMultiplier}×)"
+                                            else -> if (isFilipino) "✅ Tama! +$questionXp XP" else "✅ Correct! +$questionXp XP"
+                                        }
+                                        rewardKey++
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    } else {
+                                        comboStreak = 0
+                                        currentMultiplier = 1.0f
+                                        rewardText = if (isFilipino) "❌ Naputol ang streak!" else "❌ Streak broken!"
+                                        rewardKey++
+                                        if (username.isNotBlank() && xpManager != null) {
+                                            coroutineScope.launch {
+                                                xpManager.recordMissedTopic(username, topic.name)
+                                            }
                                         }
                                     }
-                                }
-                                answerLog.add(
-                                    QuestionAnswerRecord(
-                                        questionId = question.id,
-                                        questionNumber = currentQuestionIndex + 1,
-                                        questionText = currentQuestionText,
-                                        selectedOptionIndex = question.answerIds.indexOf(selectedOptionId),
-                                        correctOptionIndex = question.correctAnswerIndex,
-                                        selectedAnswerText = selectedAnswerText,
-                                        correctAnswerText = correctAnswerText,
-                                        isCorrect = isCorrect,
-                                        pointsEarned = if (isCorrect) GamificationConstants.QuizXp.CORRECT_ANSWER else 0,
-                                        xpEarned = questionXp,
-                                        explanation = explanationText,
-                                        safetyTip = safetyTipText,
-                                        difficulty = quiz.moduleType.name,
-                                        topic = topic.name,
-                                        answeredAt = System.currentTimeMillis()
+                                    answerLog.add(
+                                        QuestionAnswerRecord(
+                                            questionId = question.id,
+                                            questionNumber = currentQuestionIndex + 1,
+                                            questionText = currentQuestionText,
+                                            selectedOptionIndex = question.answerIds.indexOf(selectedOptionId),
+                                            correctOptionIndex = question.correctAnswerIndex,
+                                            selectedAnswerText = selectedAnswerText,
+                                            correctAnswerText = correctAnswerText,
+                                            isCorrect = isCorrect,
+                                            pointsEarned = if (isCorrect) GamificationConstants.QuizXp.CORRECT_ANSWER else 0,
+                                            xpEarned = questionXp,
+                                            explanation = explanationText,
+                                            safetyTip = safetyTipText,
+                                            difficulty = quiz.moduleType.name,
+                                            topic = topic.name,
+                                            answeredAt = System.currentTimeMillis()
+                                        )
                                     )
-                                )
+                                }
                             }
+                        },
+                        enabled = selectedOptionId.isNotBlank(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
+                        ),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isFilipino) "Suriin ang Sagot" else "Check Answer",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold
                         )
                     }
                 }
@@ -586,8 +673,8 @@ fun QuizScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     val isUserCorrect = selectedOptionId == correctAnswerId
                     val topic = RoadSafetyTopic.classify(question.question, question.options)
-                    val explanationText = if (isFilipino && topic.explanationFil.isNotBlank()) topic.explanationFil else topic.explanation
-                    val safetyTipText = if (isFilipino && topic.safetyTipFil.isNotBlank()) topic.safetyTipFil else topic.safetyTip
+                    val explanationText = if (isFilipino && question.explanationFil.isNotBlank()) question.explanationFil else if (question.explanation.isNotBlank()) question.explanation else topic.explanation
+                    val safetyTipText = if (isFilipino && question.safetyTipFil.isNotBlank()) question.safetyTipFil else if (question.safetyTip.isNotBlank()) question.safetyTip else topic.safetyTip
                     val correctText = currentOptionsList.getOrElse(question.correctAnswerIndex) { "" }
 
                     Surface(
@@ -680,35 +767,77 @@ fun QuizScreen(
                                     )
                                 }
                             }
+
+                            if (question.officialReference.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "Sanggunian: ${question.officialReference}",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                                )
+                            }
                         }
                     }
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                // ── Next / Finish / Quit Action Buttons ───────────────────────
-                if (isAnswered) {
-                    val nextButtonLabel = if (currentQuestionIndex < activeQuestions.lastIndex) {
-                        if (isFilipino) "Susunod na Tanong" else "Next Question"
-                    } else {
-                        if (isFilipino) "Tapusin ang Pagsusulit" else "Finish Quiz"
-                    }
-                    Button(
+                // ── Previous / Next / Finish Action Navigation ───────────────
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OutlinedButton(
                         onClick = {
-                            if (currentQuestionIndex < activeQuestions.lastIndex) {
-                                currentQuestionIndex++
-                            } else {
-                                isFinished = true
+                            if (currentQuestionIndex > 0) {
+                                currentQuestionIndex--
                             }
                         },
+                        enabled = currentQuestionIndex > 0,
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(1f)
+                            .height(48.dp),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (isFilipino) "Nakaraan" else "Previous",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    val isNextEnabled = isAnswered
+                    val isLastQuestion = currentQuestionIndex >= activeQuestions.lastIndex
+                    Button(
+                        onClick = {
+                            if (isNextEnabled) {
+                                if (!isLastQuestion) {
+                                    currentQuestionIndex++
+                                } else {
+                                    isFinished = true
+                                }
+                            }
+                        },
+                        enabled = isNextEnabled,
+                        modifier = Modifier
+                            .weight(1.2f)
                             .height(48.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         shape = RoundedCornerShape(12.dp)
                     ) {
                         Text(
-                            text = nextButtonLabel,
+                            text = if (!isLastQuestion) {
+                                if (isFilipino) "Susunod" else "Next"
+                            } else {
+                                if (isFilipino) "Tapusin" else "Finish Quiz"
+                            },
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = PureWhite,
@@ -717,14 +846,19 @@ fun QuizScreen(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            imageVector = if (!isLastQuestion) {
+                                Icons.AutoMirrored.Rounded.ArrowForward
+                            } else {
+                                Icons.Rounded.CheckCircle
+                            },
                             contentDescription = null,
                             tint = PureWhite,
                             modifier = Modifier.size(18.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.height(10.dp))
                 }
+
+                Spacer(modifier = Modifier.height(10.dp))
 
                 AppOutlinedButton(
                     text = if (isFilipino) "Umalis sa Pagsusulit" else "Quit Quiz",

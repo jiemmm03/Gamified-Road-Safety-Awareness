@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Left Converging Road Edge -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M32,92 L42,92 L42,66 L50,48 L50,28 L40,28 L40,44 L32,60 Z" />
+    <!-- Right Converging Road Edge -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M88,92 L78,92 L78,66 L70,48 L70,28 L80,28 L80,44 L88,60 Z" />
+</vector>

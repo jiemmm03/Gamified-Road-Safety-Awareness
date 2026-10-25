@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Fluorescent Yellow-Green Pentagon -->
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,10 L108,46 L92,108 L28,108 L12,46 Z" />
+    <!-- Adult Silhouette -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M44,40 A5,5 0 1,1 44,30 A5,5 0 1,1 44,40 Z M40,43 L52,43 L50,65 L57,90 L50,92 L44,70 L39,90 L32,88 L38,62 L32,66 L30,60 Z" />
+    <!-- Child Silhouette holding bag -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M72,52 A4,4 0 1,1 72,44 A4,4 0 1,1 72,52 Z M67,55 L77,55 L75,72 L82,90 L77,91 L72,76 L68,90 L63,89 L67,70 L62,73 L61,68 Z M78,63 L86,63 L86,72 L78,72 Z" />
+</vector>

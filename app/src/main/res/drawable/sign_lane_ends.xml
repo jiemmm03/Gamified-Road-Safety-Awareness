@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Straight Left Lane Line -->
+    <path
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="6"
+        android:pathData="M42,92 L42,28" />
+    <!-- Right Lane Line Merging Left -->
+    <path
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="6"
+        android:pathData="M78,92 L78,64 L54,38 L54,28" />
+</vector>

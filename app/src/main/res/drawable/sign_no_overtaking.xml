@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M60,10 C32.4,10 10,32.4 10,60 C10,87.6 32.4,110 60,110 C87.6,110 110,87.6 110,60 C110,32.4 87.6,10 60,10 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,22 C39,22 22,39 22,60 C22,81 39,98 60,98 C81,98 98,81 98,60 C98,39 81,22 60,22 Z" />
+    <!-- Right Car (Black) -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M64,52 L68,42 L84,42 L88,52 L91,55 L91,69 L88,69 L88,66 L64,66 L64,69 L61,69 L61,55 Z M69,51 L83,51 L80,45 L72,45 Z" />
+    <!-- Left Car (Red Overtaking) -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M32,52 L36,42 L52,42 L56,52 L59,55 L59,69 L56,69 L56,66 L32,66 L32,69 L29,69 L29,55 Z M37,51 L51,51 L48,45 L40,45 Z" />
+</vector>

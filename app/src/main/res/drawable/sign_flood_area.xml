@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Vehicle on top of water -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M44,48 L50,38 L70,38 L76,48 L80,51 L80,62 L76,62 L76,60 L44,60 L44,62 L40,62 L40,51 Z M50,47 L70,47 L66,41 L54,41 Z" />
+    <!-- Water Waves -->
+    <path
+        android:strokeColor="#1565C0"
+        android:strokeWidth="4"
+        android:fillColor="#00000000"
+        android:pathData="M24,70 C32,66 40,74 48,70 C56,66 64,74 72,70 C80,66 88,74 96,70 M24,80 C32,76 40,84 48,80 C56,76 64,84 72,80 C80,76 88,84 96,80 M24,90 C32,86 40,94 48,90 C56,86 64,94 72,90 C80,86 88,94 96,90" />
+</vector>

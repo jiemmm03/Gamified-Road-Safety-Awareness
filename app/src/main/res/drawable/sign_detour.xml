@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Orange Rectangle -->
+    <path
+        android:fillColor="#FB8C00"
+        android:pathData="M10,32 L110,32 A6,6 0 0,1 116,38 L116,82 A6,6 0 0,1 110,88 L10,88 A6,6 0 0,1 4,82 L4,38 A6,6 0 0,1 10,32 Z" />
+    <path
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="3"
+        android:pathData="M12,36 L108,36 L108,84 L12,84 Z" />
+    <!-- Detour Arrow Right -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M24,54 L78,54 L78,44 L100,60 L78,76 L78,66 L24,66 Z" />
+</vector>

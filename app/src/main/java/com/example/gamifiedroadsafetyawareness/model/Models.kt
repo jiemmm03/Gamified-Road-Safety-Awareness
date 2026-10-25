@@ -43,7 +43,16 @@ data class QuizQuestion(
     // Bilingual support: natural Filipino translations shown as secondary text under the
     // English original (never replacing it). Same order/meaning as `question`/`options`.
     val questionFil: String = "",
-    val optionsFil: List<String> = emptyList()
+    val optionsFil: List<String> = emptyList(),
+    val imageRes: Int? = null,
+    val imageDescription: String = "",
+    val imageDescriptionFil: String = "",
+    val explanation: String = "",
+    val explanationFil: String = "",
+    val safetyTip: String = "",
+    val safetyTipFil: String = "",
+    val officialReference: String = "LTO Frontline Driver's Manual Vol. 1 / DPWH Design Guidelines",
+    val verificationStatus: String = "VERIFIED"
 ) {
     val answerIds: List<String>
         get() = options.indices.map { "${id}:$it" }

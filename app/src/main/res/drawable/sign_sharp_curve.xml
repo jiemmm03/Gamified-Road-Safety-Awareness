@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <path
+        android:fillColor="#FBC02D"
+        android:strokeColor="#1A1A1A"
+        android:strokeWidth="5"
+        android:pathData="M60,8 L112,60 L60,112 L8,60 Z" />
+    <!-- Sharp Curve Arrow -->
+    <path
+        android:fillColor="#1A1A1A"
+        android:pathData="M64,90 L64,62 C64,52 56,44 46,44 L36,44 L36,54 L20,38 L36,22 L36,32 L48,32 C64,32 76,44 76,60 L76,90 Z" />
+</vector>
