@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.model.QuestionAnswerRecord
 import com.example.gamifiedroadsafetyawareness.model.QuizData
+import com.example.gamifiedroadsafetyawareness.model.QuizQuestion
+import com.example.gamifiedroadsafetyawareness.model.QuizRandomizationEngine
 import com.example.gamifiedroadsafetyawareness.model.RoadSafetyTopic
 import com.example.gamifiedroadsafetyawareness.model.XpAwardResult
 import com.example.gamifiedroadsafetyawareness.model.XpManager
@@ -686,14 +688,14 @@ fun QuizScreen(
 
                 // ── Next / Finish / Quit Action Buttons ───────────────────────
                 if (isAnswered) {
-                    val nextButtonLabel = if (currentQuestionIndex < activeQuestions.size - 1) {
+                    val nextButtonLabel = if (currentQuestionIndex < activeQuestions.lastIndex) {
                         if (isFilipino) "Susunod na Tanong" else "Next Question"
                     } else {
                         if (isFilipino) "Tapusin ang Pagsusulit" else "Finish Quiz"
                     }
                     Button(
                         onClick = {
-                            if (currentQuestionIndex < activeQuestions.size - 1) {
+                            if (currentQuestionIndex < activeQuestions.lastIndex) {
                                 currentQuestionIndex++
                             } else {
                                 isFinished = true
