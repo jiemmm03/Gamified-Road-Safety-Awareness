@@ -126,7 +126,8 @@ fun AiTutorScreen(
                             explanation = entry.message.explanation,
                             safetyTip = entry.message.safetyTip,
                             topicTag = entry.message.topicTag,
-                            isStructured = entry.message.isStructured
+                            isStructured = entry.message.isStructured,
+                            reference = entry.message.reference
                         )
                         if (entry.message.answerOptions.isNotEmpty()) {
                             AnswerOptionsColumn(
@@ -179,7 +180,7 @@ fun AiTutorScreen(
             AppTextField(
                 value = inputText,
                 onValueChange = { inputText = it },
-                label = "Ask about road safety…",
+                label = "Ask about road rules, signs, or questions…",
                 modifier = Modifier.weight(1f)
             )
             Spacer(modifier = Modifier.width(8.dp))

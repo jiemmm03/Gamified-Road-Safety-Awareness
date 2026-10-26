@@ -32,6 +32,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material3.Surface
+import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 
 /** Right-aligned bubble for the user's own messages. */
@@ -39,15 +44,18 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 fun UserMessageBubble(text: String, modifier: Modifier = Modifier) {
     Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         AppCard(
-            modifier = Modifier.widthIn(max = 280.dp),
+            modifier = Modifier.widthIn(max = 320.dp),
             containerColor = MaterialTheme.colorScheme.primary,
             elevation = 2
         ) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp
+                ),
                 color = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.padding(12.dp)
+                modifier = Modifier.padding(14.dp)
             )
         }
     }
@@ -65,6 +73,7 @@ fun UserMessageBubble(text: String, modifier: Modifier = Modifier) {
  * @param safetyTip     Optional safety tip shown at the bottom with a shield icon.
  * @param topicTag      Optional topic name shown as a small chip.
  * @param isStructured  Whether to use the structured section layout.
+ * @param reference     Optional legal/official reference (e.g. "R.A. 4136 Sec. 42").
  */
 @Composable
 fun AiMessageBubble(
@@ -74,29 +83,52 @@ fun AiMessageBubble(
     safetyTip: String = "",
     topicTag: String = "",
     isStructured: Boolean = false,
+    reference: String = "",
     modifier: Modifier = Modifier
 ) {
     Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-        AppCard(modifier = Modifier.widthIn(max = 310.dp), elevation = 2) {
-            Column(modifier = Modifier.padding(12.dp)) {
+        AppCard(modifier = Modifier.fillMaxWidth(0.92f), elevation = 2) {
+            Column(modifier = Modifier.padding(14.dp)) {
 
                 // ── AI header row ────────────────────────────────────────────────
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = "RoadSafe AI",
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.width(14.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = "ROADSAFE AI",
-                        style = AppTypeScale.eyebrowLabel,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = "RoadSafe AI",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.width(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "ROADSAFE AI",
+                            style = AppTypeScale.eyebrowLabel,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
+                    if (topicTag.isNotBlank()) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+                        ) {
+                            Text(
+                                text = topicTag,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
                 }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 if (isStructured) {
                     // ── Structured Answer/Explanation/Tip layout ─────────────────
@@ -105,7 +137,7 @@ fun AiMessageBubble(
                     if (answerLabel.isNotBlank()) {
                         Text(
                             text = answerLabel,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp),
                             fontWeight = FontWeight.Bold,
                             color = when {
                                 answerLabel.contains("✅") || answerLabel.contains("Tama") ->
@@ -118,42 +150,49 @@ fun AiMessageBubble(
                                     MaterialTheme.colorScheme.primary
                             }
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
                     }
 
                     // Main text
                     if (text.isNotBlank()) {
                         Text(
                             text = text,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontSize = 15.sp,
+                                lineHeight = 22.sp
+                            ),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
 
                     // Explanation section
                     if (explanation.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(10.dp))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                         Spacer(modifier = Modifier.height(8.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        Spacer(modifier = Modifier.height(6.dp))
                         Row(verticalAlignment = Alignment.Top) {
                             Icon(
                                 imageVector = Icons.Rounded.Info,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.width(14.dp).padding(top = 2.dp)
+                                modifier = Modifier.width(16.dp).padding(top = 2.dp)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
                                     text = "EXPLANATION",
                                     style = AppTypeScale.eyebrowLabel,
+                                    fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.secondary
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
+                                Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = explanation,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontSize = 15.sp,
+                                        lineHeight = 22.sp
+                                    ),
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -161,43 +200,70 @@ fun AiMessageBubble(
 
                     // Safety tip section
                     if (safetyTip.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f))
-                                .padding(8.dp),
+                                .padding(10.dp),
                             verticalAlignment = Alignment.Top
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Security,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.width(14.dp).padding(top = 2.dp)
+                                modifier = Modifier.width(16.dp).padding(top = 2.dp)
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
                             Column {
                                 Text(
                                     text = "SAFETY TIP",
                                     style = AppTypeScale.eyebrowLabel,
+                                    fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
                                     text = safetyTip,
-                                    style = MaterialTheme.typography.bodySmall,
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        fontSize = 14.5.sp,
+                                        lineHeight = 21.sp
+                                    ),
                                     color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.Medium
                                 )
                             }
                         }
                     }
+
+                    // Reference citation
+                    if (reference.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.outline,
+                                modifier = Modifier.width(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "Legal Reference: $reference",
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 } else {
                     // ── Plain text bubble ────────────────────────────────────────
                     Text(
                         text = text,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontSize = 15.sp,
+                            lineHeight = 22.sp
+                        ),
                         color = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -206,23 +272,39 @@ fun AiMessageBubble(
     }
 }
 
-/** A question's answer choices, rendered as full-width outlined buttons instead of free text. */
+/** A question's answer choices, rendered as full-width styled selectable cards. */
 @Composable
 fun AnswerOptionsColumn(
     options: List<String>,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         options.forEachIndexed { index, option ->
             OutlinedButton(
                 onClick = { onSelect(index) },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                     contentColor = MaterialTheme.colorScheme.onSurface
                 )
             ) {
-                Text(text = option, textAlign = TextAlign.Start, modifier = Modifier.fillMaxWidth())
+                Text(
+                    text = option,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontSize = 15.sp,
+                        lineHeight = 21.sp
+                    ),
+                    fontWeight = FontWeight.Medium,
+                    textAlign = TextAlign.Start,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                )
             }
         }
     }

@@ -1646,6 +1646,10 @@ object LtoQuizDatabase {
         }
     }
 
+    val allQuestions: List<QuizQuestion> by lazy {
+        easyQuestions + mediumQuestions + hardQuestions
+    }
+
     /**
      * Automated Quality Assurance Verification Suite
      */

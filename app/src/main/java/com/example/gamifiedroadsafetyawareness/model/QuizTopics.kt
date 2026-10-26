@@ -401,6 +401,102 @@ enum class RoadSafetyTopic(
             "driving means planning for their mistakes, not just avoiding your own.",
         safetyTipFil = "Hindi mo kontrolado ang ugali ng iba, sarili mo lang — " +
             "ang defensive driving ay paghahanda sa pagkakamali ng iba."
+    ),
+
+    TRAFFIC_LAWS_PH(
+        displayName = "Philippine Traffic Laws & R.A. Codes",
+        keywords = listOf(
+            "law", "traffic law", "ra 4136", "r.a. 4136", "4136", "ra 10586", "10586",
+            "ra 10913", "10913", "ra 8750", "8750", "ra 11229", "11229", "republic act",
+            "batas", "batas trapiko", "kodigo", "land transportation code", "seatbelt law",
+            "drunk driving law", "anti-distracted driving law"
+        ),
+        explanation = "Key Philippine Road Safety Laws:\n" +
+            "• R.A. 4136 — Land Transportation and Traffic Code (primary law on registration, licensing, right-of-way, and speed limits).\n" +
+            "• R.A. 10586 — Anti-Drunk and Drugged Driving Act (prohibits driving under influence; zero alcohol for pro/PUV drivers).\n" +
+            "• R.A. 10913 — Anti-Distracted Driving Act (prohibits holding mobile phones while driving or stopped at red lights).\n" +
+            "• R.A. 8750 — Seat Belts Use Act (mandatory front seat belts; children 6 and below prohibited in front).\n" +
+            "• R.A. 11229 — Child Safety in Motor Vehicles Act (mandates approved car seats for children 12 and below).",
+        explanationFil = "Mga Pangunahing Batas Trapiko sa Pilipinas:\n" +
+            "• R.A. 4136 — Land Transportation and Traffic Code (pangunahing batas sa lisensya, rehistro, bilis, at right-of-way).\n" +
+            "• R.A. 10586 — Anti-Drunk and Drugged Driving Act (bawal magmaneho nang lasing o sabog sa droga; zero alcohol sa pro/PUV).\n" +
+            "• R.A. 10913 — Anti-Distracted Driving Act (bawal hawakan ang telepono habang nagmamaneho o sa pulang ilaw).\n" +
+            "• R.A. 8750 — Seat Belts Use Act (sapilitang paggamit ng seat belt sa harap; bawal ang bata 6 pababa sa harap).\n" +
+            "• R.A. 11229 — Child Safety in Motor Vehicles Act (kailangan ng aprubadong car seat para sa mga bata 12 pababa).",
+        safetyTip = "Knowing your legal obligations protects not just your driver's license, but lives on the road.",
+        safetyTipFil = "Ang pagsunod sa batas trapiko ay hindi lamang para iwas huli, kundi para iligtas ang buhay."
+    ),
+
+    LTO_LICENSING(
+        displayName = "LTO Licensing & Exam Rules",
+        keywords = listOf(
+            "license", "licensing", "exam", "written exam", "passing score", "passing", "score",
+            "student permit", "non-pro", "non-professional", "professional", "conductor",
+            "demerit", "renewal", "lisensya", "pagsusulit", "pasa", "marka", "reviewer"
+        ),
+        explanation = "LTO Driver's License Information & Requirements:\n" +
+            "• Student Permit: Valid for 1 year. Must drive accompanied by a duly licensed driver.\n" +
+            "• Non-Professional License: For private vehicles. Written exam passing score: 80% (48 out of 60 questions).\n" +
+            "• Professional License: For driving commercial or public vehicles. Written exam passing score: 80% (48 out of 60 questions).\n" +
+            "• Demerit Points: Violations add demerit points; accumulating points leads to mandatory re-orientation or license suspension.\n" +
+            "• License Validity: 5-year standard validity; drivers with clean records qualify for 10-year validity on renewal.",
+        explanationFil = "Impormasyon sa LTO Driver's License at Pagsusulit:\n" +
+            "• Student Permit: May bisa ng 1 taon. Kailangang may kasamang lisensyadong drayber.\n" +
+            "• Non-Professional License: Para sa pribadong sasakyan. Passing score sa exam: 80% (48 sa 60 na tanong).\n" +
+            "• Professional License: Para sa pampasada o komersyal. Passing score sa exam: 80% (48 sa 60 na tanong).\n" +
+            "• Demerit Points: Ang bawat paglabag ay may puntos; ang pagkakaipon ay maaaring magresulta sa suspensyon.\n" +
+            "• Validity: 5 taon ang karaniwan; 10 taon kung walang anumang huli o demerit points.",
+        safetyTip = "Study traffic signs, right-of-way, and speed limits thoroughly to easily achieve the 80% passing mark.",
+        safetyTipFil = "Pag-aralan nang mabuti ang mga senyas sa daan at batas upang madaling maipasa ang 80% passing score."
+    ),
+
+    EXPRESSWAY_RULES(
+        displayName = "Expressway Rules & Tollways",
+        keywords = listOf(
+            "expressway", "tollway", "nlex", "slex", "sctex", "tplex", "cavitex", "cala", "skyway",
+            "rfid", "easytrip", "autosweep", "minimum speed", "60 kph", "100 kph", "400cc",
+            "overtaking lane", "fast lane", "toll gate"
+        ),
+        explanation = "Philippine Expressway Rules (NLEX, SLEX, Skyway, etc.):\n" +
+            "• Speed Limits: Minimum 60 km/h; Maximum 100 km/h for cars and motorcycles, 80 km/h for buses and trucks.\n" +
+            "• Lane Discipline: Keep right except when overtaking. The innermost (leftmost) lane is strictly for overtaking, not cruising.\n" +
+            "• Motorcycle Restrictions: Only motorcycles with engine displacement of 400cc and above are permitted on expressways.\n" +
+            "• RFID / Toll Collection: Ensure sufficient balance on Autosweep and Easytrip accounts before entering.\n" +
+            "• Stopping: Stopping or parking on shoulders is strictly prohibited except for genuine emergency breakdowns.",
+        explanationFil = "Mga Patakaran sa Expressway sa Pilipinas:\n" +
+            "• Bilis: Minimum 60 km/h; Maximum 100 km/h para sa kotse at motor, 80 km/h sa bus at trak.\n" +
+            "• Disiplina sa Linya: Manatili sa kanan maliban kung lumalampas. Ang kaliwang linya ay para lamang sa overtaking.\n" +
+            "• Motorsiklo: 400cc pataas lamang ang pinapayagang pumasok sa expressways.\n" +
+            "• RFID: Siguraduhing may sapat na load ang Easytrip o Autosweep bago pumasok.\n" +
+            "• Paghinto: Bawal huminto sa shoulder maliban kung emergency o sira ang sasakyan.",
+        safetyTip = "Never tailgate at 100 km/h. Maintain at least a 4-second gap to react safely at highway speeds.",
+        safetyTipFil = "Huwag tumutok sa 100 km/h. Panatilihin ang hindi bababa sa 4 na segundong distansya."
+    ),
+
+    PARKING_AND_STOPPING(
+        displayName = "Parking & Stopping Prohibitions",
+        keywords = listOf(
+            "park", "parking", "no parking", "illegal parking", "tow", "towing", "clamp",
+            "curb", "yellow curb", "fire hydrant", "driveway", "intersection parking",
+            "bawal pumarada", "parada", "hinto", "paghinto"
+        ),
+        explanation = "Under R.A. 4136, parking or stopping is strictly prohibited:\n" +
+            "• Within an intersection or on a pedestrian crosswalk.\n" +
+            "• Within 6 meters (20 feet) of an intersection or corner curb lines.\n" +
+            "• Within 4 meters (13 feet) of a fire hydrant.\n" +
+            "• In front of a private driveway.\n" +
+            "• Alongside or opposite any street excavation or obstruction.\n" +
+            "• On bridges, inside tunnels, or on elevated structures.\n" +
+            "• Anywhere marked with 'No Parking' signs or a solid yellow curb.",
+        explanationFil = "Ayon sa R.A. 4136, mahigpit na ipinagbabawal ang pagparada:\n" +
+            "• Sa loob ng interseksyon o sa tawiran ng pedestrian.\n" +
+            "• Sa loob ng 6 na metro mula sa kanto o interseksyon.\n" +
+            "• Sa loob ng 4 na metro mula sa fire hydrant.\n" +
+            "• Sa tapat ng private driveway o labasan ng bahay/gusali.\n" +
+            "• Sa ibabaw ng tulay o sa loob ng tunnel.\n" +
+            "• Sa mga lugar na may 'No Parking' sign o dilaw na curb.",
+        safetyTip = "Never block fire hydrants or driveways, even for 'just a minute' — you could prevent emergency response.",
+        safetyTipFil = "Huwag harangan ang fire hydrant o driveway kahit 'saglit lang' — maaari itong makasagabal sa emergency."
     );
 
     companion object {
@@ -443,11 +539,16 @@ enum class RoadSafetyTopic(
                 "seatbelt", "seat belt", "accident", "collision", "safety", "license", "lto",
                 "quiz", "module", "question", "scenario", "decision", "xp", "progress",
                 "level", "badge", "overtake", "yield", "brake", "horn", "headlight",
+                "4136", "10586", "10913", "8750", "11229", "ra", "republic act", "law",
+                "passing", "score", "student permit", "non-pro", "rotunda", "roundabout",
+                "solid line", "broken line", "yellow box", "crosswalk", "expressway", "tollway",
+                "parking", "stop line", "blinking", "flashing", "ewd", "early warning",
                 // Filipino keywords
                 "daan", "sasakyan", "trapiko", "ilaw", "kalsada", "bilis", "ligtas",
                 "magmaneho", "pagmamaneho", "tawiran", "interseksyon", "lisensya",
                 "motorsiklo", "bisikleta", "helmet", "seatbelt", "senyal", "batas",
-                "bawal", "paano", "ano ang tamang", "tamang gawin", "module", "aralin"
+                "bawal", "paano", "ano ang tamang", "tamang gawin", "module", "aralin",
+                "parada", "hinto", "tanong", "pagsusulit", "paliwanag", "bakit", "linya"
             )
             return onTopicKeywords.any { lower.contains(it) }
         }
