@@ -23,9 +23,18 @@ import com.example.gamifiedroadsafetyawareness.model.lto.QuizDifficultyLevel
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 
 /**
- * Screen 6: Results Screen
- * Displays final score out of 20, accurate percentage, correct/incorrect breakdown,
- * Review Incorrect Answers button, Retake button, and Home button.
+ * Results Screen
+ *
+ * Implements Section 10: Simple scoring:
+ * - Quiz Complete!
+ * - Score: 16/20
+ * - Percentage: 80%
+ * - Correct answers: 16
+ * - Incorrect answers: 4
+ * Main actions:
+ * - Review Answers
+ * - Try Again
+ * - Back to Home
  */
 @Composable
 fun LtoResultsScreen(
@@ -48,19 +57,37 @@ fun LtoResultsScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = 24.dp)
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Main Title (26–30 sp)
+        Text(
+            text = "Quiz Complete!",
+            fontSize = 30.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = MaterialTheme.colorScheme.onBackground,
+            textAlign = TextAlign.Center
+        )
+
+        Text(
+            text = "${difficulty.title} Difficulty",
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
 
         // Hero Score Card
         Card(
-            shape = RoundedCornerShape(24.dp),
+            shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.5.dp, resultColor.copy(alpha = 0.5f)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+            border = BorderStroke(2.dp, resultColor.copy(alpha = 0.5f)),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -72,166 +99,151 @@ fun LtoResultsScreen(
                 Surface(
                     shape = CircleShape,
                     color = resultColor.copy(alpha = 0.15f),
-                    modifier = Modifier.size(76.dp)
+                    modifier = Modifier.size(72.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = if (isPassed) Icons.Rounded.CheckCircle else Icons.Rounded.Info,
                             contentDescription = null,
                             tint = resultColor,
-                            modifier = Modifier.size(42.dp)
+                            modifier = Modifier.size(40.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
+                // Score: 16/20
                 Text(
-                    text = if (isPassed) "EXCELLENT WORK!" else "KEEP PRACTICING!",
+                    text = "Score: $score/$totalQuestions",
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 20.sp,
-                    color = resultColor,
-                    letterSpacing = 1.sp
+                    fontSize = 28.sp,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(6.dp))
+
+                // Percentage: 80%
+                Text(
+                    text = "Percentage: $percentage%",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
+                    color = resultColor
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "${difficulty.title} Quiz Completed",
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = if (isPassed) "Passing score achieved (80% or above)." else "Minimum passing score is 16/20 (80%).",
+                    fontSize = 15.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
                 )
-
-                Spacer(modifier = Modifier.height(18.dp))
-
-                // Score Display
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        text = "$score",
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 54.sp,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = " / $totalQuestions",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 22.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = resultColor.copy(alpha = 0.15f),
-                    modifier = Modifier.padding(top = 4.dp)
-                ) {
-                    Text(
-                        text = "$percentage% Final Score",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp,
-                        color = resultColor,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-                    )
-                }
             }
         }
 
-        // Breakdown Stat Cards
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        // Correct / Incorrect Summary Card
+        Card(
+            shape = RoundedCornerShape(18.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            modifier = Modifier.fillMaxWidth()
         ) {
-            Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = EmeraldGreen.copy(alpha = 0.1f)),
-                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.3f)),
-                modifier = Modifier.weight(1f)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                // Correct answers: X
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.CheckCircle,
-                        contentDescription = null,
-                        tint = EmeraldGreen,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            tint = EmeraldGreen,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = "Correct answers:",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                     Text(
                         text = "$score",
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 22.sp,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
                         color = EmeraldGreen
                     )
-                    Text(
-                        text = "Correct Answers",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
-            }
 
-            Card(
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = TrafficRed.copy(alpha = 0.1f)),
-                border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.3f)),
-                modifier = Modifier.weight(1f)
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                // Incorrect answers: Y
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Cancel,
-                        contentDescription = null,
-                        tint = TrafficRed,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.Cancel,
+                            contentDescription = null,
+                            tint = TrafficRed,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = "Incorrect answers:",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
                     Text(
                         text = "$incorrectCount",
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 22.sp,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
                         color = TrafficRed
-                    )
-                    Text(
-                        text = "Incorrect Answers",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
 
-        // Action Buttons
+        Spacer(modifier = Modifier.height(4.dp))
+
+        // Main Actions (Buttons with 18-20sp, min 56dp height)
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             if (hasIncorrectAnswers) {
                 Button(
                     onClick = onReviewMistakes,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = PoliceBlue),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp)
+                        .height(56.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.RateReview,
                         contentDescription = null,
                         tint = PureWhite,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
                     Text(
                         text = "Review Answers",
                         fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
+                        fontSize = 18.sp,
                         color = PureWhite
                     )
                 }
@@ -239,74 +251,48 @@ fun LtoResultsScreen(
 
             OutlinedButton(
                 onClick = onRetake,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 border = BorderStroke(1.5.dp, NavyPrimary),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .height(56.dp)
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Refresh,
                     contentDescription = null,
                     tint = NavyPrimary,
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(20.dp)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = "Try Again",
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
+                    fontSize = 18.sp,
                     color = NavyPrimary
                 )
             }
 
             TextButton(
                 onClick = onReturnHome,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .height(52.dp)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = "Back to Home",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp
-                )
-            }
-        }
-
-        // Educational Disclaimer Notice
-        Surface(
-            shape = RoundedCornerShape(12.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Row(
-                modifier = Modifier.padding(12.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Info,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Disclaimer: This practice quiz is an independent educational tool designed for learner preparation and does not guarantee passing the actual Land Transportation Office (LTO) driver's license examination.",
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = "Back to Home",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(28.dp))
     }
 }

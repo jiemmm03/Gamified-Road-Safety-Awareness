@@ -12,20 +12,19 @@ import com.example.gamifiedroadsafetyawareness.model.lto.LtoScoreManager
 import com.example.gamifiedroadsafetyawareness.model.lto.QuizDifficultyLevel
 
 enum class LtoAppScreen {
-    SPLASH,             // Screen 1: Splash Screen
-    HOME,               // Screen 2: Home Screen
-    INSTRUCTIONS,       // Screen 3: Difficulty Instructions
-    QUIZ,               // Screen 4 & 5: Quiz Taking & Feedback
-    RESULTS,            // Screen 6: Results Screen
-    REVIEW_MISTAKES,    // Screen 7: Review Incorrect Answers
-    LEARNING_LIBRARY    // Screen 8: Road Sign Learning Library
+    HOME,               // Home Screen with Start Quiz, Road Sign Library, How to Play
+    QUIZ,               // Quiz Screen with questions and feedback
+    RESULTS,            // Simple Results Screen
+    REVIEW_MISTAKES,    // Review Incorrect Answers
+    LEARNING_LIBRARY,   // Road Sign Library
+    HOW_TO_PLAY         // How to Play guide
 }
 
 /**
- * Master Mobile Application: LTO Philippines Driving Quiz
+ * LTO Philippines Driving Quiz Mobile Application
  *
- * Implements the 8 complete screens, strict 30-sign unique database without repetition,
- * offline persistence, and seamless touch navigation.
+ * Streamlined, mobile-first, beginner-friendly quiz app.
+ * Flow: Home -> Choose Difficulty -> Answer Questions -> View Results.
  */
 @Composable
 fun LtoDrivingQuizApp(
@@ -35,21 +34,21 @@ fun LtoDrivingQuizApp(
     val context = LocalContext.current
     val scoreManager = remember { LtoScoreManager(context) }
 
-    var currentScreen by rememberSaveable { mutableStateOf(LtoAppScreen.SPLASH) }
+    var currentScreen by rememberSaveable { mutableStateOf(LtoAppScreen.HOME) }
     var selectedDifficulty by rememberSaveable { mutableStateOf(QuizDifficultyLevel.EASY) }
 
     var lastScore by rememberSaveable { mutableIntStateOf(0) }
     var lastTotal by rememberSaveable { mutableIntStateOf(20) }
     val lastIncorrectAnswers = remember { mutableStateListOf<IncorrectAnswerRecord>() }
 
-    // Back handling
-    BackHandler(enabled = currentScreen != LtoAppScreen.HOME && currentScreen != LtoAppScreen.SPLASH) {
+    // Back navigation handling
+    BackHandler(enabled = currentScreen != LtoAppScreen.HOME) {
         when (currentScreen) {
-            LtoAppScreen.INSTRUCTIONS -> currentScreen = LtoAppScreen.HOME
-            LtoAppScreen.QUIZ -> currentScreen = LtoAppScreen.INSTRUCTIONS
+            LtoAppScreen.QUIZ -> currentScreen = LtoAppScreen.HOME
             LtoAppScreen.RESULTS -> currentScreen = LtoAppScreen.HOME
             LtoAppScreen.REVIEW_MISTAKES -> currentScreen = LtoAppScreen.RESULTS
             LtoAppScreen.LEARNING_LIBRARY -> currentScreen = LtoAppScreen.HOME
+            LtoAppScreen.HOW_TO_PLAY -> currentScreen = LtoAppScreen.HOME
             else -> {}
         }
     }
@@ -63,37 +62,34 @@ fun LtoDrivingQuizApp(
         modifier = modifier.fillMaxSize()
     ) { screen ->
         when (screen) {
-            // Screen 1: Splash Screen
-            LtoAppScreen.SPLASH -> {
-                LtoSplashScreen(
-                    onContinue = { currentScreen = LtoAppScreen.HOME }
-                )
-            }
-
-            // Screen 2: Home Screen
+            // Home Screen
             LtoAppScreen.HOME -> {
                 LtoHomeScreen(
-                    scoreManager = scoreManager,
-                    onSelectDifficulty = { diff ->
+                    onStartDifficulty = { diff ->
                         selectedDifficulty = diff
-                        currentScreen = LtoAppScreen.INSTRUCTIONS
+                        currentScreen = LtoAppScreen.QUIZ
                     },
                     onOpenLearningLibrary = {
                         currentScreen = LtoAppScreen.LEARNING_LIBRARY
+                    },
+                    onOpenHowToPlay = {
+                        currentScreen = LtoAppScreen.HOW_TO_PLAY
                     }
                 )
             }
 
-            // Screen 3: Difficulty Instructions
-            LtoAppScreen.INSTRUCTIONS -> {
-                LtoInstructionsScreen(
-                    difficulty = selectedDifficulty,
-                    onStartQuiz = { currentScreen = LtoAppScreen.QUIZ },
+            // How to Play Screen
+            LtoAppScreen.HOW_TO_PLAY -> {
+                LtoHowToPlayScreen(
+                    onStartQuiz = { diff ->
+                        selectedDifficulty = diff
+                        currentScreen = LtoAppScreen.QUIZ
+                    },
                     onBack = { currentScreen = LtoAppScreen.HOME }
                 )
             }
 
-            // Screen 4 & 5: Quiz Screen & Answer Feedback
+            // Quiz Screen (Answer Questions & Immediate Feedback)
             LtoAppScreen.QUIZ -> {
                 val questions = remember(selectedDifficulty) {
                     LtoQuizDatabase.getQuestionsForLevel(selectedDifficulty)
@@ -108,7 +104,7 @@ fun LtoDrivingQuizApp(
                         lastIncorrectAnswers.clear()
                         lastIncorrectAnswers.addAll(incorrectList)
 
-                        // Save offline score
+                        // Save offline score record
                         scoreManager.saveQuizAttempt(
                             difficulty = selectedDifficulty,
                             score = score,
@@ -123,7 +119,7 @@ fun LtoDrivingQuizApp(
                 )
             }
 
-            // Screen 6: Results Screen
+            // Results Screen
             LtoAppScreen.RESULTS -> {
                 LtoResultsScreen(
                     difficulty = selectedDifficulty,
@@ -136,7 +132,7 @@ fun LtoDrivingQuizApp(
                 )
             }
 
-            // Screen 7: Review Incorrect Answers
+            // Review Incorrect Answers
             LtoAppScreen.REVIEW_MISTAKES -> {
                 LtoReviewScreen(
                     incorrectAnswers = lastIncorrectAnswers.toList(),
@@ -145,7 +141,7 @@ fun LtoDrivingQuizApp(
                 )
             }
 
-            // Screen 8: Road Sign Learning Library
+            // Road Sign Library
             LtoAppScreen.LEARNING_LIBRARY -> {
                 LtoLearningLibraryScreen(
                     onBack = { currentScreen = LtoAppScreen.HOME }

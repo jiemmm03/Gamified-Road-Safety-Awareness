@@ -21,7 +21,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -34,8 +33,9 @@ import com.example.gamifiedroadsafetyawareness.model.lto.SignCategory
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 
 /**
- * Screen 8: Road Sign Learning Library
- * Comprehensive browser for verified Philippine road signs and pavement markings organized by category.
+ * Road Sign Library Screen
+ *
+ * Clean browser for verified Philippine road signs with readable typography (14-16sp).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,12 +67,16 @@ fun LtoLearningLibraryScreen(
                     Text(
                         text = "Road Sign Library",
                         fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp
+                        fontSize = 22.sp,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.size(48.dp)
+                    ) {
+                        Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back to Home")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
@@ -83,14 +87,14 @@ fun LtoLearningLibraryScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(horizontal = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             // Search Bar
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("Search signs, rules, or codes (e.g. STOP, DPWH R1-1)") },
+                placeholder = { Text("Search signs, rules, or codes (e.g. STOP)", fontSize = 15.sp) },
                 leadingIcon = {
                     Icon(imageVector = Icons.Rounded.Search, contentDescription = null, tint = PoliceBlue)
                 },
@@ -106,7 +110,7 @@ fun LtoLearningLibraryScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // Category Filter Chips
+            // Category Filter Chips (14sp text)
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -115,7 +119,7 @@ fun LtoLearningLibraryScreen(
                     FilterChip(
                         selected = selectedCategory == null,
                         onClick = { selectedCategory = null },
-                        label = { Text("All (${allSigns.size})", fontSize = 12.sp) }
+                        label = { Text("All (${allSigns.size})", fontSize = 14.sp) }
                     )
                 }
 
@@ -124,35 +128,37 @@ fun LtoLearningLibraryScreen(
                     FilterChip(
                         selected = selectedCategory == category,
                         onClick = { selectedCategory = category },
-                        label = { Text("${category.title} ($count)", fontSize = 12.sp) }
+                        label = { Text("${category.title} ($count)", fontSize = 14.sp) }
                     )
                 }
             }
 
-            // Results Count & Grid
+            // Results count
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${filteredSigns.size} Verified Philippine Signs Found",
-                    fontSize = 12.sp,
+                    text = "${filteredSigns.size} Verified Philippine Signs",
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Tap sign to view details",
-                    fontSize = 11.sp,
-                    color = PoliceBlue
+                    text = "Tap sign for details",
+                    fontSize = 13.sp,
+                    color = PoliceBlue,
+                    fontWeight = FontWeight.Medium
                 )
             }
 
+            // Grid of Signs
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(bottom = 24.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+                contentPadding = PaddingValues(bottom = 28.dp),
                 modifier = Modifier.weight(1f)
             ) {
                 items(filteredSigns, key = { it.signId }) { sign ->
@@ -165,7 +171,7 @@ fun LtoLearningLibraryScreen(
         }
     }
 
-    // Sign Detail Modal / Bottom Sheet
+    // Sign Detail Bottom Sheet
     selectedSignForDetail?.let { sign ->
         ModalBottomSheet(
             onDismissRequest = { selectedSignForDetail = null },
@@ -199,12 +205,12 @@ fun LtoLearningLibraryScreen(
                 Text(
                     text = sign.name,
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 18.sp,
+                    fontSize = 22.sp,
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Surface(
@@ -215,8 +221,8 @@ fun LtoLearningLibraryScreen(
                             text = sign.officialCode,
                             color = PoliceBlue,
                             fontWeight = FontWeight.Bold,
-                            fontSize = 11.sp,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            fontSize = 13.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
 
@@ -228,63 +234,63 @@ fun LtoLearningLibraryScreen(
                             text = sign.shape.label,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
-                            fontSize = 11.sp,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Card(
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(
-                            text = "Standard Meaning & Mandate",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = sign.description,
                             fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Text(
-                            text = "Legal Basis",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = sign.legalBasis,
-                            fontSize = 12.sp,
-                            color = PoliceBlue,
-                            fontWeight = FontWeight.Medium
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(18.dp))
 
+                Card(
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            text = "Standard Meaning & Mandate",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = sign.description,
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Text(
+                            text = "Legal Basis",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = sign.legalBasis,
+                            fontSize = 14.sp,
+                            color = PoliceBlue,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
                 Button(
                     onClick = { selectedSignForDetail = null },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(46.dp)
+                        .height(52.dp)
                 ) {
-                    Text("Close", fontWeight = FontWeight.Bold, color = PureWhite)
+                    Text("Close", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = PureWhite)
                 }
             }
         }
@@ -299,14 +305,14 @@ fun SignLibraryCard(
     Card(
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
     ) {
         Column(
-            modifier = Modifier.padding(12.dp),
+            modifier = Modifier.padding(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Surface(
@@ -314,34 +320,34 @@ fun SignLibraryCard(
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(95.dp)
+                    .height(100.dp)
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Image(
                         painter = painterResource(id = sign.imageRes),
                         contentDescription = sign.name,
-                        modifier = Modifier.size(75.dp)
+                        modifier = Modifier.size(80.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             Text(
                 text = sign.name,
                 fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
+                fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 textAlign = TextAlign.Center,
-                lineHeight = 16.sp
+                lineHeight = 18.sp
             )
 
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
                 text = sign.officialCode,
-                fontSize = 10.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = PoliceBlue
             )

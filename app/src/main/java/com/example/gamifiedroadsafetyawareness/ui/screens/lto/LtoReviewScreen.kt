@@ -15,16 +15,18 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.gamifiedroadsafetyawareness.model.QuizQuestion
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 
 /**
- * Screen 7: Review Incorrect Answers
- * Detailed inspection of missed questions showing user's answer vs correct answer and explanations.
+ * Review Answers Screen
+ *
+ * Detailed review of incorrect answers with readable typography (18-20sp questions,
+ * 16-18sp explanations) and clear action buttons.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,13 +41,17 @@ fun LtoReviewScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Review Mistakes (${incorrectAnswers.size})",
+                        text = "Review Answers (${incorrectAnswers.size})",
                         fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp
+                        fontSize = 22.sp,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBackToResults) {
+                    IconButton(
+                        onClick = onBackToResults,
+                        modifier = Modifier.size(48.dp)
+                    ) {
                         Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
                     }
                 },
@@ -67,23 +73,23 @@ fun LtoReviewScreen(
                 ) {
                     OutlinedButton(
                         onClick = onBackToResults,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .height(54.dp)
                     ) {
-                        Text("Back to Results", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                        Text("Back to Results", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     }
 
                     Button(
                         onClick = onReturnHome,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary),
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .height(54.dp)
                     ) {
-                        Text("Back to Home", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PureWhite)
+                        Text("Back to Home", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = PureWhite)
                     }
                 }
             }
@@ -101,13 +107,14 @@ fun LtoReviewScreen(
                         imageVector = Icons.Rounded.CheckCircle,
                         contentDescription = null,
                         tint = EmeraldGreen,
-                        modifier = Modifier.size(56.dp)
+                        modifier = Modifier.size(64.dp)
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(14.dp))
                     Text(
                         text = "Perfect Score! No mistakes to review.",
                         fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
+                        fontSize = 20.sp,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
@@ -116,9 +123,9 @@ fun LtoReviewScreen(
                 modifier = modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(horizontal = 16.dp),
-                contentPadding = PaddingValues(top = 10.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                    .padding(horizontal = 18.dp),
+                contentPadding = PaddingValues(top = 12.dp, bottom = 28.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
             ) {
                 itemsIndexed(incorrectAnswers) { index, item ->
                     ReviewQuestionCard(
@@ -142,11 +149,11 @@ fun ReviewQuestionCard(
     Card(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(18.dp)) {
             // Header: Question Number
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -158,16 +165,16 @@ fun ReviewQuestionCard(
                     color = TrafficRed.copy(alpha = 0.12f)
                 ) {
                     Text(
-                        text = "Question #$number (ID: ${q.id})",
+                        text = "Question #$number",
                         color = TrafficRed,
                         fontWeight = FontWeight.Bold,
-                        fontSize = 11.sp,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        fontSize = 14.sp,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // Road Sign Graphic (if applicable)
             if (q.imageRes != null) {
@@ -181,97 +188,57 @@ fun ReviewQuestionCard(
                         painter = painterResource(id = q.imageRes),
                         contentDescription = q.imageDescription,
                         modifier = Modifier
-                            .size(110.dp)
+                            .size(120.dp)
                             .padding(4.dp)
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
             }
 
-            // Question Text
+            // Question Text (18–20 sp Bold)
             Text(
                 text = q.question,
                 fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
+                fontSize = 19.sp,
                 color = MaterialTheme.colorScheme.onSurface,
-                lineHeight = 20.sp
+                lineHeight = 26.sp
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            // User's Selected Answer (Red)
+            // User's Selected Answer (Red, 16–17 sp)
             val userLetter = letters.getOrElse(item.userSelectedIndex) { "" }
             val userText = q.options.getOrElse(item.userSelectedIndex) { "None" }
 
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(12.dp),
                 color = TrafficRed.copy(alpha = 0.1f),
-                border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.35f)),
+                border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.4f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
-                    modifier = Modifier.padding(10.dp),
+                    modifier = Modifier.padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
                         contentDescription = null,
                         tint = TrafficRed,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(22.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
                             text = "Your Answer: Option $userLetter",
-                            fontSize = 11.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = TrafficRed
                         )
                         Text(
                             text = userText,
-                            fontSize = 12.sp,
+                            fontSize = 16.sp,
                             color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 16.sp
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Correct Answer (Green)
-            val correctLetter = letters.getOrElse(item.correctIndex) { "" }
-            val correctText = q.options.getOrElse(item.correctIndex) { "" }
-
-            Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = EmeraldGreen.copy(alpha = 0.1f),
-                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.35f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Check,
-                        contentDescription = null,
-                        tint = EmeraldGreen,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Column {
-                        Text(
-                            text = "Correct Answer: Option $correctLetter",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = EmeraldGreen
-                        )
-                        Text(
-                            text = correctText,
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 16.sp
+                            lineHeight = 21.sp
                         )
                     }
                 }
@@ -279,21 +246,61 @@ fun ReviewQuestionCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Explanation & Reference
+            // Correct Answer (Green, 16–17 sp)
+            val correctLetter = letters.getOrElse(item.correctIndex) { "" }
+            val correctText = q.options.getOrElse(item.correctIndex) { "" }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = EmeraldGreen.copy(alpha = 0.1f),
+                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = EmeraldGreen,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Column {
+                        Text(
+                            text = "Correct Answer: Option $correctLetter",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = EmeraldGreen
+                        )
+                        Text(
+                            text = correctText,
+                            fontSize = 16.sp,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            lineHeight = 21.sp
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Explanation (16–18 sp)
             Text(
                 text = q.explanation,
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                fontSize = 16.sp,
+                lineHeight = 23.sp,
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             if (q.officialReference.isNotBlank()) {
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Legal Reference: ${q.officialReference}",
-                    fontSize = 11.sp,
+                    text = "Reference: ${q.officialReference}",
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
-                    color = PoliceBlue
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
