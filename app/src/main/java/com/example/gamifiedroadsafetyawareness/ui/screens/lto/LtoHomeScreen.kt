@@ -39,12 +39,15 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LtoHomeScreen(
+    selectedLanguage: String = "en",
+    onLanguageChange: (String) -> Unit = {},
     onStartDifficulty: (QuizDifficultyLevel) -> Unit,
     onOpenLearningLibrary: () -> Unit,
     onOpenHowToPlay: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDifficultySheet by remember { mutableStateOf(false) }
+    val isFilipino = selectedLanguage == "tl" || selectedLanguage == "fil"
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -63,11 +66,11 @@ fun LtoHomeScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(24.dp))
 
                 // Emblem
                 Surface(
-                    modifier = Modifier.size(88.dp),
+                    modifier = Modifier.size(84.dp),
                     shape = CircleShape,
                     color = NavyPrimary.copy(alpha = 0.1f),
                     border = BorderStroke(2.dp, NavyPrimary.copy(alpha = 0.2f))
@@ -76,35 +79,82 @@ fun LtoHomeScreen(
                         Image(
                             painter = painterResource(id = R.drawable.ic_lto_shield),
                             contentDescription = "LTO Emblem",
-                            modifier = Modifier.size(60.dp)
+                            modifier = Modifier.size(56.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 // App Title (26–30 sp)
                 Text(
-                    text = "LTO Philippines Driving Quiz",
-                    fontSize = 28.sp,
+                    text = if (isFilipino) "LTO Pilipinas Driving Quiz" else "LTO Philippines Driving Quiz",
+                    fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Center,
-                    lineHeight = 34.sp
+                    lineHeight = 32.sp
                 )
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Language Selection Toggle (English Only vs Tagalog Only)
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Surface(
+                            onClick = { onLanguageChange("en") },
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (!isFilipino) NavyPrimary else Color.Transparent
+                        ) {
+                            Text(
+                                text = "🇺🇸 English Only",
+                                fontSize = 13.sp,
+                                fontWeight = if (!isFilipino) FontWeight.Bold else FontWeight.Medium,
+                                color = if (!isFilipino) PureWhite else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                            )
+                        }
+
+                        Surface(
+                            onClick = { onLanguageChange("tl") },
+                            shape = RoundedCornerShape(10.dp),
+                            color = if (isFilipino) NavyPrimary else Color.Transparent
+                        ) {
+                            Text(
+                                text = "🇵🇭 Tagalog Lamang",
+                                fontSize = 13.sp,
+                                fontWeight = if (isFilipino) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isFilipino) PureWhite else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Short Description (15–16 sp)
                 Text(
-                    text = "Practice Philippine road signs, traffic rules, and safe driving. Answer questions, learn from explanations, and check your score.",
-                    fontSize = 16.sp,
-                    lineHeight = 23.sp,
+                    text = if (isFilipino) {
+                        "Magsanay sa mga Philippine road signs, batas trapiko, at ligtas na pagmamaneho. Sagutin ang mga tanong at alamin ang iyong marka."
+                    } else {
+                        "Practice Philippine road signs, traffic rules, and safe driving. Answer questions, learn from explanations, and check your score."
+                    },
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(28.dp))
 
                 // Main Option 1: Start Quiz (56 dp height, 18-20 sp)
                 Button(
@@ -123,14 +173,14 @@ fun LtoHomeScreen(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Start Quiz",
+                        text = if (isFilipino) "Simulan ang Pagsusulit" else "Start Quiz",
                         fontWeight = FontWeight.Bold,
                         fontSize = 19.sp,
                         color = PureWhite
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 // Main Option 2: Road Sign Library
                 OutlinedButton(
@@ -149,14 +199,14 @@ fun LtoHomeScreen(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Road Sign Library",
+                        text = if (isFilipino) "Aklatan ng mga Road Sign" else "Road Sign Library",
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
                         color = PoliceBlue
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 // Main Option 3: How to Play
                 OutlinedButton(
@@ -175,7 +225,7 @@ fun LtoHomeScreen(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "How to Play",
+                        text = if (isFilipino) "Paano Maglaro" else "How to Play",
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
                         color = MaterialTheme.colorScheme.onSurface
@@ -207,7 +257,7 @@ fun LtoHomeScreen(
             onDismissRequest = { showDifficultySheet = false },
             title = {
                 Text(
-                    text = "Choose Difficulty",
+                    text = if (isFilipino) "Pumili ng Antas" else "Choose Difficulty",
                     fontWeight = FontWeight.Bold,
                     fontSize = 22.sp
                 )
@@ -218,7 +268,11 @@ fun LtoHomeScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "Select a difficulty level to begin your 20-question quiz:",
+                        text = if (isFilipino) {
+                            "Pumili ng antas ng kahirapan upang simulan ang 20-tanong na pagsusulit:"
+                        } else {
+                            "Select a difficulty level to begin your 20-question quiz:"
+                        },
                         fontSize = 15.sp,
                         lineHeight = 20.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -226,8 +280,8 @@ fun LtoHomeScreen(
 
                     // Easy Button
                     DifficultyOptionButton(
-                        title = "Easy",
-                        subtitle = "20 questions • Signs & basic rules",
+                        title = if (isFilipino) "Madali" else "Easy",
+                        subtitle = if (isFilipino) "20 tanong • Karatula at batayang patakaran" else "20 questions • Signs & basic rules",
                         accentColor = EmeraldGreen,
                         icon = Icons.Rounded.CheckCircleOutline,
                         onClick = {
@@ -238,8 +292,8 @@ fun LtoHomeScreen(
 
                     // Medium Button
                     DifficultyOptionButton(
-                        title = "Medium",
-                        subtitle = "20 questions • Scenarios & markings",
+                        title = if (isFilipino) "Katamtaman" else "Medium",
+                        subtitle = if (isFilipino) "20 tanong • Sitwasyon at marka sa kalsada" else "20 questions • Scenarios & markings",
                         accentColor = AmberYellow,
                         icon = Icons.Rounded.Speed,
                         onClick = {
@@ -250,8 +304,8 @@ fun LtoHomeScreen(
 
                     // Hard Button
                     DifficultyOptionButton(
-                        title = "Hard",
-                        subtitle = "20 questions • Complex hazards & laws",
+                        title = if (isFilipino) "Mahirap" else "Hard",
+                        subtitle = if (isFilipino) "20 tanong • Masalimuot na sitwasyon at batas" else "20 questions • Complex hazards & laws",
                         accentColor = TrafficRed,
                         icon = Icons.Rounded.WarningAmber,
                         onClick = {
@@ -267,7 +321,11 @@ fun LtoHomeScreen(
                     onClick = { showDifficultySheet = false },
                     modifier = Modifier.height(48.dp)
                 ) {
-                    Text("Cancel", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        text = if (isFilipino) "Kanselahin" else "Cancel",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         )

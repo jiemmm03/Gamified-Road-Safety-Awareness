@@ -11,7 +11,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,11 +42,16 @@ fun LtoResultsScreen(
     score: Int,
     totalQuestions: Int = 20,
     hasIncorrectAnswers: Boolean,
+    selectedLanguage: String = "en",
+    onLanguageChange: (String) -> Unit = {},
     onReviewMistakes: () -> Unit,
     onRetake: () -> Unit,
     onReturnHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var currentLanguage by remember { mutableStateOf(selectedLanguage) }
+    val isFilipino = currentLanguage == "tl" || currentLanguage == "fil"
+
     val percentage = ((score.toDouble() / totalQuestions.toDouble()) * 100).toInt()
     val isPassed = percentage >= 80
     val incorrectCount = totalQuestions - score
@@ -62,11 +67,48 @@ fun LtoResultsScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(18.dp))
+
+        // Top bar row with Translator chip
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Surface(
+                onClick = {
+                    val next = if (isFilipino) "en" else "tl"
+                    currentLanguage = next
+                    onLanguageChange(next)
+                },
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Language,
+                        contentDescription = "Translate",
+                        modifier = Modifier.size(15.dp),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = if (isFilipino) "🇵🇭 Tagalog" else "🇺🇸 English",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+        }
 
         // Main Title (26–30 sp)
         Text(
-            text = "Quiz Complete!",
+            text = if (isFilipino) "Tapos na ang Pagsusulit!" else "Quiz Complete!",
             fontSize = 30.sp,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onBackground,
@@ -74,7 +116,7 @@ fun LtoResultsScreen(
         )
 
         Text(
-            text = "${difficulty.title} Difficulty",
+            text = if (isFilipino) "${difficulty.title} Antas" else "${difficulty.title} Difficulty",
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -115,7 +157,7 @@ fun LtoResultsScreen(
 
                 // Score: 16/20
                 Text(
-                    text = "Score: $score/$totalQuestions",
+                    text = if (isFilipino) "Iskor: $score/$totalQuestions" else "Score: $score/$totalQuestions",
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 28.sp,
                     color = MaterialTheme.colorScheme.onSurface
@@ -125,7 +167,7 @@ fun LtoResultsScreen(
 
                 // Percentage: 80%
                 Text(
-                    text = "Percentage: $percentage%",
+                    text = if (isFilipino) "Porsyento: $percentage%" else "Percentage: $percentage%",
                     fontWeight = FontWeight.Bold,
                     fontSize = 22.sp,
                     color = resultColor
@@ -134,7 +176,11 @@ fun LtoResultsScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = if (isPassed) "Passing score achieved (80% or above)." else "Minimum passing score is 16/20 (80%).",
+                    text = if (isPassed) {
+                        if (isFilipino) "Naabot ang passing score (80% o pataas)." else "Passing score achieved (80% or above)."
+                    } else {
+                        if (isFilipino) "Ang minimum passing score ay 16/20 (80%)." else "Minimum passing score is 16/20 (80%)."
+                    },
                     fontSize = 15.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -170,7 +216,7 @@ fun LtoResultsScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "Correct answers:",
+                            text = if (isFilipino) "Mga tamang sagot:" else "Correct answers:",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -201,7 +247,7 @@ fun LtoResultsScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "Incorrect answers:",
+                            text = if (isFilipino) "Mga maling sagot:" else "Incorrect answers:",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
@@ -241,7 +287,7 @@ fun LtoResultsScreen(
                     )
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Review Answers",
+                        text = if (isFilipino) "Balikan ang mga Sagot" else "Review Answers",
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
                         color = PureWhite
@@ -265,7 +311,7 @@ fun LtoResultsScreen(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Try Again",
+                    text = if (isFilipino) "Subukan Muli" else "Try Again",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp,
                     color = NavyPrimary
@@ -286,7 +332,7 @@ fun LtoResultsScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Back to Home",
+                    text = if (isFilipino) "Bumalik sa Simula" else "Back to Home",
                     fontWeight = FontWeight.Bold,
                     fontSize = 18.sp
                 )

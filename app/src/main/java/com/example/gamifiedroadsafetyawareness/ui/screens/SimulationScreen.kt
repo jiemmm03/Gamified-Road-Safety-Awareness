@@ -56,13 +56,13 @@ fun SimulationScreen(
     modifier: Modifier = Modifier
 ) {
     val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
-    var sessionSeed by rememberSaveable { mutableLongStateOf(0L) }
-    var attemptRandomizeQuestions by rememberSaveable { mutableStateOf(appConfig.randomizeQuestions) }
-    var attemptRandomizeChoices by rememberSaveable { mutableStateOf(appConfig.randomizeChoices) }
+    var sessionSeed by rememberSaveable { mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }) }
+    var attemptRandomizeQuestions by rememberSaveable { mutableStateOf(true) }
+    var attemptRandomizeChoices by rememberSaveable { mutableStateOf(true) }
     var isSessionStarted by rememberSaveable { mutableStateOf(false) }
 
-    val shouldRandomizeQuestions = if (isSessionStarted) attemptRandomizeQuestions else appConfig.randomizeQuestions
-    val shouldRandomizeChoices = if (isSessionStarted) attemptRandomizeChoices else appConfig.randomizeChoices
+    val shouldRandomizeQuestions = true
+    val shouldRandomizeChoices = true
     val randomizedAttempt = remember(sessionSeed, shouldRandomizeQuestions, shouldRandomizeChoices) {
         QuizRandomizationEngine.generateAttempt(
             questions = ChatScenarios.all,
@@ -71,7 +71,7 @@ fun SimulationScreen(
             correctAnswerId = { scenario -> scenario.options.single { it.isCorrect }.id },
             randomizeQuestions = shouldRandomizeQuestions,
             randomizeAnswers = shouldRandomizeChoices,
-            random = if (sessionSeed == 0L) Random.Default else Random(sessionSeed)
+            random = Random(sessionSeed)
         )
     }
     val scenariosById = remember { ChatScenarios.all.associateBy { it.id } }

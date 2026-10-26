@@ -12,7 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -32,20 +32,62 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
 @Composable
 fun LtoReviewScreen(
     incorrectAnswers: List<IncorrectAnswerRecord>,
+    selectedLanguage: String = "en",
+    onLanguageChange: (String) -> Unit = {},
     onBackToResults: () -> Unit,
     onReturnHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var currentLanguage by remember { mutableStateOf(selectedLanguage) }
+    val isFilipino = currentLanguage == "tl" || currentLanguage == "fil"
+
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        text = "Review Answers (${incorrectAnswers.size})",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 22.sp,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = if (isFilipino) "Balikan (${incorrectAnswers.size})" else "Review (${incorrectAnswers.size})",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+
+                        // Translator Chip
+                        Surface(
+                            onClick = {
+                                val next = if (isFilipino) "en" else "tl"
+                                currentLanguage = next
+                                onLanguageChange(next)
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Language,
+                                    contentDescription = "Translate",
+                                    modifier = Modifier.size(15.dp),
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = if (isFilipino) "🇵🇭 Tagalog" else "🇺🇸 English",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
                 },
                 navigationIcon = {
                     IconButton(
@@ -78,7 +120,11 @@ fun LtoReviewScreen(
                             .weight(1f)
                             .height(54.dp)
                     ) {
-                        Text("Back to Results", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text(
+                            text = if (isFilipino) "Bumalik sa Resulta" else "Back to Results",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp
+                        )
                     }
 
                     Button(
@@ -89,7 +135,12 @@ fun LtoReviewScreen(
                             .weight(1f)
                             .height(54.dp)
                     ) {
-                        Text("Back to Home", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = PureWhite)
+                        Text(
+                            text = if (isFilipino) "Bumalik sa Simula" else "Back to Home",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            color = PureWhite
+                        )
                     }
                 }
             }
@@ -111,7 +162,7 @@ fun LtoReviewScreen(
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     Text(
-                        text = "Perfect Score! No mistakes to review.",
+                        text = if (isFilipino) "Perpektong Iskor! Walang pagkakamali." else "Perfect Score! No mistakes to review.",
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp,
                         color = MaterialTheme.colorScheme.onSurface
@@ -130,7 +181,8 @@ fun LtoReviewScreen(
                 itemsIndexed(incorrectAnswers) { index, item ->
                     ReviewQuestionCard(
                         number = index + 1,
-                        item = item
+                        item = item,
+                        isFilipino = isFilipino
                     )
                 }
             }
@@ -141,7 +193,8 @@ fun LtoReviewScreen(
 @Composable
 fun ReviewQuestionCard(
     number: Int,
-    item: IncorrectAnswerRecord
+    item: IncorrectAnswerRecord,
+    isFilipino: Boolean = false
 ) {
     val q = item.question
     val letters = listOf("A", "B", "C", "D")
@@ -165,7 +218,7 @@ fun ReviewQuestionCard(
                     color = TrafficRed.copy(alpha = 0.12f)
                 ) {
                     Text(
-                        text = "Question #$number",
+                        text = if (isFilipino) "Tanong #$number" else "Question #$number",
                         color = TrafficRed,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
@@ -186,7 +239,7 @@ fun ReviewQuestionCard(
                 ) {
                     Image(
                         painter = painterResource(id = q.imageRes),
-                        contentDescription = q.imageDescription,
+                        contentDescription = if (isFilipino && q.imageDescriptionFil.isNotBlank()) q.imageDescriptionFil else q.imageDescription,
                         modifier = Modifier
                             .size(120.dp)
                             .padding(4.dp)
@@ -196,8 +249,9 @@ fun ReviewQuestionCard(
             }
 
             // Question Text (18–20 sp Bold)
+            val questionText = if (isFilipino && q.questionFil.isNotBlank()) q.questionFil else q.question
             Text(
-                text = q.question,
+                text = questionText,
                 fontWeight = FontWeight.Bold,
                 fontSize = 19.sp,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -207,8 +261,14 @@ fun ReviewQuestionCard(
             Spacer(modifier = Modifier.height(14.dp))
 
             // User's Selected Answer (Red, 16–17 sp)
-            val userLetter = letters.getOrElse(item.userSelectedIndex) { "" }
-            val userText = q.options.getOrElse(item.userSelectedIndex) { "None" }
+            val userLetter = item.userSelectedLetter.ifBlank { letters.getOrElse(item.userSelectedIndex) { "" } }
+            val userText = item.userSelectedText.ifBlank {
+                if (isFilipino) {
+                    q.optionsFil.getOrElse(item.userSelectedIndex) { q.options.getOrElse(item.userSelectedIndex) { "Wala" } }
+                } else {
+                    q.options.getOrElse(item.userSelectedIndex) { "None" }
+                }
+            }
 
             Surface(
                 shape = RoundedCornerShape(12.dp),
@@ -229,7 +289,7 @@ fun ReviewQuestionCard(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "Your Answer: Option $userLetter",
+                            text = if (isFilipino) "Ang Iyong Sagot: Opsyon $userLetter" else "Your Answer: Option $userLetter",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = TrafficRed
@@ -247,8 +307,14 @@ fun ReviewQuestionCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             // Correct Answer (Green, 16–17 sp)
-            val correctLetter = letters.getOrElse(item.correctIndex) { "" }
-            val correctText = q.options.getOrElse(item.correctIndex) { "" }
+            val correctLetter = item.correctLetter.ifBlank { letters.getOrElse(item.correctIndex) { "" } }
+            val correctText = item.correctText.ifBlank {
+                if (isFilipino) {
+                    q.optionsFil.getOrElse(item.correctIndex) { q.options.getOrElse(item.correctIndex) { "" } }
+                } else {
+                    q.options.getOrElse(item.correctIndex) { "" }
+                }
+            }
 
             Surface(
                 shape = RoundedCornerShape(12.dp),
@@ -269,7 +335,7 @@ fun ReviewQuestionCard(
                     Spacer(modifier = Modifier.width(10.dp))
                     Column {
                         Text(
-                            text = "Correct Answer: Option $correctLetter",
+                            text = if (isFilipino) "Tamang Sagot: Opsyon $correctLetter" else "Correct Answer: Option $correctLetter",
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = EmeraldGreen
@@ -287,8 +353,9 @@ fun ReviewQuestionCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             // Explanation (16–18 sp)
+            val explanationText = if (isFilipino && q.explanationFil.isNotBlank()) q.explanationFil else q.explanation
             Text(
-                text = q.explanation,
+                text = explanationText,
                 fontSize = 16.sp,
                 lineHeight = 23.sp,
                 color = MaterialTheme.colorScheme.onSurface
@@ -297,7 +364,7 @@ fun ReviewQuestionCard(
             if (q.officialReference.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Reference: ${q.officialReference}",
+                    text = if (isFilipino) "Batayan: ${q.officialReference}" else "Reference: ${q.officialReference}",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

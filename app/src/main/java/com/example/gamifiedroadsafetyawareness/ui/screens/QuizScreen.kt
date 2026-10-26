@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -90,13 +91,13 @@ fun QuizScreen(
     // Language selection state (exclusive to Quiz/Assessment session)
     var sessionLanguage by remember { mutableStateOf<String?>(appConfig.defaultQuizLanguage) }
     var isSessionStarted by rememberSaveable(quizId) { mutableStateOf(false) }
-    var sessionSeed by rememberSaveable(quizId) { mutableLongStateOf(0L) }
-    var attemptRandomizeQuestions by rememberSaveable(quizId) { mutableStateOf(appConfig.randomizeQuestions) }
-    var attemptRandomizeChoices by rememberSaveable(quizId) { mutableStateOf(appConfig.randomizeChoices) }
+    var sessionSeed by rememberSaveable(quizId) { mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }) }
+    var attemptRandomizeQuestions by rememberSaveable(quizId) { mutableStateOf(true) }
+    var attemptRandomizeChoices by rememberSaveable(quizId) { mutableStateOf(true) }
 
     val eligibleQuestions = remember(quizId) { quiz.questions }
-    val shouldRandomizeQuestions = if (isSessionStarted) attemptRandomizeQuestions else appConfig.randomizeQuestions
-    val shouldRandomizeChoices = if (isSessionStarted) attemptRandomizeChoices else appConfig.randomizeChoices
+    val shouldRandomizeQuestions = true
+    val shouldRandomizeChoices = true
     val randomizedAttempt = remember(quizId, sessionSeed, shouldRandomizeQuestions, shouldRandomizeChoices) {
         QuizRandomizationEngine.generateAttempt(
             questions = eligibleQuestions,
@@ -106,7 +107,7 @@ fun QuizScreen(
             correctAnswerId = { question -> question.answerIds.getOrNull(question.correctAnswerIndex) ?: "" },
             randomizeQuestions = shouldRandomizeQuestions,
             randomizeAnswers = shouldRandomizeChoices,
-            random = if (sessionSeed == 0L) Random.Default else Random(sessionSeed)
+            random = Random(sessionSeed)
         )
     }
     val questionsById = remember(eligibleQuestions) { eligibleQuestions.associateBy { it.id } }
@@ -348,9 +349,9 @@ fun QuizScreen(
                 onLanguageSelected = { sessionLanguage = it },
                 onStartConfirmed = { lang ->
                     sessionLanguage = lang
-                    attemptRandomizeQuestions = appConfig.randomizeQuestions
-                    attemptRandomizeChoices = appConfig.randomizeChoices
-                    sessionSeed = SecureRandom().nextLong()
+                    attemptRandomizeQuestions = true
+                    attemptRandomizeChoices = true
+                    sessionSeed = kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }
                     startedAtMillis = System.currentTimeMillis()
                     isSessionStarted = true
                 },
@@ -401,22 +402,56 @@ fun QuizScreen(
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
                 // ── Header Bar ───────────────────────────────────────────────
-                Column(
-                    modifier = Modifier.fillMaxWidth()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = quiz.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1
-                    )
-                    Text(
-                        text = if (isFilipino) "Tanong ${currentQuestionIndex + 1} ng ${activeQuestions.size}" else "Question ${currentQuestionIndex + 1} of ${activeQuestions.size}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = quiz.title,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1
+                        )
+                        Text(
+                            text = if (isFilipino) "Tanong ${currentQuestionIndex + 1} ng ${activeQuestions.size}" else "Question ${currentQuestionIndex + 1} of ${activeQuestions.size}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    // In-Quiz Translator / Language Switcher
+                    Surface(
+                        onClick = {
+                            sessionLanguage = if (isFilipino) "en" else "fil"
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
+                        modifier = Modifier.padding(start = 8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Language,
+                                contentDescription = "Switch Language",
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = if (isFilipino) "🇵🇭 Tagalog" else "🇺🇸 English",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -535,16 +570,6 @@ fun QuizScreen(
                             color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 29.sp
                         )
-
-                        if (!isFilipino && question.questionFil.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = question.questionFil,
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                lineHeight = 21.sp
-                            )
-                        }
                     }
                 }
 
@@ -566,7 +591,6 @@ fun QuizScreen(
                         QuizOptionRow(
                             label = choiceLabels.getOrElse(displayIndex) { "${displayIndex + 1}" },
                             text = optionText,
-                            textFil = if (!isFilipino && question.optionsFil.isNotEmpty()) question.optionsFil.getOrElse(originalIndex) { "" } else "",
                             state = state,
                             enabled = !isAnswered,
                             onClick = {
@@ -904,7 +928,6 @@ private enum class QuizOptionState { NEUTRAL, SELECTED, CORRECT, INCORRECT }
 private fun QuizOptionRow(
     label: String,
     text: String,
-    textFil: String = "",
     state: QuizOptionState,
     enabled: Boolean,
     onClick: () -> Unit,
@@ -959,15 +982,6 @@ private fun QuizOptionRow(
                 color = MaterialTheme.colorScheme.onSurface,
                 lineHeight = 24.sp
             )
-            if (textFil.isNotBlank()) {
-                Spacer(modifier = Modifier.height(3.dp))
-                Text(
-                    text = textFil,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    lineHeight = 18.sp
-                )
-            }
         }
         when (state) {
             QuizOptionState.CORRECT -> {

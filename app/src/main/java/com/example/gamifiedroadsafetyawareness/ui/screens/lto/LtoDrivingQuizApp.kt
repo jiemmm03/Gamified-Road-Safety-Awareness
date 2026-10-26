@@ -36,6 +36,7 @@ fun LtoDrivingQuizApp(
 
     var currentScreen by rememberSaveable { mutableStateOf(LtoAppScreen.HOME) }
     var selectedDifficulty by rememberSaveable { mutableStateOf(QuizDifficultyLevel.EASY) }
+    var selectedLanguage by rememberSaveable { mutableStateOf("en") }
 
     var lastScore by rememberSaveable { mutableIntStateOf(0) }
     var lastTotal by rememberSaveable { mutableIntStateOf(20) }
@@ -65,6 +66,8 @@ fun LtoDrivingQuizApp(
             // Home Screen
             LtoAppScreen.HOME -> {
                 LtoHomeScreen(
+                    selectedLanguage = selectedLanguage,
+                    onLanguageChange = { selectedLanguage = it },
                     onStartDifficulty = { diff ->
                         selectedDifficulty = diff
                         currentScreen = LtoAppScreen.QUIZ
@@ -98,6 +101,8 @@ fun LtoDrivingQuizApp(
                 LtoQuizScreen(
                     difficulty = selectedDifficulty,
                     questions = questions,
+                    initialLanguage = selectedLanguage,
+                    onLanguageChanged = { selectedLanguage = it },
                     onQuizComplete = { score, total, incorrectList ->
                         lastScore = score
                         lastTotal = total
@@ -126,6 +131,8 @@ fun LtoDrivingQuizApp(
                     score = lastScore,
                     totalQuestions = lastTotal,
                     hasIncorrectAnswers = lastIncorrectAnswers.isNotEmpty(),
+                    selectedLanguage = selectedLanguage,
+                    onLanguageChange = { selectedLanguage = it },
                     onReviewMistakes = { currentScreen = LtoAppScreen.REVIEW_MISTAKES },
                     onRetake = { currentScreen = LtoAppScreen.QUIZ },
                     onReturnHome = { currentScreen = LtoAppScreen.HOME }
@@ -136,6 +143,8 @@ fun LtoDrivingQuizApp(
             LtoAppScreen.REVIEW_MISTAKES -> {
                 LtoReviewScreen(
                     incorrectAnswers = lastIncorrectAnswers.toList(),
+                    selectedLanguage = selectedLanguage,
+                    onLanguageChange = { selectedLanguage = it },
                     onBackToResults = { currentScreen = LtoAppScreen.RESULTS },
                     onReturnHome = { currentScreen = LtoAppScreen.HOME }
                 )

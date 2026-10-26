@@ -37,7 +37,23 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
 data class IncorrectAnswerRecord(
     val question: QuizQuestion,
     val userSelectedIndex: Int,
-    val correctIndex: Int
+    val correctIndex: Int,
+    val userSelectedText: String = "",
+    val correctText: String = "",
+    val userSelectedLetter: String = "",
+    val correctLetter: String = ""
+)
+
+data class LtoShuffledChoice(
+    val originalIndex: Int,
+    val textEn: String,
+    val textFil: String
+)
+
+data class LtoShuffledQuestion(
+    val question: QuizQuestion,
+    val shuffledChoices: List<LtoShuffledChoice>,
+    val correctShuffledIndex: Int
 )
 
 /**
@@ -48,6 +64,8 @@ data class IncorrectAnswerRecord(
  * - Minimum 48x48dp touch targets (choices >= 56dp)
  * - Clear action buttons: "Submit Answer", "Next Question", "View Results"
  * - High-contrast feedback cards (Correct / Incorrect with law citations)
+ * - Shuffled questions & choices on every quiz attempt
+ * - Clean English-only / Tagalog-only translator support
  * - Confirmation on exit
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,6 +73,8 @@ data class IncorrectAnswerRecord(
 fun LtoQuizScreen(
     difficulty: QuizDifficultyLevel,
     questions: List<QuizQuestion>,
+    initialLanguage: String = "en",
+    onLanguageChanged: (String) -> Unit = {},
     onQuizComplete: (score: Int, total: Int, incorrectList: List<IncorrectAnswerRecord>) -> Unit,
     onExitQuiz: () -> Unit,
     modifier: Modifier = Modifier
@@ -66,9 +86,37 @@ fun LtoQuizScreen(
     var runningScore by rememberSaveable { mutableIntStateOf(0) }
     var showExitConfirmDialog by remember { mutableStateOf(false) }
 
+    var currentLanguage by rememberSaveable { mutableStateOf(initialLanguage) }
+    val isFilipino = currentLanguage == "tl" || currentLanguage == "fil"
+
+    var sessionSeed by rememberSaveable(difficulty) {
+        mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it })
+    }
+
+    val shuffledQuestions: List<LtoShuffledQuestion> = remember(questions, sessionSeed) {
+        val rand = kotlin.random.Random(sessionSeed)
+        questions.shuffled(rand).map { q ->
+            val choiceIndices = q.options.indices.toList().shuffled(rand)
+            val choices = choiceIndices.map { origIdx ->
+                LtoShuffledChoice(
+                    originalIndex = origIdx,
+                    textEn = q.options.getOrElse(origIdx) { "" },
+                    textFil = if (q.optionsFil.isNotEmpty()) q.optionsFil.getOrElse(origIdx) { q.options.getOrElse(origIdx) { "" } } else q.options.getOrElse(origIdx) { "" }
+                )
+            }
+            val correctShuffledIdx = choices.indexOfFirst { it.originalIndex == q.correctAnswerIndex }
+            LtoShuffledQuestion(
+                question = q,
+                shuffledChoices = choices,
+                correctShuffledIndex = if (correctShuffledIdx >= 0) correctShuffledIdx else 0
+            )
+        }
+    }
+
     val incorrectAnswers = remember { mutableStateListOf<IncorrectAnswerRecord>() }
 
-    val currentQuestion = questions.getOrElse(currentIndex) { questions.first() }
+    val currentItem = shuffledQuestions.getOrElse(currentIndex) { shuffledQuestions.first() }
+    val currentQuestion = currentItem.question
     val progress = (currentIndex.toFloat() + 1f) / totalQuestions.toFloat()
 
     // Back handling: Confirm before discarding quiz progress
@@ -81,14 +129,18 @@ fun LtoQuizScreen(
             onDismissRequest = { showExitConfirmDialog = false },
             title = {
                 Text(
-                    text = "Leave Quiz?",
+                    text = if (isFilipino) "Umalis sa Pagsusulit?" else "Leave Quiz?",
                     fontWeight = FontWeight.Bold,
                     fontSize = 22.sp
                 )
             },
             text = {
                 Text(
-                    text = "Your progress in this ${difficulty.title} quiz will be discarded if you return to the home screen.",
+                    text = if (isFilipino) {
+                        "Mawawala ang iyong progreso sa ${difficulty.title} pagsusulit kapag bumalik ka sa simula."
+                    } else {
+                        "Your progress in this ${difficulty.title} quiz will be discarded if you return to the home screen."
+                    },
                     fontSize = 16.sp,
                     lineHeight = 22.sp
                 )
@@ -102,12 +154,21 @@ fun LtoQuizScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = TrafficRed),
                     shape = RoundedCornerShape(10.dp)
                 ) {
-                    Text("Leave Quiz", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = PureWhite)
+                    Text(
+                        text = if (isFilipino) "Umalis" else "Leave Quiz",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp,
+                        color = PureWhite
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showExitConfirmDialog = false }) {
-                    Text("Continue Quiz", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        text = if (isFilipino) "Magpatuloy" else "Continue Quiz",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
         )
@@ -134,18 +195,49 @@ fun LtoQuizScreen(
                             color = difficultyColor.copy(alpha = 0.15f)
                         ) {
                             Text(
-                                text = "${difficulty.title.uppercase()} QUIZ",
+                                text = if (isFilipino) "${difficulty.title.uppercase()} PAGSUSULIT" else "${difficulty.title.uppercase()} QUIZ",
                                 color = difficultyColor,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                                fontSize = 13.sp,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                             )
                         }
 
+                        // In-Quiz Translator / Language Toggle Chip
+                        Surface(
+                            onClick = {
+                                val next = if (isFilipino) "en" else "tl"
+                                currentLanguage = next
+                                onLanguageChanged(next)
+                            },
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Language,
+                                    contentDescription = "Translate",
+                                    modifier = Modifier.size(15.dp),
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                                Text(
+                                    text = if (isFilipino) "🇵🇭 Tagalog" else "🇺🇸 English",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+
                         Text(
-                            text = "Question ${currentIndex + 1} of $totalQuestions",
+                            text = if (isFilipino) "Tanong ${currentIndex + 1}/$totalQuestions" else "Q ${currentIndex + 1}/$totalQuestions",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp,
+                            fontSize = 15.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -175,15 +267,22 @@ fun LtoQuizScreen(
                             onClick = {
                                 val selected = selectedOptionIndex ?: return@Button
                                 isAnswerSubmitted = true
-                                val isCorrect = selected == currentQuestion.correctAnswerIndex
+                                val isCorrect = selected == currentItem.correctShuffledIndex
                                 if (isCorrect) {
                                     runningScore += 1
                                 } else {
+                                    val letters = listOf("A", "B", "C", "D")
+                                    val userChoice = currentItem.shuffledChoices.getOrNull(selected)
+                                    val correctChoice = currentItem.shuffledChoices.getOrNull(currentItem.correctShuffledIndex)
                                     incorrectAnswers.add(
                                         IncorrectAnswerRecord(
-                                            question = currentQuestion,
-                                            userSelectedIndex = selected,
-                                            correctIndex = currentQuestion.correctAnswerIndex
+                                            question = currentItem.question,
+                                            userSelectedIndex = userChoice?.originalIndex ?: selected,
+                                            correctIndex = currentItem.question.correctAnswerIndex,
+                                            userSelectedText = if (isFilipino) userChoice?.textFil.orEmpty() else userChoice?.textEn.orEmpty(),
+                                            correctText = if (isFilipino) correctChoice?.textFil.orEmpty() else correctChoice?.textEn.orEmpty(),
+                                            userSelectedLetter = letters.getOrElse(selected) { "" },
+                                            correctLetter = letters.getOrElse(currentItem.correctShuffledIndex) { "" }
                                         )
                                     )
                                 }
@@ -199,7 +298,7 @@ fun LtoQuizScreen(
                                 .height(56.dp)
                         ) {
                             Text(
-                                text = "Submit Answer",
+                                text = if (isFilipino) "Ipasa ang Sagot" else "Submit Answer",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 18.sp,
                                 color = if (selectedOptionIndex != null) PureWhite else MaterialTheme.colorScheme.onSurfaceVariant
@@ -225,7 +324,11 @@ fun LtoQuizScreen(
                                 .height(56.dp)
                         ) {
                             Text(
-                                text = if (isLast) "View Results" else "Next Question",
+                                text = if (isLast) {
+                                    if (isFilipino) "Tingnan ang Resulta" else "View Results"
+                                } else {
+                                    if (isFilipino) "Susunod na Tanong" else "Next Question"
+                                },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 18.sp,
                                 color = PureWhite
@@ -278,7 +381,11 @@ fun LtoQuizScreen(
                     ) {
                         Image(
                             painter = painterResource(id = currentQuestion.imageRes),
-                            contentDescription = currentQuestion.imageDescription,
+                            contentDescription = if (isFilipino && currentQuestion.imageDescriptionFil.isNotBlank()) {
+                                currentQuestion.imageDescriptionFil
+                            } else {
+                                currentQuestion.imageDescription
+                            },
                             modifier = Modifier
                                 .size(140.dp)
                                 .padding(4.dp)
@@ -295,8 +402,13 @@ fun LtoQuizScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
+                    val questionText = if (isFilipino && currentQuestion.questionFil.isNotBlank()) {
+                        currentQuestion.questionFil
+                    } else {
+                        currentQuestion.question
+                    }
                     Text(
-                        text = currentQuestion.question,
+                        text = questionText,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
@@ -311,10 +423,11 @@ fun LtoQuizScreen(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                currentQuestion.options.forEachIndexed { index, optionText ->
+                currentItem.shuffledChoices.forEachIndexed { index, choice ->
                     val letter = letters.getOrElse(index) { "${index + 1}" }
                     val isSelected = selectedOptionIndex == index
-                    val isCorrect = index == currentQuestion.correctAnswerIndex
+                    val isCorrect = index == currentItem.correctShuffledIndex
+                    val optionText = if (isFilipino && choice.textFil.isNotBlank()) choice.textFil else choice.textEn
 
                     QuizOptionCard(
                         letter = letter,
@@ -334,9 +447,14 @@ fun LtoQuizScreen(
             // Answer Feedback Card (after submit)
             if (isAnswerSubmitted) {
                 val selected = selectedOptionIndex ?: 0
-                val isCorrect = selected == currentQuestion.correctAnswerIndex
-                val correctLetter = letters.getOrElse(currentQuestion.correctAnswerIndex) { "" }
-                val correctText = currentQuestion.options.getOrElse(currentQuestion.correctAnswerIndex) { "" }
+                val isCorrect = selected == currentItem.correctShuffledIndex
+                val correctLetter = letters.getOrElse(currentItem.correctShuffledIndex) { "" }
+                val correctChoice = currentItem.shuffledChoices.getOrNull(currentItem.correctShuffledIndex)
+                val correctText = if (isFilipino) {
+                    correctChoice?.textFil?.ifBlank { correctChoice.textEn }.orEmpty()
+                } else {
+                    correctChoice?.textEn.orEmpty()
+                }
 
                 Card(
                     shape = RoundedCornerShape(16.dp),
@@ -356,7 +474,11 @@ fun LtoQuizScreen(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = if (isCorrect) "Correct" else "Incorrect",
+                                text = if (isCorrect) {
+                                    if (isFilipino) "Tamang Sagot!" else "Correct"
+                                } else {
+                                    if (isFilipino) "Maling Sagot" else "Incorrect"
+                                },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 20.sp,
                                 color = if (isCorrect) EmeraldGreen else TrafficRed
@@ -366,7 +488,11 @@ fun LtoQuizScreen(
                         if (!isCorrect) {
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
-                                text = "Correct Answer: Option $correctLetter — $correctText",
+                                text = if (isFilipino) {
+                                    "Tamang Sagot: Opsyon $correctLetter — $correctText"
+                                } else {
+                                    "Correct Answer: Option $correctLetter — $correctText"
+                                },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 17.sp,
                                 color = EmeraldGreen,
@@ -377,8 +503,13 @@ fun LtoQuizScreen(
                         Spacer(modifier = Modifier.height(10.dp))
 
                         // Explanation (16–18 sp)
+                        val explanationText = if (isFilipino && currentQuestion.explanationFil.isNotBlank()) {
+                            currentQuestion.explanationFil
+                        } else {
+                            currentQuestion.explanation
+                        }
                         Text(
-                            text = currentQuestion.explanation,
+                            text = explanationText,
                             fontSize = 16.sp,
                             lineHeight = 23.sp,
                             color = MaterialTheme.colorScheme.onSurface
@@ -387,7 +518,7 @@ fun LtoQuizScreen(
                         if (currentQuestion.officialReference.isNotBlank()) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "Legal Reference: ${currentQuestion.officialReference}",
+                                text = if (isFilipino) "Legal na Batayan: ${currentQuestion.officialReference}" else "Legal Reference: ${currentQuestion.officialReference}",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
