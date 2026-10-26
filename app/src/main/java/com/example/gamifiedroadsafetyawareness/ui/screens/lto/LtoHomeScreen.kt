@@ -168,7 +168,7 @@ fun LtoHomeScreen(
                         .height(58.dp)
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
+                        imageVector = Icons.Rounded.Info,
                         contentDescription = null,
                         modifier = Modifier.size(22.dp),
                         tint = MaterialTheme.colorScheme.onSurface
