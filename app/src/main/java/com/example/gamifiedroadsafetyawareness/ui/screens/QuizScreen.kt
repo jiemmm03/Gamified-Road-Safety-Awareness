@@ -530,19 +530,19 @@ fun QuizScreen(
 
                         Text(
                             text = currentQuestionText,
-                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp),
+                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 25.sp
+                            lineHeight = 29.sp
                         )
 
                         if (!isFilipino && question.questionFil.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(4.dp))
+                            Spacer(modifier = Modifier.height(6.dp))
                             Text(
                                 text = question.questionFil,
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                lineHeight = 18.sp
+                                lineHeight = 21.sp
                             )
                         }
                     }
@@ -647,7 +647,7 @@ fun QuizScreen(
                         enabled = selectedOptionId.isNotBlank(),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(50.dp),
+                            .height(56.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
                             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
@@ -657,12 +657,12 @@ fun QuizScreen(
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
                             contentDescription = null,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(22.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = if (isFilipino) "Suriin ang Sagot" else "Check Answer",
-                            style = MaterialTheme.typography.titleSmall,
+                            fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -731,49 +731,52 @@ fun QuizScreen(
                             }
 
                             if (!isUserCorrect) {
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(10.dp))
                                 Text(
                                     text = if (isFilipino) "Tamang Sagot: $correctText" else "Correct Answer: $correctText",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = EmeraldGreen,
+                                    lineHeight = 22.sp
                                 )
                             }
 
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
                             Text(
                                 text = if (isFilipino) "Paliwanag: $explanationText" else "Why: $explanationText",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                lineHeight = 18.sp
+                                fontSize = 16.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                lineHeight = 23.sp
                             )
 
                             if (safetyTipText.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Row(
                                     verticalAlignment = Alignment.Top,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Text(
                                         text = if (isFilipino) "💡 Ligtas na Payo: " else "💡 Safe Tip: ",
-                                        style = MaterialTheme.typography.labelSmall,
+                                        fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = AmberYellow
                                     )
                                     Text(
                                         text = safetyTipText,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        fontSize = 14.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        lineHeight = 20.sp
                                     )
                                 }
                             }
 
                             if (question.officialReference.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(6.dp))
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "Sanggunian: ${question.officialReference}",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                                    text = if (isFilipino) "Sanggunian: ${question.officialReference}" else "Reference: ${question.officialReference}",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
                                 )
                             }
                         }
@@ -797,19 +800,19 @@ fun QuizScreen(
                         enabled = currentQuestionIndex > 0,
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp),
-                        shape = RoundedCornerShape(12.dp)
+                            .height(54.dp),
+                        shape = RoundedCornerShape(14.dp)
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = if (isFilipino) "Nakaraan" else "Previous",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
                         )
                     }
 
@@ -828,9 +831,9 @@ fun QuizScreen(
                         enabled = isNextEnabled,
                         modifier = Modifier
                             .weight(1.2f)
-                            .height(48.dp),
+                            .height(54.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(14.dp)
                     ) {
                         Text(
                             text = if (!isLastQuestion) {
@@ -838,7 +841,7 @@ fun QuizScreen(
                             } else {
                                 if (isFilipino) "Tapusin" else "Finish Quiz"
                             },
-                            style = MaterialTheme.typography.labelLarge,
+                            fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
                             color = PureWhite,
                             maxLines = 1,
@@ -928,41 +931,41 @@ private fun QuizOptionRow(
             .fillMaxWidth()
             .clip(shape)
             .background(bgColor, shape)
-            .border(1.2.dp, borderColor, shape)
+            .border(if (state == QuizOptionState.SELECTED) 2.dp else 1.2.dp, borderColor, shape)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
-                .size(32.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(accentColor.copy(alpha = 0.14f)),
+                .size(36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(accentColor.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium,
+                fontSize = 16.sp,
                 color = accentColor,
                 fontWeight = FontWeight.Bold
             )
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp),
+                fontWeight = if (state == QuizOptionState.SELECTED) FontWeight.Bold else FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
-                lineHeight = 20.sp
+                lineHeight = 24.sp
             )
             if (textFil.isNotBlank()) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(3.dp))
                 Text(
                     text = textFil,
-                    style = MaterialTheme.typography.labelSmall,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 14.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    lineHeight = 16.sp
+                    lineHeight = 18.sp
                 )
             }
         }
