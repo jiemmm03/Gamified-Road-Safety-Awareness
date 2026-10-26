@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Road Surface Background -->
+    <path
+        android:fillColor="#263238"
+        android:pathData="M15,10 L105,10 L105,110 L15,110 Z" />
+    <!-- Road Borders / White Edge Lines -->
+    <path
+        android:strokeColor="#ECEFF1"
+        android:strokeWidth="3"
+        android:pathData="M22,10 L22,110 M98,10 L98,110" />
+    <!-- Double Solid Yellow Centerlines -->
+    <path
+        android:strokeColor="#FFD600"
+        android:strokeWidth="4"
+        android:pathData="M56,10 L56,110" />
+    <path
+        android:strokeColor="#FFD600"
+        android:strokeWidth="4"
+        android:pathData="M64,10 L64,110" />
+    <!-- Southbound Lane Arrow (Left) -->
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M39,45 L39,65 M34,58 L39,65 L44,58" />
+    <!-- Northbound Lane Arrow (Right) -->
+    <path
+        android:strokeColor="#90A4AE"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M81,65 L81,45 M76,52 L81,45 L86,52" />
+</vector>

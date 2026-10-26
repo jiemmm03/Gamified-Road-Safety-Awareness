@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Road Surface Background -->
+    <path
+        android:fillColor="#37474F"
+        android:pathData="M15,10 L105,10 L105,110 L15,110 Z" />
+    <!-- Road Borders / Shoulders -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M22,10 L22,110 M98,10 L98,110" />
+    <!-- Solid Single White Centerline -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="5"
+        android:pathData="M60,10 L60,110" />
+    <!-- Left Lane Direction Arrow (Northbound) -->
+    <path
+        android:strokeColor="#B0BEC5"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M41,65 L41,45 M36,52 L41,45 L46,52" />
+    <!-- Right Lane Direction Arrow (Northbound) -->
+    <path
+        android:strokeColor="#B0BEC5"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M79,65 L79,45 M74,52 L79,45 L84,52" />
+</vector>
