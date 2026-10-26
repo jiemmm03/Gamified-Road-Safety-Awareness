@@ -52,7 +52,7 @@ fun LtoInstructionsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("${difficulty.title} Level Instructions", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
+                title = { Text("${difficulty.title} Instructions", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(imageVector = Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
@@ -80,7 +80,7 @@ fun LtoInstructionsScreen(
                             .height(52.dp)
                     ) {
                         Text(
-                            text = "Start ${difficulty.title} Quiz Now",
+                            text = "Start Quiz",
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
                             color = PureWhite
@@ -125,7 +125,7 @@ fun LtoInstructionsScreen(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = when (difficulty) {
-                                    QuizDifficultyLevel.EASY -> Icons.Rounded.EmojiEvents
+                                    QuizDifficultyLevel.EASY -> Icons.Rounded.DirectionsCar
                                     QuizDifficultyLevel.MEDIUM -> Icons.Rounded.Speed
                                     QuizDifficultyLevel.HARD -> Icons.Rounded.Security
                                     else -> Icons.Rounded.Quiz

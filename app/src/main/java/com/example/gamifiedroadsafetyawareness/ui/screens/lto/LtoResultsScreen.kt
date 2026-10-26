@@ -76,7 +76,7 @@ fun LtoResultsScreen(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = if (isPassed) Icons.Rounded.EmojiEvents else Icons.Rounded.School,
+                            imageVector = if (isPassed) Icons.Rounded.CheckCircle else Icons.Rounded.Info,
                             contentDescription = null,
                             tint = resultColor,
                             modifier = Modifier.size(42.dp)
@@ -97,7 +97,7 @@ fun LtoResultsScreen(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = "${difficulty.title} Level Completed",
+                    text = "${difficulty.title} Quiz Completed",
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -229,7 +229,7 @@ fun LtoResultsScreen(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Review Incorrect Answers ($incorrectCount)",
+                        text = "Review Answers",
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         color = PureWhite
@@ -253,7 +253,7 @@ fun LtoResultsScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Retake ${difficulty.title} Level",
+                    text = "Try Again",
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = NavyPrimary
@@ -274,7 +274,7 @@ fun LtoResultsScreen(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Return to Home",
+                    text = "Back to Home",
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp
                 )

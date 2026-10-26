@@ -83,7 +83,7 @@ fun LtoReviewScreen(
                             .weight(1f)
                             .height(48.dp)
                     ) {
-                        Text("Return Home", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PureWhite)
+                        Text("Back to Home", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = PureWhite)
                     }
                 }
             }

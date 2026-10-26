@@ -476,7 +476,7 @@ fun LtoQuizScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = if (isCorrect) "Correct! +1 point" else "Incorrect",
+                                text = if (isCorrect) "Correct" else "Incorrect",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
                                 color = if (isCorrect) EmeraldGreen else TrafficRed

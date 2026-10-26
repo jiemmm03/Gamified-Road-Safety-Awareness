@@ -162,7 +162,7 @@ fun LtoHomeScreen(
         item {
             DifficultyCard(
                 level = QuizDifficultyLevel.EASY,
-                title = "Easy Level",
+                title = "Easy",
                 questionCount = "20 Questions",
                 breakdown = "12 Unique Road Signs • 8 Basic Rules",
                 description = "Focuses on fundamental Philippine regulatory and warning signs, student permit rules, and core traffic laws.",
@@ -177,7 +177,7 @@ fun LtoHomeScreen(
         item {
             DifficultyCard(
                 level = QuizDifficultyLevel.MEDIUM,
-                title = "Medium Level",
+                title = "Medium",
                 questionCount = "20 Questions",
                 breakdown = "10 Signs & Markings • 10 Driving Scenarios",
                 description = "Covers pavement markings, roundabouts, adverse weather, highway merging, and practical situational judgments.",
@@ -192,7 +192,7 @@ fun LtoHomeScreen(
         item {
             DifficultyCard(
                 level = QuizDifficultyLevel.HARD,
-                title = "Hard Level",
+                title = "Hard",
                 questionCount = "20 Questions",
                 breakdown = "8 Signs & Markings • 12 Advanced Scenarios",
                 description = "Complex driving hazards: brake failure on descents, hydroplaning, blind corners, ABS braking, and legal penalties.",
@@ -427,7 +427,7 @@ fun DifficultyCard(
                     .height(46.dp)
             ) {
                 Text(
-                    text = "Start $title",
+                    text = "Start Quiz",
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
                     color = PureWhite
