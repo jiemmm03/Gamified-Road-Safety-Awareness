@@ -64,7 +64,7 @@ fun AppTextField(
                 )
             }
         },
-        shape = RoundedCornerShape(Dimens.cornerRadiusMedium),
+        shape = com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.InputField,
         modifier = modifier
             .fillMaxWidth(),
         colors = OutlinedTextFieldDefaults.colors(

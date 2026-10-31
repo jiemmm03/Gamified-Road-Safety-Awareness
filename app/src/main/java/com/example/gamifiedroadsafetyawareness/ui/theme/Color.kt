@@ -7,9 +7,9 @@ import androidx.compose.ui.graphics.Color
 // ══════════════════════════════════════════════════════════════════════════
 
 // ── Primary Authority Navy ──
-val TacticalNavy = Color(0xFF091931)        // Institutional dark navy — command presence & authority
+val TacticalNavy = Color(0xFF0A1E36)        // Institutional dark navy — command presence & authority
 val CommandNavy = Color(0xFF0E2344)         // Deep precinct command navy — cards & top app bars
-val NavyPrimary = TacticalNavy              // Primary identity anchor
+val NavyPrimary = Color(0xFF102A43)         // Primary identity anchor (slightly lifted for contrast)
 val GraphiteInk = Color(0xFF0C1424)         // High-contrast deep slate text base
 
 // ── Secondary Safety Blue ──
@@ -20,16 +20,17 @@ val GuardianIndigo = NavyPrimary
 val WarmCoral = PoliceBlue
 
 // ── Official Brass Badge Gold & Rank Metals ──
-val BadgeGold = Color(0xFFD4AF37)           // Official brass safety badge gold
+val BadgeGold = Color(0xFFD4A72C)           // Official brass safety badge gold
 val GoldMetallic = Color(0xFFE5B83B)        // Highlight shimmer & star emblems
 val BrassBronze = Color(0xFF9A7B2C)         // Subdued official brass borders
+val SoftGold = Color(0xFFF2D77A)            // Soft gold for light emphasis
 
 // ── Traffic Enforcement Semantic Colors ──
-val SirenRed = Color(0xFFDC2626)            // Emergency siren / violation / critical restricted action
+val SirenRed = Color(0xFFDC3545)            // Emergency siren / violation / critical restricted action
 val TrafficRed = SirenRed
 val HazardAmber = Color(0xFFF59E0B)         // Road hazard / caution / advisory notification
 val AmberYellow = HazardAmber
-val ClearRoadGreen = Color(0xFF059669)      // Cleared inspection / passing / authorized road permit
+val ClearRoadGreen = Color(0xFF16803C)      // Cleared inspection / passing / authorized road permit
 val EmeraldGreen = ClearRoadGreen
 val InfoBlue = PoliceLightBlue              // Official notice / informative bulletin
 
@@ -40,14 +41,23 @@ val SemanticInfo = PoliceLightBlue
 
 // ── Police Console Neutral Surfaces ──
 val PureWhite = Color(0xFFFFFFFF)           // Clean police badge white
-val CoolSteelGray = Color(0xFFF1F5F9)       // Police command background surface
+val CoolSteelGray = Color(0xFFF7F9FC)       // Light background surface (slightly warmer)
 val LightGray = CoolSteelGray
 val SlateGray = Color(0xFF64748B)           // Muted secondary telemetry text
 val SteelBorder = Color(0xFFCBD5E1)         // Official hairline card border
+val PrimaryText = Color(0xFF172B4D)         // Primary text for light theme
+val SecondaryText = Color(0xFF64748B)       // Secondary descriptive text
 
 // ── Semantic Category Accents ──
 val AdminPurple = Color(0xFF5B4E8C)         // Internal affairs / audit trail badge
 val NeutralGray = Color(0xFF6B7280)
+
+// ── Defined Container Tints (Light Theme) ──
+val NavyContainerLight = Color(0xFFE8EDF4)  // Navy-tinted container
+val GoldContainerLight = Color(0xFFFBF3DD)  // Gold-tinted container
+val GreenContainerLight = Color(0xFFE6F4EA) // Success container
+val RedContainerLight = Color(0xFFFDE8EA)   // Error container
+val BlueContainerLight = Color(0xFFE8F0FE)  // Info container
 
 // ── Tactical Night Patrol (Dark Theme) ──
 val DarkBackground = Color(0xFF08101E)      // Night patrol dark navy base

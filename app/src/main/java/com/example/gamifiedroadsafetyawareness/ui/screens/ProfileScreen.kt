@@ -73,15 +73,15 @@ fun ProfileScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(horizontal = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.screenHorizontalPadding, vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.screenVerticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
 
         // Profile Avatar
         Box(
             modifier = Modifier
-                .size(88.dp)
+                .size(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.avatarSizeLarge)
                 .shadow(elevation = 8.dp, shape = CircleShape, spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.primary),
@@ -95,7 +95,7 @@ fun ProfileScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
 
         if (isEditingName) {
             OutlinedTextField(
@@ -106,7 +106,7 @@ fun ProfileScreen(
                 supportingText = nameEditError?.let { err -> { Text(err, color = TrafficRed) } },
                 modifier = Modifier.fillMaxWidth(0.75f)
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingSmall))
             Row {
                 TextButton(onClick = {
                     val trimmed = nameEditValue.trim()
@@ -137,7 +137,7 @@ fun ProfileScreen(
                     fontWeight = FontWeight.Bold
                 )
                 if (authManager != null) {
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingTiny))
                     IconButton(onClick = { isEditingName = true }, modifier = Modifier.size(28.dp)) {
                         Icon(
                             imageVector = Icons.Rounded.Edit,
@@ -155,14 +155,14 @@ fun ProfileScreen(
             style = MaterialTheme.typography.titleMedium
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall))
 
         // Role Badge
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(12.dp))
+                .clip(com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.Chip)
                 .background(roleBgColor)
-                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .padding(horizontal = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium, vertical = 6.dp)
         ) {
             Text(
                 text = role.displayLabel.uppercase(),
@@ -171,25 +171,25 @@ fun ProfileScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingLarge))
 
         // Details Card
         AppCard(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(20.dp)) {
+            Column(modifier = Modifier.padding(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.cardPadding)) {
                 Text(
                     text = "ACCOUNT DETAILS",
                     style = AppTypeScale.eyebrowLabel,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall))
                 
                 DetailRow("Member Since", dateStr)
-                HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 DetailRow("Authentication Status", "Verified ✅")
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingLarge))
 
         AppCard(
             modifier = Modifier
@@ -200,7 +200,7 @@ fun ProfileScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
+                    .padding(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.cardPadding),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
@@ -216,7 +216,7 @@ fun ProfileScreen(
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Account & Security",
@@ -238,7 +238,7 @@ fun ProfileScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall))
 
         AppCard(
             modifier = Modifier
@@ -249,7 +249,7 @@ fun ProfileScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
+                    .padding(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.cardPadding),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
@@ -265,7 +265,7 @@ fun ProfileScreen(
                         tint = MaterialTheme.colorScheme.secondary
                     )
                 }
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Settings",
@@ -287,7 +287,7 @@ fun ProfileScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
     }
 }
 

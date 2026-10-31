@@ -66,13 +66,13 @@ fun AppTopBar(
                 // Tactile, modern Sidebar Menu Button (hamburger menu)
                 Surface(
                     onClick = onOpenDrawer,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.TopBarButton,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
                     border = BorderStroke(
                         width = 1.dp,
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                     ),
-                    modifier = Modifier.size(40.dp)
+                    modifier = Modifier.size(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.topBarButtonSize)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -88,13 +88,13 @@ fun AppTopBar(
                 if (canGoBack && onBackClick != null) {
                     Surface(
                         onClick = onBackClick,
-                        shape = RoundedCornerShape(12.dp),
+                        shape = com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.TopBarButton,
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                         border = BorderStroke(
                             width = 1.dp,
                             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                         ),
-                        modifier = Modifier.size(40.dp)
+                        modifier = Modifier.size(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.topBarButtonSize)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
@@ -128,11 +128,7 @@ fun AppTopBar(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 17.sp,
-                            letterSpacing = 0.2.sp
-                        ),
+                        style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

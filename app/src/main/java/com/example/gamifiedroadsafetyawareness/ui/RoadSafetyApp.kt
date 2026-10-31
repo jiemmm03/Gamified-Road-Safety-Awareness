@@ -587,7 +587,7 @@ fun RoadSafetyApp() {
                 exit  = slideOutVertically(animationSpec = tween(300)) { it } + fadeOut(tween(300))
             ) {
                 Surface(
-                    shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
+                    shape = com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.BottomNavSurface,
                     color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.2f)),
                     shadowElevation = 8.dp

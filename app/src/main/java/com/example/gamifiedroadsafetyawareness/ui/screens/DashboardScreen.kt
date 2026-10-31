@@ -632,7 +632,7 @@ fun DashboardScreen(
 // ─── Dashboard Card (shared with AdminDashboardScreen) ──────────────────────
 
 /**
- * Dashboard-specific card with [Dimens.cardCornerRadius] (20dp) and subtle elevation.
+ * Dashboard card delegating to the unified [AppCard] with standard 16dp corners.
  */
 @Composable
 internal fun DashboardCard(
@@ -641,12 +641,10 @@ internal fun DashboardCard(
     borderColor: Color = MaterialTheme.colorScheme.outline,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
+    com.example.gamifiedroadsafetyawareness.ui.components.AppCard(
         modifier = modifier,
-        shape = RoundedCornerShape(Dimens.cardCornerRadius),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = Dimens.elevationLow),
-        border = BorderStroke(1.dp, borderColor),
+        containerColor = containerColor,
+        borderColor = borderColor,
         content = content
     )
 }

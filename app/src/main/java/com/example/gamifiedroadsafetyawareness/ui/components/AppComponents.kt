@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 
 import androidx.compose.material.icons.rounded.Shield
@@ -39,13 +40,13 @@ fun AppCard(
     elevation: Int = 4,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    // Law enforcement command console card with subtle hairline border and structured elevation
+    // Unified card with consistent 16dp corners across the entire application
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(Dimens.cornerRadiusMedium),
+        shape = AppShapeTokens.Card,
         colors = CardDefaults.cardColors(containerColor = containerColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = (elevation / 2).dp),
-        border = BorderStroke(1.dp, borderColor.copy(alpha = 0.4f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = Dimens.elevationLow),
+        border = BorderStroke(1.dp, borderColor),
         content = content
     )
 }
@@ -133,15 +134,15 @@ fun AppButton(
             .fillMaxWidth()
             .height(Dimens.buttonHeight)
             .shadow(
-                elevation = if (enabled) Dimens.elevationHigh else Dimens.elevationNone,
-                shape = RoundedCornerShape(Dimens.cornerRadiusMedium),
-                spotColor = containerColor.copy(alpha = 0.5f)
+                elevation = if (enabled) Dimens.elevationMedium else Dimens.elevationNone,
+                shape = AppShapeTokens.Button,
+                spotColor = containerColor.copy(alpha = 0.4f)
             ),
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
-        shape = RoundedCornerShape(Dimens.cornerRadiusMedium)
+        shape = AppShapeTokens.Button
     ) {
         val contentColor = if (enabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
         if (icon != null) {
@@ -151,7 +152,7 @@ fun AppButton(
                 tint = contentColor,
                 modifier = Modifier.size(20.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(Dimens.spacingSmall))
         }
         Text(
             text = text,
@@ -175,11 +176,11 @@ fun AppOutlinedButton(
             .height(Dimens.buttonHeight),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
         border = BorderStroke(1.dp, borderColor),
-        shape = RoundedCornerShape(Dimens.cornerRadiusMedium)
+        shape = AppShapeTokens.Button
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.labelLarge
         )
     }
 }
@@ -199,7 +200,7 @@ fun ScreenScaffold(
             .statusBarsPadding()
             .navigationBarsPadding()
             .then(if (scrollable) Modifier.verticalScroll(scrollState) else Modifier)
-            .padding(horizontal = Dimens.spacingMedium),
+            .padding(horizontal = Dimens.screenHorizontalPadding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         content()
@@ -222,7 +223,7 @@ fun SearchFilterBar(
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(placeholder) },
+        placeholder = { Text(placeholder, style = MaterialTheme.typography.bodyMedium) },
         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {
@@ -231,7 +232,7 @@ fun SearchFilterBar(
                 }
             }
         },
-        shape = RoundedCornerShape(Dimens.cornerRadiusMedium),
+        shape = AppShapeTokens.InputField,
         singleLine = true,
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = MaterialTheme.colorScheme.surface,
@@ -272,7 +273,7 @@ fun StatCard(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(AppShapeTokens.Badge)
                         .background(iconTint.copy(alpha = 0.12f)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -393,7 +394,7 @@ fun PageHeader(
             Box(
                 modifier = Modifier
                     .size(Dimens.iconContainerSize)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(AppShapeTokens.Button)
                     .background(iconTint.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -448,6 +449,7 @@ fun ConfirmActionDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        shape = AppShapeTokens.Dialog,
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
         text = { Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
         confirmButton = {
@@ -466,3 +468,136 @@ fun ConfirmActionDialog(
         }
     )
 }
+
+/**
+ * Standardized Empty State layout for list / search / data views.
+ */
+@Composable
+fun AppEmptyState(
+    title: String,
+    message: String,
+    modifier: Modifier = Modifier,
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(Dimens.spacingLarge),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        if (icon != null) {
+            Box(
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(AppShapeTokens.Badge)
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(32.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        if (actionLabel != null && onAction != null) {
+            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+            AppButton(
+                text = actionLabel,
+                onClick = onAction,
+                modifier = Modifier.wrapContentWidth()
+            )
+        }
+    }
+}
+
+/**
+ * Standardized Error State layout with retry action.
+ */
+@Composable
+fun AppErrorState(
+    title: String = "Something went wrong",
+    message: String = "An unexpected error occurred. Please try again.",
+    modifier: Modifier = Modifier,
+    onRetry: (() -> Unit)? = null
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(Dimens.spacingLarge),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.error,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+        )
+        if (onRetry != null) {
+            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+            AppButton(
+                text = "Retry",
+                onClick = onRetry,
+                containerColor = MaterialTheme.colorScheme.error,
+                modifier = Modifier.wrapContentWidth()
+            )
+        }
+    }
+}
+
+/**
+ * Standardized Full-Screen or In-Card Loading indicator.
+ */
+@Composable
+fun AppLoadingState(
+    message: String? = null,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(Dimens.spacingLarge),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        CircularProgressIndicator(
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(36.dp)
+        )
+        if (!message.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+

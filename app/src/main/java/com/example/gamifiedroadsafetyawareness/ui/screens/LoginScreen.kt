@@ -214,19 +214,15 @@ fun LoginScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             text = "REPUBLIC OF THE PHILIPPINES",
-                            style = AppTypeScale.eyebrowLabel.copy(
-                                letterSpacing = 1.5.sp,
-                                fontWeight = FontWeight.Bold
-                            ),
+                            style = AppTypeScale.eyebrowLabel,
                             color = BadgeGold,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(2.dp))
+                        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
                         Text(
                             text = "Road Safety Awareness",
-                            style = MaterialTheme.typography.displayLarge.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 26.sp
+                            style = MaterialTheme.typography.headlineMedium.copy(
+                                fontWeight = FontWeight.Bold
                             ),
                             color = Color.White,
                             textAlign = TextAlign.Center
@@ -256,18 +252,17 @@ fun LoginScreen(
                         Text(
                             text = "SECURE ACCESS PORTAL",
                             style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.8.sp
+                                fontWeight = FontWeight.Bold
                             ),
                             color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(bottom = 2.dp)
+                            modifier = Modifier.padding(bottom = Dimens.spacingTiny)
                         )
                         Text(
                             text = "Sign in to access official road safety modules & command logs",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(bottom = 8.dp)
+                            modifier = Modifier.padding(bottom = Dimens.spacingSmall)
                         )
 
                         // Error Message Container (only displayed when active)
@@ -275,10 +270,10 @@ fun LoginScreen(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(bottom = 10.dp)
-                                    .clip(RoundedCornerShape(Dimens.cornerRadiusSmall))
+                                    .padding(bottom = Dimens.spacingSmall)
+                                    .clip(com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.Badge)
                                     .background(MaterialTheme.colorScheme.errorContainer)
-                                    .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), RoundedCornerShape(Dimens.cornerRadiusSmall))
+                                    .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens.Badge)
                                     .padding(Dimens.spacingSmall)
                             ) {
                                 Text(
@@ -291,7 +286,7 @@ fun LoginScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
 
                         AppTextField(
                             value = username,
@@ -327,7 +322,7 @@ fun LoginScreen(
                             isError = showError
                         )
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(Dimens.spacingSmall))
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -349,7 +344,7 @@ fun LoginScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(Dimens.spacingMedSmall))
 
                         AppButton(
                             text = stringResource(R.string.login_log_in),
@@ -359,7 +354,7 @@ fun LoginScreen(
                                 .height(Dimens.buttonHeight)
                         )
 
-                        Spacer(modifier = Modifier.height(14.dp))
+                        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -371,7 +366,7 @@ fun LoginScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Spacer(modifier = Modifier.width(Dimens.spacingTiny))
                             Text(
                                 text = stringResource(R.string.login_create_account),
                                 style = MaterialTheme.typography.bodySmall.copy(
@@ -382,7 +377,7 @@ fun LoginScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
+                        Spacer(modifier = Modifier.height(Dimens.spacingMedSmall))
 
                         Text(
                             text = "RoadSafe AI • v1.2.0 (300-Q)",

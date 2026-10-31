@@ -15,27 +15,28 @@ import androidx.core.view.WindowCompat
 private val LightAppColorScheme = lightColorScheme(
     primary = NavyPrimary,
     onPrimary = PureWhite,
-    primaryContainer = NavyPrimary.copy(alpha = 0.1f),
+    primaryContainer = NavyContainerLight,
     onPrimaryContainer = NavyPrimary,
     secondary = PoliceBlue,
     onSecondary = PureWhite,
-    secondaryContainer = PoliceBlue.copy(alpha = 0.1f),
+    secondaryContainer = BlueContainerLight,
     onSecondaryContainer = PoliceBlue,
     tertiary = EmeraldGreen,
     onTertiary = PureWhite,
-    tertiaryContainer = EmeraldGreen.copy(alpha = 0.1f),
+    tertiaryContainer = GreenContainerLight,
     onTertiaryContainer = EmeraldGreen,
     error = TrafficRed,
     onError = PureWhite,
-    errorContainer = TrafficRed.copy(alpha = 0.1f),
+    errorContainer = RedContainerLight,
     onErrorContainer = TrafficRed,
     background = LightGray,
-    onBackground = GraphiteInk,
+    onBackground = PrimaryText,
     surface = PureWhite,
-    onSurface = GraphiteInk,
-    surfaceVariant = LightGray,
-    onSurfaceVariant = SlateGray,
-    outline = SlateGray.copy(alpha = 0.2f),
+    onSurface = PrimaryText,
+    surfaceVariant = CoolSteelGray,
+    onSurfaceVariant = SecondaryText,
+    outline = SteelBorder,
+    outlineVariant = SteelBorder.copy(alpha = 0.5f),
     inverseOnSurface = LightGray,
     inverseSurface = GraphiteInk,
     inversePrimary = InfoBlue
@@ -69,6 +70,7 @@ private val DarkAppColorScheme = darkColorScheme(
     surfaceVariant = DarkSurfaceElevated,
     onSurfaceVariant = DarkOnSurfaceVariant,
     outline = DarkOutline,
+    outlineVariant = DarkOutline.copy(alpha = 0.5f),
     inverseOnSurface = DarkBackground,
     inverseSurface = DarkOnBackground,
     inversePrimary = NavyPrimary
@@ -101,6 +103,7 @@ fun GamifiedRoadSafetyAwarenessTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = AppShapes,
         content = content
     )
 }

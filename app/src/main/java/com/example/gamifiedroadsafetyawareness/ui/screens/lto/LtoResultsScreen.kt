@@ -62,12 +62,12 @@ fun LtoResultsScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp)
+            .padding(horizontal = Dimens.screenHorizontalPadding)
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)
     ) {
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
 
         // Top bar row with Translator chip
         Row(
@@ -81,24 +81,24 @@ fun LtoResultsScreen(
                     currentLanguage = next
                     onLanguageChange(next)
                 },
-                shape = RoundedCornerShape(10.dp),
+                shape = AppShapeTokens.Chip,
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(horizontal = Dimens.spacingSmall, vertical = Dimens.spacingTiny),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.spacingTiny)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Language,
                         contentDescription = "Translate",
-                        modifier = Modifier.size(15.dp),
+                        modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
                     Text(
                         text = if (isFilipino) "🇵🇭 Tagalog" else "🇺🇸 English",
-                        fontSize = 12.sp,
+                        style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -106,10 +106,10 @@ fun LtoResultsScreen(
             }
         }
 
-        // Main Title (26–30 sp)
+        // Main Title
         Text(
             text = if (isFilipino) "Tapos na ang Pagsusulit!" else "Quiz Complete!",
-            fontSize = 30.sp,
+            style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.ExtraBold,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center
@@ -117,25 +117,24 @@ fun LtoResultsScreen(
 
         Text(
             text = if (isFilipino) "${difficulty.title} Antas" else "${difficulty.title} Difficulty",
-            fontSize = 17.sp,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
 
         // Hero Score Card
         Card(
-            shape = RoundedCornerShape(22.dp),
+            shape = AppShapeTokens.CardLarge,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             border = BorderStroke(2.dp, resultColor.copy(alpha = 0.5f)),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = Dimens.elevationLow),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(24.dp),
+                    .padding(Dimens.cardPadding),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Surface(
@@ -190,7 +189,7 @@ fun LtoResultsScreen(
 
         // Correct / Incorrect Summary Card
         Card(
-            shape = RoundedCornerShape(18.dp),
+            shape = AppShapeTokens.Card,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
             modifier = Modifier.fillMaxWidth()
@@ -198,8 +197,8 @@ fun LtoResultsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                    .padding(Dimens.cardPadding),
+                verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedSmall)
             ) {
                 // Correct answers: X
                 Row(
@@ -214,17 +213,17 @@ fun LtoResultsScreen(
                             tint = EmeraldGreen,
                             modifier = Modifier.size(24.dp)
                         )
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(Dimens.spacingSmall))
                         Text(
                             text = if (isFilipino) "Mga tamang sagot:" else "Correct answers:",
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     Text(
                         text = "$score",
-                        fontSize = 20.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = EmeraldGreen
                     )
@@ -245,17 +244,17 @@ fun LtoResultsScreen(
                             tint = TrafficRed,
                             modifier = Modifier.size(24.dp)
                         )
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Spacer(modifier = Modifier.width(Dimens.spacingSmall))
                         Text(
                             text = if (isFilipino) "Mga maling sagot:" else "Incorrect answers:",
-                            fontSize = 18.sp,
+                            style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     Text(
                         text = "$incorrectCount",
-                        fontSize = 20.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = TrafficRed
                     )
@@ -263,21 +262,21 @@ fun LtoResultsScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
 
-        // Main Actions (Buttons with 18-20sp, min 56dp height)
+        // Main Actions
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedSmall)
         ) {
             if (hasIncorrectAnswers) {
                 Button(
                     onClick = onReviewMistakes,
-                    shape = RoundedCornerShape(16.dp),
+                    shape = AppShapeTokens.Button,
                     colors = ButtonDefaults.buttonColors(containerColor = PoliceBlue),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(56.dp)
+                        .height(Dimens.buttonHeight)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.RateReview,
@@ -285,11 +284,10 @@ fun LtoResultsScreen(
                         tint = PureWhite,
                         modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(Dimens.spacingSmall))
                     Text(
                         text = if (isFilipino) "Balikan ang mga Sagot" else "Review Answers",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
+                        style = MaterialTheme.typography.labelLarge,
                         color = PureWhite
                     )
                 }
@@ -297,11 +295,11 @@ fun LtoResultsScreen(
 
             OutlinedButton(
                 onClick = onRetake,
-                shape = RoundedCornerShape(16.dp),
+                shape = AppShapeTokens.Button,
                 border = BorderStroke(1.5.dp, NavyPrimary),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp)
+                    .height(Dimens.buttonHeight)
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Refresh,
@@ -309,36 +307,34 @@ fun LtoResultsScreen(
                     tint = NavyPrimary,
                     modifier = Modifier.size(20.dp)
                 )
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(Dimens.spacingSmall))
                 Text(
                     text = if (isFilipino) "Subukan Muli" else "Try Again",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
+                    style = MaterialTheme.typography.labelLarge,
                     color = NavyPrimary
                 )
             }
 
             TextButton(
                 onClick = onReturnHome,
-                shape = RoundedCornerShape(16.dp),
+                shape = AppShapeTokens.Button,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp)
+                    .height(Dimens.buttonHeight)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(Dimens.spacingSmall))
                 Text(
                     text = if (isFilipino) "Bumalik sa Simula" else "Back to Home",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(Dimens.spacingLarge))
     }
 }
