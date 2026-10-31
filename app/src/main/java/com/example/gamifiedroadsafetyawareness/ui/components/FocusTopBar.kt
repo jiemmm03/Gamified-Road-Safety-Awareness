@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 
 /**
  * Minimal top bar used during focused learning activities (Quiz, AI Tutor, Simulation,
@@ -49,14 +48,14 @@ fun FocusTopBar(
             // Left: Back Button
             Surface(
                 onClick = onBackClick,
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapeTokens.TopBarButton,
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
                 border = BorderStroke(
                     width = 1.dp,
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                 ),
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(Dimens.topBarButtonSize)
                     .align(Alignment.CenterStart)
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -69,36 +68,20 @@ fun FocusTopBar(
                 }
             }
 
-            // Centre: Shield Icon + Title + Subtitle
+            // Centre: Title + Subtitle
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .padding(horizontal = 56.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Shield,
-                        contentDescription = null,
-                        tint = BadgeGold,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 17.sp,
-                            letterSpacing = 0.2.sp
-                        ),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
                         text = subtitle,
