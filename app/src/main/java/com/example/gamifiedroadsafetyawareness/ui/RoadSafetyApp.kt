@@ -683,9 +683,15 @@ fun RoadSafetyApp() {
                 Screen.Dashboard -> {
                     DashboardScreen(
                         userName = loggedInDisplayName,
+                        username = loggedInUsername,
+                        xpManager = xpManager,
                         onLaunchSimulation = { navigateTo(Screen.Simulation) },
                         onNavigateToGamification = { navigateTo(Screen.Gamification) },
                         onNavigateToAnalytics = { navigateTo(Screen.Analytics) },
+                        onNavigateToModules = { navigateTo(Screen.Assessment) },
+                        onNavigateToQuiz = { navigateTo(Screen.Assessment) },
+                        onNavigateToAiCoach = { navigateTo(Screen.AiTutor) },
+                        onNavigateToLearningHistory = { navigateTo(Screen.LearningHistory) },
                         modifier = Modifier.padding(innerPadding),
                         userProgress = userProgress,
                         hoursUntilStreakExpires = xpManager.hoursUntilStreakExpires()
@@ -947,6 +953,15 @@ fun RoadSafetyApp() {
                         },
                         onNavigateToCloudMonitor = {
                             navigateTo(Screen.CloudMonitoring)
+                        },
+                        onManageUsers = {
+                            navigateTo(Screen.AdminUserManagement)
+                        },
+                        onManageModules = {
+                            navigateTo(Screen.AdminModuleManagement)
+                        },
+                        onReviewAnswers = {
+                            navigateTo(Screen.AdminAnswerReview)
                         },
                         modifier = Modifier.padding(innerPadding)
                     )

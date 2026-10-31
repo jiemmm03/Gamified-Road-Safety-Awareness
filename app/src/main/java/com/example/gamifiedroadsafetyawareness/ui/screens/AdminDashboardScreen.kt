@@ -8,16 +8,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AdminPanelSettings
-import androidx.compose.material.icons.rounded.Analytics
-import androidx.compose.material.icons.rounded.EmojiEvents
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.SmartToy
-import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,52 +24,205 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
-import com.example.gamifiedroadsafetyawareness.ui.theme.NavyPrimary
 import androidx.compose.ui.window.Dialog
+import com.example.gamifiedroadsafetyawareness.audit.AuditManager
 import com.example.gamifiedroadsafetyawareness.auth.AuthManager
 import com.example.gamifiedroadsafetyawareness.auth.Permission
 import com.example.gamifiedroadsafetyawareness.model.UserAccount
+import com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager
+import com.example.gamifiedroadsafetyawareness.model.AppConfig
+import com.example.gamifiedroadsafetyawareness.model.MockData
 import com.example.gamifiedroadsafetyawareness.model.XpManager
+import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
+import com.example.gamifiedroadsafetyawareness.model.db.UserProgressEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
-import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
-import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
-import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
-import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
-import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
+import com.example.gamifiedroadsafetyawareness.ui.components.AppEyebrowLabel
+import com.example.gamifiedroadsafetyawareness.ui.components.PoliceBadgeInsignia
+import com.example.gamifiedroadsafetyawareness.ui.theme.*
+import com.google.firebase.auth.FirebaseAuth
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
+/**
+ * RoadSafe AI — Complete Redesigned & Optimized Admin & Super Admin Monitoring Dashboard.
+ *
+ * Both ADMIN and SUPER_ADMIN have the same dashboard features and management capabilities.
+ *
+ * Organized into 7 prioritized sections:
+ * 1. Admin Welcome Header
+ * 2. Essential Dashboard Statistics (4 Primary KPI Cards)
+ * 3. Recent User Activity (Real-time feed)
+ * 4. Learner Performance Overview (With 7d/30d/All filters)
+ * 5. Users Needing Attention (Actionable criteria)
+ * 6. Quick Management Actions (4 Primary Shortcuts)
+ * 7. System Health and Synchronization
+ */
 @Composable
 fun AdminDashboardScreen(
     adminName: String = "Admin",
     authManager: AuthManager,
     xpManager: XpManager? = null,
-    auditManager: com.example.gamifiedroadsafetyawareness.audit.AuditManager? = null,
+    auditManager: AuditManager? = null,
     onLogout: () -> Unit,
     onNavigateToAudit: () -> Unit = {},
     onManageXp: () -> Unit = {},
     onViewReports: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
     onNavigateToCloudMonitor: () -> Unit = {},
+    onManageUsers: () -> Unit = {},
+    onManageModules: () -> Unit = {},
+    onReviewAnswers: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    // ── 1. Real account records ─────────────────────────────────────────────
     val allAccounts = remember { authManager.getAllAccounts() }
-    val totalUsers = allAccounts.count { it.role == "USER" }
-    val totalAdmins = allAccounts.count { it.role == "ADMIN" }
-    val learnerUsernames = remember(allAccounts) {
-        allAccounts.filter { it.role == "USER" }.map { it.username }.toSet()
+    val learnerAccounts = remember(allAccounts) {
+        allAccounts.filter { it.role == "USER" }
+    }
+    val totalRegisteredLearners = learnerAccounts.size
+    val learnerUsernames = remember(learnerAccounts) {
+        learnerAccounts.map { it.username.trim().lowercase() }.toSet()
+    }
+    val accountsMap = remember(allAccounts) {
+        allAccounts.associateBy { it.username.trim().lowercase() }
     }
 
-    // getAllUsersProgress() returns every account's progress row regardless of role — filter to
-    // learner accounts so this doesn't double-count an admin who has also accrued XP.
-    var activeStreaks by remember { mutableIntStateOf(0) }
-    LaunchedEffect(xpManager, learnerUsernames) {
-        activeStreaks = xpManager?.getAllUsersProgress()
-            ?.count { it.userId in learnerUsernames && it.currentStreak > 0 } ?: 0
+    // ── 2. Real progress and attempt records ────────────────────────────────
+    var allProgress by remember { mutableStateOf<List<UserProgressEntity>>(emptyList()) }
+    var allQuizAttempts by remember { mutableStateOf<List<QuizAttemptEntity>>(emptyList()) }
+    var isLoadingMetrics by remember { mutableStateOf(true) }
+
+    LaunchedEffect(xpManager) {
+        if (xpManager != null) {
+            try {
+                allProgress = xpManager.getAllUsersProgress()
+                allQuizAttempts = xpManager.getAllQuizAttempts(limit = 250)
+            } catch (_: Exception) {
+                // Fallback
+            }
+        }
+        isLoadingMetrics = false
     }
 
-    val recentLogs = remember(auditManager) {
-        auditManager?.getAllLogs()?.take(4) ?: emptyList()
+    // ── 3. Live Firebase AppConfig ──────────────────────────────────────────
+    val syncManager = remember { FirebaseSyncManager.getInstance() }
+    val appConfig by syncManager.appConfigFlow.collectAsState(initial = AppConfig())
+    val isFirebaseAuthConnected = remember {
+        FirebaseAuth.getInstance().currentUser != null
+    }
+
+    // ── 4. KPI Calculations (Exact formulas from prompt) ────────────────────
+    val sevenDaysAgo = remember { System.currentTimeMillis() - (7L * 24 * 60 * 60 * 1000) }
+    val thirtyDaysAgo = remember { System.currentTimeMillis() - (30L * 24 * 60 * 60 * 1000) }
+
+    // Active Users (7 days): distinct learner usernames who had a quiz attempt or progress update within 7 days
+    val activeLearners7d = remember(allQuizAttempts, allProgress, learnerUsernames) {
+        val activeFromAttempts = allQuizAttempts
+            .filter { it.completedAt >= sevenDaysAgo && it.userId.trim().lowercase() in learnerUsernames }
+            .map { it.userId.trim().lowercase() }
+
+        val activeFromProgress = allProgress
+            .filter { it.userId.trim().lowercase() in learnerUsernames && it.updatedAt >= sevenDaysAgo }
+            .map { it.userId.trim().lowercase() }
+
+        (activeFromAttempts + activeFromProgress).distinct().size
+    }
+
+    // Learning Completion: percentage of eligible learners who completed all modules
+    val totalRequiredModules = MockData.learningModules.size
+    val learnersCompletedAll = remember(allProgress, learnerUsernames, totalRequiredModules) {
+        allProgress.count { progress ->
+            if (progress.userId.trim().lowercase() !in learnerUsernames) return@count false
+            val completedCount = progress.completedModuleIds.split(",").filter { it.isNotBlank() }.size
+            totalRequiredModules > 0 && completedCount >= totalRequiredModules
+        }
+    }
+    val learningCompletionRate = if (totalRegisteredLearners > 0) {
+        ((learnersCompletedAll.toFloat() / totalRegisteredLearners) * 100).toInt().coerceIn(0, 100)
+    } else 0
+
+    // Quiz Pass Rate: percentage of completed graded attempts that passed
+    val totalAttemptsCount = allQuizAttempts.size
+    val passedAttemptsCount = allQuizAttempts.count { it.passed }
+    val overallPassRate = if (totalAttemptsCount > 0) {
+        ((passedAttemptsCount.toFloat() / totalAttemptsCount) * 100).toInt().coerceIn(0, 100)
+    } else 0
+
+    // ── 5. Time Filter for Learner Performance Overview ─────────────────────
+    var selectedTimeFilter by remember { mutableIntStateOf(0) } // 0: 7 Days, 1: 30 Days, 2: All Time
+    val filteredAttempts = remember(selectedTimeFilter, allQuizAttempts) {
+        when (selectedTimeFilter) {
+            0 -> allQuizAttempts.filter { it.completedAt >= sevenDaysAgo }
+            1 -> allQuizAttempts.filter { it.completedAt >= thirtyDaysAgo }
+            else -> allQuizAttempts
+        }
+    }
+    val filteredAttemptsCount = filteredAttempts.size
+    val filteredPassedCount = filteredAttempts.count { it.passed }
+    val filteredFailedCount = filteredAttemptsCount - filteredPassedCount
+    val filteredAvgScore = if (filteredAttemptsCount > 0) {
+        (filteredAttempts.map { it.scorePercent }.average()).toInt()
+    } else 0
+
+    // ── 6. Users Needing Attention (Measurable criteria) ────────────────────
+    data class LearnerAttentionItem(
+        val username: String,
+        val displayName: String,
+        val reason: String,
+        val failedCount: Int
+    )
+
+    val learnersNeedingAttention = remember(allQuizAttempts, allProgress, learnerAccounts) {
+        val attentionList = mutableListOf<LearnerAttentionItem>()
+
+        // Check 1: Learners with >= 2 failed attempts
+        val failsByUser = allQuizAttempts.filter { !it.passed }
+            .groupBy { it.userId.trim().lowercase() }
+
+        failsByUser.forEach { (userId, fails) ->
+            if (fails.size >= 2) {
+                val account = accountsMap[userId]
+                val dName = account?.displayName ?: userId
+                attentionList.add(
+                    LearnerAttentionItem(
+                        username = userId,
+                        displayName = dName,
+                        reason = "${fails.size} failed quiz attempts (Avg: ${(fails.map { it.scorePercent }.average()).toInt()}%)",
+                        failedCount = fails.size
+                    )
+                )
+            }
+        }
+
+        // Check 2: Learners with 0 completed modules registered > 3 days ago
+        val threeDaysAgo = System.currentTimeMillis() - (3L * 24 * 60 * 60 * 1000)
+        val progressMap = allProgress.associateBy { it.userId.trim().lowercase() }
+        learnerAccounts.forEach { account ->
+            val uId = account.username.trim().lowercase()
+            if (attentionList.none { it.username == uId }) {
+                val prog = progressMap[uId]
+                val completedCount = prog?.completedModuleIds?.split(",")?.filter { it.isNotBlank() }?.size ?: 0
+                val createdTime = account.createdAt
+                if (createdTime > 0 && createdTime <= threeDaysAgo && completedCount == 0) {
+                    attentionList.add(
+                        LearnerAttentionItem(
+                            username = uId,
+                            displayName = account.displayName,
+                            reason = "0 modules completed since registration",
+                            failedCount = 0
+                        )
+                    )
+                }
+            }
+        }
+
+        attentionList.take(5)
+    }
+
+    val currentDateStr = remember {
+        SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault()).format(Date())
     }
 
     LazyColumn(
@@ -86,7 +232,7 @@ fun AdminDashboardScreen(
             .padding(horizontal = Dimens.dashboardHorizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
-        // ── Header: Official Police Command Operations Center ───────────────
+        // ── 1. Admin Welcome Header ─────────────────────────────────────────
         item {
             Spacer(modifier = Modifier.height(Dimens.spacingMedium))
             Surface(
@@ -115,7 +261,7 @@ fun AdminDashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            com.example.gamifiedroadsafetyawareness.ui.components.AppEyebrowLabel(
+                            AppEyebrowLabel(
                                 text = "OPERATIONS COMMAND • ROAD SAFETY REGISTRY",
                                 color = BadgeGold
                             )
@@ -129,25 +275,41 @@ fun AdminDashboardScreen(
                                 )
                             )
                             Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = currentDateStr,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(6.dp))
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = NavyPrimary.copy(alpha = 0.08f),
-                                border = BorderStroke(1.dp, NavyPrimary.copy(alpha = 0.25f))
+                                color = EmeraldGreen.copy(alpha = 0.12f),
+                                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f))
                             ) {
-                                Text(
-                                    text = "SYSTEM ADMINISTRATOR • DISPATCH CLEARANCE",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 0.5.sp,
-                                        fontSize = 10.sp
-                                    ),
-                                    color = NavyPrimary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                )
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(7.dp)
+                                            .clip(CircleShape)
+                                            .background(EmeraldGreen)
+                                    )
+                                    Text(
+                                        text = "SYSTEM OPERATIONAL",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 10.sp
+                                        ),
+                                        color = EmeraldGreen
+                                    )
+                                }
                             }
                         }
 
-                        com.example.gamifiedroadsafetyawareness.ui.components.PoliceBadgeInsignia(
+                        PoliceBadgeInsignia(
                             size = 52.dp,
                             badgeColor = BadgeGold,
                             baseColor = NavyPrimary
@@ -157,232 +319,795 @@ fun AdminDashboardScreen(
             }
         }
 
-        // ── Network Status Metrics Card ─────────────────────────────────────
+        // ── 2. Essential Dashboard Statistics (4 Primary KPI Cards) ─────────
         item {
-            DashboardCard {
-                Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "ESSENTIAL METRICS",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                // KPI Row 1: Total Users & Active Users
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
+                    KpiCard(
+                        title = "Total Registered",
+                        value = totalRegisteredLearners.toString(),
+                        subtitle = "Learner accounts",
+                        icon = Icons.Rounded.People,
+                        iconTint = NavyPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    KpiCard(
+                        title = "Active Users",
+                        value = activeLearners7d.toString(),
+                        subtitle = "Active in past 7 days",
+                        icon = Icons.AutoMirrored.Rounded.TrendingUp,
+                        iconTint = EmeraldGreen,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
+
+                // KPI Row 2: Learning Completion & Quiz Pass Rate
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
+                    KpiCard(
+                        title = "Module Completion",
+                        value = "$learningCompletionRate%",
+                        subtitle = "$learnersCompletedAll of $totalRegisteredLearners completed all",
+                        icon = Icons.Rounded.School,
+                        iconTint = BadgeGold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    KpiCard(
+                        title = "Quiz Pass Rate",
+                        value = "$overallPassRate%",
+                        subtitle = "$passedAttemptsCount of $totalAttemptsCount attempts",
+                        icon = Icons.AutoMirrored.Rounded.FactCheck,
+                        iconTint = AmberYellow,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        // ── 3. Recent User Activity (Real-time feed) ────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Text(
-                        text = "NETWORK STATUS",
+                        text = "RECENT USER ACTIVITY",
                         style = AppTypeScale.eyebrowLabel,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        MetricItem(
-                            label = "Learners",
-                            value = totalUsers.toString(),
-                            valueColor = MaterialTheme.colorScheme.onSurface
+                    Text(
+                        text = "View Quiz Review",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        ),
+                        modifier = Modifier.clickable(
+                            role = Role.Button,
+                            onClickLabel = "View Quiz Review",
+                            onClick = onReviewAnswers
                         )
-                        MetricDivider()
-                        MetricItem(
-                            label = "Admins",
-                            value = totalAdmins.toString(),
-                            valueColor = MaterialTheme.colorScheme.secondary
-                        )
-                        MetricDivider()
-                        MetricItem(
-                            label = "Active Streaks",
-                            value = activeStreaks.toString(),
-                            valueColor = BadgeGold
+                    )
+                }
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        val recentAttemptsList = remember(allQuizAttempts) {
+                            allQuizAttempts.take(5)
+                        }
+
+                        if (recentAttemptsList.isEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = Dimens.spacingLarge),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "No user activity recorded yet.",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        } else {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                recentAttemptsList.forEach { attempt ->
+                                    val userAccount = accountsMap[attempt.userId.trim().lowercase()]
+                                    val userName = userAccount?.displayName ?: attempt.userId
+                                    AdminActivityRow(
+                                        userName = userName,
+                                        activity = attempt.quizTitle,
+                                        score = attempt.scorePercent,
+                                        passed = attempt.passed,
+                                        timestamp = attempt.completedAt
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(Dimens.spacingSmall))
+                        Text(
+                            text = "⚡ Real-time activity synchronized from Room SQLite and Firestore",
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                         )
                     }
                 }
             }
         }
 
-        // ── System Status & Security Telemetry ──────────────────────────────
+        // ── 4. Learner Performance Overview ─────────────────────────────────
         item {
-            DashboardCard {
-                Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "SYSTEM STATUS & HEALTH",
-                            style = AppTypeScale.eyebrowLabel,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = EmeraldGreen.copy(alpha = 0.12f),
-                            border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f))
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "LEARNER PERFORMANCE",
+                        style = AppTypeScale.eyebrowLabel,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    // Time filter chips (7 Days, 30 Days, All Time)
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        listOf("7D", "30D", "All").forEachIndexed { index, label ->
+                            val isSelected = selectedTimeFilter == index
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = if (isSelected) NavyPrimary else MaterialTheme.colorScheme.surfaceVariant,
+                                border = BorderStroke(
+                                    1.dp,
+                                    if (isSelected) BadgeGold else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                                ),
+                                modifier = Modifier.clickable { selectedTimeFilter = index }
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(7.dp)
-                                        .clip(CircleShape)
-                                        .background(EmeraldGreen)
-                                )
                                 Text(
-                                    text = "OPERATIONAL",
+                                    text = label,
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                         fontSize = 10.sp
                                     ),
-                                    color = EmeraldGreen
+                                    color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
                             }
                         }
                     }
+                }
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
-                    Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        SystemStatusPill(
-                            label = "Database",
-                            status = "Room v6 Active",
-                            icon = Icons.Rounded.Storage,
-                            modifier = Modifier.weight(1f)
-                        )
-                        SystemStatusPill(
-                            label = "AI Engine",
-                            status = "Simulation Ready",
-                            icon = Icons.Rounded.SmartToy,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        SystemStatusPill(
-                            label = "Access Control",
-                            status = "RBAC Enforced",
-                            icon = Icons.Rounded.Lock,
-                            modifier = Modifier.weight(1f)
-                        )
-                        SystemStatusPill(
-                            label = "Security Stream",
-                            status = "Audit Synced",
-                            icon = Icons.Rounded.Shield,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
-                        onClick = onNavigateToCloudMonitor
-                    ) {
+                DashboardCard {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.CloudSync,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(20.dp)
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = filteredAttemptsCount.toString(),
+                                    style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
+                                Text(
+                                    text = "Attempts",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .width(1.dp)
+                                    .height(30.dp)
+                                    .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = "$filteredAvgScore%",
+                                    style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+                                    color = if (filteredAvgScore >= 75) EmeraldGreen else AmberYellow
+                                )
+                                Text(
+                                    text = "Avg Score",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .width(1.dp)
+                                    .height(30.dp)
+                                    .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    text = "$filteredPassedCount / $filteredFailedCount",
+                                    style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+                                    color = BadgeGold
+                                )
+                                Text(
+                                    text = "Pass / Fail",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+
+                        // Visual Pass / Fail Bar
+                        if (filteredAttemptsCount > 0) {
+                            val passRatio = filteredPassedCount.toFloat() / filteredAttemptsCount
+                            Column {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = "Pass: ${(passRatio * 100).toInt()}%",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = EmeraldGreen
+                                    )
+                                    Text(
+                                        text = "Fail: ${((1f - passRatio) * 100).toInt()}%",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = TrafficRed
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(8.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                ) {
+                                    if (passRatio > 0f) {
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(passRatio)
+                                                .fillMaxHeight()
+                                                .background(EmeraldGreen)
+                                        )
+                                    }
+                                    if (passRatio < 1f) {
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f - passRatio)
+                                                .fillMaxHeight()
+                                                .background(TrafficRed)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // ── 5. Users Needing Attention ──────────────────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "USERS NEEDING ATTENTION",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = TrafficRed
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard(borderColor = TrafficRed.copy(alpha = 0.25f)) {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        if (learnersNeedingAttention.isEmpty()) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(EmeraldGreen.copy(alpha = 0.12f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CheckCircle,
+                                        contentDescription = null,
+                                        tint = EmeraldGreen,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
                                 Column {
                                     Text(
-                                        text = "Firebase Cloud Monitor",
-                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                        text = "All Learners Performing Within Safety Standards",
+                                        style = MaterialTheme.typography.titleSmall,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "Live logins, active presence & cloud telemetry",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                        text = "No repeated quiz failures or inactive registered learners detected.",
+                                        style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // ── Recent Activity & Audit Feed ────────────────────────────────────
-        item {
-            DashboardCard {
-                Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-                    Text(
-                        text = "RECENT ADMINISTRATIVE ACTIVITY",
-                        style = AppTypeScale.eyebrowLabel,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "Real-time security and administrative event stream",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-
-                    if (recentLogs.isEmpty()) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 16.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = "No recent administrative events recorded.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            recentLogs.forEach { log ->
-                                RecentActivityItem(log = log)
+                        } else {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                learnersNeedingAttention.forEach { item ->
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = TrafficRed.copy(alpha = 0.06f),
+                                        border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.2f)),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(10.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween
+                                        ) {
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                Text(
+                                                    text = "${item.displayName} (@${item.username})",
+                                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                                Text(
+                                                    text = item.reason,
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = TrafficRed,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = onManageUsers,
+                                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                            ) {
+                                                Text(
+                                                    text = "Inspect",
+                                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                                    color = MaterialTheme.colorScheme.primary
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
+                }
+            }
+        }
 
-                    Spacer(modifier = Modifier.height(Dimens.spacingSmall))
-                    Text(
-                        text = "⚡ Full administrative records available in the Audit Trail sidebar",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+        // ── 6. Quick Management Actions ─────────────────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "QUICK MANAGEMENT ACTIONS",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                // 2x2 Management Grid
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
+                    AdminManagementCard(
+                        title = "Manage Users",
+                        description = "Accounts, roles & access clearances",
+                        icon = Icons.Rounded.ManageAccounts,
+                        iconTint = NavyPrimary,
+                        onClick = onManageUsers,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AdminManagementCard(
+                        title = "Learning Content",
+                        description = "Modules, curriculum & questions",
+                        icon = Icons.AutoMirrored.Rounded.MenuBook,
+                        iconTint = BadgeGold,
+                        onClick = onManageModules,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
+                    AdminManagementCard(
+                        title = "Quiz Review",
+                        description = "Answer logs & assessment audits",
+                        icon = Icons.Rounded.RateReview,
+                        iconTint = EmeraldGreen,
+                        onClick = onReviewAnswers,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AdminManagementCard(
+                        title = "Reports & Analytics",
+                        description = "System summaries & analytics exports",
+                        icon = Icons.Rounded.Analytics,
+                        iconTint = AmberYellow,
+                        onClick = onViewReports,
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
         }
 
-        // ── Bottom safe-area spacer ─────────────────────────────────────────
+        // ── 7. System Health and Synchronization ────────────────────────────
         item {
-            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "SYSTEM HEALTH & SYNCHRONIZATION",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            SystemHealthPill(
+                                label = "Firebase Status",
+                                status = if (isFirebaseAuthConnected) "Online & Authed" else "Local Offline",
+                                isHealthy = isFirebaseAuthConnected,
+                                icon = Icons.Rounded.CloudSync,
+                                modifier = Modifier.weight(1f)
+                            )
+                            SystemHealthPill(
+                                label = "Maintenance Mode",
+                                status = if (appConfig.maintenanceMode) "MAINTENANCE" else "Normal Operation",
+                                isHealthy = !appConfig.maintenanceMode,
+                                icon = Icons.Rounded.Security,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            SystemHealthPill(
+                                label = "Sync Frequency",
+                                status = if (appConfig.autoSyncProgress) "Auto (${appConfig.syncFrequency})" else "Manual Only",
+                                isHealthy = appConfig.autoSyncProgress,
+                                icon = Icons.Rounded.Sync,
+                                modifier = Modifier.weight(1f)
+                            )
+                            SystemHealthPill(
+                                label = "Config Version",
+                                status = appConfig.contentVersion,
+                                isHealthy = true,
+                                icon = Icons.Rounded.Storage,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        // Cloud Monitor Navigation Card
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                            onClick = onNavigateToCloudMonitor
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CloudSync,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                    Column {
+                                        Text(
+                                            text = "Firebase Cloud Monitor",
+                                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                            color = MaterialTheme.colorScheme.onSurface
+                                        )
+                                        Text(
+                                            text = "Live telemetry, active device presence & sync logs",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Bottom Spacer
+        item {
+            Spacer(modifier = Modifier.height(Dimens.spacingLarge))
         }
     }
 }
 
-// ─── Data Model ─────────────────────────────────────────────────────────────
+// ─── Component Helpers ──────────────────────────────────────────────────────
+
+@Composable
+private fun KpiCard(
+    title: String,
+    value: String,
+    subtitle: String,
+    icon: ImageVector,
+    iconTint: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier
+            .defaultMinSize(minHeight = 105.dp)
+            .clip(RoundedCornerShape(Dimens.cardCornerRadius)),
+        shape = RoundedCornerShape(Dimens.cardCornerRadius),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Box(
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(iconTint.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Column {
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.headlineMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 22.sp
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AdminActivityRow(
+    userName: String,
+    activity: String,
+    score: Int,
+    passed: Boolean,
+    timestamp: Long
+) {
+    val resultColor = if (passed) EmeraldGreen else TrafficRed
+    val timeFormatted = remember(timestamp) {
+        if (timestamp <= 0) "Recently"
+        else SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(timestamp))
+    }
+
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "$userName — $activity",
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = timeFormatted,
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = resultColor.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, resultColor.copy(alpha = 0.3f))
+            ) {
+                Text(
+                    text = if (passed) "Passed · $score%" else "Failed · $score%",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 10.sp
+                    ),
+                    color = resultColor,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AdminManagementCard(
+    title: String,
+    description: String,
+    icon: ImageVector,
+    iconTint: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    DashboardCard(
+        modifier = modifier
+            .defaultMinSize(minHeight = 110.dp)
+            .clickable(
+                onClickLabel = title,
+                role = Role.Button,
+                onClick = onClick
+            )
+    ) {
+        Column(modifier = Modifier.padding(14.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(iconTint.copy(alpha = 0.12f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = iconTint,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(2.dp))
+
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun SystemHealthPill(
+    label: String,
+    status: String,
+    isHealthy: Boolean,
+    icon: ImageVector,
+    modifier: Modifier = Modifier
+) {
+    val statusColor = if (isHealthy) EmeraldGreen else AmberYellow
+
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
+        modifier = modifier
+    ) {
+        Row(
+            modifier = Modifier.padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = statusColor,
+                modifier = Modifier.size(18.dp)
+            )
+            Column {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 11.sp),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                    color = statusColor
+                )
+            }
+        }
+    }
+}
+
+// ─── Data Model & Hub Grid (shared with AdminManagementScreen) ──────────────
 
 data class AdminHubCardSpec(
     val title: String,
@@ -392,14 +1117,6 @@ data class AdminHubCardSpec(
     val onClick: () -> Unit
 )
 
-// ─── Responsive Grid ────────────────────────────────────────────────────────
-
-
-/**
- * Responsive grid of Admin Management cards: 2-per-row on width >= 480dp (tablets/foldables),
- * a single column on phones. Generalizes the ad-hoc BoxWithConstraints breakpoint this section
- * started with so it doesn't need re-deriving as more hub cards are added.
- */
 @Composable
 fun AdminHubCardGrid(cards: List<AdminHubCardSpec>, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
@@ -444,213 +1161,7 @@ fun AdminHubCardGrid(cards: List<AdminHubCardSpec>, modifier: Modifier = Modifie
     }
 }
 
-// ─── Hub Card ───────────────────────────────────────────────────────────────
-
-/**
- * Equal-weight navigation tile for the Admin Management section. The icon is marked
- * decorative (contentDescription = null) since the title/description text already conveys
- * the action to screen readers; the card itself carries the accessible button semantics.
- */
-@Composable
-internal fun AdminManagementCard(
-    title: String,
-    description: String,
-    icon: ImageVector,
-    iconTint: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    DashboardCard(
-        modifier = modifier.clickable(
-            onClickLabel = title,
-            role = Role.Button,
-            onClick = onClick
-        )
-    ) {
-        Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-            // Icon container
-            Box(
-                modifier = Modifier
-                    .size(Dimens.iconContainerSize)
-                    .clip(CircleShape)
-                    .background(iconTint.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(28.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(Dimens.iconToTitleSpacing))
-
-            // Title
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
-
-            // Description
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-// ─── Metrics ────────────────────────────────────────────────────────────────
-
-@Composable
-private fun MetricItem(label: String, value: String, valueColor: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = value,
-            style = AppTypeScale.statValue,
-            color = valueColor
-        )
-        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
-
-@Composable
-private fun MetricDivider() {
-    Box(
-        modifier = Modifier
-            .width(1.dp)
-            .height(40.dp)
-            .background(MaterialTheme.colorScheme.outline)
-    )
-}
-
-@Composable
-private fun SystemStatusPill(
-    label: String,
-    status: String,
-    icon: ImageVector,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
-        modifier = modifier
-    ) {
-        Row(
-            modifier = Modifier.padding(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(18.dp)
-            )
-            Column {
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 11.sp),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = status,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun RecentActivityItem(log: com.example.gamifiedroadsafetyawareness.audit.AuditLog) {
-    val riskColor = when (log.riskLevel) {
-        com.example.gamifiedroadsafetyawareness.audit.RiskLevel.HIGH -> TrafficRed
-        com.example.gamifiedroadsafetyawareness.audit.RiskLevel.MEDIUM -> AmberYellow
-        else -> EmeraldGreen
-    }
-
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .background(riskColor.copy(alpha = 0.15f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Shield,
-                        contentDescription = null,
-                        tint = riskColor,
-                        modifier = Modifier.size(14.dp)
-                    )
-                }
-
-                Column {
-                    Text(
-                        text = log.description,
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = "@${log.username} • ${log.module.name}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            Surface(
-                shape = RoundedCornerShape(6.dp),
-                color = riskColor.copy(alpha = 0.12f),
-                border = BorderStroke(1.dp, riskColor.copy(alpha = 0.3f))
-            ) {
-                Text(
-                    text = log.riskLevel.name,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 9.sp
-                    ),
-                    color = riskColor,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                )
-            }
-        }
-    }
-}
-
-// ─── Permissions Dialog (unchanged) ─────────────────────────────────────────
+// ─── Legacy Dialog (kept for binary compatibility) ──────────────────────────
 
 @Composable
 fun ManagePermissionsDialog(
@@ -682,9 +1193,9 @@ fun ManagePermissionsDialog(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                
+
                 Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-                
+
                 Column(
                     modifier = Modifier.heightIn(max = 240.dp)
                 ) {
@@ -729,9 +1240,9 @@ fun ManagePermissionsDialog(
                         }
                     }
                 }
-                
+
                 Spacer(modifier = Modifier.height(Dimens.spacingLarge))
-                
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
