@@ -75,6 +75,8 @@ fun AppNavigationDrawer(
     val isManagementScreenActive = currentScreen == Screen.AdminManagement ||
         currentScreen == Screen.AdminUserManagement ||
         currentScreen == Screen.AdminModuleManagement ||
+        currentScreen == Screen.AdminQuestionManagement ||
+        currentScreen == Screen.AdminSimulationManagement ||
         currentScreen == Screen.AdminAnswerReview
 
     var isManagementExpanded by remember(isManagementScreenActive) {
@@ -284,11 +286,27 @@ fun AppNavigationDrawer(
                 SidebarSectionHeader(title = "ADMINISTRATIVE CONTROL CENTER")
 
                 SidebarMenuItem(
+                    label = "System Control Center",
+                    subtitle = "Passing scores, timers & policies",
+                    icon = Icons.Rounded.Settings,
+                    isActive = currentScreen == Screen.AdminSystemSettings,
+                    onClick = { onNavigateTo(Screen.AdminSystemSettings) }
+                )
+
+                SidebarMenuItem(
                     label = "Manage Gamification",
                     subtitle = "XP, levels, streaks & badges",
                     icon = Icons.Rounded.EmojiEvents,
                     isActive = currentScreen == Screen.AdminXpManagement,
                     onClick = { onNavigateTo(Screen.AdminXpManagement) }
+                )
+
+                SidebarMenuItem(
+                    label = "AI Activity Feed",
+                    subtitle = "Live driver AI tutor queries",
+                    icon = Icons.Rounded.AutoAwesome,
+                    isActive = currentScreen == Screen.AdminAiActivity,
+                    onClick = { onNavigateTo(Screen.AdminAiActivity) }
                 )
 
                 SidebarMenuItem(
@@ -331,7 +349,7 @@ fun AppNavigationDrawer(
                     onToggleExpand = { isManagementExpanded = !isManagementExpanded }
                 )
 
-                // Expandable Children: User Management, Module Management, Answer Review
+                // Expandable Children
                 AnimatedVisibility(
                     visible = isManagementExpanded,
                     enter = expandVertically(animationSpec = tween(220)) + fadeIn(animationSpec = tween(220)),
@@ -352,11 +370,27 @@ fun AppNavigationDrawer(
                         )
 
                         SidebarSubMenuItem(
-                            label = "Module Management",
+                            label = "Module Curriculum",
                             subtitle = "Training lessons & visibility",
                             icon = Icons.AutoMirrored.Rounded.MenuBook,
                             isActive = currentScreen == Screen.AdminModuleManagement,
                             onClick = { onNavigateTo(Screen.AdminModuleManagement) }
+                        )
+
+                        SidebarSubMenuItem(
+                            label = "Question Bank",
+                            subtitle = "60+ official exam questions",
+                            icon = Icons.Rounded.Quiz,
+                            isActive = currentScreen == Screen.AdminQuestionManagement,
+                            onClick = { onNavigateTo(Screen.AdminQuestionManagement) }
+                        )
+
+                        SidebarSubMenuItem(
+                            label = "Hazard Decision Trials",
+                            subtitle = "20 situational driving trials",
+                            icon = Icons.Rounded.Psychology,
+                            isActive = currentScreen == Screen.AdminSimulationManagement,
+                            onClick = { onNavigateTo(Screen.AdminSimulationManagement) }
                         )
 
                         SidebarSubMenuItem(
@@ -367,6 +401,21 @@ fun AppNavigationDrawer(
                             onClick = { onNavigateTo(Screen.AdminAnswerReview) }
                         )
                     }
+                }
+
+                // ── SECTION: SUPER ADMIN GOVERNANCE ──────────────────────────
+                if (currentUserRole == UserRole.SUPER_ADMIN) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                    SidebarSectionHeader(title = "SUPER ADMIN GOVERNANCE")
+
+                    SidebarMenuItem(
+                        label = "Super Admin Security",
+                        subtitle = "Admin hierarchy & system wipe",
+                        icon = Icons.Rounded.VerifiedUser,
+                        isActive = currentScreen == Screen.SuperAdminSecurity,
+                        onClick = { onNavigateTo(Screen.SuperAdminSecurity) }
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(4.dp))

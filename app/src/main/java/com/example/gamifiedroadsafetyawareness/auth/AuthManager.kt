@@ -543,6 +543,54 @@ class AuthManager(context: Context) {
         return true
     }
 
+    /**
+     * Updates an existing user's demographic profile and role.
+     */
+    fun updateUserProfile(
+        username: String,
+        displayName: String,
+        contactNumber: String,
+        age: Int?,
+        gender: String,
+        role: UserRole
+    ): Boolean {
+        val trimmedUser = username.trim().lowercase()
+        if (trimmedUser.isEmpty()) return false
+        val editor = userPrefs.edit()
+        editor.putString("${trimmedUser}_display", displayName.trim())
+        editor.putString("${trimmedUser}_contact", contactNumber.trim())
+        editor.putString("${trimmedUser}_gender", gender.trim())
+        editor.putString("${trimmedUser}_role", role.backendValue)
+        val perms = RolePermissions.getPermissions(role)
+        editor.putStringSet("${trimmedUser}_permissions", perms.map { it.name }.toSet())
+        if (age != null) editor.putInt("${trimmedUser}_age", age) else editor.remove("${trimmedUser}_age")
+        editor.apply()
+
+        auditManager.logAction(
+            userId = trimmedUser,
+            fullName = displayName,
+            username = trimmedUser,
+            role = role.backendValue,
+            actionType = ActionType.USER_UPDATED,
+            module = Module.USER_MANAGEMENT,
+            description = "Profile updated for @$trimmedUser by admin",
+            previousValue = null,
+            newValue = "$displayName ($role)",
+            result = AuditResult.SUCCESS,
+            riskLevel = RiskLevel.MEDIUM
+        )
+
+        syncManager.syncRegisteredUser(
+            username = trimmedUser,
+            displayName = displayName,
+            role = role.backendValue,
+            gender = gender,
+            age = age,
+            contactNumber = contactNumber
+        )
+        return true
+    }
+
     fun registerAccount(
         username: String,
         password: String,

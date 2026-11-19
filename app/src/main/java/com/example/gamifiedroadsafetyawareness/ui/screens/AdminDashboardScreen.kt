@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -74,6 +75,10 @@ fun AdminDashboardScreen(
     onManageUsers: () -> Unit = {},
     onManageModules: () -> Unit = {},
     onReviewAnswers: () -> Unit = {},
+    onManageQuestions: () -> Unit = {},
+    onManageSimulations: () -> Unit = {},
+    onViewAiActivity: () -> Unit = {},
+    onSystemSettings: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     // ── 1. Real account records ─────────────────────────────────────────────
@@ -371,7 +376,7 @@ fun AdminDashboardScreen(
                         title = "Quiz Pass Rate",
                         value = "$overallPassRate%",
                         subtitle = "$passedAttemptsCount of $totalAttemptsCount attempts",
-                        icon = Icons.AutoMirrored.Rounded.FactCheck,
+                        icon = Icons.Rounded.Quiz,
                         iconTint = AmberYellow,
                         modifier = Modifier.weight(1f)
                     )
@@ -713,7 +718,7 @@ fun AdminDashboardScreen(
                 )
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
-                // 2x2 Management Grid
+                // 2x4 Management Grid
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
@@ -727,8 +732,8 @@ fun AdminDashboardScreen(
                         modifier = Modifier.weight(1f)
                     )
                     AdminManagementCard(
-                        title = "Learning Content",
-                        description = "Modules, curriculum & questions",
+                        title = "Module Curriculum",
+                        description = "Modules, lessons & visibility",
                         icon = Icons.AutoMirrored.Rounded.MenuBook,
                         iconTint = BadgeGold,
                         onClick = onManageModules,
@@ -743,10 +748,58 @@ fun AdminDashboardScreen(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
                 ) {
                     AdminManagementCard(
+                        title = "Question Bank",
+                        description = "60+ official exam questions & answers",
+                        icon = Icons.Rounded.Quiz,
+                        iconTint = AmberYellow,
+                        onClick = onManageQuestions,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AdminManagementCard(
+                        title = "Hazard Trials",
+                        description = "20 situational driving scenarios & physics",
+                        icon = Icons.Rounded.Psychology,
+                        iconTint = EmeraldGreen,
+                        onClick = onManageSimulations,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
+                    AdminManagementCard(
+                        title = "AI Activity Feed",
+                        description = "Real-time driver AI coaching telemetry",
+                        icon = Icons.Rounded.SmartToy,
+                        iconTint = InfoBlue,
+                        onClick = onViewAiActivity,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AdminManagementCard(
+                        title = "System Control Center",
+                        description = "Passing standards, timers & policies",
+                        icon = Icons.Rounded.Tune,
+                        iconTint = MaterialTheme.colorScheme.primary,
+                        onClick = onSystemSettings,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
+                    AdminManagementCard(
                         title = "Quiz Review",
                         description = "Answer logs & assessment audits",
                         icon = Icons.Rounded.RateReview,
-                        iconTint = EmeraldGreen,
+                        iconTint = MaterialTheme.colorScheme.secondary,
                         onClick = onReviewAnswers,
                         modifier = Modifier.weight(1f)
                     )

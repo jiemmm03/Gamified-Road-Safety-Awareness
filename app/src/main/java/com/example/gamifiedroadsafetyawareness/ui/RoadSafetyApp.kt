@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Analytics
 import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
@@ -107,6 +108,11 @@ import com.example.gamifiedroadsafetyawareness.ui.screens.ModuleSummaryScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AdminModuleAnalyticsScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AdminQuizAttemptsScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AdminManagementScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminQuestionManagementScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminSimulationManagementScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminAiActivityScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminSystemSettingsScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.SuperAdminSecurityScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SettingsScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.CloudMonitoringScreen
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
@@ -153,6 +159,11 @@ sealed class Screen(
     object AdminQuizAttempts : Screen("admin_quiz_attempts", "Quiz Attempts", { Icons.Rounded.Quiz }, Permission.VIEW_SYSTEM_OVERVIEW)
     object AdminAnswerReview : Screen("admin_answer_review", "Answer Review", { Icons.Rounded.RateReview }, Permission.VIEW_SYSTEM_OVERVIEW)
     object CloudMonitoring : Screen("cloud_monitoring", "Cloud Monitor", { Icons.Rounded.CloudSync }, Permission.VIEW_SYSTEM_OVERVIEW)
+    object AdminQuestionManagement : Screen("admin_questions", "Question Bank", { Icons.Rounded.Quiz }, Permission.MANAGE_CONTENT)
+    object AdminSimulationManagement : Screen("admin_simulations", "Simulations", { Icons.Rounded.Psychology }, Permission.MANAGE_CONTENT)
+    object AdminAiActivity : Screen("admin_ai_activity", "AI Activity Feed", { Icons.Rounded.AutoAwesome }, Permission.VIEW_SYSTEM_OVERVIEW)
+    object AdminSystemSettings : Screen("admin_system_settings", "System Control Center", { Icons.Rounded.Settings }, Permission.VIEW_ADMIN_PANEL)
+    object SuperAdminSecurity : Screen("super_admin_security", "Super Admin Security", { Icons.Rounded.Security }, Permission.VIEW_ADMIN_PANEL)
 }
 
 // ─── Context-Aware Focus Mode ────────────────────────────────────────────────
@@ -963,6 +974,18 @@ fun RoadSafetyApp() {
                         onReviewAnswers = {
                             navigateTo(Screen.AdminAnswerReview)
                         },
+                        onManageQuestions = {
+                            navigateTo(Screen.AdminQuestionManagement)
+                        },
+                        onManageSimulations = {
+                            navigateTo(Screen.AdminSimulationManagement)
+                        },
+                        onViewAiActivity = {
+                            navigateTo(Screen.AdminAiActivity)
+                        },
+                        onSystemSettings = {
+                            navigateTo(Screen.AdminSystemSettings)
+                        },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -974,8 +997,23 @@ fun RoadSafetyApp() {
                         onManageModules = {
                             navigateTo(Screen.AdminModuleManagement)
                         },
+                        onManageQuestions = {
+                            navigateTo(Screen.AdminQuestionManagement)
+                        },
+                        onManageSimulations = {
+                            navigateTo(Screen.AdminSimulationManagement)
+                        },
+                        onManageGamification = {
+                            navigateTo(Screen.AdminXpManagement)
+                        },
                         onReviewAnswers = {
                             navigateTo(Screen.AdminAnswerReview)
+                        },
+                        onViewAiActivity = {
+                            navigateTo(Screen.AdminAiActivity)
+                        },
+                        onSystemSettings = {
+                            navigateTo(Screen.AdminSystemSettings)
                         },
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -1069,6 +1107,43 @@ fun RoadSafetyApp() {
                 }
                 Screen.CloudMonitoring -> {
                     CloudMonitoringScreen(
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminQuestionManagement -> {
+                    AdminQuestionManagementScreen(
+                        currentAdminUsername = loggedInUsername,
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminSimulationManagement -> {
+                    AdminSimulationManagementScreen(
+                        onLaunchSimulation = { scenarioId ->
+                            navigateTo(Screen.Simulation)
+                        },
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminAiActivity -> {
+                    AdminAiActivityScreen(
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminSystemSettings -> {
+                    AdminSystemSettingsScreen(
+                        currentAdminUsername = loggedInUsername,
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.SuperAdminSecurity -> {
+                    SuperAdminSecurityScreen(
+                        currentSuperAdminUsername = loggedInUsername,
+                        authManager = authManager,
                         onBackClick = { goBack() },
                         modifier = Modifier.padding(innerPadding)
                     )

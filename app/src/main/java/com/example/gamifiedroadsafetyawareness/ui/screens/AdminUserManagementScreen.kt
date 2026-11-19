@@ -12,12 +12,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Man
 import androidx.compose.material.icons.rounded.Person
@@ -39,6 +41,9 @@ import com.example.gamifiedroadsafetyawareness.audit.ActionType
 import com.example.gamifiedroadsafetyawareness.audit.AuditLog
 import com.example.gamifiedroadsafetyawareness.audit.AuditManager
 import com.example.gamifiedroadsafetyawareness.auth.AuthManager
+import com.example.gamifiedroadsafetyawareness.auth.UserRole
+import com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import com.example.gamifiedroadsafetyawareness.model.AchievementDefinitions
 import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.model.UserAccount
@@ -91,6 +96,9 @@ fun AdminUserManagementScreen(
     var statusFilter by remember { mutableStateOf<Boolean?>(null) }
     var selectedAccount by remember { mutableStateOf<UserAccount?>(null) }
     var accountPendingDeactivate by remember { mutableStateOf<UserAccount?>(null) }
+    var accountPendingDelete by remember { mutableStateOf<UserAccount?>(null) }
+    var accountPendingEdit by remember { mutableStateOf<UserAccount?>(null) }
+    var showRegisterUserDialog by remember { mutableStateOf(false) }
 
     val filteredAccounts = remember(allAccounts, searchQuery, roleFilter, statusFilter) {
         allAccounts.filter { account ->
@@ -124,6 +132,8 @@ fun AdminUserManagementScreen(
             },
             onManageXp = { onManageXp(selectedAccount!!.username) },
             onViewFullHistory = { onViewFullHistory(selectedAccount!!) },
+            onEdit = { accountPendingEdit = selectedAccount },
+            onDelete = { accountPendingDelete = selectedAccount },
             onPermissionsSaved = { refreshTrigger++ },
             modifier = modifier
         )
@@ -134,34 +144,39 @@ fun AdminUserManagementScreen(
                 .background(MaterialTheme.colorScheme.background)
         ) {
             Spacer(modifier = Modifier.height(8.dp))
-            if (selectedTab == AdminUserTab.ACCOUNTS) {
-                Text(
-                    text = "${filteredAccounts.size} of ${allAccounts.size} accounts",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                FilterChip(
-                    selected = selectedTab == AdminUserTab.ACCOUNTS,
-                    onClick = { selectedTab = AdminUserTab.ACCOUNTS },
-                    label = { Text("Accounts") }
-                )
-                FilterChip(
-                    selected = selectedTab == AdminUserTab.RECORDS,
-                    onClick = { selectedTab = AdminUserTab.RECORDS },
-                    label = { Text("Registration Records") }
-                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = selectedTab == AdminUserTab.ACCOUNTS,
+                        onClick = { selectedTab = AdminUserTab.ACCOUNTS },
+                        label = { Text("Accounts") }
+                    )
+                    FilterChip(
+                        selected = selectedTab == AdminUserTab.RECORDS,
+                        onClick = { selectedTab = AdminUserTab.RECORDS },
+                        label = { Text("Registration Records") }
+                    )
+                }
+
+                if (selectedTab == AdminUserTab.ACCOUNTS) {
+                    FilledTonalButton(
+                        onClick = { showRegisterUserDialog = true },
+                        shape = AppShapeTokens.Button,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Add User", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             if (selectedTab == AdminUserTab.ACCOUNTS) {
                 LazyColumn(
@@ -266,6 +281,169 @@ fun AdminUserManagementScreen(
             onDismiss = { accountPendingDeactivate = null }
         )
     }
+
+    if (accountPendingDelete != null) {
+        val target = accountPendingDelete!!
+        ConfirmActionDialog(
+            title = "Delete @${target.username} permanently?",
+            message = "This will permanently delete ${target.displayName}'s account and progress from the system. This action is irreversible.",
+            confirmLabel = "Delete Account",
+            destructive = true,
+            onConfirm = {
+                val ok = authManager.deleteAccount(target.username)
+                if (ok) {
+                    val scope = (context as? androidx.lifecycle.LifecycleOwner)?.let {
+                        kotlinx.coroutines.GlobalScope.launch(Dispatchers.IO) {
+                            FirebaseSyncManager.getInstance().deleteCloudUser(target.username, currentAdminUsername)
+                        }
+                    }
+                    Toast.makeText(context, "Account @${target.username} deleted permanently.", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, "Unable to delete account.", Toast.LENGTH_SHORT).show()
+                }
+                selectedAccount = null
+                refreshTrigger++
+                accountPendingDelete = null
+            },
+            onDismiss = { accountPendingDelete = null }
+        )
+    }
+
+    if (accountPendingEdit != null) {
+        val target = accountPendingEdit!!
+        var editName by remember { mutableStateOf(target.displayName) }
+        var editContact by remember { mutableStateOf(target.contactNumber) }
+        var editAge by remember { mutableStateOf(target.age?.toString() ?: "") }
+        var editGender by remember { mutableStateOf(target.gender) }
+        var editRole by remember { mutableStateOf(target.role.uppercase()) }
+
+        Dialog(onDismissRequest = { accountPendingEdit = null }) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Edit User: @${target.username}", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+
+                    OutlinedTextField(value = editName, onValueChange = { editName = it }, label = { Text("Display Name*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    OutlinedTextField(value = editContact, onValueChange = { editContact = it }, label = { Text("Contact Number") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    OutlinedTextField(value = editAge, onValueChange = { editAge = it }, label = { Text("Age") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                    OutlinedTextField(value = editGender, onValueChange = { editGender = it }, label = { Text("Gender (Male / Female)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(onClick = { accountPendingEdit = null }, modifier = Modifier.weight(1f)) {
+                            Text("Cancel")
+                        }
+                        Button(
+                            onClick = {
+                                val roleEnum = if (editRole == "ADMIN") UserRole.ADMIN else if (editRole == "SUPER_ADMIN") UserRole.SUPER_ADMIN else UserRole.USER
+                                authManager.updateUserProfile(
+                                    username = target.username,
+                                    displayName = editName.trim(),
+                                    contactNumber = editContact.trim(),
+                                    age = editAge.toIntOrNull(),
+                                    gender = editGender.trim(),
+                                    role = roleEnum
+                                )
+                                Toast.makeText(context, "Profile updated for @${target.username}", Toast.LENGTH_SHORT).show()
+                                refreshTrigger++
+                                accountPendingEdit = null
+                            },
+                            modifier = Modifier.weight(1f),
+                            enabled = editName.isNotBlank()
+                        ) {
+                            Text("Save Changes")
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showRegisterUserDialog) {
+        var newUsername by remember { mutableStateOf("") }
+        var newPassword by remember { mutableStateOf("") }
+        var newName by remember { mutableStateOf("") }
+        var newContact by remember { mutableStateOf("") }
+        var newAge by remember { mutableStateOf("") }
+        var newGender by remember { mutableStateOf("Male") }
+        var newRole by remember { mutableStateOf(UserRole.USER) }
+
+        Dialog(onDismissRequest = { showRegisterUserDialog = false }) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth().fillMaxHeight(0.85f)
+            ) {
+                Column(modifier = Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("Register Driver Account", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
+                    Text("Provision a new driver or traffic officer account directly from mobile admin.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+                    LazyColumn(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        item {
+                            OutlinedTextField(value = newUsername, onValueChange = { newUsername = it }, label = { Text("Username*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                        }
+                        item {
+                            OutlinedTextField(value = newName, onValueChange = { newName = it }, label = { Text("Full Name*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                        }
+                        item {
+                            OutlinedTextField(value = newPassword, onValueChange = { newPassword = it }, label = { Text("Password*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                        }
+                        item {
+                            OutlinedTextField(value = newContact, onValueChange = { newContact = it }, label = { Text("Contact Number") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                        }
+                        item {
+                            OutlinedTextField(value = newAge, onValueChange = { newAge = it }, label = { Text("Age") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                        }
+                        item {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(selected = newGender == "Male", onClick = { newGender = "Male" }, label = { Text("Male") })
+                                FilterChip(selected = newGender == "Female", onClick = { newGender = "Female" }, label = { Text("Female") })
+                            }
+                        }
+                        item {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(selected = newRole == UserRole.USER, onClick = { newRole = UserRole.USER }, label = { Text("Driver / User") })
+                                FilterChip(selected = newRole == UserRole.ADMIN, onClick = { newRole = UserRole.ADMIN }, label = { Text("Traffic Officer (Admin)") })
+                            }
+                        }
+                    }
+
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        OutlinedButton(onClick = { showRegisterUserDialog = false }, modifier = Modifier.weight(1f)) {
+                            Text("Cancel")
+                        }
+                        Button(
+                            onClick = {
+                                if (newUsername.isBlank() || newPassword.isBlank() || newName.isBlank()) return@Button
+                                val ok = authManager.registerAccount(
+                                    username = newUsername.trim().lowercase(),
+                                    password = newPassword,
+                                    role = newRole,
+                                    displayName = newName.trim(),
+                                    contactNumber = newContact.trim(),
+                                    age = newAge.toIntOrNull(),
+                                    gender = newGender
+                                )
+                                if (ok) {
+                                    Toast.makeText(context, "User @${newUsername.trim()} registered successfully", Toast.LENGTH_SHORT).show()
+                                    refreshTrigger++
+                                    showRegisterUserDialog = false
+                                } else {
+                                    Toast.makeText(context, "Username already exists or registration failed", Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            modifier = Modifier.weight(1f),
+                            enabled = newUsername.isNotBlank() && newPassword.isNotBlank() && newName.isNotBlank()
+                        ) {
+                            Text("Create Account")
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -351,6 +529,8 @@ private fun AdminUserDetailView(
     onActivate: () -> Unit,
     onManageXp: () -> Unit,
     onViewFullHistory: () -> Unit,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
     onPermissionsSaved: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -584,6 +764,12 @@ private fun AdminUserDetailView(
             )
         }
         item {
+            AppOutlinedButton(
+                text = "Edit Profile Information",
+                onClick = onEdit
+            )
+        }
+        item {
             AppButton(
                 text = "Manage Permissions",
                 onClick = { showPermissionsDialog = true }
@@ -606,6 +792,15 @@ private fun AdminUserDetailView(
                     containerColor = EmeraldGreen
                 )
             }
+        }
+        item {
+            AppButton(
+                text = if (isSelf) "Delete Account (Unavailable — your account)" else if (isDefaultAdmin) "Delete Account (Unavailable — default admin)" else "Delete Account Permanently",
+                onClick = onDelete,
+                enabled = !isSelf && !isDefaultAdmin,
+                icon = Icons.Rounded.DeleteForever,
+                containerColor = TrafficRed
+            )
         }
         item { Spacer(modifier = Modifier.height(16.dp)) }
     }

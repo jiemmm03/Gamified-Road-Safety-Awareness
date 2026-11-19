@@ -1548,6 +1548,232 @@ class FirebaseSyncManager {
         }
     }
 
+    /**
+     * Persist system configuration to Cloud Firestore (system_settings/app_config).
+     * Propagates immediately to all active mobile devices in real time.
+     */
+    suspend fun saveAppConfig(config: AppConfig, adminUsername: String = "admin"): Boolean {
+        return withContext(Dispatchers.IO) {
+            try {
+                val data = hashMapOf(
+                    "quizPassingScore" to config.quizPassingScore,
+                    "assessmentPassingScore" to config.assessmentPassingScore,
+                    "simulationPassingScore" to config.simulationPassingScore,
+                    "baseQuizXp" to config.baseQuizXp,
+                    "dailyStreakMultiplier" to config.dailyStreakMultiplier,
+                    "quizAttemptLimit" to config.quizAttemptLimit,
+                    "quizTimerSeconds" to config.quizTimerSeconds,
+                    "randomizeQuestions" to config.randomizeQuestions,
+                    "randomizeChoices" to config.randomizeChoices,
+                    "showCorrectAnswers" to config.showCorrectAnswers,
+                    "allowQuizRetake" to config.allowQuizRetake,
+                    "minScoreForXp" to config.minScoreForXp,
+
+                    "xpPerCompletedModule" to config.xpPerCompletedModule,
+                    "xpPerPassedQuiz" to config.xpPerPassedQuiz,
+                    "xpPerPassedAssessment" to config.xpPerPassedAssessment,
+                    "xpPerCorrectAnswer" to config.xpPerCorrectAnswer,
+                    "xpStreakBonusBase" to config.xpStreakBonusBase,
+                    "maxXpPerQuiz" to config.maxXpPerQuiz,
+                    "enableDailyStreak" to config.enableDailyStreak,
+                    "streakResetHours" to config.streakResetHours,
+                    "streakMultiplierMax" to config.streakMultiplierMax,
+                    "enableUserLevels" to config.enableUserLevels,
+                    "xpPerLevel" to config.xpPerLevel,
+                    "maxLevel" to config.maxLevel,
+                    "autoLevelCalc" to config.autoLevelCalc,
+                    "enableLeaderboard" to config.enableLeaderboard,
+                    "leaderboardUpdateFreq" to config.leaderboardUpdateFreq,
+                    "leaderboardRankingType" to config.leaderboardRankingType,
+
+                    "langEnglishEnabled" to config.langEnglishEnabled,
+                    "langFilipinoEnabled" to config.langFilipinoEnabled,
+                    "defaultQuizLanguage" to config.defaultQuizLanguage,
+
+                    "maintenanceMode" to config.maintenanceMode,
+                    "maintenanceMessage" to config.maintenanceMessage,
+                    "minAppVersion" to config.minAppVersion,
+                    "forceUpdate" to config.forceUpdate,
+                    "announcementEnabled" to config.announcementEnabled,
+                    "announcementTitle" to config.announcementTitle,
+                    "announcementMessage" to config.announcementMessage,
+                    "enableAnimations" to config.enableAnimations,
+
+                    "requireModuleBeforeQuiz" to config.requireModuleBeforeQuiz,
+                    "strictLinearProgression" to config.strictLinearProgression,
+                    "contentVersion" to config.contentVersion,
+                    "disabledModuleIds" to config.disabledModuleIds,
+
+                    "rememberLoginSession" to config.rememberLoginSession,
+                    "sessionTimeoutDays" to config.sessionTimeoutDays,
+                    "allowMultipleDevices" to config.allowMultipleDevices,
+
+                    "enableNotifications" to config.enableNotifications,
+                    "notifyQuizReminder" to config.notifyQuizReminder,
+                    "notifyStreakReminder" to config.notifyStreakReminder,
+                    "notifyNewModule" to config.notifyNewModule,
+                    "notifyAchievement" to config.notifyAchievement,
+                    "notifyLeaderboard" to config.notifyLeaderboard,
+
+                    "autoSyncProgress" to config.autoSyncProgress,
+                    "syncFrequency" to config.syncFrequency,
+
+                    "adminSessionTimeoutMinutes" to config.adminSessionTimeoutMinutes,
+                    "requireReauthSensitive" to config.requireReauthSensitive,
+                    "adminActivityLogging" to config.adminActivityLogging,
+
+                    "lastUpdatedTimestamp" to System.currentTimeMillis(),
+                    "lastUpdatedBy" to adminUsername
+                )
+
+                firestore.collection("system_settings").document("app_config")
+                    .set(data, SetOptions.merge())
+                    .await()
+
+                _appConfigFlow.value = config
+                GamificationConstants.applyAppConfig(config)
+
+                recordActivity(
+                    userId = adminUsername,
+                    username = adminUsername,
+                    displayName = adminUsername,
+                    role = "Admin",
+                    activityType = "Admin Action",
+                    action = "Update AppConfig",
+                    description = "Admin updated mobile system policies & configuration.",
+                    status = "Completed",
+                    metadata = mapOf("maintenanceMode" to config.maintenanceMode)
+                )
+
+                true
+            } catch (e: Exception) {
+                Log.e(tag, "saveAppConfig failed: ${e.message}")
+                false
+            }
+        }
+    }
+
+    /**
+     * Real-time stream of driver AI coaching queries from Cloud Firestore.
+     */
+    fun observeAiInteractions(limit: Long = 50): Flow<List<AiInteractionEntry>> = callbackFlow {
+        val listener = firestore.collection(COLLECTION_AI_INTERACTIONS)
+            .orderBy("timestamp", Query.Direction.DESCENDING)
+            .limit(limit)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    Log.w(tag, "observeAiInteractions error: ${error.message}")
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
+                if (snapshot == null) {
+                    trySend(emptyList())
+                    return@addSnapshotListener
+                }
+
+                val entries = snapshot.documents.mapNotNull { doc ->
+                    try {
+                        val ts = doc.get("timestamp")
+                        val timeMillis = when (ts) {
+                            is com.google.firebase.Timestamp -> ts.toDate().time
+                            is Number -> ts.toLong()
+                            else -> 0L
+                        }
+                        AiInteractionEntry(
+                            id = doc.id,
+                            userId = doc.safeString("userId"),
+                            prompt = doc.safeString("prompt"),
+                            response = doc.safeString("response"),
+                            topic = doc.safeString("topic"),
+                            language = doc.safeString("language", "EN"),
+                            timestamp = timeMillis,
+                            source = doc.safeString("source", "mobile_app")
+                        )
+                    } catch (e: Exception) {
+                        null
+                    }
+                }
+                trySend(entries)
+            }
+
+        awaitClose { listener.remove() }
+    }
+
+    /**
+     * Update an existing user's demographic and profile record in Cloud Firestore.
+     */
+    suspend fun updateCloudUserProfile(
+        username: String,
+        displayName: String,
+        contactNumber: String,
+        age: Int,
+        gender: String,
+        role: String,
+        adminUsername: String = "admin"
+    ): Boolean {
+        return withContext(Dispatchers.IO) {
+            try {
+                val cleanUser = username.trim().lowercase()
+                val updates = hashMapOf<String, Any>(
+                    "displayName" to displayName,
+                    "contactNumber" to contactNumber,
+                    "age" to age,
+                    "gender" to gender,
+                    "role" to role.lowercase(),
+                    "updatedAt" to System.currentTimeMillis()
+                )
+                firestore.collection(COLLECTION_USERS).document(cleanUser)
+                    .set(updates, SetOptions.merge())
+                    .await()
+
+                recordActivity(
+                    userId = adminUsername,
+                    username = adminUsername,
+                    displayName = adminUsername,
+                    role = "Admin",
+                    activityType = "Admin Action",
+                    action = "Update User Profile",
+                    description = "Updated profile for @$cleanUser ($role).",
+                    status = "Completed",
+                    metadata = mapOf("targetUser" to cleanUser, "role" to role)
+                )
+                true
+            } catch (e: Exception) {
+                Log.e(tag, "updateCloudUserProfile failed: ${e.message}")
+                false
+            }
+        }
+    }
+
+    /**
+     * Delete a user account and associated cloud records with admin audit logging.
+     */
+    suspend fun deleteCloudUser(username: String, adminUsername: String = "admin"): Boolean {
+        return withContext(Dispatchers.IO) {
+            try {
+                val cleanUser = username.trim().lowercase()
+                firestore.collection(COLLECTION_USERS).document(cleanUser).delete().await()
+                firestore.collection(COLLECTION_USER_PROGRESS).document(cleanUser).delete().await()
+
+                recordActivity(
+                    userId = adminUsername,
+                    username = adminUsername,
+                    displayName = adminUsername,
+                    role = "Admin",
+                    activityType = "Admin Action",
+                    action = "Delete User Account",
+                    description = "Account @$cleanUser was permanently deleted by admin.",
+                    status = "Completed",
+                    metadata = mapOf("targetUser" to cleanUser)
+                )
+                true
+            } catch (e: Exception) {
+                Log.e(tag, "deleteCloudUser failed: ${e.message}")
+                false
+            }
+        }
+    }
+
     companion object {
         const val COLLECTION_USER_PROGRESS = "user_progress"
         const val COLLECTION_QUIZ_ATTEMPTS = "quiz_attempts"
@@ -1638,6 +1864,20 @@ data class CloudUserProgressDetail(
     val unlockedBadges: List<String>,
     val lastActivityDate: String,
     val lastSyncedTimestamp: Long
+)
+
+/**
+ * Data model for cloud-synchronized driver AI query telemetry
+ */
+data class AiInteractionEntry(
+    val id: String = "",
+    val userId: String = "",
+    val prompt: String = "",
+    val response: String = "",
+    val topic: String = "",
+    val language: String = "EN",
+    val timestamp: Long = 0L,
+    val source: String = "mobile_app"
 )
 
 // ── DocumentSnapshot Type-Safe Helper Extensions ──────────────────────────────
