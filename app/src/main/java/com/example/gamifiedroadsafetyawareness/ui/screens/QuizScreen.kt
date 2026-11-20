@@ -55,8 +55,8 @@ import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
 import com.example.gamifiedroadsafetyawareness.ui.components.FloatingRewardPopup
+import com.example.gamifiedroadsafetyawareness.ui.components.LanguageSwitchPill
 import com.example.gamifiedroadsafetyawareness.ui.components.QuizGamificationHud
-import com.example.gamifiedroadsafetyawareness.ui.components.SessionLanguageSelector
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
@@ -102,8 +102,8 @@ fun QuizScreen(
     val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
 
     // Language selection state (exclusive to Quiz/Assessment session)
-    var sessionLanguage by remember { mutableStateOf<String?>(appConfig.defaultQuizLanguage) }
-    var isSessionStarted by rememberSaveable(quizId) { mutableStateOf(false) }
+    var sessionLanguage by remember { mutableStateOf<String?>(appConfig.defaultQuizLanguage ?: "en") }
+    var isSessionStarted by rememberSaveable(quizId) { mutableStateOf(true) }
     var sessionSeed by rememberSaveable(quizId) { mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }) }
     var attemptRandomizeQuestions by rememberSaveable(quizId) { mutableStateOf(true) }
     var attemptRandomizeChoices by rememberSaveable(quizId) { mutableStateOf(true) }
@@ -302,80 +302,55 @@ fun QuizScreen(
         label = "timerColor"
     )
 
-    if (!isSessionStarted) {
-        val isRetakeBlocked = (!appConfig.allowQuizRetake && userAttemptCount >= 1) || (appConfig.quizAttemptLimit in 1..userAttemptCount)
-        if (isRetakeBlocked) {
-            Box(
-                modifier = modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(24.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                AppCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(
-                        modifier = Modifier.padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+    val isRetakeBlocked = (!appConfig.allowQuizRetake && userAttemptCount >= 1) || (appConfig.quizAttemptLimit in 1..userAttemptCount)
+    if (isRetakeBlocked) {
+        Box(
+            modifier = modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(24.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            AppCard(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Info,
+                        contentDescription = "Attempt Limit",
+                        tint = AmberYellow,
+                        modifier = Modifier.size(48.dp)
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = if (isFilipino) "Naabot na ang Limitasyon sa Pagsusulit" else "Quiz Attempt Limit Reached",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = if (!appConfig.allowQuizRetake) {
+                            if (isFilipino) "Hindi pinapayagan ng administrator ang pag-ulit sa pagsusulit na ito."
+                            else "Quiz retakes are currently disabled by the system administrator."
+                        } else {
+                            if (isFilipino) "Naabot mo na ang pinakamataas na limitasyon (${appConfig.quizAttemptLimit}) para sa pagsusulit na ito."
+                            else "You have reached the maximum allowed attempts (${appConfig.quizAttemptLimit}) for this assessment."
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+                    Button(
+                        onClick = onNavigateBack,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Info,
-                            contentDescription = "Attempt Limit",
-                            tint = AmberYellow,
-                            modifier = Modifier.size(48.dp)
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = if (isFilipino) "Naabot na ang Limitasyon sa Pagsusulit" else "Quiz Attempt Limit Reached",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = if (!appConfig.allowQuizRetake) {
-                                if (isFilipino) "Hindi pinapayagan ng administrator ang pag-ulit sa pagsusulit na ito."
-                                else "Quiz retakes are currently disabled by the system administrator."
-                            } else {
-                                if (isFilipino) "Naabot mo na ang pinakamataas na limitasyon (${appConfig.quizAttemptLimit}) para sa pagsusulit na ito."
-                                else "You have reached the maximum allowed attempts (${appConfig.quizAttemptLimit}) for this assessment."
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(20.dp))
-                        Button(
-                            onClick = onNavigateBack,
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Text(if (isFilipino) "Bumalik sa mga Modyul" else "Back to Modules")
-                        }
+                        Text(if (isFilipino) "Bumalik sa mga Modyul" else "Back to Modules")
                     }
                 }
             }
-        } else {
-            // ── LANGUAGE SELECTION SCREEN (Appears immediately before starting quiz) ──
-            SessionLanguageSelector(
-                sessionTitle = quiz.title,
-                sessionSubtitle = "20 timed road safety and traffic rule questions with AI evaluation.",
-                difficultyLabel = "${quiz.moduleType.label} • +${GamificationConstants.ModuleXp.getModuleXp(quizId)} XP",
-                questionCountText = "${activeQuestions.size} Questions",
-                sessionTypeLabel = "QUIZ ASSESSMENT",
-                selectedLanguage = sessionLanguage,
-                englishEnabled = appConfig.langEnglishEnabled,
-                filipinoEnabled = appConfig.langFilipinoEnabled,
-                onLanguageSelected = { sessionLanguage = it },
-                onStartConfirmed = { lang ->
-                    sessionLanguage = lang
-                    attemptRandomizeQuestions = true
-                    attemptRandomizeChoices = true
-                    sessionSeed = kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }
-                    startedAtMillis = System.currentTimeMillis()
-                    isSessionStarted = true
-                },
-                onCancel = onNavigateBack,
-                modifier = modifier
-            )
         }
     } else if (isFinished) {
         val result = awardResult
@@ -441,35 +416,14 @@ fun QuizScreen(
                         )
                     }
 
-                    // In-Quiz Translator / Language Switcher
-                    Surface(
-                        onClick = {
+                    // In-Quiz Language Switcher Pill (Matching User Design)
+                    LanguageSwitchPill(
+                        isFilipino = isFilipino,
+                        onToggleLanguage = {
                             sessionLanguage = if (isFilipino) "en" else "fil"
                         },
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
                         modifier = Modifier.padding(start = 8.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Language,
-                                contentDescription = "Switch Language",
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = if (isFilipino) "🇵🇭 Tagalog" else "🇺🇸 English",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        }
-                    }
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))

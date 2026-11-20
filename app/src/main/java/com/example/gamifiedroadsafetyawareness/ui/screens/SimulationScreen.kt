@@ -40,7 +40,7 @@ import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
-import com.example.gamifiedroadsafetyawareness.ui.components.SessionLanguageSelector
+import com.example.gamifiedroadsafetyawareness.ui.components.LanguageSwitchPill
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -59,7 +59,7 @@ fun SimulationScreen(
     var sessionSeed by rememberSaveable { mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }) }
     var attemptRandomizeQuestions by rememberSaveable { mutableStateOf(true) }
     var attemptRandomizeChoices by rememberSaveable { mutableStateOf(true) }
-    var isSessionStarted by rememberSaveable { mutableStateOf(false) }
+    var isSessionStarted by rememberSaveable { mutableStateOf(true) }
 
     val shouldRandomizeQuestions = true
     val shouldRandomizeChoices = true
@@ -84,7 +84,7 @@ fun SimulationScreen(
     }
 
     // Language selection state (exclusive to Assessment/Simulation session)
-    var sessionLanguage by remember { mutableStateOf<String?>(null) }
+    var sessionLanguage by remember { mutableStateOf<String?>(appConfig.defaultQuizLanguage ?: "en") }
     var currentScenarioIndex by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<DecisionOption?>(null) }
     var isDecisionSubmitted by remember { mutableStateOf(false) }
@@ -125,26 +125,7 @@ fun SimulationScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        if (!isSessionStarted) {
-            // ── LANGUAGE SELECTION SCREEN (Appears immediately before starting simulation) ──
-            SessionLanguageSelector(
-                sessionTitle = "Driver Decision Assessment",
-                sessionSubtitle = "20 interactive Philippine road driving scenarios testing defensive driving, hazard perception, and right-of-way rules.",
-                difficultyLabel = "Adaptive • +2,400 XP Max",
-                questionCountText = "20 Scenarios",
-                sessionTypeLabel = "DRIVER ASSESSMENT",
-                selectedLanguage = sessionLanguage,
-                onLanguageSelected = { sessionLanguage = it },
-                onStartConfirmed = { lang ->
-                    sessionLanguage = lang
-                    attemptRandomizeQuestions = appConfig.randomizeQuestions
-                    attemptRandomizeChoices = appConfig.randomizeChoices
-                    sessionSeed = SecureRandom().nextLong()
-                    isSessionStarted = true
-                },
-                onCancel = onBackClick
-            )
-        } else if (isSimulationFinished) {
+        if (isSimulationFinished) {
             // SIMULATION COMPLETE SCREEN
             SimulationCompleteView(
                 score = correctCount,
@@ -174,14 +155,27 @@ fun SimulationScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
-                // Header Bar: Progress, Score & XP
-                SimulationHeader(
-                    currentIndex = currentScenarioIndex + 1,
-                    total = totalScenarios,
-                    score = correctCount,
-                    totalXp = totalXpEarned,
-                    difficulty = currentScenario.difficulty
-                )
+                // Header Bar: Language Switcher Pill + Progress, Score & XP
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    LanguageSwitchPill(
+                        isFilipino = isFilipino,
+                        onToggleLanguage = {
+                            sessionLanguage = if (isFilipino) "en" else "fil"
+                        }
+                    )
+
+                    SimulationHeader(
+                        currentIndex = currentScenarioIndex + 1,
+                        total = totalScenarios,
+                        score = correctCount,
+                        totalXp = totalXpEarned,
+                        difficulty = currentScenario.difficulty
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
