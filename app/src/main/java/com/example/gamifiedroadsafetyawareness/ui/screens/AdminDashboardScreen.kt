@@ -2,6 +2,7 @@ package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -231,6 +232,15 @@ fun AdminDashboardScreen(
         SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault()).format(Date())
     }
 
+    val currentHour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
+    val greetingPrefix = remember(currentHour) {
+        when (currentHour) {
+            in 0..11 -> "Good morning"
+            in 12..17 -> "Good afternoon"
+            else -> "Good evening"
+        }
+    }
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -273,7 +283,7 @@ fun AdminDashboardScreen(
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = adminName,
+                                text = "$greetingPrefix, $adminName",
                                 color = MaterialTheme.colorScheme.onSurface,
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold,
@@ -286,7 +296,7 @@ fun AdminDashboardScreen(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Spacer(modifier = Modifier.height(6.dp))
+                            Spacer(modifier = Modifier.height(8.dp))
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
                                 color = EmeraldGreen.copy(alpha = 0.12f),
@@ -295,7 +305,7 @@ fun AdminDashboardScreen(
                                 Row(
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Box(
                                         modifier = Modifier
@@ -304,7 +314,7 @@ fun AdminDashboardScreen(
                                             .background(EmeraldGreen)
                                     )
                                     Text(
-                                        text = "SYSTEM OPERATIONAL",
+                                        text = if (isFirebaseAuthConnected) "SYSTEM OPERATIONAL • LIVE SYNC ACTIVE" else "SYSTEM OPERATIONAL • LOCAL DATABASE",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 10.sp
@@ -343,7 +353,7 @@ fun AdminDashboardScreen(
                     KpiCard(
                         title = "Total Registered",
                         value = totalRegisteredLearners.toString(),
-                        subtitle = "Learner accounts",
+                        subtitle = "Citizen learner accounts",
                         icon = Icons.Rounded.People,
                         iconTint = NavyPrimary,
                         modifier = Modifier.weight(1f)
@@ -398,25 +408,42 @@ fun AdminDashboardScreen(
                         style = AppTypeScale.eyebrowLabel,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Text(
-                        text = "View Quiz Review",
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        ),
-                        modifier = Modifier.clickable(
-                            role = Role.Button,
-                            onClickLabel = "View Quiz Review",
-                            onClick = onReviewAnswers
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Review Answers",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.secondary
+                            ),
+                            modifier = Modifier.clickable(
+                                role = Role.Button,
+                                onClickLabel = "View Quiz Review",
+                                onClick = onReviewAnswers
+                            )
                         )
-                    )
+                        Text(
+                            text = "View All Activity",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            ),
+                            modifier = Modifier.clickable(
+                                role = Role.Button,
+                                onClickLabel = "View All Activity",
+                                onClick = onNavigateToAudit
+                            )
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
                 DashboardCard {
                     Column(modifier = Modifier.padding(Dimens.cardPadding)) {
                         val recentAttemptsList = remember(allQuizAttempts) {
-                            allQuizAttempts.take(5)
+                            allQuizAttempts.take(6)
                         }
 
                         if (recentAttemptsList.isEmpty()) {
@@ -426,22 +453,47 @@ fun AdminDashboardScreen(
                                     .padding(vertical = Dimens.spacingLarge),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text(
-                                    text = "No user activity recorded yet.",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.History,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                        modifier = Modifier.size(32.dp)
+                                    )
+                                    Text(
+                                        text = "No user activity recorded yet.",
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
                         } else {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 recentAttemptsList.forEach { attempt ->
                                     val userAccount = accountsMap[attempt.userId.trim().lowercase()]
-                                    val userName = userAccount?.displayName ?: attempt.userId
+                                    val userName = userAccount?.displayName?.ifBlank { null } ?: attempt.userId
+                                    val activityTitle = when {
+                                        attempt.quizTitle.contains("Simulation", ignoreCase = true) || attempt.quizTitle.contains("Hazard", ignoreCase = true) ->
+                                            if (attempt.passed) "Passed Driving Simulation" else "Driving Simulation (Needs Practice)"
+                                        attempt.quizTitle.contains("Road Sign", ignoreCase = true) ->
+                                            if (attempt.passed) "Passed Road Sign Recognition Assessment" else "Failed Road Sign Recognition Assessment"
+                                        attempt.passed -> "Passed ${attempt.quizTitle}"
+                                        else -> "Failed ${attempt.quizTitle}"
+                                    }
+
                                     AdminActivityRow(
                                         userName = userName,
-                                        activity = attempt.quizTitle,
-                                        score = attempt.scorePercent,
+                                        userId = attempt.userId,
+                                        activityTitle = activityTitle,
+                                        quizTitle = attempt.quizTitle,
+                                        scorePercent = attempt.scorePercent,
+                                        correctCount = attempt.correctCount,
+                                        totalQuestions = attempt.totalQuestions,
                                         passed = attempt.passed,
+                                        durationSeconds = attempt.timeSpentSeconds,
                                         timestamp = attempt.completedAt
                                     )
                                 }
@@ -985,59 +1037,155 @@ private fun KpiCard(
 @Composable
 private fun AdminActivityRow(
     userName: String,
-    activity: String,
-    score: Int,
+    userId: String,
+    activityTitle: String,
+    quizTitle: String,
+    scorePercent: Int,
+    correctCount: Int,
+    totalQuestions: Int,
     passed: Boolean,
+    durationSeconds: Int,
     timestamp: Long
 ) {
     val resultColor = if (passed) EmeraldGreen else TrafficRed
-    val timeFormatted = remember(timestamp) {
+    val formattedDateTime = remember(timestamp) {
         if (timestamp <= 0) "Recently"
-        else SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(timestamp))
+        else SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault()).format(Date(timestamp))
+    }
+    val userInitial = remember(userName) {
+        userName.firstOrNull()?.uppercaseChar()?.toString() ?: "U"
     }
 
     Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+        shadowElevation = 1.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "$userName — $activity",
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = timeFormatted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            // Top Row: User Avatar, Name, Username & Result Badge
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(NavyPrimary.copy(alpha = 0.1f))
+                            .border(1.dp, NavyPrimary.copy(alpha = 0.25f), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = userInitial,
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                            color = NavyPrimary
+                        )
+                    }
+
+                    Column {
+                        Text(
+                            text = userName,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "@$userId",
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = resultColor.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, resultColor.copy(alpha = 0.4f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (passed) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                            contentDescription = null,
+                            tint = resultColor,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Text(
+                            text = if (passed) "PASSED" else "FAILED",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 10.sp,
+                                letterSpacing = 0.4.sp
+                            ),
+                            color = resultColor
+                        )
+                    }
+                }
             }
 
-            Surface(
-                shape = RoundedCornerShape(6.dp),
-                color = resultColor.copy(alpha = 0.12f),
-                border = BorderStroke(1.dp, resultColor.copy(alpha = 0.3f))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+
+            // Middle: Activity Title (Full width, wraps cleanly, no truncation!)
+            Text(
+                text = activityTitle,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp
+                ),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            // Bottom Row: Score, Duration & Exact Local Timestamp
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = if (passed) "Passed · $score%" else "Failed · $score%",
+                    text = "Score: $correctCount/$totalQuestions ($scorePercent%) • ${durationSeconds}s",
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 10.sp
+                        fontWeight = FontWeight.Medium,
+                        fontSize = 11.sp
                     ),
-                    color = resultColor,
-                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Schedule,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Text(
+                        text = formattedDateTime,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = 11.sp
+                        ),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }

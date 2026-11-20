@@ -17,7 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.auth.AuthManager
-import com.example.gamifiedroadsafetyawareness.model.AchievementDefinitions
 import com.example.gamifiedroadsafetyawareness.model.MockData
 import com.example.gamifiedroadsafetyawareness.model.QuizData
 import com.example.gamifiedroadsafetyawareness.model.XpManager
@@ -46,7 +45,6 @@ fun AdminReportsScreen(
     modifier: Modifier = Modifier
 ) {
     var allProgress by remember { mutableStateOf<List<UserProgressEntity>>(emptyList()) }
-    var achievementCounts by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var quizAggregates by remember { mutableStateOf<List<QuizAggregateRow>>(emptyList()) }
     val allAccounts = remember { authManager.getAllAccounts() }
     val learnerUsernames = remember(allAccounts) {
@@ -57,7 +55,6 @@ fun AdminReportsScreen(
     LaunchedEffect(xpManager, learnerUsernames) {
         val manager = xpManager ?: return@LaunchedEffect
         allProgress = manager.getAllUsersProgress().filter { it.userId in learnerUsernames }
-        achievementCounts = manager.getAchievementUnlockCounts(learnerUsernames)
         quizAggregates = manager.getPerQuizAggregates()
     }
 
@@ -78,8 +75,8 @@ fun AdminReportsScreen(
                 ?: false
         }
     }
-    val averageLevel = remember(allProgress) {
-        if (allProgress.isNotEmpty()) allProgress.map { it.currentLevel }.average() else 0.0
+    val avgScore = remember(quizAggregates) {
+        if (quizAggregates.isNotEmpty()) quizAggregates.map { it.avgScore }.average() else 0.0
     }
 
     // Quiz pass rate — real data from QuizAggregateRow
@@ -109,19 +106,23 @@ fun AdminReportsScreen(
         }
     }
 
-    // XP distribution histogram.
-    val xpBuckets = remember(allProgress) {
-        val ranges = listOf(0..100, 101..500, 501..1000, 1001..2500, 2501..Int.MAX_VALUE)
-        val labels = listOf("0–100", "101–500", "501–1K", "1K–2.5K", "2.5K+")
-        labels.zip(ranges).map { (label, range) -> label to allProgress.count { it.totalXp in range } }
+    // Question mastery distribution
+    val questionMasteryBuckets = remember(allProgress) {
+        val ranges = listOf(0..10, 11..25, 26..40, 41..55, 56..Int.MAX_VALUE)
+        val labels = listOf("0–10 Questions", "11–25 Questions", "26–40 Questions", "41–55 Questions", "56–60+ Questions")
+        labels.zip(ranges).map { (label, range) -> label to allProgress.count { it.completedQuestionsCount in range } }
     }
 
-    // Top unlocked achievements.
-    val topAchievements = remember(achievementCounts) {
-        achievementCounts.entries
+    // Top missed topics
+    val topMissedTopics = remember(allProgress) {
+        allProgress.flatMap { it.missedTopics.splitCsv() }
+            .filter { it.isNotBlank() }
+            .groupingBy { it }
+            .eachCount()
+            .entries
             .sortedByDescending { it.value }
             .take(5)
-            .map { (id, count) -> (AchievementDefinitions.ALL.find { def -> def.id == id }?.title ?: id) to count }
+            .map { it.key to it.value }
     }
 
     LazyColumn(
@@ -161,9 +162,9 @@ fun AdminReportsScreen(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)
                 ) {
                     ReportStatCard(
-                        label = "Average Level",
-                        value = String.format("%.1f", averageLevel),
-                        color = MaterialTheme.colorScheme.secondary,
+                        label = "Average Score",
+                        value = if (quizAggregates.isNotEmpty()) "${avgScore.toInt()}%" else "—",
+                        color = if (avgScore >= 75) EmeraldGreen else AmberYellow,
                         modifier = Modifier.weight(1f)
                     )
                     ReportStatCard(
@@ -278,18 +279,18 @@ fun AdminReportsScreen(
             }
         }
 
-        // ── ⑤ XP Distribution ───────────────────────────────────────────────
+        // ── ⑤ Question Mastery Distribution ─────────────────────────────────
         item {
-            ReportSectionCard(title = "XP Distribution") {
+            ReportSectionCard(title = "Questions Mastered Distribution") {
                 if (allProgress.isEmpty()) {
-                    EmptyDataText("No XP data available yet.")
+                    EmptyDataText("No mastery data available yet.")
                 } else {
-                    val maxCount = xpBuckets.maxOfOrNull { it.second } ?: 0
+                    val maxCount = questionMasteryBuckets.maxOfOrNull { it.second } ?: 0
                     Column(verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)) {
-                        xpBuckets.forEach { (label, count) ->
+                        questionMasteryBuckets.forEach { (label, count) ->
                             ReportBarRow(
-                                label = "$label XP",
-                                valueLabel = "$count users",
+                                label = label,
+                                valueLabel = "$count learners",
                                 fraction = if (maxCount > 0) count / maxCount.toFloat() else 0f,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -299,20 +300,20 @@ fun AdminReportsScreen(
             }
         }
 
-        // ── ⑥ Top Achievements ──────────────────────────────────────────────
+        // ── ⑥ Top Road Safety Focus Areas ───────────────────────────────────
         item {
-            ReportSectionCard(title = "Top Achievements Unlocked") {
-                if (topAchievements.isEmpty()) {
-                    EmptyDataText("No achievements unlocked yet.")
+            ReportSectionCard(title = "Top Road Safety Focus Areas (Missed Topics)") {
+                if (topMissedTopics.isEmpty()) {
+                    EmptyDataText("No recurrent errors detected across learners.")
                 } else {
-                    val maxCount = topAchievements.maxOf { it.second }
+                    val maxCount = topMissedTopics.maxOf { it.second }
                     Column(verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)) {
-                        topAchievements.forEach { (title, count) ->
+                        topMissedTopics.forEach { (topic, count) ->
                             ReportBarRow(
-                                label = title,
-                                valueLabel = "$count unlocks",
+                                label = topic,
+                                valueLabel = "$count errors",
                                 fraction = count / maxCount.toFloat(),
-                                color = AmberYellow
+                                color = TrafficRed
                             )
                         }
                     }

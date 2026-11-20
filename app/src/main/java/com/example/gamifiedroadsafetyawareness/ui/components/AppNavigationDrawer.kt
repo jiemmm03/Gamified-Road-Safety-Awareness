@@ -10,6 +10,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -106,10 +107,10 @@ fun AppNavigationDrawer(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(elevation = 4.dp, shape = RoundedCornerShape(18.dp)),
-                shape = RoundedCornerShape(18.dp),
+                    .shadow(elevation = 3.dp, shape = RoundedCornerShape(16.dp)),
+                shape = RoundedCornerShape(16.dp),
                 color = NavyPrimary,
-                border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.35f))
+                border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
             ) {
                 Box(
                     modifier = Modifier
@@ -119,10 +120,10 @@ fun AppNavigationDrawer(
                                 colors = listOf(NavyPrimary, PoliceBlue)
                             )
                         )
-                        .padding(16.dp)
+                        .padding(14.dp)
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        // Top row: App Logo, App Name, and Close (X) button
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // Top row: App Logo, App Name, Municipality & Close button
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -132,13 +133,12 @@ fun AppNavigationDrawer(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                // Police/Security Badge Emblem Logo
                                 Image(
                                     painter = painterResource(id = R.drawable.logo),
                                     contentDescription = "RoadSafe AI Official Logo",
                                     modifier = Modifier
-                                        .size(42.dp)
-                                        .clip(RoundedCornerShape(10.dp))
+                                        .size(38.dp)
+                                        .clip(RoundedCornerShape(8.dp))
                                 )
 
                                 Column {
@@ -146,24 +146,24 @@ fun AppNavigationDrawer(
                                         text = "RoadSafe AI",
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 17.sp,
+                                            fontSize = 16.sp,
                                             letterSpacing = 0.3.sp
                                         ),
                                         color = PureWhite
                                     )
                                     Text(
                                         text = "Municipality of Dagami, Leyte",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = PureWhite.copy(alpha = 0.75f)
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                        color = PureWhite.copy(alpha = 0.8f)
                                     )
                                 }
                             }
 
-                            // Prominent Close Button
+                            // Accessible Close Menu Button
                             IconButton(
                                 onClick = onClose,
                                 modifier = Modifier
-                                    .size(34.dp)
+                                    .size(32.dp)
                                     .clip(CircleShape)
                                     .background(PureWhite.copy(alpha = 0.15f))
                             ) {
@@ -185,12 +185,12 @@ fun AppNavigationDrawer(
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Box(contentAlignment = Alignment.BottomEnd) {
                                 Box(
                                     modifier = Modifier
-                                        .size(44.dp)
+                                        .size(40.dp)
                                         .clip(CircleShape)
                                         .background(PureWhite.copy(alpha = 0.18f)),
                                     contentAlignment = Alignment.Center
@@ -203,16 +203,16 @@ fun AppNavigationDrawer(
                                         },
                                         contentDescription = "Profile",
                                         tint = BadgeGold,
-                                        modifier = Modifier.size(24.dp)
+                                        modifier = Modifier.size(22.dp)
                                     )
                                 }
-                                // Online/Active Status indicator
+                                // Online Status Dot
                                 Box(
                                     modifier = Modifier
-                                        .size(12.dp)
+                                        .size(10.dp)
                                         .clip(CircleShape)
                                         .background(EmeraldGreen)
-                                        .background(PureWhite.copy(alpha = 0.2f))
+                                        .border(1.5.dp, NavyPrimary, CircleShape)
                                 )
                             }
 
@@ -221,7 +221,7 @@ fun AppNavigationDrawer(
                                     text = displayName.ifBlank { if (currentUserRole == UserRole.SUPER_ADMIN) "Super Administrator" else "Administrator" },
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 15.sp
+                                        fontSize = 14.sp
                                     ),
                                     color = PureWhite,
                                     maxLines = 1,
@@ -229,35 +229,58 @@ fun AppNavigationDrawer(
                                 )
                                 Text(
                                     text = if (username.isNotBlank()) "@$username" else if (currentUserRole == UserRole.SUPER_ADMIN) "@superadmin" else "@admin",
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                                     color = PureWhite.copy(alpha = 0.7f),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
 
-                            // Role Pill
-                            Surface(
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (currentUserRole == UserRole.SUPER_ADMIN) androidx.compose.ui.graphics.Color(0xFF6B21A8).copy(alpha = 0.4f)
-                                        else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.2f)
-                                        else PoliceBlue.copy(alpha = 0.5f),
-                                border = BorderStroke(1.dp,
-                                    if (currentUserRole == UserRole.SUPER_ADMIN) BadgeGold
-                                    else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.5f)
-                                    else PureWhite.copy(alpha = 0.3f))
+                            // Role Pill & Status
+                            Column(
+                                horizontalAlignment = Alignment.End,
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
-                                Text(
-                                    text = if (currentUserRole == UserRole.SUPER_ADMIN) "SUPER ADMIN"
-                                           else if (currentUserRole == UserRole.ADMIN) "ADMIN"
-                                           else "LEARNER",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 0.6.sp
-                                    ),
-                                    color = if (currentUserRole.isAdminRole) BadgeGold else PureWhite,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                )
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = if (currentUserRole == UserRole.SUPER_ADMIN) Color(0xFF6B21A8).copy(alpha = 0.5f)
+                                    else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.25f)
+                                    else PoliceBlue.copy(alpha = 0.5f),
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (currentUserRole == UserRole.SUPER_ADMIN) BadgeGold
+                                        else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.6f)
+                                        else PureWhite.copy(alpha = 0.3f)
+                                    )
+                                ) {
+                                    Text(
+                                        text = if (currentUserRole == UserRole.SUPER_ADMIN) "SUPER ADMIN"
+                                        else if (currentUserRole == UserRole.ADMIN) "ADMIN"
+                                        else "LEARNER",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontWeight = FontWeight.Bold,
+                                            fontSize = 9.sp,
+                                            letterSpacing = 0.5.sp
+                                        ),
+                                        color = if (currentUserRole.isAdminRole) BadgeGold else PureWhite,
+                                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                                    )
+                                }
+
+                                Surface(
+                                    shape = RoundedCornerShape(6.dp),
+                                    color = EmeraldGreen.copy(alpha = 0.2f)
+                                ) {
+                                    Text(
+                                        text = "● Active",
+                                        style = MaterialTheme.typography.labelSmall.copy(
+                                            fontWeight = FontWeight.SemiBold,
+                                            fontSize = 9.sp
+                                        ),
+                                        color = EmeraldGreen,
+                                        modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+                                    )
+                                }
                             }
                         }
                     }
@@ -265,16 +288,16 @@ fun AppNavigationDrawer(
             }
 
             // ────────────────────────────────────────────────────────────────
-            // ADMIN NAVIGATION STRUCTURE (Identical for ADMIN and SUPER ADMIN)
+            // ADMIN NAVIGATION STRUCTURE (5 CLEAR CATEGORIES)
             // ────────────────────────────────────────────────────────────────
             if (currentUserRole.isAdminRole) {
 
-                // ── SECTION: COMMAND ─────────────────────────────────────────
-                SidebarSectionHeader(title = "COMMAND")
+                // ── 1. OVERVIEW ─────────────────────────────────────────────
+                SidebarSectionHeader(title = "OVERVIEW")
 
                 SidebarMenuItem(
                     label = "Dashboard",
-                    subtitle = "System overview & telemetry",
+                    subtitle = "Operational overview & real-time telemetry",
                     icon = Icons.Rounded.Dashboard,
                     isActive = currentScreen == Screen.AdminDashboard,
                     onClick = { onNavigateTo(Screen.AdminDashboard) }
@@ -283,162 +306,163 @@ fun AppNavigationDrawer(
                 Spacer(modifier = Modifier.height(2.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
 
-                // ── SECTION: ADMINISTRATIVE CONTROL CENTER ──────────────────
-                SidebarSectionHeader(title = "ADMINISTRATIVE CONTROL CENTER")
+                // ── 2. MONITORING ───────────────────────────────────────────
+                SidebarSectionHeader(title = "MONITORING")
 
                 SidebarMenuItem(
-                    label = "System Control Center",
-                    subtitle = "Passing scores, timers & policies",
-                    icon = Icons.Rounded.Settings,
-                    isActive = currentScreen == Screen.AdminSystemSettings,
-                    onClick = { onNavigateTo(Screen.AdminSystemSettings) }
+                    label = "User Management",
+                    subtitle = "Accounts, clearances & registered citizens",
+                    icon = Icons.Rounded.People,
+                    isActive = currentScreen == Screen.AdminUserManagement,
+                    onClick = { onNavigateTo(Screen.AdminUserManagement) }
                 )
 
                 SidebarMenuItem(
-                    label = "AI Activity Feed",
-                    subtitle = "Live driver AI tutor queries",
-                    icon = Icons.Rounded.AutoAwesome,
+                    label = "User Activity",
+                    subtitle = "Live learner sessions & progress events",
+                    icon = Icons.Rounded.History,
+                    isActive = currentScreen == Screen.AuditDashboard,
+                    onClick = { onNavigateTo(Screen.AuditDashboard) }
+                )
+
+                SidebarMenuItem(
+                    label = "AI Activity",
+                    subtitle = "Live driver AI coaching queries & logs",
+                    icon = Icons.Rounded.SmartToy,
                     isActive = currentScreen == Screen.AdminAiActivity,
                     onClick = { onNavigateTo(Screen.AdminAiActivity) }
                 )
 
                 SidebarMenuItem(
                     label = "Reports & Analytics",
-                    subtitle = "Trends, completion & performance",
+                    subtitle = "Performance metrics, pass rates & trends",
                     icon = Icons.Rounded.Analytics,
                     isActive = currentScreen == Screen.AdminReports,
                     onClick = { onNavigateTo(Screen.AdminReports) }
                 )
 
+                Spacer(modifier = Modifier.height(2.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+
+                // ── 3. EDUCATION MANAGEMENT ─────────────────────────────────
+                SidebarSectionHeader(title = "EDUCATION MANAGEMENT")
+
+                SidebarMenuItem(
+                    label = "Learning Modules",
+                    subtitle = "Curriculum lessons, topics & visibility",
+                    icon = Icons.AutoMirrored.Rounded.MenuBook,
+                    isActive = currentScreen == Screen.AdminModuleManagement,
+                    onClick = { onNavigateTo(Screen.AdminModuleManagement) }
+                )
+
+                SidebarMenuItem(
+                    label = "Quizzes & Assessments",
+                    subtitle = "Curriculum question bank & licensing exam",
+                    icon = Icons.Rounded.Quiz,
+                    isActive = currentScreen == Screen.AdminQuestionManagement,
+                    onClick = { onNavigateTo(Screen.AdminQuestionManagement) }
+                )
+
+                SidebarMenuItem(
+                    label = "Knowledge Levels (1–60)",
+                    subtitle = "60 progressive road safety trials & inspection",
+                    icon = Icons.Rounded.School,
+                    isActive = currentScreen == Screen.AdminKnowledgeLevel,
+                    onClick = { onNavigateTo(Screen.AdminKnowledgeLevel) }
+                )
+
+                SidebarMenuItem(
+                    label = "Driving Simulations",
+                    subtitle = "20 situational driving scenarios & hazard trials",
+                    icon = Icons.Rounded.Psychology,
+                    isActive = currentScreen == Screen.AdminSimulationManagement,
+                    onClick = { onNavigateTo(Screen.AdminSimulationManagement) }
+                )
+
+                SidebarMenuItem(
+                    label = "Assessment Answer Review",
+                    subtitle = "Submitted citizen quiz & simulation answers",
+                    icon = Icons.Rounded.RateReview,
+                    isActive = currentScreen == Screen.AdminAnswerReview,
+                    onClick = { onNavigateTo(Screen.AdminAnswerReview) }
+                )
+
+                Spacer(modifier = Modifier.height(2.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+
+                // ── 4. SYSTEM ADMINISTRATION ────────────────────────────────
+                SidebarSectionHeader(title = "SYSTEM ADMINISTRATION")
+
+                SidebarMenuItem(
+                    label = "System Settings",
+                    subtitle = "Passing standards, timers & operational policies",
+                    icon = Icons.Rounded.Tune,
+                    isActive = currentScreen == Screen.AdminSystemSettings,
+                    onClick = { onNavigateTo(Screen.AdminSystemSettings) }
+                )
+
                 SidebarMenuItem(
                     label = "Audit Trail",
-                    subtitle = "Track actions & security events",
+                    subtitle = "Immutable security logs & administrative events",
                     icon = Icons.Rounded.Security,
                     isActive = currentScreen == Screen.AuditDashboard,
                     onClick = { onNavigateTo(Screen.AuditDashboard) }
                 )
 
                 SidebarMenuItem(
-                    label = "Cloud Live Monitor",
-                    subtitle = "Firebase logins & live presence",
+                    label = "Device Monitoring",
+                    subtitle = "Firebase cloud sync & live device presence",
                     icon = Icons.Rounded.CloudSync,
                     isActive = currentScreen == Screen.CloudMonitoring,
                     onClick = { onNavigateTo(Screen.CloudMonitoring) }
                 )
 
-                Spacer(modifier = Modifier.height(2.dp))
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-
-                // ── SECTION: MANAGEMENT (Expandable) ─────────────────────────
-                SidebarSectionHeader(title = "MANAGEMENT")
-
-                // Expandable Parent Menu: Management
-                ExpandableParentMenuItem(
-                    label = "Management",
-                    subtitle = "Content & user administration",
-                    icon = Icons.Rounded.ManageAccounts,
-                    isExpanded = isManagementExpanded,
-                    hasActiveChild = isManagementScreenActive,
-                    onToggleExpand = { isManagementExpanded = !isManagementExpanded }
-                )
-
-                // Expandable Children
-                AnimatedVisibility(
-                    visible = isManagementExpanded,
-                    enter = expandVertically(animationSpec = tween(220)) + fadeIn(animationSpec = tween(220)),
-                    exit = shrinkVertically(animationSpec = tween(180)) + fadeOut(animationSpec = tween(180))
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 14.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        SidebarSubMenuItem(
-                            label = "User Management",
-                            subtitle = "Accounts, roles & permissions",
-                            icon = Icons.Rounded.People,
-                            isActive = currentScreen == Screen.AdminUserManagement,
-                            onClick = { onNavigateTo(Screen.AdminUserManagement) }
-                        )
-
-                        SidebarSubMenuItem(
-                            label = "Module Curriculum",
-                            subtitle = "Training lessons & visibility",
-                            icon = Icons.AutoMirrored.Rounded.MenuBook,
-                            isActive = currentScreen == Screen.AdminModuleManagement,
-                            onClick = { onNavigateTo(Screen.AdminModuleManagement) }
-                        )
-
-                        SidebarSubMenuItem(
-                            label = "Question Bank",
-                            subtitle = "60+ official exam questions",
-                            icon = Icons.Rounded.Quiz,
-                            isActive = currentScreen == Screen.AdminQuestionManagement,
-                            onClick = { onNavigateTo(Screen.AdminQuestionManagement) }
-                        )
-
-                        SidebarSubMenuItem(
-                            label = "Knowledge Levels (1–60)",
-                            subtitle = "60-level curriculum & progression",
-                            icon = Icons.Rounded.School,
-                            isActive = currentScreen == Screen.AdminKnowledgeLevel,
-                            onClick = { onNavigateTo(Screen.AdminKnowledgeLevel) }
-                        )
-
-                        SidebarSubMenuItem(
-                            label = "Hazard Decision Trials",
-                            subtitle = "20 situational driving trials",
-                            icon = Icons.Rounded.Psychology,
-                            isActive = currentScreen == Screen.AdminSimulationManagement,
-                            onClick = { onNavigateTo(Screen.AdminSimulationManagement) }
-                        )
-
-                        SidebarSubMenuItem(
-                            label = "Answer Review",
-                            subtitle = "Submitted quiz attempts",
-                            icon = Icons.Rounded.RateReview,
-                            isActive = currentScreen == Screen.AdminAnswerReview,
-                            onClick = { onNavigateTo(Screen.AdminAnswerReview) }
-                        )
-                    }
-                }
-
-                // ── SECTION: SUPER ADMIN GOVERNANCE ──────────────────────────
                 if (currentUserRole == UserRole.SUPER_ADMIN) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-                    SidebarSectionHeader(title = "SUPER ADMIN GOVERNANCE")
-
                     SidebarMenuItem(
                         label = "Super Admin Security",
-                        subtitle = "Admin hierarchy & system wipe",
-                        icon = Icons.Rounded.VerifiedUser,
+                        subtitle = "Dagami MPS command authority & role control",
+                        icon = Icons.Rounded.AdminPanelSettings,
                         isActive = currentScreen == Screen.SuperAdminSecurity,
                         onClick = { onNavigateTo(Screen.SuperAdminSecurity) }
                     )
+                } else {
+                    SidebarMenuItem(
+                        label = "Account & Roles",
+                        subtitle = "Administrator profile & role access",
+                        icon = Icons.Rounded.ManageAccounts,
+                        isActive = currentScreen == Screen.Settings,
+                        onClick = { onNavigateTo(Screen.Settings) }
+                    )
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(2.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
 
-                // ── SECTION: ACCOUNT ────────────────────────────────────────
-                SidebarSectionHeader(title = "ACCOUNT & SETTINGS")
+                // ── 5. PERSONAL ─────────────────────────────────────────────
+                SidebarSectionHeader(title = "PERSONAL")
 
                 SidebarMenuItem(
-                    label = "Account & Settings",
-                    subtitle = "Admin preferences & security",
-                    icon = Icons.Rounded.Settings,
-                    isActive = currentScreen == Screen.Settings || currentScreen == Screen.AccountSecurity,
-                    onClick = { onNavigateTo(Screen.Settings) }
+                    label = "My Profile",
+                    subtitle = "Personal credentials & administrator details",
+                    icon = Icons.Rounded.Person,
+                    isActive = currentScreen == Screen.Profile,
+                    onClick = { onNavigateTo(Screen.Profile) }
                 )
 
                 SidebarMenuItem(
                     label = "Help & Support",
-                    subtitle = "Documentation & admin guide",
+                    subtitle = "System documentation & administrative guide",
                     icon = Icons.AutoMirrored.Rounded.HelpOutline,
                     isActive = false,
                     onClick = { showHelpDialog = true }
+                )
+
+                SidebarMenuItem(
+                    label = "Logout",
+                    subtitle = "Safely terminate active administrative session",
+                    icon = Icons.AutoMirrored.Rounded.Logout,
+                    isActive = false,
+                    onClick = { showSignOutConfirm = true }
                 )
 
             } else {
@@ -546,67 +570,69 @@ fun AppNavigationDrawer(
                 )
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+            if (!currentUserRole.isAdminRole) {
+                Spacer(modifier = Modifier.height(4.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
 
-            // ────────────────────────────────────────────────────────────────
-            // ③ LOGOUT ACTION (Visually Separated)
-            // ────────────────────────────────────────────────────────────────
-            Surface(
-                onClick = { showSignOutConfirm = true },
-                shape = RoundedCornerShape(12.dp),
-                color = TrafficRed.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.3f)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                // ────────────────────────────────────────────────────────────────
+                // ③ LOGOUT ACTION (Learners)
+                // ────────────────────────────────────────────────────────────────
+                Surface(
+                    onClick = { showSignOutConfirm = true },
+                    shape = RoundedCornerShape(12.dp),
+                    color = TrafficRed.copy(alpha = 0.08f),
+                    border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.3f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
                 ) {
                     Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(TrafficRed.copy(alpha = 0.15f)),
-                            contentAlignment = Alignment.Center
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Logout,
-                                contentDescription = "Logout",
-                                tint = TrafficRed,
-                                modifier = Modifier.size(18.dp)
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(32.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(TrafficRed.copy(alpha = 0.15f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.Logout,
+                                    contentDescription = "Logout",
+                                    tint = TrafficRed,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                            Column {
+                                Text(
+                                    text = "Logout",
+                                    style = MaterialTheme.typography.titleSmall.copy(
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 14.sp
+                                    ),
+                                    color = TrafficRed
+                                )
+                                Text(
+                                    text = "End active session",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = TrafficRed.copy(alpha = 0.8f)
+                                )
+                            }
                         }
-                        Column {
-                            Text(
-                                text = "Logout",
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 14.sp
-                                ),
-                                color = TrafficRed
-                            )
-                            Text(
-                                text = "End active session",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = TrafficRed.copy(alpha = 0.8f)
-                            )
-                        }
-                    }
 
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        tint = TrafficRed,
-                        modifier = Modifier.size(16.dp)
-                    )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = TrafficRed,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
                 }
             }
 
