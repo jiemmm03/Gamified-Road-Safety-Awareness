@@ -1,28 +1,19 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.EmojiEvents
-import androidx.compose.material.icons.rounded.LocalFireDepartment
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Quiz
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.Timeline
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,23 +24,27 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gamifiedroadsafetyawareness.model.AchievementDefinitions
-import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.model.MockData
 import com.example.gamifiedroadsafetyawareness.model.XpManager
+import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.db.UserProgressEntity
-import com.example.gamifiedroadsafetyawareness.model.db.XpHistoryEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedProgressRing
-import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedXpCounter
+import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
-import com.example.gamifiedroadsafetyawareness.ui.components.BadgeTile
-import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
-import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
-import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
+import com.example.gamifiedroadsafetyawareness.ui.theme.*
 
+/**
+ * RoadSafe AI — Educational Learning Progress & Assessment Records.
+ * Municipality of Dagami, Leyte.
+ *
+ * Professional academic tracking interface replacing gaming mechanics:
+ * 1. Curriculum Completion Progress
+ * 2. Knowledge Levels (1–60) Progression
+ * 3. Assessment & Exam Analytics
+ * 4. Driving Simulation Decision Performance
+ * 5. Academic Records & Answer Review Access
+ */
 @Composable
 fun MyProgressScreen(
     username: String,
@@ -60,40 +55,28 @@ fun MyProgressScreen(
     modifier: Modifier = Modifier
 ) {
     var progress by remember { mutableStateOf<UserProgressEntity?>(null) }
-    var recentHistory by remember { mutableStateOf<List<XpHistoryEntity>>(emptyList()) }
-    var unlockedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
-    var moduleUnlockStatus by remember { mutableStateOf<Map<String, Pair<Boolean, String>>>(emptyMap()) }
-    var bestScoreByModule by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    var attempts by remember { mutableStateOf<List<QuizAttemptEntity>>(emptyList()) }
 
     LaunchedEffect(username, xpManager) {
         val manager = xpManager ?: return@LaunchedEffect
         if (username.isNotBlank()) {
             progress = manager.getProgress(username)
-            recentHistory = manager.getXpHistory(username, 5)
-            unlockedIds = manager.getUnlockedAchievementIds(username)
-            moduleUnlockStatus = manager.getModuleUnlockStatus(username)
-            bestScoreByModule = manager.getAttemptsForUser(username)
-                .groupBy { it.moduleId }
-                .mapValues { (_, attempts) -> attempts.maxOf { it.scorePercent } }
+            attempts = manager.getAttemptsForUser(username)
         }
     }
 
-    val p = progress
-    val level = p?.currentLevel ?: 1
-    val totalXp = p?.totalXp ?: 0
-    val streak = p?.currentStreak ?: 0
-    val longestStreak = p?.longestStreak ?: 0
-    val quizzes = p?.quizzesCompleted ?: 0
-    val perfectQuizzes = p?.perfectQuizCount ?: 0
-    val bestAnswerStreak = p?.bestAnswerStreak ?: 0
-    val completedModules = p?.completedModuleIds?.split(",")?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
-    val levelName = GamificationConstants.getLevelName(level)
-    val xpForNext = GamificationConstants.getXpForNextLevel(level)
-    val xpIntoLevel = GamificationConstants.getCurrentLevelXp(totalXp, level)
-    val levelProgress = GamificationConstants.getLevelProgress(totalXp, level)
-    val xpRemaining = (xpForNext - xpIntoLevel).coerceAtLeast(0)
+    val completedModules = progress?.completedModuleIds?.split(",")?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
+    val totalModules = MockData.learningModules.size
+    val moduleCompletionPercent = if (totalModules > 0) (completedModules.size.toFloat() / totalModules * 100).toInt() else 0
 
-    val badges = AchievementDefinitions.toBadgeItems(unlockedIds)
+    val quizzesTaken = attempts.size
+    val quizzesPassed = attempts.count { it.passed }
+    val passRatePercent = if (quizzesTaken > 0) (quizzesPassed.toFloat() / quizzesTaken * 100).toInt() else 0
+    val averageScorePercent = if (quizzesTaken > 0) (attempts.sumOf { it.scorePercent } / quizzesTaken) else 0
+    val perfectQuizzes = attempts.count { it.scorePercent == 100 }
+
+    val scenariosCompleted = progress?.scenariosCompleted ?: 0
+    val totalQuestionsAnswered = progress?.completedQuestionsCount ?: 0
 
     LazyColumn(
         modifier = modifier
@@ -104,98 +87,137 @@ fun MyProgressScreen(
     ) {
         item {
             Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "My Training Progress",
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
-            )
+            Column {
+                Text(
+                    text = "RoadSafe AI • Municipality of Dagami, Leyte",
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = BadgeGold,
+                        letterSpacing = 0.5.sp
+                    )
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = "Learning Progress & Academic Records",
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "Official record of curriculum completion, assessment results, and driver decision accuracy.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
 
-        // ── Hero Level Card ──────────────────────────────────────────────────
+        // ── 1. Overall Curriculum Mastery Card ──────────────────────────────
         item {
-            AppCard(modifier = Modifier.fillMaxWidth(), elevation = 12) {
+            AppCard(modifier = Modifier.fillMaxWidth(), elevation = 4) {
                 Box(
                     modifier = Modifier.background(
                         Brush.linearGradient(
                             colors = listOf(
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
-                                MaterialTheme.colorScheme.secondary.copy(alpha = 0.04f),
+                                NavyPrimary.copy(alpha = 0.06f),
                                 Color.Transparent
                             )
                         )
                     )
                 ) {
                     Column(
-                        modifier = Modifier.padding(24.dp),
+                        modifier = Modifier.padding(20.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         AnimatedProgressRing(
-                            progress = levelProgress,
+                            progress = moduleCompletionPercent / 100f,
                             size = 100.dp,
                             strokeWidth = 8.dp,
                             ringColor = BadgeGold
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
-                                    text = "$level",
-                                    style = MaterialTheme.typography.displaySmall,
-                                    color = BadgeGold,
+                                    text = "$moduleCompletionPercent%",
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = "Mastery",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(14.dp))
 
                         Text(
-                            text = "Officer Training Level $level — $levelName",
+                            text = "${completedModules.size} of $totalModules Modules Completed",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.Bold
                         )
 
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        LinearProgressIndicator(
-                            progress = { levelProgress.coerceIn(0f, 1f) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(10.dp)
-                                .clip(RoundedCornerShape(5.dp)),
-                            color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.outline,
-                            strokeCap = StrokeCap.Round
-                        )
-
-                        Spacer(modifier = Modifier.height(6.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
 
                         Text(
-                            text = "$xpIntoLevel / $xpForNext XP · $xpRemaining XP until Level ${level + 1}",
-                            style = MaterialTheme.typography.labelMedium,
+                            text = if (moduleCompletionPercent >= 100)
+                                "All curriculum modules completed. Official certification requirements satisfied."
+                            else
+                                "${totalModules - completedModules.size} standard training modules remaining to complete certification.",
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
 
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(14.dp))
 
-                        AnimatedXpCounter(
-                            targetValue = totalXp,
-                            style = MaterialTheme.typography.titleLarge,
-                            suffix = " Total Training XP",
-                            color = BadgeGold
+                        LinearProgressIndicator(
+                            progress = { (moduleCompletionPercent / 100f).coerceIn(0f, 1f) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp)),
+                            color = BadgeGold,
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                            strokeCap = StrokeCap.Round
                         )
                     }
                 }
             }
         }
 
-        // ── Stats Grid ───────────────────────────────────────────────────────
+        // ── 2. Knowledge Levels (1–60) Progression Summary ─────────────────
         item {
             Text(
-                text = "Training Statistics",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.Bold
+                text = "KNOWLEDGE LEVEL (1–60) STAGES",
+                style = AppTypeScale.eyebrowLabel,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+
+            AppCard(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    StageProgressRow(stage = "Stage 1: Levels 1–10", title = "Basic Road Safety Knowledge", color = EmeraldGreen)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                    StageProgressRow(stage = "Stage 2: Levels 11–20", title = "Philippine Road Signs & Signals", color = InfoBlue)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                    StageProgressRow(stage = "Stage 3: Levels 21–30", title = "Traffic Laws & Road Regulations", color = BadgeGold)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                    StageProgressRow(stage = "Stage 4: Levels 31–40", title = "Applied Driving & Defensive Driving", color = AmberYellow)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                    StageProgressRow(stage = "Stage 5: Levels 41–50", title = "Hazard Recognition & Risk Assessment", color = MaterialTheme.colorScheme.secondary)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
+                    StageProgressRow(stage = "Stage 6: Levels 51–60", title = "Advanced Critical Thinking & Decision-Making", color = NavyPrimary)
+                }
+            }
+        }
+
+        // ── 3. Assessment & Exam Analytics ──────────────────────────────────
+        item {
+            Text(
+                text = "ASSESSMENT PERFORMANCE ANALYTICS",
+                style = AppTypeScale.eyebrowLabel,
+                color = MaterialTheme.colorScheme.primary
             )
         }
 
@@ -204,8 +226,8 @@ fun MyProgressScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                StatCard("Total XP", "$totalXp", Icons.Rounded.Star, MaterialTheme.colorScheme.primary, Modifier.weight(1f))
-                StatCard("Modules", "${completedModules.size}/8", Icons.Rounded.CheckCircle, EmeraldGreen, Modifier.weight(1f))
+                ProgressMetricCard("Total Quizzes", "$quizzesTaken Taken", Icons.Rounded.Quiz, MaterialTheme.colorScheme.primary, Modifier.weight(1f))
+                ProgressMetricCard("Pass Rate", "$passRatePercent%", Icons.Rounded.CheckCircle, EmeraldGreen, Modifier.weight(1f))
             }
         }
 
@@ -214,346 +236,165 @@ fun MyProgressScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                StatCard("Current Streak", "$streak days", Icons.Rounded.LocalFireDepartment, AmberYellow, Modifier.weight(1f))
-                StatCard("Best Streak", "$longestStreak days", Icons.Rounded.LocalFireDepartment, AmberYellow, Modifier.weight(1f))
+                ProgressMetricCard("Average Score", "$averageScorePercent%", Icons.Rounded.Analytics, BadgeGold, Modifier.weight(1f))
+                ProgressMetricCard("Perfect Scores", "$perfectQuizzes", Icons.Rounded.Star, MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
             }
         }
 
+        // ── 4. Driving Simulation Decision Performance ──────────────────────
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                StatCard("Quizzes", "$quizzes", Icons.Rounded.Quiz, MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
-                StatCard("Perfect Scores", "$perfectQuizzes", Icons.Rounded.EmojiEvents, EmeraldGreen, Modifier.weight(1f))
-            }
-        }
+            Text(
+                text = "DRIVING SIMULATION PERFORMANCE",
+                style = AppTypeScale.eyebrowLabel,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(4.dp))
 
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                StatCard("Best Answer Streak", "$bestAnswerStreak", Icons.Rounded.LocalFireDepartment, MaterialTheme.colorScheme.primary, Modifier.weight(1f))
-                StatCard("Scenarios", "${p?.scenariosCompleted ?: 0}", Icons.Rounded.Timeline, MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
-            }
-        }
+            AppCard(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "Hazard Decision Trials",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "$scenariosCompleted of 20 scenarios resolved",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = EmeraldGreen.copy(alpha = 0.15f)
+                        ) {
+                            Text(
+                                text = if (scenariosCompleted >= 20) "Trial Completed" else "In Progress",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = EmeraldGreen,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
 
-        // ── Module Progress Cards ────────────────────────────────────────────
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Module Progress",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold
-                )
-                TextButton(onClick = onNavigateToLearningHistory) {
-                    Text("Learning History")
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    LinearProgressIndicator(
+                        progress = { (scenariosCompleted / 20f).coerceIn(0f, 1f) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp)),
+                        color = EmeraldGreen,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    Text(
+                        text = "Scenarios evaluate defensive driving, yielding to emergency vehicles, braking on wet asphalt, pedestrian right-of-way, and night navigation.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
         }
 
+        // ── 5. Action Buttons ───────────────────────────────────────────────
         item {
-            Text(
-                text = "${completedModules.size} of ${MockData.learningModules.size} modules completed",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            Spacer(modifier = Modifier.height(8.dp))
+            AppButton(
+                text = "View Full Learning History & Answers",
+                onClick = onNavigateToLearningHistory,
+                icon = Icons.AutoMirrored.Rounded.ArrowForward,
+                modifier = Modifier.fillMaxWidth()
             )
-        }
-
-        items(MockData.learningModules.sortedBy { it.moduleType.ordinal }) { module ->
-            val isCompleted = module.id in completedModules
-            val unlockInfo = moduleUnlockStatus[module.id]
-            val isUnlocked = unlockInfo?.first ?: (module.id == "mod_road_safety_fundamentals")
-            val lockReason = unlockInfo?.second ?: ""
-
-            ModuleProgressCard(
-                title = module.title,
-                xpReward = GamificationConstants.ModuleXp.getModuleXp(module.id),
-                isCompleted = isCompleted,
-                isUnlocked = isUnlocked,
-                lockReason = lockReason,
-                difficulty = module.moduleType.label,
-                bestScorePercent = bestScoreByModule[module.id]
+            Spacer(modifier = Modifier.height(12.dp))
+            AppOutlinedButton(
+                text = "Back to Home",
+                onClick = onBackClick,
+                modifier = Modifier.fillMaxWidth()
             )
-        }
-
-        // ── Achievements Preview ─────────────────────────────────────────────
-        item {
-            Text(
-                text = "Safety Certifications",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                fontWeight = FontWeight.Bold
-            )
-        }
-
-        item {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(bottom = 8.dp)
-            ) {
-                items(badges) { badge ->
-                    BadgeTile(badge = badge)
-                }
-            }
-        }
-
-        // ── Recent XP History Preview ────────────────────────────────────────
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Recent Training XP Activity",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold
-                )
-                TextButton(onClick = onNavigateToXpHistory) {
-                    Text("View All")
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-            }
-        }
-
-        items(recentHistory) { entry ->
-            XpHistoryRow(entry = entry)
-        }
-
-        if (recentHistory.isEmpty()) {
-            item {
-                Text(
-                    text = "No activity yet. Start learning to earn XP!",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 16.dp)
-                )
-            }
-        }
-
-        item {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }
 
 @Composable
-private fun StatCard(
+private fun StageProgressRow(
+    stage: String,
+    title: String,
+    color: Color
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stage,
+                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, color = color)
+            )
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        Icon(
+            imageVector = Icons.Rounded.CheckCircle,
+            contentDescription = null,
+            tint = color.copy(alpha = 0.7f),
+            modifier = Modifier.size(18.dp)
+        )
+    }
+}
+
+@Composable
+private fun ProgressMetricCard(
     label: String,
     value: String,
     icon: ImageVector,
-    iconTint: Color,
+    color: Color,
     modifier: Modifier = Modifier
 ) {
-    AppCard(modifier = modifier, elevation = 4) {
+    AppCard(modifier = modifier) {
         Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(38.dp)
                     .clip(CircleShape)
-                    .background(iconTint.copy(alpha = 0.12f)),
+                    .background(color.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = icon,
-                    contentDescription = label,
-                    tint = iconTint,
+                    contentDescription = null,
+                    tint = color,
                     modifier = Modifier.size(20.dp)
                 )
             }
-            Spacer(modifier = Modifier.width(12.dp))
             Column {
                 Text(
                     text = value,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ModuleProgressCard(
-    title: String,
-    xpReward: Int,
-    isCompleted: Boolean,
-    isUnlocked: Boolean,
-    lockReason: String,
-    difficulty: String,
-    bestScorePercent: Int? = null
-) {
-    val bgColor = when {
-        isCompleted -> EmeraldGreen.copy(alpha = 0.08f)
-        !isUnlocked -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-        else -> MaterialTheme.colorScheme.surface
-    }
-    val borderColor = when {
-        isCompleted -> EmeraldGreen.copy(alpha = 0.3f)
-        !isUnlocked -> MaterialTheme.colorScheme.outline
-        else -> MaterialTheme.colorScheme.outline
-    }
-
-    AppCard(
-        modifier = Modifier.fillMaxWidth(),
-        containerColor = bgColor,
-        borderColor = borderColor,
-        elevation = if (isCompleted) 4 else 2
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(
-                        when {
-                            isCompleted -> EmeraldGreen.copy(alpha = 0.15f)
-                            !isUnlocked -> MaterialTheme.colorScheme.surfaceVariant
-                            else -> MaterialTheme.colorScheme.primaryContainer
-                        }
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = when {
-                        isCompleted -> Icons.Rounded.CheckCircle
-                        !isUnlocked -> Icons.Rounded.Lock
-                        else -> Icons.Rounded.Star
-                    },
-                    contentDescription = null,
-                    tint = when {
-                        isCompleted -> EmeraldGreen
-                        !isUnlocked -> MaterialTheme.colorScheme.onSurfaceVariant
-                        else -> MaterialTheme.colorScheme.primary
-                    },
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (!isUnlocked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = when {
-                        isCompleted -> "✓ Completed · +$xpReward XP earned"
-                        !isUnlocked -> "🔒 $lockReason"
-                        else -> "+$xpReward XP available · $difficulty"
-                    },
-                    style = MaterialTheme.typography.labelSmall,
-                    color = when {
-                        isCompleted -> EmeraldGreen
-                        !isUnlocked -> AmberYellow
-                        else -> MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                )
-                if (isUnlocked && bestScorePercent != null) {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        LinearProgressIndicator(
-                            progress = { bestScorePercent / 100f },
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(6.dp)
-                                .clip(RoundedCornerShape(3.dp)),
-                            color = if (isCompleted) EmeraldGreen else MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.outline,
-                            strokeCap = StrokeCap.Round
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Best: $bestScorePercent%",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun XpHistoryRow(entry: XpHistoryEntity) {
-    val dateStr = SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault()).format(Date(entry.createdAt))
-    val typeIcon = when {
-        entry.activityType.startsWith("MODULE") -> "📚"
-        entry.activityType.startsWith("QUIZ") -> "📝"
-        entry.activityType.startsWith("SIMULATION") -> "🚗"
-        entry.activityType == "ACHIEVEMENT_UNLOCK" -> "🏆"
-        entry.activityType == "ADMIN_ADJUSTMENT" -> "⚙️"
-        entry.activityType.contains("STREAK") -> "🔥"
-        else -> "✨"
-    }
-
-    AppCard(modifier = Modifier.fillMaxWidth(), elevation = 2) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(text = typeIcon, fontSize = 24.sp)
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = entry.activityName,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1
-                )
-                Text(
-                    text = dateStr,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = if (entry.totalAwarded >= 0) "+${entry.totalAwarded}" else "${entry.totalAwarded}",
-                    style = MaterialTheme.typography.titleSmall,
-                    color = if (entry.totalAwarded >= 0) EmeraldGreen else MaterialTheme.colorScheme.error,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "XP",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

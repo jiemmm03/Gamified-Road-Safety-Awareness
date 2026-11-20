@@ -30,15 +30,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.R
-import com.example.gamifiedroadsafetyawareness.model.AchievementDefinitions
-import com.example.gamifiedroadsafetyawareness.model.BadgeItem
-import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.model.MockData
 import com.example.gamifiedroadsafetyawareness.model.XpManager
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.db.UserProgressEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
+import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.SkeletonLoader
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 import kotlinx.coroutines.delay
@@ -48,16 +46,19 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * RoadSafe AI — Complete Redesigned & Optimized User Dashboard.
+ * RoadSafe AI — Professional Road Safety Education Dashboard.
+ * Municipality of Dagami, Leyte.
  *
- * Organized into 7 prioritized sections:
- * 1. Welcome and Profile Header
- * 2. Learning Progress Overview
- * 3. Continue Learning
- * 4. Quick Access Features (2x2 Grid)
- * 5. Learning Statistics (Compact)
- * 6. Recent Learning Activity (3 most recent)
- * 7. Achievements Preview (Max 3 badges)
+ * Implements the 9 structured educational sections:
+ * 1. Welcome Message & Municipal Header
+ * 2. Learning Progress Summary
+ * 3. Module Completion Statistics
+ * 4. Continue Learning Section
+ * 5. Available Assessments (Knowledge Levels 1–60, Easy, Medium, Hard)
+ * 6. Driving Simulation Access
+ * 7. Road Sign Learning Section
+ * 8. AI RoadSafe Coach
+ * 9. Recent Learning Activities
  */
 @Composable
 fun DashboardScreen(
@@ -76,14 +77,6 @@ fun DashboardScreen(
     userProgress: UserProgressEntity? = null,
     hoursUntilStreakExpires: Long = 0
 ) {
-    val userXp = userProgress?.totalXp ?: 0
-    val userLevel = userProgress?.currentLevel ?: 1
-    val userStreak = userProgress?.currentStreak ?: 0
-    val levelProgress = GamificationConstants.getLevelProgress(userXp, userLevel)
-    val xpIntoLevel = GamificationConstants.getCurrentLevelXp(userXp, userLevel)
-    val xpForNextLevel = GamificationConstants.getXpForNextLevel(userLevel)
-    val levelName = GamificationConstants.getLevelName(userLevel)
-
     val completedModuleIds = remember(userProgress?.completedModuleIds) {
         userProgress?.completedModuleIds?.split(",")?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
     }
@@ -91,9 +84,11 @@ fun DashboardScreen(
     val totalModules = MockData.learningModules.size
     val overallModuleProgress = if (totalModules > 0) completedModulesCount.toFloat() / totalModules else 0f
 
-    // ── Asynchronous recent activity & achievements loading ─────────────────
+    val passedQuizzesCount = userProgress?.quizzesCompleted ?: 0
+    val scenariosCompleted = userProgress?.scenariosCompleted ?: 0
+    val totalQuestionsMastered = userProgress?.completedQuestionsCount ?: 0
+
     var recentAttempts by remember { mutableStateOf<List<QuizAttemptEntity>>(emptyList()) }
-    var unlockedBadges by remember { mutableStateOf<List<BadgeItem>>(emptyList()) }
     var isLoadingData by remember { mutableStateOf(true) }
 
     val effectiveUsername = username.ifBlank { userProgress?.userId ?: "" }
@@ -101,18 +96,12 @@ fun DashboardScreen(
     LaunchedEffect(effectiveUsername, xpManager) {
         if (effectiveUsername.isNotBlank() && xpManager != null) {
             try {
-                val attempts = xpManager.getAttemptsForUser(effectiveUsername).take(3)
-                recentAttempts = attempts
-
-                val unlockedIds = xpManager.getUnlockedAchievementIds(effectiveUsername)
-                unlockedBadges = AchievementDefinitions.toBadgeItems(unlockedIds)
-                    .filter { it.isUnlocked }
-                    .take(3)
+                recentAttempts = xpManager.getAttemptsForUser(effectiveUsername).take(4)
             } catch (_: Exception) {
-                // Graceful fallback to progress entity
+                // Graceful fallback
             }
         }
-        delay(350)
+        delay(250)
         isLoadingData = false
     }
 
@@ -126,7 +115,6 @@ fun DashboardScreen(
         SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault()).format(Date())
     }
 
-    // Determine next incomplete module for "Continue Learning"
     val nextModule = remember(completedModuleIds) {
         MockData.learningModules.firstOrNull { it.id !in completedModuleIds }
             ?: MockData.learningModules.firstOrNull()
@@ -159,9 +147,9 @@ fun DashboardScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = Dimens.dashboardHorizontalPadding),
-        verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // ── 1. Welcome and Profile Header ───────────────────────────────────
+        // ── 1. Welcome Message & Municipal Header ───────────────────────────
         item {
             Spacer(modifier = Modifier.height(Dimens.spacingMedium))
             Row(
@@ -200,7 +188,7 @@ fun DashboardScreen(
 
                 Spacer(modifier = Modifier.width(Dimens.spacingMedium))
 
-                // Profile initials avatar with PNP Gold badge border
+                // Profile initials avatar
                 Box(
                     modifier = Modifier
                         .size(48.dp)
@@ -208,7 +196,7 @@ fun DashboardScreen(
                         .background(NavyPrimary)
                         .clickable(
                             role = Role.Button,
-                            onClickLabel = "View Profile",
+                            onClickLabel = "View Learning Progress",
                             onClick = onNavigateToGamification
                         ),
                     contentAlignment = Alignment.Center
@@ -238,7 +226,7 @@ fun DashboardScreen(
             }
         }
 
-        // ── 2. Learning Progress Overview ───────────────────────────────────
+        // ── 2. Learning Progress Summary ────────────────────────────────────
         item {
             DashboardCard(
                 borderColor = BadgeGold.copy(alpha = 0.35f),
@@ -258,60 +246,48 @@ fun DashboardScreen(
                         .padding(Dimens.cardPadding)
                 ) {
                     Column(modifier = Modifier.fillMaxWidth()) {
-                        // Level badge & Total XP
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column {
-                                Surface(
-                                    shape = RoundedCornerShape(6.dp),
-                                    color = BadgeGold.copy(alpha = 0.15f),
-                                    border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
-                                ) {
-                                    Text(
-                                        text = "LEVEL $userLevel • $levelName",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            letterSpacing = 0.5.sp,
-                                            fontSize = 11.sp
-                                        ),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                    )
-                                }
-                            }
-
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.EmojiEvents,
-                                    contentDescription = null,
-                                    tint = BadgeGold,
-                                    modifier = Modifier.size(20.dp)
+                                Text(
+                                    text = "LEARNING CURRICULUM PROGRESS",
+                                    style = AppTypeScale.eyebrowLabel,
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                                 Text(
-                                    text = "$userXp XP",
+                                    text = "${(overallModuleProgress * 100).toInt()}% Curriculum Mastered",
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
+
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = if (allModulesFinished) EmeraldGreen.copy(alpha = 0.15f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
+                                border = BorderStroke(1.dp, if (allModulesFinished) EmeraldGreen.copy(alpha = 0.3f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                            ) {
+                                Text(
+                                    text = if (allModulesFinished) "Certified" else "$completedModulesCount of $totalModules Modules",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = if (allModulesFinished) EmeraldGreen else MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                )
+                            }
                         }
 
-                        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                        // Animated Level Progress Bar
-                        val animatedLevelProgress by animateFloatAsState(
-                            targetValue = levelProgress,
+                        val animatedProgress by animateFloatAsState(
+                            targetValue = overallModuleProgress,
                             animationSpec = tween(durationMillis = 800),
-                            label = "levelProgress"
+                            label = "moduleProgress"
                         )
 
                         LinearProgressIndicator(
-                            progress = { animatedLevelProgress },
+                            progress = { animatedProgress },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
@@ -321,241 +297,33 @@ fun DashboardScreen(
                             strokeCap = StrokeCap.Round
                         )
 
-                        Spacer(modifier = Modifier.height(Dimens.spacingSmall))
+                        Spacer(modifier = Modifier.height(8.dp))
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "$xpIntoLevel / $xpForNextLevel XP to Level ${userLevel + 1}",
+                                text = "$completedModulesCount completed · ${totalModules - completedModulesCount} remaining",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "${(levelProgress * 100).toInt()}%",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                text = "$passedQuizzesCount Quizzes Passed",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-
-                        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
-                        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-
-                        // Bottom Metrics: Overall Module Completion & Active Streak
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            // Completion rate
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.MenuBook,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                                Column {
-                                    Text(
-                                        text = "${(overallModuleProgress * 100).toInt()}% Completed",
-                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = "$completedModulesCount of $totalModules Modules",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-
-                            // Streak
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(36.dp)
-                                        .clip(CircleShape)
-                                        .background(AmberYellow.copy(alpha = 0.15f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.LocalFireDepartment,
-                                        contentDescription = null,
-                                        tint = AmberYellow,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                                Column(horizontalAlignment = Alignment.End) {
-                                    Text(
-                                        text = "$userStreak Days Streak",
-                                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = if (hoursUntilStreakExpires > 0) "${hoursUntilStreakExpires}h left today" else "Streak Active",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = if (hoursUntilStreakExpires in 1..4) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
                     }
                 }
             }
         }
 
-        // ── 3. Continue Learning ────────────────────────────────────────────
+        // ── 3. Module Completion Statistics ─────────────────────────────────
         item {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = if (allModulesFinished) "MODULE MASTERY ACHIEVED" else "CONTINUE LEARNING",
-                    style = AppTypeScale.eyebrowLabel,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
-
-                DashboardCard(
-                    borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
-                    containerColor = MaterialTheme.colorScheme.surface
-                ) {
-                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Surface(
-                                    shape = RoundedCornerShape(4.dp),
-                                    color = if (allModulesFinished) EmeraldGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
-                                ) {
-                                    Text(
-                                        text = if (allModulesFinished) "CURRICULUM COMPLETED" else "RECOMMENDED NEXT STEP",
-                                        style = MaterialTheme.typography.labelSmall.copy(
-                                            fontWeight = FontWeight.Bold,
-                                            fontSize = 10.sp
-                                        ),
-                                        color = if (allModulesFinished) EmeraldGreen else MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.height(6.dp))
-                                Text(
-                                    text = if (allModulesFinished) "All Standard Modules Mastered!" else (nextModule?.title ?: "Traffic Rules & Road Safety"),
-                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = if (allModulesFinished)
-                                        "You've completed all required modules. Review lessons or challenge your driving simulation score."
-                                    else
-                                        (nextModule?.description ?: "Master the fundamental road regulations and defensive driving principles."),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-
-                        AppButton(
-                            text = if (allModulesFinished) "Review Modules" else if (completedModulesCount == 0) "Start Learning" else "Continue Learning",
-                            onClick = onNavigateToModules,
-                            modifier = Modifier.fillMaxWidth(),
-                            icon = Icons.AutoMirrored.Rounded.ArrowForward,
-                            containerColor = NavyPrimary
-                        )
-                    }
-                }
-            }
-        }
-
-        // ── 4. Quick Access Features (2-Column Grid) ────────────────────────
-        item {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "QUICK ACCESS",
-                    style = AppTypeScale.eyebrowLabel,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
-
-                // Row 1
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    QuickAccessCard(
-                        title = "Knowledge Levels",
-                        subtitle = "Levels 1–60 progression",
-                        icon = Icons.Rounded.School,
-                        iconTint = BadgeGold,
-                        onClick = onNavigateToKnowledgeLevels,
-                        modifier = Modifier.weight(1f)
-                    )
-                    QuickAccessCard(
-                        title = "Training Modules",
-                        subtitle = "Traffic rules & education",
-                        icon = Icons.AutoMirrored.Rounded.MenuBook,
-                        iconTint = NavyPrimary,
-                        onClick = onNavigateToModules,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
-
-                // Row 2
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    QuickAccessCard(
-                        title = "Driving Sim",
-                        subtitle = "20 decision trials",
-                        icon = Icons.Rounded.Psychology,
-                        iconTint = EmeraldGreen,
-                        onClick = onLaunchSimulation,
-                        modifier = Modifier.weight(1f)
-                    )
-                    QuickAccessCard(
-                        title = "AI Road Coach",
-                        subtitle = "Personalized advice",
-                        icon = Icons.Rounded.AutoAwesome,
-                        iconTint = AmberYellow,
-                        onClick = onNavigateToAiCoach,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-
-        // ── 5. Learning Statistics (Compact) ────────────────────────────────
-        item {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "LEARNING STATISTICS",
+                    text = "CURRICULUM TELEMETRY & ACADEMIC RECORDS",
                     style = AppTypeScale.eyebrowLabel,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -570,20 +338,26 @@ fun DashboardScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         StatCell(
-                            label = "Quizzes",
-                            value = "${userProgress?.quizzesCompleted ?: 0}",
-                            color = BadgeGold
+                            label = "Modules Done",
+                            value = "$completedModulesCount / $totalModules",
+                            color = MaterialTheme.colorScheme.primary
                         )
                         StatDivider()
                         StatCell(
-                            label = "Simulations",
-                            value = "${userProgress?.scenariosCompleted ?: 0}",
+                            label = "Passed Exams",
+                            value = "$passedQuizzesCount",
                             color = EmeraldGreen
                         )
                         StatDivider()
                         StatCell(
-                            label = "Correct",
-                            value = "${userProgress?.completedQuestionsCount ?: 0}",
+                            label = "Simulations",
+                            value = "$scenariosCompleted",
+                            color = BadgeGold
+                        )
+                        StatDivider()
+                        StatCell(
+                            label = "Items Correct",
+                            value = "$totalQuestionsMastered",
                             color = MaterialTheme.colorScheme.secondary
                         )
                     }
@@ -591,7 +365,379 @@ fun DashboardScreen(
             }
         }
 
-        // ── 6. Recent Learning Activity ─────────────────────────────────────
+        // ── 4. Continue Learning Section ────────────────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = if (allModulesFinished) "CURRICULUM STATUS" else "CONTINUE LEARNING",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard(
+                    borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        Surface(
+                            shape = RoundedCornerShape(4.dp),
+                            color = if (allModulesFinished) EmeraldGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                        ) {
+                            Text(
+                                text = if (allModulesFinished) "ALL MODULES MASTERED" else "NEXT INSTRUCTIONAL MODULE",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 10.sp
+                                ),
+                                color = if (allModulesFinished) EmeraldGreen else MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = if (allModulesFinished) "Complete Standard Curriculum Finished!" else (nextModule?.title ?: "Traffic Rules & Road Safety"),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = if (allModulesFinished)
+                                "You have successfully finished all curriculum modules. Revisit lessons anytime or challenge your driving hazard decision trials."
+                            else
+                                (nextModule?.description ?: "Study fundamental road regulations, right-of-way rules, and defensive driving principles."),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        AppButton(
+                            text = if (allModulesFinished) "Review Curriculum Modules" else if (completedModulesCount == 0) "Begin Learning" else "Continue Module",
+                            onClick = onNavigateToModules,
+                            modifier = Modifier.fillMaxWidth(),
+                            icon = Icons.AutoMirrored.Rounded.ArrowForward,
+                            containerColor = NavyPrimary
+                        )
+                    }
+                }
+            }
+        }
+
+        // ── 5. Available Assessments (Knowledge Levels 1–60, Easy, Medium, Hard)
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "ACADEMIC ASSESSMENTS & KNOWLEDGE EVALUATION",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                // Hero Knowledge Level 1–60 Card
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(Dimens.cardCornerRadius))
+                        .clickable(
+                            role = Role.Button,
+                            onClickLabel = "Open Knowledge Levels 1–60",
+                            onClick = onNavigateToKnowledgeLevels
+                        ),
+                    shape = RoundedCornerShape(Dimens.cardCornerRadius),
+                    color = NavyPrimary,
+                    border = BorderStroke(1.5.dp, BadgeGold)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = BadgeGold.copy(alpha = 0.25f),
+                                border = BorderStroke(1.dp, BadgeGold)
+                            ) {
+                                Text(
+                                    text = "FOURTH QUIZ CLASSIFICATION",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp),
+                                    color = BadgeGold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                            Text(
+                                text = "60 Unique Levels",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = PureWhite
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Knowledge Level (Levels 1–60)",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = PureWhite
+                        )
+                        Text(
+                            text = "6 Progressive Stages: Basics, Signs, Laws, Applied Driving, Hazards, and Decision-Making. Legally verified LTO questions.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = PureWhite.copy(alpha = 0.85f),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Stages 1–60 Curriculum",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = BadgeGold
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                                contentDescription = null,
+                                tint = PureWhite,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Standard Classifications (Easy, Medium, Hard)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    AssessmentLevelPill(
+                        title = "Easy",
+                        subtitle = "Basics · 10 Qs",
+                        color = EmeraldGreen,
+                        onClick = onNavigateToQuiz,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AssessmentLevelPill(
+                        title = "Medium",
+                        subtitle = "Rules · 10 Qs",
+                        color = AmberYellow,
+                        onClick = onNavigateToQuiz,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AssessmentLevelPill(
+                        title = "Hard",
+                        subtitle = "Laws · 10 Qs",
+                        color = TrafficRed,
+                        onClick = onNavigateToQuiz,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+
+        // ── 6. Driving Simulation Access ────────────────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "DRIVER DECISION TRAINING",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard(
+                    borderColor = EmeraldGreen.copy(alpha = 0.4f),
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = EmeraldGreen.copy(alpha = 0.15f),
+                                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.35f))
+                            ) {
+                                Text(
+                                    text = "HAZARD RECOGNITION TRIAL",
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = EmeraldGreen,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                            Text(
+                                text = "20 Situational Scenarios",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "20-Scenario Visual Driving Simulation",
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Realistic driver point-of-view simulations covering Philippine intersections, pedestrian crossings, night driving, heavy rain, blind spots, and emergency yielding.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        AppButton(
+                            text = "Launch Driving Simulation",
+                            onClick = onLaunchSimulation,
+                            modifier = Modifier.fillMaxWidth(),
+                            icon = Icons.Rounded.Psychology,
+                            containerColor = EmeraldGreen
+                        )
+                    }
+                }
+            }
+        }
+
+        // ── 7. Road Sign Learning Section ───────────────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "ROAD SIGNS & PAVEMENT MARKINGS",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "DPWH & LTO Standard Signs",
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Icon(
+                                imageVector = Icons.Rounded.Traffic,
+                                contentDescription = null,
+                                tint = BadgeGold,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Master regulatory mandatory prohibitions, hazardous warning signs, informative guides, and expressway markings in accordance with Philippine standards.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        // Category Chips
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            SignCategoryChip("🛑 Regulatory", MaterialTheme.colorScheme.error.copy(alpha = 0.1f), MaterialTheme.colorScheme.error, Modifier.weight(1f))
+                            SignCategoryChip("⚠️ Warning", AmberYellow.copy(alpha = 0.15f), AmberYellow, Modifier.weight(1f))
+                            SignCategoryChip("ℹ️ Guide", InfoBlue.copy(alpha = 0.15f), InfoBlue, Modifier.weight(1f))
+                            SignCategoryChip("🛣️ Highway", EmeraldGreen.copy(alpha = 0.15f), EmeraldGreen, Modifier.weight(1f))
+                        }
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        AppOutlinedButton(
+                            text = "Study Road Signs Catalog",
+                            onClick = onNavigateToModules,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            }
+        }
+
+        // ── 8. AI RoadSafe Coach ────────────────────────────────────────────
+        item {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text(
+                    text = "PERSONALIZED AI SAFETY ASSISTANT",
+                    style = AppTypeScale.eyebrowLabel,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
+
+                DashboardCard(
+                    borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                    containerColor = MaterialTheme.colorScheme.surface
+                ) {
+                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "AI RoadSafe Coach",
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = "Instant legal clarity on Republic Acts, right-of-way, and safe driver habits.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        AppButton(
+                            text = "Consult AI Safety Coach",
+                            onClick = onNavigateToAiCoach,
+                            modifier = Modifier.fillMaxWidth(),
+                            icon = Icons.Rounded.SmartToy,
+                            containerColor = NavyPrimary
+                        )
+                    }
+                }
+            }
+        }
+
+        // ── 9. Recent Learning Activities ───────────────────────────────────
         item {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Row(
@@ -600,19 +746,19 @@ fun DashboardScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "RECENT ACTIVITY",
+                        text = "RECENT LEARNING SESSIONS",
                         style = AppTypeScale.eyebrowLabel,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = "View All",
+                        text = "Full History",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         ),
                         modifier = Modifier.clickable(
                             role = Role.Button,
-                            onClickLabel = "View all learning activity",
+                            onClickLabel = "View learning history",
                             onClick = onNavigateToLearningHistory
                         )
                     )
@@ -642,7 +788,7 @@ fun DashboardScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     Text(
-                                        text = "Take a quiz or complete a module to track progress here.",
+                                        text = "Complete a curriculum quiz or hazard simulation to track results here.",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                                     )
@@ -652,87 +798,6 @@ fun DashboardScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 recentAttempts.forEach { attempt ->
                                     RecentActivityRow(attempt = attempt)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // ── 7. Achievements Preview ─────────────────────────────────────────
-        item {
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "ACHIEVEMENTS",
-                        style = AppTypeScale.eyebrowLabel,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "View Badges",
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        ),
-                        modifier = Modifier.clickable(
-                            role = Role.Button,
-                            onClickLabel = "View all achievements",
-                            onClick = onNavigateToGamification
-                        )
-                    )
-                }
-                Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
-
-                DashboardCard {
-                    Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-                        if (unlockedBadges.isEmpty()) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .clip(CircleShape)
-                                        .background(BadgeGold.copy(alpha = 0.12f)),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.EmojiEvents,
-                                        contentDescription = null,
-                                        tint = BadgeGold,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "Badges Awaiting Unlock",
-                                        style = MaterialTheme.typography.titleSmall,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = "Pass your first quiz or simulation to earn your recruit driver badges!",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        } else {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                unlockedBadges.forEach { badge ->
-                                    AchievementPreviewChip(
-                                        badge = badge,
-                                        modifier = Modifier.weight(1f)
-                                    )
                                 }
                             }
                         }
@@ -751,67 +816,63 @@ fun DashboardScreen(
 // ─── Reusable Helper Components ─────────────────────────────────────────────
 
 @Composable
-private fun QuickAccessCard(
+private fun AssessmentLevelPill(
     title: String,
     subtitle: String,
-    icon: ImageVector,
-    iconTint: Color,
+    color: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Surface(
         modifier = modifier
-            .defaultMinSize(minHeight = 110.dp)
-            .clip(RoundedCornerShape(Dimens.cardCornerRadius))
+            .clip(RoundedCornerShape(8.dp))
             .clickable(
-                onClickLabel = title,
                 role = Role.Button,
+                onClickLabel = "Start $title Assessment",
                 onClick = onClick
             ),
-        shape = RoundedCornerShape(Dimens.cardCornerRadius),
+        shape = RoundedCornerShape(8.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+        border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {
         Column(
-            modifier = Modifier
-                .padding(14.dp)
-                .fillMaxWidth(),
-            verticalArrangement = Arrangement.SpaceBetween
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .background(iconTint.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Column {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                color = color
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
+    }
+}
+
+@Composable
+private fun SignCategoryChip(
+    label: String,
+    containerColor: Color,
+    textColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(6.dp),
+        color = containerColor
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Bold),
+            color = textColor,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(vertical = 4.dp, horizontal = 2.dp)
+        )
     }
 }
 
@@ -875,7 +936,7 @@ private fun RecentActivityRow(attempt: QuizAttemptEntity) {
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "$relativeTime • ${attempt.timeSpentSeconds}s",
+                    text = "$relativeTime • ${attempt.timeSpentSeconds}s duration",
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -900,42 +961,6 @@ private fun RecentActivityRow(attempt: QuizAttemptEntity) {
     }
 }
 
-@Composable
-private fun AchievementPreviewChip(
-    badge: BadgeItem,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.35f)),
-        modifier = modifier
-    ) {
-        Column(
-            modifier = Modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = badge.icon,
-                fontSize = 20.sp,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = badge.title,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 10.sp
-                ),
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center
-            )
-        }
-    }
-}
-
 private fun formatRelativeTime(timestamp: Long): String {
     if (timestamp <= 0) return "Recently"
     val diff = System.currentTimeMillis() - timestamp
@@ -953,11 +978,6 @@ private fun formatRelativeTime(timestamp: Long): String {
     }
 }
 
-// ─── Dashboard Card ─────────────────────────────────────────────────────────
-
-/**
- * Shared dashboard card container adhering to the design system.
- */
 @Composable
 internal fun DashboardCard(
     modifier: Modifier = Modifier,

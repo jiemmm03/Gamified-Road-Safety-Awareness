@@ -134,13 +134,13 @@ fun KnowledgeLevelScreen(
                                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.EmojiEvents,
+                                        imageVector = Icons.Rounded.School,
                                         contentDescription = null,
                                         tint = BadgeGold,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Text(
-                                        text = "+$totalXpEarned XP",
+                                        text = "$completedCount / 60 Passed",
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = BadgeGold
@@ -551,8 +551,8 @@ private fun KnowledgeLevelPreviewDialog(
                         modifier = Modifier.weight(1f)
                     )
                     MetaSpecBadge(
-                        title = "Reward",
-                        value = "+${level.xpReward} XP",
+                        title = "Stage",
+                        value = "Stage ${level.stage}",
                         modifier = Modifier.weight(1f)
                     )
                 }

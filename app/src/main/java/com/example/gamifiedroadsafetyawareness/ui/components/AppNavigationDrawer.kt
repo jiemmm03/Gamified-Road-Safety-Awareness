@@ -295,14 +295,6 @@ fun AppNavigationDrawer(
                 )
 
                 SidebarMenuItem(
-                    label = "Manage Gamification",
-                    subtitle = "XP, levels, streaks & badges",
-                    icon = Icons.Rounded.EmojiEvents,
-                    isActive = currentScreen == Screen.AdminXpManagement,
-                    onClick = { onNavigateTo(Screen.AdminXpManagement) }
-                )
-
-                SidebarMenuItem(
                     label = "AI Activity Feed",
                     subtitle = "Live driver AI tutor queries",
                     icon = Icons.Rounded.AutoAwesome,
@@ -501,8 +493,8 @@ fun AppNavigationDrawer(
                 SidebarSectionHeader(title = "PROGRESS & RECORDS")
 
                 SidebarMenuItem(
-                    label = "My Progress & Ranks",
-                    subtitle = "Badges, level & streaks",
+                    label = "Learning Progress",
+                    subtitle = "Curriculum completion & assessment history",
                     icon = Icons.AutoMirrored.Rounded.TrendingUp,
                     isActive = currentScreen == Screen.Gamification,
                     onClick = { onNavigateTo(Screen.Gamification) }

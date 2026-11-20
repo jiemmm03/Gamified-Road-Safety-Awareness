@@ -79,7 +79,7 @@ fun AdminUserManagementScreen(
     authManager: AuthManager,
     xpManager: XpManager? = null,
     currentAdminUsername: String,
-    onManageXp: (username: String) -> Unit,
+    onManageXp: (username: String) -> Unit = {},
     onViewFullHistory: (UserAccount) -> Unit,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -601,36 +601,39 @@ private fun AdminUserDetailView(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            AnimatedProgressRing(
-                                progress = GamificationConstants.getLevelProgress(p.totalXp, p.currentLevel),
-                                size = 64.dp,
-                                ringColor = MaterialTheme.colorScheme.primary
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                                modifier = Modifier.size(54.dp)
                             ) {
-                                Text(
-                                    text = "Lv ${p.currentLevel}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    fontWeight = FontWeight.Bold
-                                )
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Person,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(28.dp)
+                                    )
+                                }
                             }
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
                                 Text(
-                                    text = "${p.totalXp} total XP",
+                                    text = "${p.quizzesCompleted} Quizzes · ${p.scenariosCompleted} Simulations",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = "${p.currentStreak} day streak · ${p.quizzesCompleted} quizzes completed",
+                                    text = "${p.completedQuestionsCount} questions recorded · Active Learner",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
-                        AppButton(text = "Adjust XP / View Full History", onClick = onManageXp)
                     }
                 }
             }
@@ -706,33 +709,6 @@ private fun AdminUserDetailView(
                     }
                 }
             }
-        }
-
-        item {
-            Text(
-                text = "Achievements",
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        item {
-            val badges = AchievementDefinitions.toBadgeItems(unlockedAchievementIds)
-            androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(badges) { badge -> BadgeTile(badge = badge) }
-            }
-        }
-
-        if (xpHistory.isNotEmpty()) {
-            item {
-                Text(
-                    text = "Recent XP Activity",
-                    color = MaterialTheme.colorScheme.onBackground,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            items(xpHistory) { entry -> XpHistoryRow(entry = entry) }
         }
 
         if (recentActivity.isNotEmpty()) {

@@ -54,9 +54,7 @@ import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
-import com.example.gamifiedroadsafetyawareness.ui.components.FloatingRewardPopup
 import com.example.gamifiedroadsafetyawareness.ui.components.LanguageSwitchPill
-import com.example.gamifiedroadsafetyawareness.ui.components.QuizGamificationHud
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
@@ -442,19 +440,6 @@ fun QuizScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // ── Gamification HUD ─────────────────────────────────────────
-                QuizGamificationHud(
-                    totalXp = runningTotalXp,
-                    comboStreak = comboStreak,
-                    bestComboStreak = bestComboStreak,
-                    multiplier = currentMultiplier,
-                    level = displayLevel,
-                    questionIndex = currentQuestionIndex,
-                    totalQuestions = activeQuestions.size
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
                 // ── Timer Card ───────────────────────────────────────────────
                 AppCard(modifier = Modifier.fillMaxWidth()) {
                     Row(
@@ -708,22 +693,6 @@ fun QuizScreen(
                                         color = if (isUserCorrect) EmeraldGreen else TrafficRed
                                     )
                                 }
-
-                                if (isUserCorrect) {
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = BadgeGold.copy(alpha = 0.2f),
-                                        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.5f))
-                                    ) {
-                                        Text(
-                                            text = "+${GamificationConstants.QuizXp.CORRECT_ANSWER} XP",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = BadgeGold,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                        )
-                                    }
-                                }
                             }
 
                             if (!isUserCorrect) {
@@ -868,14 +837,6 @@ fun QuizScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
 
-            FloatingRewardPopup(
-                rewardKey = rewardKey,
-                text = rewardText,
-                color = EmeraldGreen,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 90.dp)
-            )
         }
     }
 

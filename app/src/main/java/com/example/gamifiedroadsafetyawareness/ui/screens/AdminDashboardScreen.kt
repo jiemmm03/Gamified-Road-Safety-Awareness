@@ -68,7 +68,6 @@ fun AdminDashboardScreen(
     auditManager: AuditManager? = null,
     onLogout: () -> Unit,
     onNavigateToAudit: () -> Unit = {},
-    onManageXp: () -> Unit = {},
     onViewReports: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
     onNavigateToCloudMonitor: () -> Unit = {},

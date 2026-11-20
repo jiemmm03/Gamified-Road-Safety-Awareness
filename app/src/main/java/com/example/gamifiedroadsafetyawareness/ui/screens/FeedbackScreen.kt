@@ -116,28 +116,6 @@ fun FeedbackScreen(
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
-
-                    if (xpEarned > 0) {
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(themeColor.copy(alpha = 0.1f))
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(text = "⭐", fontSize = 14.sp)
-                                Spacer(modifier = Modifier.width(8.dp))
-                                AnimatedXpCounter(
-                                    targetValue = xpEarned,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = themeColor,
-                                    prefix = "+",
-                                    suffix = " TRAINING XP GRANTED"
-                                )
-                            }
-                        }
-                    }
                 }
             }
 
@@ -166,15 +144,5 @@ fun FeedbackScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
         }
-
-        CelebrationBurst(trigger = isCorrect, modifier = Modifier.fillMaxSize())
-    }
-
-    if (showLevelUpModal) {
-        LevelUpModal(
-            newLevel = newLevel,
-            levelName = GamificationConstants.getLevelName(newLevel),
-            onDismiss = { showLevelUpModal = false }
-        )
     }
 }

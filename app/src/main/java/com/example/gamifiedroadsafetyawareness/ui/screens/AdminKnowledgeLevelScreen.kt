@@ -292,7 +292,7 @@ fun AdminKnowledgeLevelScreen(
                                 border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.5f))
                             ) {
                                 Text(
-                                    text = "+${currentLevelDef.xpReward} XP",
+                                    text = "Passing: ${currentLevelDef.passingScorePercent}%",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = BadgeGold,

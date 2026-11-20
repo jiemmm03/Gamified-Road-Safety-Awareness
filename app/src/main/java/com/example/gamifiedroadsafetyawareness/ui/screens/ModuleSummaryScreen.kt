@@ -109,10 +109,11 @@ fun ModuleSummaryScreen(
                 ringColor = if (attempt.scorePercent >= 50) EmeraldGreen else TrafficRed
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    AnimatedXpCounter(
-                        targetValue = attempt.correctCount,
+                    Text(
+                        text = "${attempt.correctCount}",
                         style = MaterialTheme.typography.displayLarge,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = "/ ${attempt.totalQuestions}",
@@ -125,7 +126,7 @@ fun ModuleSummaryScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                text = if (awardResult != null) "Module Complete! 🎉" else attempt.quizTitle,
+                text = if (attempt.passed) "Assessment Passed" else "Assessment Needs Review",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold
@@ -141,37 +142,11 @@ fun ModuleSummaryScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatusPill(
-                    text = if (attempt.passed) "✅ Passed" else "❌ Failed",
+                    text = if (attempt.passed) "Passed" else "Failed",
                     color = if (attempt.passed) EmeraldGreen else TrafficRed
                 )
                 StatusPill(text = difficultyLabel(attempt.difficulty), color = MaterialTheme.colorScheme.primary)
                 StatusPill(text = "Attempt #${attempt.attemptNumber}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-
-            if (awardResult?.leveledUp == true) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    Text(
-                        text = "🎉 Promoted! Officer Training Level ${awardResult.newLevel} — ${awardResult.newLevelName}",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-            if (awardResult?.streakProtected == true) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = "🧊 Streak protected!",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = AmberYellow,
-                    fontWeight = FontWeight.Bold
-                )
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -179,78 +154,18 @@ fun ModuleSummaryScreen(
             AppCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "PERFORMANCE",
+                        text = "PERFORMANCE SUMMARY",
                         style = AppTypeScale.eyebrowLabel,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    StatRow("Correct", "${attempt.correctCount}", EmeraldGreen)
-                    StatRow("Incorrect", "${attempt.incorrectCount}", TrafficRed)
+                    StatRow("Correct Answers", "${attempt.correctCount}", EmeraldGreen)
+                    StatRow("Incorrect Answers", "${attempt.incorrectCount}", TrafficRed)
                     StatRow("Unanswered", "${attempt.unansweredCount}", AmberYellow)
-                    StatRow("Accuracy", "$accuracyPercent%", MaterialTheme.colorScheme.onSurface)
+                    StatRow("Accuracy Rate", "$accuracyPercent%", MaterialTheme.colorScheme.onSurface)
                     HorizontalDivider(modifier = Modifier.padding(vertical = 10.dp))
-                    StatRow("Time spent", formatDuration(attempt.timeSpentSeconds), MaterialTheme.colorScheme.onSurface)
-                    StatRow("Highest score", "$highestScorePercentEver%", MaterialTheme.colorScheme.onSurface)
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            AppCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    Text(
-                        text = "TRAINING REWARDS",
-                        style = AppTypeScale.eyebrowLabel,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    if (awardResult != null) {
-                        RewardLine("Base XP", awardResult.baseXp)
-                        if (awardResult.streakBonusXp > 0) RewardLine("Streak bonus", awardResult.streakBonusXp)
-                        if (awardResult.perfectBonusXp > 0) RewardLine("Perfect bonus", awardResult.perfectBonusXp)
-                        if (awardResult.completionBonusXp > 0) RewardLine("Quiz completion", awardResult.completionBonusXp)
-                        if (awardResult.firstAttemptBonusXp > 0) RewardLine("First-attempt perfect", awardResult.firstAttemptBonusXp)
-                        if (awardResult.dailyStreakBonusXp > 0) RewardLine("Daily streak bonus", awardResult.dailyStreakBonusXp)
-                        if (awardResult.timeChallengeBonusXp > 0) RewardLine("Time challenge", awardResult.timeChallengeBonusXp)
-                        if (awardResult.modulePerfectBonusXp > 0) RewardLine("Perfect module", awardResult.modulePerfectBonusXp)
-                        if (awardResult.achievementBonusXp > 0) {
-                            RewardLine("Achievements unlocked", awardResult.achievementBonusXp)
-                            awardResult.achievementsUnlocked.forEach { achievement ->
-                                Text(
-                                    text = "  ${achievement.icon} ${achievement.title}",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(start = 8.dp, top = 2.dp)
-                                )
-                            }
-                        }
-                        HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = "Training XP Earned",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "+${attempt.xpEarned} XP",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = BadgeGold,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    if (attempt.leveledUp) {
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Officer Training Level → ${attempt.levelAfter}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
+                    StatRow("Time Spent", formatDuration(attempt.timeSpentSeconds), MaterialTheme.colorScheme.onSurface)
+                    StatRow("Personal Best", "$highestScorePercentEver%", MaterialTheme.colorScheme.onSurface)
                 }
             }
 
@@ -263,16 +178,6 @@ fun ModuleSummaryScreen(
             AppButton(text = "Continue Learning", onClick = onDone)
             Spacer(modifier = Modifier.height(24.dp))
         }
-
-        CelebrationBurst(trigger = celebrate, modifier = Modifier.fillMaxSize())
-    }
-
-    if (showLevelUpModal && awardResult != null) {
-        LevelUpModal(
-            newLevel = awardResult.newLevel,
-            levelName = awardResult.newLevelName,
-            onDismiss = { showLevelUpModal = false }
-        )
     }
 }
 

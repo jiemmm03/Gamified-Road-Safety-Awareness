@@ -117,7 +117,7 @@ fun AssessmentScreen(
                             border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
                         ) {
                             Text(
-                                text = "+2,400 XP Max",
+                                text = "20 Scenarios",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = BadgeGold,
@@ -196,7 +196,7 @@ fun AssessmentScreen(
                             color = PureWhite.copy(alpha = 0.15f)
                         ) {
                             Text(
-                                text = "+9,000 XP Total",
+                                text = "60 Levels • 6 Stages",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = PureWhite,
@@ -398,14 +398,14 @@ fun ModuleCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Simplified clean metadata chip: "AI Module · +100 XP"
+                // Simplified clean metadata chip: "Educational Module"
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 ) {
                     Text(
-                        text = "AI Module · +$xpReward XP",
+                        text = "Standard Module • ${module.moduleType.name}",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold,

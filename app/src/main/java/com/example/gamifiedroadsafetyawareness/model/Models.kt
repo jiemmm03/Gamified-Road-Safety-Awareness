@@ -7,16 +7,16 @@ package com.example.gamifiedroadsafetyawareness.model
 
 data class UserProfile(
     val name: String,
-    val level: Int,
-    val currentXp: Int,
-    val nextLevelXp: Int,
-    val dailyStreakDays: Int,
-    val overallSafetyScore: Int,
-    val rankInLgu: Int,
-    val lguLeagueName: String,
-    val totalStudyHours: Float,
-    val quizzesPassed: Int,
-    val totalQuizzes: Int
+    val totalStudyHours: Float = 0f,
+    val quizzesPassed: Int = 0,
+    val totalQuizzes: Int = 0,
+    val overallSafetyScore: Int = 0,
+    val lguLeagueName: String = "Municipality of Dagami League",
+    val level: Int = 1,
+    val currentXp: Int = 0,
+    val nextLevelXp: Int = 0,
+    val dailyStreakDays: Int = 0,
+    val rankInLgu: Int = 0
 )
 
 data class LearningModule(
@@ -27,7 +27,7 @@ data class LearningModule(
     val status: String, // "In Progress", "Up Next", "Completed", "Locked"
     val isRecommended: Boolean = false,
     val moduleType: ModuleType = ModuleType.EASY,
-    val xpReward: Int = 100,
+    val xpReward: Int = 0,
     val levelRequirement: Int = 1,
     val isLocked: Boolean = false,
     val lockReason: String = "",
@@ -165,8 +165,6 @@ object MockData {
             progressPercentage = 0.0f,
             status = "Up Next",
             moduleType = ModuleType.EASY,
-            xpReward = 100,
-            levelRequirement = 1,
             hasQuiz = true
         ),
         LearningModule(
@@ -176,8 +174,6 @@ object MockData {
             progressPercentage = 0.0f,
             status = "Up Next",
             moduleType = ModuleType.MEDIUM,
-            xpReward = 200,
-            levelRequirement = 1,
             hasQuiz = true
         ),
         LearningModule(
@@ -187,8 +183,6 @@ object MockData {
             progressPercentage = 0.0f,
             status = "Up Next",
             moduleType = ModuleType.HARD,
-            xpReward = 300,
-            levelRequirement = 1,
             hasQuiz = true
         )
     )

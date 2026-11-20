@@ -114,7 +114,7 @@ fun AdminSystemSettingsScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Central policy engine controlling mobile app behavior, exams & gamification",
+                    text = "Central policy engine controlling mobile app behavior, exams & educational standards",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -255,52 +255,6 @@ fun AdminSystemSettingsScreen(
                         description = "Permit learners to retake quizzes to improve their score and safety rating",
                         checked = allowQuizRetake,
                         onCheckedChange = { allowQuizRetake = it }
-                    )
-                }
-            }
-        }
-
-        // ── 4. Gamification & XP Economy ────────────────────────────────────────
-        item {
-            SettingsCategoryHeader(title = "GAMIFICATION & XP ECONOMY", icon = Icons.Rounded.EmojiEvents)
-        }
-
-        item {
-            AppCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(Dimens.cardPadding), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    NumberConfigRow(
-                        label = "Base Quiz XP Reward",
-                        description = "Base experience points awarded for completing a quiz",
-                        value = baseQuizXp,
-                        onValueChange = { baseQuizXp = it.coerceIn(10, 500) }
-                    )
-
-                    NumberConfigRow(
-                        label = "XP Per Completed Module",
-                        description = "XP awarded upon finishing all topics in a module",
-                        value = xpPerModule,
-                        onValueChange = { xpPerModule = it.coerceIn(10, 500) }
-                    )
-
-                    NumberConfigRow(
-                        label = "XP Per Correct Answer",
-                        description = "XP awarded per correctly answered question",
-                        value = xpPerAnswer,
-                        onValueChange = { xpPerAnswer = it.coerceIn(1, 50) }
-                    )
-
-                    NumberConfigRow(
-                        label = "XP Required Per Level",
-                        description = "Progression curve interval between driver levels",
-                        value = xpPerLevel,
-                        onValueChange = { xpPerLevel = it.coerceIn(100, 2000) }
-                    )
-
-                    NumberConfigRow(
-                        label = "Maximum Driver Level Cap",
-                        description = "Highest attainable level for drivers (default: 50)",
-                        value = maxLevel,
-                        onValueChange = { maxLevel = it.coerceIn(10, 100) }
                     )
                 }
             }

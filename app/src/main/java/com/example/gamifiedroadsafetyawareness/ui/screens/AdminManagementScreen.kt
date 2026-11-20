@@ -24,7 +24,6 @@ fun AdminManagementScreen(
     onManageQuestions: () -> Unit = {},
     onManageKnowledgeLevels: () -> Unit = {},
     onManageSimulations: () -> Unit = {},
-    onManageGamification: () -> Unit = {},
     onReviewAnswers: () -> Unit = {},
     onViewAiActivity: () -> Unit = {},
     onSystemSettings: () -> Unit = {},
@@ -90,13 +89,6 @@ fun AdminManagementScreen(
                     icon = Icons.Rounded.Psychology,
                     iconTint = EmeraldGreen,
                     onClick = onManageSimulations
-                ),
-                AdminHubCardSpec(
-                    title = "Gamification & XP",
-                    description = "Inspect driver XP, levels, streak bonuses, and reset rankings.",
-                    icon = Icons.Rounded.EmojiEvents,
-                    iconTint = BadgeGold,
-                    onClick = onManageGamification
                 ),
                 AdminHubCardSpec(
                     title = "Answer Review",

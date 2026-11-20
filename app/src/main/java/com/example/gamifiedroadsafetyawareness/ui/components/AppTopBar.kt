@@ -132,41 +132,12 @@ fun AppTopBar(
                 }
             }
 
-            // ── Right: Gamification Status Pill / AI Coach Shortcut ──────
+            // ── Right: AI Coach Quick Shortcut ─────────────────────────
             Row(
                 modifier = Modifier.align(Alignment.CenterEnd),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                val streak = userProgress?.currentStreak ?: 0
-                if (streak > 0) {
-                    // Streak Pill
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = BadgeGold.copy(alpha = 0.15f),
-                        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f)),
-                        modifier = Modifier.height(34.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.LocalFireDepartment,
-                                contentDescription = null,
-                                tint = BadgeGold,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = "${streak}d",
-                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                color = BadgeGold
-                            )
-                        }
-                    }
-                }
-
                 // AI Tutor Quick Shortcut
                 if (onNavigateToAiTutor != null) {
                     Surface(
@@ -178,7 +149,7 @@ fun AppTopBar(
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Rounded.AutoAwesome,
-                                contentDescription = "RoadSafe AI Tutor",
+                                contentDescription = "RoadSafe AI Coach",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )

@@ -95,8 +95,6 @@ import com.example.gamifiedroadsafetyawareness.ui.screens.ProfileScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.QuizScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SignUpScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SimulationScreen
-import com.example.gamifiedroadsafetyawareness.ui.screens.XpHistoryScreen
-import com.example.gamifiedroadsafetyawareness.ui.screens.AdminXpManagementScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AdminModuleManagementScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AdminReportsScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AccountSecurityScreen
@@ -140,7 +138,7 @@ sealed class Screen(
     object Simulation : Screen("simulation", "Simulation", { Icons.Rounded.Psychology }, Permission.LAUNCH_SIMULATION)
     object Feedback : Screen("feedback", "Feedback", { Icons.Rounded.Psychology }, Permission.LAUNCH_SIMULATION)
     object Assessment : Screen("assessment", "Learn", { Icons.AutoMirrored.Rounded.MenuBook }, Permission.VIEW_ASSESSMENT)
-    object Gamification : Screen("gamification", "Progress", { Icons.AutoMirrored.Rounded.TrendingUp }, Permission.VIEW_GAMIFICATION)
+    object Gamification : Screen("gamification", "Learning Progress", { Icons.AutoMirrored.Rounded.TrendingUp }, Permission.VIEW_GAMIFICATION)
     object Analytics : Screen("analytics", "AI Coach", { Icons.Rounded.Psychology }, Permission.VIEW_ANALYTICS)
     object AiTutor : Screen("ai_tutor", "RoadSafe AI", { Icons.Rounded.AutoAwesome }, Permission.VIEW_ANALYTICS)
     object Profile : Screen("profile", "Profile", { Icons.Rounded.Person }, Permission.VIEW_PROFILE)
@@ -150,11 +148,9 @@ sealed class Screen(
     object AdminManagement : Screen("admin_management", "Management", { Icons.Rounded.ManageAccounts }, Permission.VIEW_ADMIN_PANEL)
     object AuditDashboard : Screen("audit_dashboard", "Audit Trail", { Icons.Rounded.AdminPanelSettings }, Permission.VIEW_AUDIT_LOGS)
     object QuizTaking : Screen("quiz_taking", "Quiz", { Icons.Rounded.Quiz }, Permission.VIEW_ASSESSMENT)
-    object XpHistory : Screen("xp_history", "XP History", { Icons.Rounded.History }, Permission.VIEW_GAMIFICATION)
     object ModuleReview : Screen("module_review", "Review Answers", { Icons.Rounded.RateReview }, Permission.VIEW_GAMIFICATION)
     object LearningHistory : Screen("learning_history", "Learning History", { Icons.Rounded.History }, Permission.VIEW_GAMIFICATION)
     object ModuleSummary : Screen("module_summary", "Module Summary", { Icons.Rounded.Quiz }, Permission.VIEW_GAMIFICATION)
-    object AdminXpManagement : Screen("admin_xp", "Manage Gamification", { Icons.Rounded.EmojiEvents }, Permission.VIEW_ADMIN_PANEL)
     object AdminUserManagement : Screen("admin_users", "Users", { Icons.Rounded.ManageAccounts }, Permission.MANAGE_USERS)
     object AdminModuleManagement : Screen("admin_modules", "Modules", { Icons.AutoMirrored.Rounded.MenuBook }, Permission.MANAGE_CONTENT)
     object AdminReports : Screen("admin_reports", "Reports & Analytics", { Icons.Rounded.Analytics }, Permission.VIEW_SYSTEM_OVERVIEW)
@@ -193,13 +189,11 @@ val Screen.focusMode: FocusMode get() = when (this) {
     Screen.Assessment,
     Screen.Gamification,
     Screen.Analytics,
-    Screen.XpHistory,
     Screen.LearningHistory,
     Screen.Profile,
     Screen.AdminDashboard,
     Screen.AdminManagement,
     Screen.AdminReports,
-    Screen.AdminXpManagement,
     Screen.AuditDashboard -> FocusMode.NAVIGATION
     // Focused quiz / simulation screens
     Screen.QuizTaking,
@@ -239,7 +233,6 @@ fun RoadSafetyApp() {
     var activeQuizModuleId by remember { mutableStateOf("") }
     var activeAttemptId by remember { mutableStateOf(0L) }
     var activeAnalyticsQuizId by remember { mutableStateOf("") }
-    var xpManagementPreselectUsername by remember { mutableStateOf<String?>(null) }
     var historyFilterAccount by remember { mutableStateOf<UserAccount?>(null) }
     val coroutineScope = rememberCoroutineScope()
 
@@ -408,7 +401,6 @@ fun RoadSafetyApp() {
 
     val adminPrimaryScreens = listOf(
         Screen.AdminDashboard,
-        Screen.AdminXpManagement,
         Screen.AdminReports,
         Screen.AuditDashboard,
         Screen.AdminManagement,
@@ -538,10 +530,9 @@ fun RoadSafetyApp() {
                         Screen.Dashboard -> "Municipality of Dagami, Leyte"
                         Screen.AdminDashboard -> "Municipality of Dagami, Leyte"
                         Screen.Assessment -> "Rules & Certification"
-                        Screen.Gamification -> "Officer Progress & Ranks"
+                        Screen.Gamification -> "Curriculum & Assessment Records"
                         Screen.AdminManagement -> "Management Hub"
                         Screen.AdminReports -> "System Statistics & Trends"
-                        Screen.AdminXpManagement -> "XP, Levels, Streaks & Rewards"
                         Screen.AuditDashboard -> "Security & Activity Records"
                         Screen.AdminUserManagement -> "User Accounts & Roles"
                         Screen.AdminModuleManagement -> "Training Content & Quizzes"
@@ -876,16 +867,8 @@ fun RoadSafetyApp() {
                     MyProgressScreen(
                         username = loggedInUsername,
                         xpManager = xpManager,
-                        onNavigateToXpHistory = { navigateTo(Screen.XpHistory) },
+                        onNavigateToXpHistory = { navigateTo(Screen.LearningHistory) },
                         onNavigateToLearningHistory = { navigateTo(Screen.LearningHistory) },
-                        onBackClick = { goBack() },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-                Screen.XpHistory -> {
-                    XpHistoryScreen(
-                        username = loggedInUsername,
-                        xpManager = xpManager,
                         onBackClick = { goBack() },
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -961,10 +944,6 @@ fun RoadSafetyApp() {
                             historyFilterAccount = null
                             navigateTo(Screen.AuditDashboard)
                         },
-                        onManageXp = {
-                            xpManagementPreselectUsername = null
-                            navigateTo(Screen.AdminXpManagement)
-                        },
                         onViewReports = {
                             navigateTo(Screen.AdminReports)
                         },
@@ -1021,9 +1000,6 @@ fun RoadSafetyApp() {
                         onManageSimulations = {
                             navigateTo(Screen.AdminSimulationManagement)
                         },
-                        onManageGamification = {
-                            navigateTo(Screen.AdminXpManagement)
-                        },
                         onReviewAnswers = {
                             navigateTo(Screen.AdminAnswerReview)
                         },
@@ -1045,25 +1021,11 @@ fun RoadSafetyApp() {
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
-                Screen.AdminXpManagement -> {
-                    AdminXpManagementScreen(
-                        adminUsername = loggedInUsername,
-                        xpManager = xpManager,
-                        authManager = authManager,
-                        preselectedUsername = xpManagementPreselectUsername,
-                        onBackClick = { goBack() },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
                 Screen.AdminUserManagement -> {
                     AdminUserManagementScreen(
                         authManager = authManager,
                         xpManager = xpManager,
                         currentAdminUsername = loggedInUsername,
-                        onManageXp = { username ->
-                            xpManagementPreselectUsername = username
-                            navigateTo(Screen.AdminXpManagement)
-                        },
                         onViewFullHistory = { account ->
                             historyFilterAccount = account
                             navigateTo(Screen.AuditDashboard)
