@@ -56,7 +56,7 @@ class KnowledgeLevelManager private constructor(private val context: Context) {
                 val totalQ = levelDef.questions.size
 
                 val isCompleted = record?.isCompleted == true
-                val isUnlocked = previousLevelCompleted
+                val isUnlocked = true // All 60 levels open and accessible
 
                 statuses.add(
                     KnowledgeLevelStatus(

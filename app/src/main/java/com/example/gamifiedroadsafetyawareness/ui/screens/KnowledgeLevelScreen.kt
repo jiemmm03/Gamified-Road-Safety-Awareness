@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -167,8 +169,8 @@ fun KnowledgeLevelScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             ProgressStatColumn(
-                                label = "Current Level",
-                                value = "Lvl $highestUnlockedLevel"
+                                label = "Curriculum",
+                                value = "60 / 60 Open"
                             )
                             ProgressStatColumn(
                                 label = "Accuracy",
@@ -255,7 +257,7 @@ fun KnowledgeLevelScreen(
             items(displayedLevels, key = { it.levelNumber }) { level ->
                 val status = statusMap[level.levelNumber]
                 val isCompleted = status?.isCompleted == true
-                val isUnlocked = (level.levelNumber == 1) || (status?.isUnlocked == true)
+                val isUnlocked = true // All 60 Knowledge Levels open and accessible
 
                 KnowledgeLevelGridCard(
                     level = level,
@@ -273,7 +275,7 @@ fun KnowledgeLevelScreen(
         val levelDef = KnowledgeLevelDatabase.getLevel(lvlNum)
         val status = statusMap[lvlNum]
         val isCompleted = status?.isCompleted == true
-        val isUnlocked = (lvlNum == 1) || (status?.isUnlocked == true)
+        val isUnlocked = true // All 60 Knowledge Levels open and accessible
 
         KnowledgeLevelPreviewDialog(
             level = levelDef,
@@ -603,30 +605,100 @@ private fun KnowledgeLevelPreviewDialog(
                     }
                 }
 
-                // Lock warning if locked
-                if (!isUnlocked) {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = TrafficRed.copy(alpha = 0.1f),
-                        border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.3f)),
-                        modifier = Modifier.fillMaxWidth()
+                // Open & Preview All Questions
+                var showQuestionsList by remember { mutableStateOf(false) }
+
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { showQuestionsList = !showQuestionsList },
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(
-                            modifier = Modifier.padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Lock,
+                                imageVector = Icons.Rounded.Quiz,
                                 contentDescription = null,
-                                tint = TrafficRed,
+                                tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
-                                text = "Complete Level ${level.levelNumber - 1} with passing score to unlock this trial.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = TrafficRed
+                                text = if (showQuestionsList) "Hide Questions (${level.questions.size})" else "Open & Preview All Questions (${level.questions.size})",
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.primary
                             )
+                        }
+                        Icon(
+                            imageVector = if (showQuestionsList) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+
+                if (showQuestionsList) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 260.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        level.questions.forEachIndexed { index, q ->
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(modifier = Modifier.padding(10.dp)) {
+                                    Text(
+                                        text = "Q${index + 1}: ${q.question}",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    if (q.questionFil.isNotBlank()) {
+                                        Spacer(modifier = Modifier.height(2.dp))
+                                        Text(
+                                            text = q.questionFil,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    q.options.forEachIndexed { optIdx, opt ->
+                                        val isCorrect = optIdx == q.correctAnswerIndex
+                                        val letter = ('A' + optIdx).toString()
+                                        Text(
+                                            text = "$letter) $opt ${if (isCorrect) "✓ (Correct)" else ""}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (isCorrect) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                                            fontWeight = if (isCorrect) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    }
+                                    if (q.explanation.isNotBlank()) {
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(
+                                            text = "Explanation: ${q.explanation}",
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
