@@ -143,7 +143,7 @@ fun AppNavigationDrawer(
 
                                 Column {
                                     Text(
-                                        text = if (currentUserRole.isAdminRole) "Road Safety Admin" else "Road Safety Hub",
+                                        text = "RoadSafe AI",
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 17.sp,
@@ -152,9 +152,9 @@ fun AppNavigationDrawer(
                                         color = PureWhite
                                     )
                                     Text(
-                                        text = if (currentUserRole.isAdminRole) "System Command Center" else "Traffic Education & Awareness",
+                                        text = "Municipality of Dagami, Leyte",
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = PureWhite.copy(alpha = 0.7f)
+                                        color = PureWhite.copy(alpha = 0.75f)
                                     )
                                 }
                             }

@@ -125,74 +125,68 @@ fun AdminKnowledgeLevelScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = "Knowledge Level Admin",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "Manage Levels 1–60 • Questions & Progression",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { showResetUserDialog = true }) {
-                        Icon(
-                            imageVector = Icons.Rounded.RestartAlt,
-                            contentDescription = "Reset Learner",
-                            tint = AmberYellow
-                        )
-                    }
-                    if (currentUserRole == UserRole.SUPER_ADMIN) {
-                        IconButton(onClick = { showMunicipalResetDialog = true }) {
-                            Icon(
-                                imageVector = Icons.Rounded.DeleteSweep,
-                                contentDescription = "Municipal Reset",
-                                tint = TrafficRed
-                            )
-                        }
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = { showAddQuestionDialog = true },
-                containerColor = NavyPrimary,
-                contentColor = PureWhite,
-                shape = CircleShape
-            ) {
-                Icon(imageVector = Icons.Rounded.Add, contentDescription = "Add Question")
-            }
-        },
-        modifier = modifier.fillMaxSize()
-    ) { innerPadding ->
+    Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item { Spacer(modifier = Modifier.height(4.dp)) }
+
+            // ── Governance Controls Header Card ──────────────────────────────
+            item {
+                AppCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "GOVERNANCE CONTROLS",
+                                style = AppTypeScale.eyebrowLabel,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = "Progression overrides & curriculum maintenance",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            IconButton(
+                                onClick = { showResetUserDialog = true },
+                                modifier = Modifier.size(36.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.RestartAlt,
+                                    contentDescription = "Reset Learner",
+                                    tint = AmberYellow
+                                )
+                            }
+                            if (currentUserRole == UserRole.SUPER_ADMIN) {
+                                IconButton(
+                                    onClick = { showMunicipalResetDialog = true },
+                                    modifier = Modifier.size(36.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.DeleteSweep,
+                                        contentDescription = "Municipal Reset",
+                                        tint = TrafficRed
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
 
             // ── Stage Selector Filter ────────────────────────────────────────
             item {
@@ -433,7 +427,19 @@ fun AdminKnowledgeLevelScreen(
                 }
             }
 
-            item { Spacer(modifier = Modifier.height(60.dp)) }
+            item { Spacer(modifier = Modifier.height(72.dp)) }
+        }
+
+        FloatingActionButton(
+            onClick = { showAddQuestionDialog = true },
+            containerColor = NavyPrimary,
+            contentColor = PureWhite,
+            shape = CircleShape,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp)
+        ) {
+            Icon(imageVector = Icons.Rounded.Add, contentDescription = "Add Question")
         }
     }
 

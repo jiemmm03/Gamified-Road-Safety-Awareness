@@ -80,6 +80,7 @@ fun AdminDashboardScreen(
     onManageSimulations: () -> Unit = {},
     onViewAiActivity: () -> Unit = {},
     onSystemSettings: () -> Unit = {},
+    onNavigateToManagement: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     // ── 1. Real account records ─────────────────────────────────────────────
@@ -268,7 +269,7 @@ fun AdminDashboardScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             AppEyebrowLabel(
-                                text = "OPERATIONS COMMAND • ROAD SAFETY REGISTRY",
+                                text = "ROADSAFE AI • MUNICIPALITY OF DAGAMI, LEYTE",
                                 color = BadgeGold
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -712,53 +713,47 @@ fun AdminDashboardScreen(
         // ── 6. Quick Management Actions ─────────────────────────────────────
         item {
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "QUICK MANAGEMENT ACTIONS",
-                    style = AppTypeScale.eyebrowLabel,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "ADMINISTRATIVE GOVERNANCE",
+                        style = AppTypeScale.eyebrowLabel,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = "Management Center",
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        ),
+                        modifier = Modifier.clickable(
+                            role = Role.Button,
+                            onClickLabel = "Open Full Management Center",
+                            onClick = onNavigateToManagement
+                        )
+                    )
+                }
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
-                // 2x4 Management Grid
+                // 2x2 Core Governance Pillars
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
                 ) {
                     AdminManagementCard(
-                        title = "Manage Users",
-                        description = "Accounts, roles & access clearances",
+                        title = "User Governance",
+                        description = "$totalRegisteredLearners citizen accounts & clearances",
                         icon = Icons.Rounded.ManageAccounts,
                         iconTint = NavyPrimary,
                         onClick = onManageUsers,
                         modifier = Modifier.weight(1f)
                     )
                     AdminManagementCard(
-                        title = "Module Curriculum",
-                        description = "Modules, lessons & visibility",
-                        icon = Icons.AutoMirrored.Rounded.MenuBook,
-                        iconTint = BadgeGold,
-                        onClick = onManageModules,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    AdminManagementCard(
-                        title = "Question Bank",
-                        description = "60+ official exam questions & answers",
-                        icon = Icons.Rounded.Quiz,
-                        iconTint = AmberYellow,
-                        onClick = onManageQuestions,
-                        modifier = Modifier.weight(1f)
-                    )
-                    AdminManagementCard(
                         title = "Knowledge Levels",
-                        description = "60-level curriculum & progression resets",
+                        description = "60-level progressive curriculum",
                         icon = Icons.Rounded.School,
                         iconTint = BadgeGold,
                         onClick = onManageKnowledgeLevels,
@@ -781,55 +776,24 @@ fun AdminDashboardScreen(
                         modifier = Modifier.weight(1f)
                     )
                     AdminManagementCard(
-                        title = "AI Activity Feed",
-                        description = "Real-time driver AI coaching telemetry",
-                        icon = Icons.Rounded.SmartToy,
-                        iconTint = InfoBlue,
-                        onClick = onViewAiActivity,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    AdminManagementCard(
-                        title = "System Control Center",
-                        description = "Passing standards, timers & policies",
+                        title = "System Policies",
+                        description = "Passing standards, timers & security",
                         icon = Icons.Rounded.Tune,
                         iconTint = MaterialTheme.colorScheme.primary,
                         onClick = onSystemSettings,
                         modifier = Modifier.weight(1f)
                     )
-                    AdminManagementCard(
-                        title = "Quiz Review",
-                        description = "Answer logs & assessment audits",
-                        icon = Icons.Rounded.RateReview,
-                        iconTint = MaterialTheme.colorScheme.secondary,
-                        onClick = onReviewAnswers,
-                        modifier = Modifier.weight(1f)
-                    )
                 }
 
-                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
+                Spacer(modifier = Modifier.height(Dimens.spacingMedium))
 
-                Row(
+                AppButton(
+                    text = "Open Complete Management Center",
+                    onClick = onNavigateToManagement,
+                    icon = Icons.AutoMirrored.Rounded.ArrowForward,
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    AdminManagementCard(
-                        title = "Reports & Analytics",
-                        description = "System summaries & analytics exports",
-                        icon = Icons.Rounded.Analytics,
-                        iconTint = AmberYellow,
-                        onClick = onViewReports,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Spacer(modifier = Modifier.weight(1f))
-                }
+                    containerColor = NavyPrimary
+                )
             }
         }
 

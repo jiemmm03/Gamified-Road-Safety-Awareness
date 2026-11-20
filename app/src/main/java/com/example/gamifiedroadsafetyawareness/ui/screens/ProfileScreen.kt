@@ -185,6 +185,8 @@ fun ProfileScreen(
                 
                 DetailRow("Member Since", dateStr)
                 HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                DetailRow("Jurisdiction", "Municipality of Dagami, Leyte")
+                HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 DetailRow("Authentication Status", "Verified ✅")
             }
         }
@@ -288,6 +290,15 @@ fun ProfileScreen(
         }
 
         Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
+
+        Text(
+            text = "RoadSafe AI • Municipality of Dagami, Leyte",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            fontWeight = FontWeight.Medium
+        )
+
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingSmall))
     }
 }
 

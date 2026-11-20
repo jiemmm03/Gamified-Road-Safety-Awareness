@@ -68,6 +68,7 @@ fun DashboardScreen(
     onNavigateToGamification: () -> Unit,
     onNavigateToAnalytics: () -> Unit,
     onNavigateToModules: () -> Unit = {},
+    onNavigateToKnowledgeLevels: () -> Unit = {},
     onNavigateToQuiz: () -> Unit = {},
     onNavigateToAiCoach: () -> Unit = onNavigateToAnalytics,
     onNavigateToLearningHistory: () -> Unit = {},
@@ -169,6 +170,16 @@ fun DashboardScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "RoadSafe AI • Municipality of Dagami, Leyte",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = BadgeGold,
+                            letterSpacing = 0.5.sp,
+                            fontSize = 11.sp
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = "$greeting $userName!",
                         style = MaterialTheme.typography.headlineSmall.copy(
@@ -496,19 +507,19 @@ fun DashboardScreen(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
                 ) {
                     QuickAccessCard(
-                        title = "Learning Modules",
+                        title = "Knowledge Levels",
+                        subtitle = "Levels 1–60 progression",
+                        icon = Icons.Rounded.School,
+                        iconTint = BadgeGold,
+                        onClick = onNavigateToKnowledgeLevels,
+                        modifier = Modifier.weight(1f)
+                    )
+                    QuickAccessCard(
+                        title = "Training Modules",
                         subtitle = "Traffic rules & education",
                         icon = Icons.AutoMirrored.Rounded.MenuBook,
                         iconTint = NavyPrimary,
                         onClick = onNavigateToModules,
-                        modifier = Modifier.weight(1f)
-                    )
-                    QuickAccessCard(
-                        title = "Quizzes & Tests",
-                        subtitle = "Test your knowledge",
-                        icon = Icons.Rounded.Quiz,
-                        iconTint = BadgeGold,
-                        onClick = onNavigateToQuiz,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -522,7 +533,7 @@ fun DashboardScreen(
                 ) {
                     QuickAccessCard(
                         title = "Driving Sim",
-                        subtitle = "Decision practice",
+                        subtitle = "20 decision trials",
                         icon = Icons.Rounded.Psychology,
                         iconTint = EmeraldGreen,
                         onClick = onLaunchSimulation,
@@ -558,12 +569,6 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.SpaceEvenly,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        StatCell(
-                            label = "Modules",
-                            value = "$completedModulesCount/$totalModules",
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        StatDivider()
                         StatCell(
                             label = "Quizzes",
                             value = "${userProgress?.quizzesCompleted ?: 0}",

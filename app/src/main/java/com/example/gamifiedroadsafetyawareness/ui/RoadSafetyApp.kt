@@ -532,11 +532,11 @@ fun RoadSafetyApp() {
             ) {
                 AppTopBar(
                     title = if (currentScreen == Screen.Dashboard) "RoadSafe AI"
-                           else if (currentScreen == Screen.AdminDashboard) "Dashboard"
+                           else if (currentScreen == Screen.AdminDashboard) "Operations Command"
                            else currentScreen.title,
                     subtitle = when (currentScreen) {
-                        Screen.Dashboard -> "Safety Command & Training"
-                        Screen.AdminDashboard -> "System Overview & Status"
+                        Screen.Dashboard -> "Municipality of Dagami, Leyte"
+                        Screen.AdminDashboard -> "Municipality of Dagami, Leyte"
                         Screen.Assessment -> "Rules & Certification"
                         Screen.Gamification -> "Officer Progress & Ranks"
                         Screen.AdminManagement -> "Management Hub"
@@ -707,6 +707,7 @@ fun RoadSafetyApp() {
                         onNavigateToGamification = { navigateTo(Screen.Gamification) },
                         onNavigateToAnalytics = { navigateTo(Screen.Analytics) },
                         onNavigateToModules = { navigateTo(Screen.Assessment) },
+                        onNavigateToKnowledgeLevels = { navigateTo(Screen.KnowledgeLevelSelector) },
                         onNavigateToQuiz = { navigateTo(Screen.Assessment) },
                         onNavigateToAiCoach = { navigateTo(Screen.AiTutor) },
                         onNavigateToLearningHistory = { navigateTo(Screen.LearningHistory) },
@@ -997,6 +998,9 @@ fun RoadSafetyApp() {
                         onSystemSettings = {
                             navigateTo(Screen.AdminSystemSettings)
                         },
+                        onNavigateToManagement = {
+                            navigateTo(Screen.AdminManagement)
+                        },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -1028,6 +1032,9 @@ fun RoadSafetyApp() {
                         },
                         onSystemSettings = {
                             navigateTo(Screen.AdminSystemSettings)
+                        },
+                        onNavigateToManagement = {
+                            navigateTo(Screen.AdminManagement)
                         },
                         modifier = Modifier.padding(innerPadding)
                     )

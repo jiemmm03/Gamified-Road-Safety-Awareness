@@ -148,7 +148,7 @@ object MockData {
         dailyStreakDays = 7,
         overallSafetyScore = 84,
         rankInLgu = 4,
-        lguLeagueName = "Quezon City LGU League",
+        lguLeagueName = "Municipality of Dagami League",
         totalStudyHours = 14.2f,
         quizzesPassed = 24,
         totalQuizzes = 25
