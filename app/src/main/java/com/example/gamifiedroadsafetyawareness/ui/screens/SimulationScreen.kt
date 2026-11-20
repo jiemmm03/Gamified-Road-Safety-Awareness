@@ -130,7 +130,6 @@ fun SimulationScreen(
             SimulationCompleteView(
                 score = correctCount,
                 total = totalScenarios,
-                totalXp = totalXpEarned,
                 incorrectScenarios = incorrectScenarios,
                 isFilipino = isFilipino,
                 onRetake = {
@@ -695,7 +694,6 @@ private fun AiFeedbackSection(
 private fun SimulationCompleteView(
     score: Int,
     total: Int,
-    totalXp: Int,
     incorrectScenarios: List<SimulationScenario>,
     isFilipino: Boolean = false,
     onRetake: () -> Unit,

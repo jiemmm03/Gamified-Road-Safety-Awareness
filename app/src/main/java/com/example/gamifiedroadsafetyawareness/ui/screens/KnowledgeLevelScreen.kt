@@ -31,6 +31,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import com.example.gamifiedroadsafetyawareness.model.QuizQuestion
 import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevel
 import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelDatabase
 import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelManager
@@ -67,6 +72,7 @@ fun KnowledgeLevelScreen(
 
     var selectedStageFilter by remember { mutableStateOf<KnowledgeStage?>(null) }
     var previewLevelNumber by remember { mutableStateOf<Int?>(null) }
+    var showAllQuestionsDialog by remember { mutableStateOf(false) }
 
     // Aggregate statistics
     val completedCount = remember(levelStatuses) { levelStatuses.count { it.isCompleted } }
@@ -181,6 +187,36 @@ fun KnowledgeLevelScreen(
                                 value = "${60 - completedCount} Lvls"
                             )
                         }
+
+                        // Direct Inspection: Open All 60 Questions Master Bank
+                        Surface(
+                            onClick = { showAllQuestionsDialog = true },
+                            shape = RoundedCornerShape(10.dp),
+                            color = BadgeGold.copy(alpha = 0.2f),
+                            border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.6f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 10.dp, horizontal = 12.dp),
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Quiz,
+                                    contentDescription = "Open All Questions",
+                                    tint = BadgeGold,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "Open & Preview All 60 Questions",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = BadgeGold
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -286,6 +322,16 @@ fun KnowledgeLevelScreen(
             onStart = {
                 previewLevelNumber = null
                 onStartLevel(lvlNum)
+            }
+        )
+    }
+
+    if (showAllQuestionsDialog) {
+        AllQuestionsInspectionDialog(
+            onDismiss = { showAllQuestionsDialog = false },
+            onSelectLevel = { lvlNum ->
+                showAllQuestionsDialog = false
+                previewLevelNumber = lvlNum
             }
         )
     }
@@ -606,7 +652,7 @@ private fun KnowledgeLevelPreviewDialog(
                 }
 
                 // Open & Preview All Questions
-                var showQuestionsList by remember { mutableStateOf(false) }
+                var showQuestionsList by remember { mutableStateOf(true) }
 
                 Surface(
                     modifier = Modifier
@@ -755,6 +801,268 @@ private fun MetaSpecBadge(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
+        }
+    }
+}
+
+/**
+ * Inspection modal for the full 60-question curriculum.
+ * Displays all questions across Easy, Medium, and Hard modules.
+ */
+@Composable
+private fun AllQuestionsInspectionDialog(
+    onDismiss: () -> Unit,
+    onSelectLevel: (Int) -> Unit
+) {
+    val allQuestions = remember { KnowledgeLevelDatabase.all60Questions }
+    var selectedFilter by remember { mutableIntStateOf(0) }
+    var searchQuery by remember { mutableStateOf("") }
+
+    val filteredQuestions = remember(selectedFilter, searchQuery) {
+        allQuestions.mapIndexed { index, q ->
+            val levelNumber = index + 1
+            Triple(levelNumber, KnowledgeLevelDatabase.getLevel(levelNumber), q)
+        }.filter { (lvl, levelDef, q) ->
+            val matchesFilter = when (selectedFilter) {
+                1 -> lvl in 1..20
+                2 -> lvl in 21..40
+                3 -> lvl in 41..60
+                else -> true
+            }
+            val matchesSearch = searchQuery.isBlank() ||
+                q.question.contains(searchQuery, ignoreCase = true) ||
+                q.questionFil.contains(searchQuery, ignoreCase = true) ||
+                levelDef.title.contains(searchQuery, ignoreCase = true) ||
+                q.explanation.contains(searchQuery, ignoreCase = true) ||
+                q.officialReference.contains(searchQuery, ignoreCase = true)
+
+            matchesFilter && matchesSearch
+        }
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.92f)
+                .padding(vertical = 8.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Official 60-Item Master Bank",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "Easy, Medium & Hard Modules (${filteredQuestions.size} shown)",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Close",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                // Filter Chips
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf("All (60)", "Easy (1-20)", "Medium (21-40)", "Hard (41-60)").forEachIndexed { index, label ->
+                        FilterChip(
+                            selected = selectedFilter == index,
+                            onClick = { selectedFilter = index },
+                            label = { Text(label, style = MaterialTheme.typography.labelSmall) }
+                        )
+                    }
+                }
+
+                // Search field
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    placeholder = { Text("Search question, sign, or rule...", fontSize = 13.sp) },
+                    leadingIcon = {
+                        Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                    },
+                    trailingIcon = if (searchQuery.isNotBlank()) {
+                        {
+                            IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(24.dp)) {
+                                Icon(Icons.Rounded.Clear, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                            }
+                        }
+                    } else null,
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // List of Questions
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    items(filteredQuestions) { (lvl, levelDef, q) ->
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Surface(
+                                        shape = RoundedCornerShape(6.dp),
+                                        color = NavyPrimary.copy(alpha = 0.15f)
+                                    ) {
+                                        Text(
+                                            text = "LEVEL $lvl • ${q.officialReference.ifBlank { "R.A. 4136 / LTO" }}",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = NavyPrimary,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                        )
+                                    }
+
+                                    TextButton(
+                                        onClick = { onSelectLevel(lvl) },
+                                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp)
+                                    ) {
+                                        Text("Open Level", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = levelDef.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = q.question,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    lineHeight = 20.sp
+                                )
+                                if (q.questionFil.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(3.dp))
+                                    Text(
+                                        text = q.questionFil,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+
+                                if (q.imageRes != null) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(110.dp)
+                                    ) {
+                                        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                                            Image(
+                                                painter = painterResource(id = q.imageRes),
+                                                contentDescription = q.imageDescription.ifBlank { "Road sign" },
+                                                modifier = Modifier.padding(6.dp).fillMaxHeight(),
+                                                contentScale = ContentScale.Fit
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    q.options.forEachIndexed { optIdx, optText ->
+                                        val isCorrect = optIdx == q.correctAnswerIndex
+                                        val optLetter = ('A' + optIdx).toString()
+                                        Surface(
+                                            shape = RoundedCornerShape(6.dp),
+                                            color = if (isCorrect) EmeraldGreen.copy(alpha = 0.12f) else Color.Transparent,
+                                            border = if (isCorrect) BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.5f)) else null,
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Text(
+                                                    text = "$optLetter. $optText",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    fontWeight = if (isCorrect) FontWeight.Bold else FontWeight.Normal,
+                                                    color = if (isCorrect) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant
+                                                )
+                                                if (isCorrect) {
+                                                    Spacer(modifier = Modifier.width(6.dp))
+                                                    Icon(
+                                                        imageVector = Icons.Rounded.CheckCircle,
+                                                        contentDescription = "Correct",
+                                                        tint = EmeraldGreen,
+                                                        modifier = Modifier.size(14.dp)
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                if (q.explanation.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Text(
+                                        text = "Why: ${q.explanation}",
+                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                                        color = MaterialTheme.colorScheme.primary,
+                                        lineHeight = 16.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Bottom Close button
+                AppOutlinedButton(
+                    text = "Close Master Bank",
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
     }
 }

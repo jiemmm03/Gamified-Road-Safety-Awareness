@@ -106,6 +106,10 @@ fun QuizScreen(
     var attemptRandomizeQuestions by rememberSaveable(quizId) { mutableStateOf(true) }
     var attemptRandomizeChoices by rememberSaveable(quizId) { mutableStateOf(true) }
 
+    LaunchedEffect(quizId) {
+        sessionSeed = kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }
+    }
+
     val eligibleQuestions = remember(quizId) { quiz.questions }
     val shouldRandomizeQuestions = true
     val shouldRandomizeChoices = true
@@ -381,8 +385,6 @@ fun QuizScreen(
             originalIndex to currentOptionsList.getOrElse(originalIndex) { "" }
         }
         val correctAnswerId = question.answerIds.getOrNull(question.correctAnswerIndex).orEmpty()
-        val runningTotalXp = (startingProgress?.totalXp ?: 0) + comboXpEarned
-        val displayLevel = startingProgress?.currentLevel ?: 1
 
         Box(modifier = modifier.fillMaxSize()) {
             Column(

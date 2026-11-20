@@ -31,7 +31,7 @@ class KnowledgeLevelSystemTest {
             assertTrue("Level $lvlNum objectiveFil must not be blank", level.learningObjectiveFil.isNotBlank())
             assertTrue("Level $lvlNum XP reward must be positive", level.xpReward > 0)
             assertTrue("Level $lvlNum passing score must be between 50 and 100", level.passingScorePercent in 50..100)
-            assertTrue("Level $lvlNum must contain at least 3 questions", level.questions.size >= 3)
+            assertTrue("Level $lvlNum must contain its official question", level.questions.isNotEmpty())
         }
     }
 
@@ -68,7 +68,7 @@ class KnowledgeLevelSystemTest {
             }
         }
 
-        assertTrue("Total questions across all 60 levels must be at least 180", totalQuestionsCount >= 180)
+        assertEquals("Total questions across all 60 levels must be exactly 60", 60, totalQuestionsCount)
         assertEquals("Seen IDs count must equal total questions count", totalQuestionsCount, seenIds.size)
     }
 
@@ -97,12 +97,7 @@ class KnowledgeLevelSystemTest {
         for (lvlNum in 1..60) {
             val level = KnowledgeLevelDatabase.getLevel(lvlNum)
             for (q in level.questions) {
-                // Ensure IDs match expected level numbering prefix
-                val expectedPrefix = lvlNum * 100
-                assertTrue(
-                    "Question ID ${q.id} in Level $lvlNum should follow level prefix numbering $expectedPrefix..${expectedPrefix + 99}",
-                    q.id in expectedPrefix..(expectedPrefix + 99)
-                )
+                assertEquals("Question ID in Level $lvlNum must equal level number $lvlNum", lvlNum, q.id)
             }
         }
     }
