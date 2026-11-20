@@ -42,6 +42,7 @@ fun LtoHomeScreen(
     selectedLanguage: String = "en",
     onLanguageChange: (String) -> Unit = {},
     onStartDifficulty: (QuizDifficultyLevel) -> Unit,
+    onOpenKnowledgeLevel: (() -> Unit)? = null,
     onOpenLearningLibrary: () -> Unit,
     onOpenHowToPlay: () -> Unit,
     modifier: Modifier = Modifier
@@ -311,6 +312,18 @@ fun LtoHomeScreen(
                         onClick = {
                             showDifficultySheet = false
                             onStartDifficulty(QuizDifficultyLevel.HARD)
+                        }
+                    )
+
+                    // Knowledge Level 1–60 Button (Fourth Independent Classification)
+                    DifficultyOptionButton(
+                        title = if (isFilipino) "Antas ng Kaalaman (1–60)" else "Knowledge Level (1–60)",
+                        subtitle = if (isFilipino) "60 antas • Batayan hanggang dalubhasang pagpapasya" else "60 levels • Basics to critical driver mastery",
+                        accentColor = BadgeGold,
+                        icon = Icons.Rounded.School,
+                        onClick = {
+                            showDifficultySheet = false
+                            onOpenKnowledgeLevel?.invoke()
                         }
                     )
                 }

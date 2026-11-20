@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -77,12 +78,24 @@ fun QuizScreen(
     onViewLearningHistory: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val quiz = remember(quizId) {
-        when (quizId) {
-            "mod_easy_quiz", "quiz_easy" -> QuizData.quiz_easy
-            "mod_medium_quiz", "quiz_medium" -> QuizData.quiz_medium
-            "mod_hard_quiz", "quiz_hard" -> QuizData.quiz_hard
-            else -> QuizData.quiz_easy
+        if (quizId.startsWith("knowledge_level_")) {
+            val lvlNum = quizId.removePrefix("knowledge_level_").toIntOrNull() ?: 1
+            val lvlDef = com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelDatabase.getLevel(lvlNum)
+            com.example.gamifiedroadsafetyawareness.model.Quiz(
+                id = quizId,
+                title = "Level $lvlNum: ${lvlDef.title}",
+                moduleType = com.example.gamifiedroadsafetyawareness.model.ModuleType.KNOWLEDGE_LEVEL,
+                questions = lvlDef.questions
+            )
+        } else {
+            when (quizId) {
+                "mod_easy_quiz", "quiz_easy" -> QuizData.quiz_easy
+                "mod_medium_quiz", "quiz_medium" -> QuizData.quiz_medium
+                "mod_hard_quiz", "quiz_hard" -> QuizData.quiz_hard
+                else -> QuizData.quiz_easy
+            }
         }
     }
 
@@ -212,6 +225,11 @@ fun QuizScreen(
                 selectedLanguage = sessionLanguage ?: "en"
             )
             highestScorePercentEver = xpManager.getHighestScorePercent(username, quiz.id)
+            if (quizId.startsWith("knowledge_level_")) {
+                val lvlNum = quizId.removePrefix("knowledge_level_").toIntOrNull() ?: 1
+                com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelManager.getInstance(context)
+                    .recordAttempt(username, lvlNum, score, activeQuestions.size, result.totalAwarded)
+            }
             onQuizFinished(score, activeQuestions.size, result)
         }
     }

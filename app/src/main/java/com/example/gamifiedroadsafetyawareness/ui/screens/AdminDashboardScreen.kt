@@ -76,6 +76,7 @@ fun AdminDashboardScreen(
     onManageModules: () -> Unit = {},
     onReviewAnswers: () -> Unit = {},
     onManageQuestions: () -> Unit = {},
+    onManageKnowledgeLevels: () -> Unit = {},
     onManageSimulations: () -> Unit = {},
     onViewAiActivity: () -> Unit = {},
     onSystemSettings: () -> Unit = {},
@@ -756,11 +757,11 @@ fun AdminDashboardScreen(
                         modifier = Modifier.weight(1f)
                     )
                     AdminManagementCard(
-                        title = "Hazard Trials",
-                        description = "20 situational driving scenarios & physics",
-                        icon = Icons.Rounded.Psychology,
-                        iconTint = EmeraldGreen,
-                        onClick = onManageSimulations,
+                        title = "Knowledge Levels",
+                        description = "60-level curriculum & progression resets",
+                        icon = Icons.Rounded.School,
+                        iconTint = BadgeGold,
+                        onClick = onManageKnowledgeLevels,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -771,6 +772,14 @@ fun AdminDashboardScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
                 ) {
+                    AdminManagementCard(
+                        title = "Hazard Trials",
+                        description = "20 situational driving scenarios & physics",
+                        icon = Icons.Rounded.Psychology,
+                        iconTint = EmeraldGreen,
+                        onClick = onManageSimulations,
+                        modifier = Modifier.weight(1f)
+                    )
                     AdminManagementCard(
                         title = "AI Activity Feed",
                         description = "Real-time driver AI coaching telemetry",
@@ -779,12 +788,28 @@ fun AdminDashboardScreen(
                         onClick = onViewAiActivity,
                         modifier = Modifier.weight(1f)
                     )
+                }
+
+                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
+                ) {
                     AdminManagementCard(
                         title = "System Control Center",
                         description = "Passing standards, timers & policies",
                         icon = Icons.Rounded.Tune,
                         iconTint = MaterialTheme.colorScheme.primary,
                         onClick = onSystemSettings,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AdminManagementCard(
+                        title = "Quiz Review",
+                        description = "Answer logs & assessment audits",
+                        icon = Icons.Rounded.RateReview,
+                        iconTint = MaterialTheme.colorScheme.secondary,
+                        onClick = onReviewAnswers,
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -796,14 +821,6 @@ fun AdminDashboardScreen(
                     horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
                 ) {
                     AdminManagementCard(
-                        title = "Quiz Review",
-                        description = "Answer logs & assessment audits",
-                        icon = Icons.Rounded.RateReview,
-                        iconTint = MaterialTheme.colorScheme.secondary,
-                        onClick = onReviewAnswers,
-                        modifier = Modifier.weight(1f)
-                    )
-                    AdminManagementCard(
                         title = "Reports & Analytics",
                         description = "System summaries & analytics exports",
                         icon = Icons.Rounded.Analytics,
@@ -811,6 +828,7 @@ fun AdminDashboardScreen(
                         onClick = onViewReports,
                         modifier = Modifier.weight(1f)
                     )
+                    Spacer(modifier = Modifier.weight(1f))
                 }
             }
         }

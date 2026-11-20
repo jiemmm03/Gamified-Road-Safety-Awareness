@@ -402,6 +402,7 @@ private fun QuestionAdminCard(
         ModuleType.EASY -> EmeraldGreen
         ModuleType.MEDIUM -> AmberYellow
         ModuleType.HARD -> TrafficRed
+        ModuleType.KNOWLEDGE_LEVEL -> BadgeGold
     }
 
     AppCard(

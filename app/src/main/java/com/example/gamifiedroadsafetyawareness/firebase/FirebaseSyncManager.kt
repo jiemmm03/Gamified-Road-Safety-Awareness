@@ -1774,6 +1774,117 @@ class FirebaseSyncManager {
         }
     }
 
+    /**
+     * Synchronize a learner's Knowledge Level (1-60) progression record to Cloud Firestore.
+     */
+    fun syncKnowledgeLevelProgress(progress: com.example.gamifiedroadsafetyawareness.model.db.KnowledgeLevelProgressEntity) {
+        val cleanUser = progress.userId.trim().lowercase()
+        val docId = "${cleanUser}_lvl_${progress.levelNumber}"
+        val payload = hashMapOf(
+            "userId" to cleanUser,
+            "levelNumber" to progress.levelNumber,
+            "isCompleted" to progress.isCompleted,
+            "bestScore" to progress.bestScore,
+            "totalQuestions" to progress.totalQuestions,
+            "attemptsCount" to progress.attemptsCount,
+            "xpEarned" to progress.xpEarned,
+            "accuracyPercent" to progress.accuracyPercent,
+            "completedAt" to progress.completedAt,
+            "lastAttemptAt" to progress.lastAttemptAt,
+            "updatedAt" to System.currentTimeMillis()
+        )
+        firestore.collection(COLLECTION_KNOWLEDGE_PROGRESS).document(docId)
+            .set(payload, SetOptions.merge())
+            .addOnSuccessListener {
+                Log.d(tag, "syncKnowledgeLevelProgress success: $docId")
+            }
+            .addOnFailureListener {
+                Log.w(tag, "syncKnowledgeLevelProgress failed: ${it.message}")
+            }
+    }
+
+    /**
+     * Admin: Save a custom or updated question for a Knowledge Level to Cloud Firestore.
+     */
+    suspend fun saveKnowledgeLevelQuestion(question: com.example.gamifiedroadsafetyawareness.model.db.KnowledgeLevelQuestionEntity): Boolean {
+        return withContext(Dispatchers.IO) {
+            try {
+                val data = hashMapOf(
+                    "questionId" to question.questionId,
+                    "levelNumber" to question.levelNumber,
+                    "questionText" to question.questionText,
+                    "questionFil" to question.questionFil,
+                    "answerOptions" to question.answerOptions,
+                    "answerOptionsFil" to question.answerOptionsFil,
+                    "correctAnswer" to question.correctAnswer,
+                    "correctAnswerIndex" to question.correctAnswerIndex,
+                    "explanation" to question.explanation,
+                    "explanationFil" to question.explanationFil,
+                    "questionImage" to question.questionImage,
+                    "category" to question.category,
+                    "officialReference" to question.officialReference,
+                    "updatedAt" to System.currentTimeMillis()
+                )
+                firestore.collection(COLLECTION_KNOWLEDGE_QUESTIONS).document(question.questionId)
+                    .set(data, SetOptions.merge())
+                    .await()
+                true
+            } catch (e: Exception) {
+                Log.e(tag, "saveKnowledgeLevelQuestion failed: ${e.message}")
+                false
+            }
+        }
+    }
+
+    /**
+     * Admin: Delete a custom Knowledge Level question from Cloud Firestore.
+     */
+    suspend fun deleteKnowledgeLevelQuestion(questionId: String): Boolean {
+        return withContext(Dispatchers.IO) {
+            try {
+                firestore.collection(COLLECTION_KNOWLEDGE_QUESTIONS).document(questionId)
+                    .delete()
+                    .await()
+                true
+            } catch (e: Exception) {
+                Log.e(tag, "deleteKnowledgeLevelQuestion failed: ${e.message}")
+                false
+            }
+        }
+    }
+
+    /**
+     * Admin / Super Admin: Reset Knowledge Level progress in Cloud Firestore.
+     */
+    suspend fun resetCloudKnowledgeProgress(adminUsername: String, targetUserId: String? = null): Boolean {
+        return withContext(Dispatchers.IO) {
+            try {
+                if (targetUserId != null) {
+                    val cleanUser = targetUserId.trim().lowercase()
+                    val docs = firestore.collection(COLLECTION_KNOWLEDGE_PROGRESS)
+                        .whereEqualTo("userId", cleanUser)
+                        .get().await()
+                    docs.documents.chunked(400).forEach { chunk ->
+                        val batch = firestore.batch()
+                        chunk.forEach { batch.delete(it.reference) }
+                        batch.commit().await()
+                    }
+                } else {
+                    val docs = firestore.collection(COLLECTION_KNOWLEDGE_PROGRESS).get().await()
+                    docs.documents.chunked(400).forEach { chunk ->
+                        val batch = firestore.batch()
+                        chunk.forEach { batch.delete(it.reference) }
+                        batch.commit().await()
+                    }
+                }
+                true
+            } catch (e: Exception) {
+                Log.e(tag, "resetCloudKnowledgeProgress failed: ${e.message}")
+                false
+            }
+        }
+    }
+
     companion object {
         const val COLLECTION_USER_PROGRESS = "user_progress"
         const val COLLECTION_QUIZ_ATTEMPTS = "quiz_attempts"
@@ -1784,6 +1895,9 @@ class FirebaseSyncManager {
         const val COLLECTION_ACTIVITY_LOGS = "activity_logs"
         const val COLLECTION_ACTIVITIES = "activities"
         const val COLLECTION_RANKING_HISTORY = "ranking_history"
+        const val COLLECTION_KNOWLEDGE_PROGRESS = "knowledge_level_progress"
+        const val COLLECTION_KNOWLEDGE_QUESTIONS = "knowledge_level_questions"
+        const val COLLECTION_KNOWLEDGE_META = "knowledge_level_meta"
 
         @Volatile
         private var INSTANCE: FirebaseSyncManager? = null

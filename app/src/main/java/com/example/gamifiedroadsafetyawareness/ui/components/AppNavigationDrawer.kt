@@ -76,6 +76,7 @@ fun AppNavigationDrawer(
         currentScreen == Screen.AdminUserManagement ||
         currentScreen == Screen.AdminModuleManagement ||
         currentScreen == Screen.AdminQuestionManagement ||
+        currentScreen == Screen.AdminKnowledgeLevel ||
         currentScreen == Screen.AdminSimulationManagement ||
         currentScreen == Screen.AdminAnswerReview
 
@@ -386,6 +387,14 @@ fun AppNavigationDrawer(
                         )
 
                         SidebarSubMenuItem(
+                            label = "Knowledge Levels (1–60)",
+                            subtitle = "60-level curriculum & progression",
+                            icon = Icons.Rounded.School,
+                            isActive = currentScreen == Screen.AdminKnowledgeLevel,
+                            onClick = { onNavigateTo(Screen.AdminKnowledgeLevel) }
+                        )
+
+                        SidebarSubMenuItem(
                             label = "Hazard Decision Trials",
                             subtitle = "20 situational driving trials",
                             icon = Icons.Rounded.Psychology,
@@ -460,6 +469,14 @@ fun AppNavigationDrawer(
                     icon = Icons.AutoMirrored.Rounded.MenuBook,
                     isActive = currentScreen == Screen.Assessment,
                     onClick = { onNavigateTo(Screen.Assessment) }
+                )
+
+                SidebarMenuItem(
+                    label = "Knowledge Levels (1–60)",
+                    subtitle = "60 progressive road safety trials",
+                    icon = Icons.Rounded.School,
+                    isActive = currentScreen == Screen.KnowledgeLevelSelector,
+                    onClick = { onNavigateTo(Screen.KnowledgeLevelSelector) }
                 )
 
                 SidebarMenuItem(

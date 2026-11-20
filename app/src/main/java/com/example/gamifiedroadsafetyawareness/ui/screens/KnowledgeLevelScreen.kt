@@ -1,0 +1,721 @@
+package com.example.gamifiedroadsafetyawareness.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevel
+import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelDatabase
+import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelManager
+import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelStatus
+import com.example.gamifiedroadsafetyawareness.model.KnowledgeStage
+import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
+import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
+import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
+import com.example.gamifiedroadsafetyawareness.ui.theme.*
+
+/**
+ * RoadSafe AI — Knowledge Level 1–60 Progressive Mastery Screen.
+ * Displays all 60 individually selectable levels across 6 progressive stages.
+ * Visualizes completed, available (unlocked), and locked states with real progression logic.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun KnowledgeLevelScreen(
+    username: String,
+    onStartLevel: (levelNumber: Int) -> Unit,
+    onBackClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val knowledgeManager = remember { KnowledgeLevelManager.getInstance(context) }
+
+    // Observe real-time level progress from Room SQLite + Firestore
+    val levelStatuses by knowledgeManager.observeLevelStatuses(username)
+        .collectAsState(initial = emptyList())
+
+    val statusMap = remember(levelStatuses) {
+        levelStatuses.associateBy { it.levelNumber }
+    }
+
+    var selectedStageFilter by remember { mutableStateOf<KnowledgeStage?>(null) }
+    var previewLevelNumber by remember { mutableStateOf<Int?>(null) }
+
+    // Aggregate statistics
+    val completedCount = remember(levelStatuses) { levelStatuses.count { it.isCompleted } }
+    val totalXpEarned = remember(levelStatuses) { levelStatuses.sumOf { it.xpEarned } }
+    val averageAccuracy = remember(levelStatuses) {
+        val completed = levelStatuses.filter { it.isCompleted }
+        if (completed.isNotEmpty()) completed.map { it.accuracyPercent }.average().toFloat() else 0f
+    }
+    val highestUnlockedLevel = remember(levelStatuses) {
+        val lastUnlocked = levelStatuses.filter { it.isUnlocked }.maxOfOrNull { it.levelNumber } ?: 1
+        lastUnlocked
+    }
+
+    // Filter levels based on selected stage
+    val displayedLevels = remember(selectedStageFilter) {
+        val range = selectedStageFilter?.levelRange ?: 1..60
+        range.map { KnowledgeLevelDatabase.getLevel(it) }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "Knowledge Levels (1–60)",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "6 Stages • Progressive Driver Mastery",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
+            )
+        },
+        modifier = modifier.fillMaxSize()
+    ) { innerPadding ->
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 100.dp),
+            contentPadding = PaddingValues(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            // ── Section 1: Progress Overview Card (Full Width) ────────────────
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                AppCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = NavyPrimary,
+                    elevation = 4
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "MASTERY CURRICULUM",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = BadgeGold,
+                                    letterSpacing = 1.sp
+                                )
+                                Text(
+                                    text = "Level Progress: $completedCount / 60",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = PureWhite
+                                )
+                            }
+                            Surface(
+                                shape = RoundedCornerShape(12.dp),
+                                color = BadgeGold.copy(alpha = 0.25f),
+                                border = BorderStroke(1.dp, BadgeGold)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.EmojiEvents,
+                                        contentDescription = null,
+                                        tint = BadgeGold,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Text(
+                                        text = "+$totalXpEarned XP",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = BadgeGold
+                                    )
+                                }
+                            }
+                        }
+
+                        // Progress Bar
+                        val progressFraction = completedCount / 60f
+                        LinearProgressIndicator(
+                            progress = { progressFraction },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(8.dp)
+                                .clip(RoundedCornerShape(4.dp)),
+                            color = BadgeGold,
+                            trackColor = PureWhite.copy(alpha = 0.2f),
+                        )
+
+                        // 3 Key Stats
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            ProgressStatColumn(
+                                label = "Current Level",
+                                value = "Lvl $highestUnlockedLevel"
+                            )
+                            ProgressStatColumn(
+                                label = "Accuracy",
+                                value = if (averageAccuracy > 0) "${averageAccuracy.toInt()}%" else "—"
+                            )
+                            ProgressStatColumn(
+                                label = "Remaining",
+                                value = "${60 - completedCount} Lvls"
+                            )
+                        }
+                    }
+                }
+            }
+
+            // ── Section 2: Stage Filter Chips (Full Width) ───────────────────
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Filter by Learning Stage",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    LazyRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        item {
+                            FilterChip(
+                                selected = selectedStageFilter == null,
+                                onClick = { selectedStageFilter = null },
+                                label = { Text("All (1–60)") },
+                                leadingIcon = if (selectedStageFilter == null) {
+                                    { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                } else null
+                            )
+                        }
+                        items(KnowledgeStage.entries) { stage ->
+                            val isSelected = selectedStageFilter == stage
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { selectedStageFilter = stage },
+                                label = {
+                                    Text("Stage ${stage.stageNumber} (${stage.levelRange.first}–${stage.levelRange.last})")
+                                },
+                                leadingIcon = if (isSelected) {
+                                    { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                } else null
+                            )
+                        }
+                    }
+                }
+            }
+
+            // ── Section 3: Stage Header & Info (Full Width) ──────────────────
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                val currentStage = selectedStageFilter
+                if (currentStage != null) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text(
+                                text = "Stage ${currentStage.stageNumber}: ${currentStage.title}",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = currentStage.description,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+
+            // ── Section 4: 60-Level Grid Items ───────────────────────────────
+            items(displayedLevels, key = { it.levelNumber }) { level ->
+                val status = statusMap[level.levelNumber]
+                val isCompleted = status?.isCompleted == true
+                val isUnlocked = (level.levelNumber == 1) || (status?.isUnlocked == true)
+
+                KnowledgeLevelGridCard(
+                    level = level,
+                    status = status,
+                    isCompleted = isCompleted,
+                    isUnlocked = isUnlocked,
+                    onClick = { previewLevelNumber = level.levelNumber }
+                )
+            }
+        }
+    }
+
+    // Level Preview Dialog
+    previewLevelNumber?.let { lvlNum ->
+        val levelDef = KnowledgeLevelDatabase.getLevel(lvlNum)
+        val status = statusMap[lvlNum]
+        val isCompleted = status?.isCompleted == true
+        val isUnlocked = (lvlNum == 1) || (status?.isUnlocked == true)
+
+        KnowledgeLevelPreviewDialog(
+            level = levelDef,
+            status = status,
+            isCompleted = isCompleted,
+            isUnlocked = isUnlocked,
+            onDismiss = { previewLevelNumber = null },
+            onStart = {
+                previewLevelNumber = null
+                onStartLevel(lvlNum)
+            }
+        )
+    }
+}
+
+@Composable
+private fun ProgressStatColumn(
+    label: String,
+    value: String
+) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = PureWhite.copy(alpha = 0.75f)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = PureWhite
+        )
+    }
+}
+
+/**
+ * Individual level card in the 60-level grid.
+ */
+@Composable
+private fun KnowledgeLevelGridCard(
+    level: KnowledgeLevel,
+    status: KnowledgeLevelStatus?,
+    isCompleted: Boolean,
+    isUnlocked: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val borderColor = when {
+        isCompleted -> EmeraldGreen
+        isUnlocked -> BadgeGold
+        else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
+    }
+
+    val containerColor = when {
+        isCompleted -> EmeraldGreen.copy(alpha = 0.08f)
+        isUnlocked -> MaterialTheme.colorScheme.surface
+        else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+    }
+
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(14.dp),
+        border = BorderStroke(if (isUnlocked || isCompleted) 1.5.dp else 1.dp, borderColor),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(115.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(8.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                // Top row: Level tag + Status indicator icon
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "LVL",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        fontSize = 10.sp
+                    )
+
+                    when {
+                        isCompleted -> {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = "Completed",
+                                tint = EmeraldGreen,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        isUnlocked -> {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayArrow,
+                                contentDescription = "Ready",
+                                tint = BadgeGold,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        else -> {
+                            Icon(
+                                imageVector = Icons.Rounded.Lock,
+                                contentDescription = "Locked",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Middle: Big Level Number
+                Text(
+                    text = "${level.levelNumber}",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (isUnlocked || isCompleted) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                    textAlign = TextAlign.Center
+                )
+
+                // Bottom: Score or Status Badge
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = when {
+                        isCompleted -> EmeraldGreen.copy(alpha = 0.15f)
+                        isUnlocked -> BadgeGold.copy(alpha = 0.15f)
+                        else -> Color.Transparent
+                    }
+                ) {
+                    Text(
+                        text = when {
+                            isCompleted -> "${status?.bestScore ?: 0}/${status?.totalQuestions ?: level.questions.size}"
+                            isUnlocked -> "READY"
+                            else -> "LOCKED"
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 10.sp,
+                        color = when {
+                            isCompleted -> EmeraldGreen
+                            isUnlocked -> BadgeGold
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        },
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Preview dialog before launching a Knowledge Level trial.
+ */
+@Composable
+private fun KnowledgeLevelPreviewDialog(
+    level: KnowledgeLevel,
+    status: KnowledgeLevelStatus?,
+    isCompleted: Boolean,
+    isUnlocked: Boolean,
+    onDismiss: () -> Unit,
+    onStart: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 16.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                // Header: Stage Tag & Close
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = NavyPrimary.copy(alpha = 0.12f),
+                        border = BorderStroke(1.dp, NavyPrimary.copy(alpha = 0.3f))
+                    ) {
+                        Text(
+                            text = "STAGE ${level.stage.stageNumber} • LEVEL ${level.levelNumber}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = NavyPrimary,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(28.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Close",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                // Level Title
+                Column {
+                    Text(
+                        text = level.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = level.titleFil,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
+
+                // Learning Objective
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = "LEARNING OBJECTIVE",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 0.8.sp
+                    )
+                    Text(
+                        text = level.learningObjective,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        lineHeight = 20.sp
+                    )
+                    Text(
+                        text = "Layunin: ${level.learningObjectiveFil}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 18.sp
+                    )
+                }
+
+                // Meta Specs Grid (Questions, Passing Score, XP Reward)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    MetaSpecBadge(
+                        title = "Questions",
+                        value = "${level.questions.size} Items",
+                        modifier = Modifier.weight(1f)
+                    )
+                    MetaSpecBadge(
+                        title = "Pass Mark",
+                        value = "${level.passingScorePercent}%",
+                        modifier = Modifier.weight(1f)
+                    )
+                    MetaSpecBadge(
+                        title = "Reward",
+                        value = "+${level.xpReward} XP",
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                // Historical Progress (if attempted)
+                if (status != null && status.attemptsCount > 0) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "Your Record",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "Best: ${status.bestScore} / ${status.totalQuestions} • ${status.attemptsCount} attempts",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (isCompleted) EmeraldGreen else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                            if (isCompleted) {
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = EmeraldGreen.copy(alpha = 0.2f)
+                                ) {
+                                    Text(
+                                        text = "PASSED",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = EmeraldGreen,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Lock warning if locked
+                if (!isUnlocked) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = TrafficRed.copy(alpha = 0.1f),
+                        border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.3f)),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Lock,
+                                contentDescription = null,
+                                tint = TrafficRed,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Text(
+                                text = "Complete Level ${level.levelNumber - 1} with passing score to unlock this trial.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = TrafficRed
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(4.dp))
+
+                // Action Buttons
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    AppOutlinedButton(
+                        text = "Cancel",
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AppButton(
+                        text = if (isCompleted) "Retake Level" else "Start Level",
+                        onClick = onStart,
+                        enabled = isUnlocked,
+                        modifier = Modifier.weight(1.3f)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetaSpecBadge(
+    title: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+        modifier = modifier
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}

@@ -13,9 +13,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         XpHistoryEntity::class,
         AchievementUnlockEntity::class,
         QuizAttemptEntity::class,
-        QuizAttemptAnswerEntity::class
+        QuizAttemptAnswerEntity::class,
+        KnowledgeLevelProgressEntity::class,
+        KnowledgeLevelQuestionEntity::class,
+        KnowledgeLevelMetaEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -23,6 +26,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun xpHistoryDao(): XpHistoryDao
     abstract fun achievementUnlockDao(): AchievementUnlockDao
     abstract fun quizAttemptDao(): QuizAttemptDao
+    abstract fun knowledgeLevelDao(): KnowledgeLevelDao
 
     companion object {
         @Volatile
@@ -143,6 +147,76 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * v7 -> v8: adds knowledge_level_progress, knowledge_level_questions, and knowledge_level_meta tables.
+         */
+        private val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS knowledge_level_progress (
+                        user_id TEXT NOT NULL,
+                        level_number INTEGER NOT NULL,
+                        is_completed INTEGER NOT NULL DEFAULT 0,
+                        best_score INTEGER NOT NULL DEFAULT 0,
+                        total_questions INTEGER NOT NULL DEFAULT 0,
+                        attempts_count INTEGER NOT NULL DEFAULT 0,
+                        xp_earned INTEGER NOT NULL DEFAULT 0,
+                        accuracy_percent REAL NOT NULL DEFAULT 0.0,
+                        completed_at INTEGER NOT NULL DEFAULT 0,
+                        last_attempt_at INTEGER NOT NULL DEFAULT 0,
+                        PRIMARY KEY(user_id, level_number)
+                    )
+                    """
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_knowledge_level_progress_user_id ON knowledge_level_progress(user_id)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_knowledge_level_progress_level_number ON knowledge_level_progress(level_number)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_knowledge_level_progress_user_id_level_number ON knowledge_level_progress(user_id, level_number)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS knowledge_level_questions (
+                        question_id TEXT NOT NULL PRIMARY KEY,
+                        level_number INTEGER NOT NULL,
+                        question_text TEXT NOT NULL,
+                        question_fil TEXT NOT NULL DEFAULT '',
+                        answer_options TEXT NOT NULL,
+                        answer_options_fil TEXT NOT NULL DEFAULT '',
+                        correct_answer TEXT NOT NULL,
+                        correct_answer_index INTEGER NOT NULL DEFAULT 0,
+                        explanation TEXT NOT NULL DEFAULT '',
+                        explanation_fil TEXT NOT NULL DEFAULT '',
+                        question_image TEXT NOT NULL DEFAULT '',
+                        category TEXT NOT NULL DEFAULT 'Road Safety',
+                        official_reference TEXT NOT NULL DEFAULT 'LTO / DPWH / RA 4136',
+                        created_at INTEGER NOT NULL DEFAULT 0,
+                        updated_at INTEGER NOT NULL DEFAULT 0
+                    )
+                    """
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_knowledge_level_questions_level_number ON knowledge_level_questions(level_number)")
+
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS knowledge_level_meta (
+                        level_number INTEGER NOT NULL PRIMARY KEY,
+                        stage_number INTEGER NOT NULL,
+                        stage_title TEXT NOT NULL,
+                        level_title TEXT NOT NULL,
+                        level_title_fil TEXT NOT NULL DEFAULT '',
+                        learning_objective TEXT NOT NULL,
+                        learning_objective_fil TEXT NOT NULL DEFAULT '',
+                        complexity TEXT NOT NULL DEFAULT 'Foundational',
+                        xp_reward INTEGER NOT NULL DEFAULT 100,
+                        passing_score_percent INTEGER NOT NULL DEFAULT 75,
+                        is_published INTEGER NOT NULL DEFAULT 1,
+                        updated_at INTEGER NOT NULL DEFAULT 0
+                    )
+                    """
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase =
             INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -150,7 +224,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "gamification.db"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
                     .build()
                     .also { INSTANCE = it }
             }

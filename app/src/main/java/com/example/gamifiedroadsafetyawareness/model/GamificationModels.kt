@@ -11,13 +11,15 @@ enum class SimulationTier {
 enum class ModuleType {
     EASY,
     MEDIUM,
-    HARD;
+    HARD,
+    KNOWLEDGE_LEVEL;
 
     val label: String
         get() = when (this) {
             EASY -> "Easy Module"
             MEDIUM -> "Medium Module"
             HARD -> "Hard Module"
+            KNOWLEDGE_LEVEL -> "Knowledge Level"
         }
 }
 

@@ -13,6 +13,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -42,6 +43,7 @@ fun AssessmentScreen(
     xpManager: XpManager? = null,
     onLaunchSimulation: () -> Unit,
     onStartQuiz: (String) -> Unit = {},
+    onOpenKnowledgeLevels: () -> Unit = {},
     onViewResults: (String) -> Unit = {},
     onModuleComplete: (LearningModule) -> Unit = {},
     completedModuleIds: Set<String> = emptySet(),
@@ -161,6 +163,90 @@ fun AssessmentScreen(
             }
         }
 
+        // ── Fourth Quiz Classification: Knowledge Level 1–60 Hero Card ────────
+        item {
+            AppCard(
+                modifier = Modifier.fillMaxWidth(),
+                containerColor = NavyPrimary,
+                elevation = 4
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = BadgeGold.copy(alpha = 0.25f),
+                            border = BorderStroke(1.dp, BadgeGold)
+                        ) {
+                            Text(
+                                text = "FOURTH QUIZ CLASSIFICATION",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = BadgeGold,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                letterSpacing = 0.8.sp
+                            )
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = PureWhite.copy(alpha = 0.15f)
+                        ) {
+                            Text(
+                                text = "+9,000 XP Total",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = PureWhite,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "Knowledge Level (Levels 1–60)",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = PureWhite
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "60 progressive road safety levels across 6 mastery stages: Basics, Signs, Laws, Applied Driving, Hazards, and Decision-Making. Each level has its own unique, legally verified question set.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = PureWhite.copy(alpha = 0.85f),
+                        lineHeight = 20.sp
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Button(
+                        onClick = onOpenKnowledgeLevels,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.School,
+                            contentDescription = null,
+                            tint = NavyPrimary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "EXPLORE KNOWLEDGE LEVELS (1–60)",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = NavyPrimary,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
+                }
+            }
+        }
+
         val unlockedStates = modules.associate { module ->
             val unlockInfo = moduleUnlockStatus[module.id]
             val adminEnabled = GamificationConstants.ContentSettings.isModuleEnabled(module.id)
@@ -217,6 +303,7 @@ fun ModuleCard(
         ModuleType.EASY -> "🟢"
         ModuleType.MEDIUM -> "🟡"
         ModuleType.HARD -> "🔴"
+        ModuleType.KNOWLEDGE_LEVEL -> "💎"
     }
 
     val xpReward = GamificationConstants.ModuleXp.getModuleXp(module.id)

@@ -249,6 +249,7 @@ class AiTutorEngine(
         ModuleType.EASY   -> QuizData.quiz_easy
         ModuleType.MEDIUM -> QuizData.quiz_medium
         ModuleType.HARD   -> QuizData.quiz_hard
+        ModuleType.KNOWLEDGE_LEVEL -> QuizData.quiz_hard
     }
 
     private fun difficultyFrom(text: String): ModuleType? = when {
@@ -265,12 +266,12 @@ class AiTutorEngine(
             accuracy >= 0.8f -> when (lastDifficultyUsed) {
                 ModuleType.EASY   -> ModuleType.MEDIUM
                 ModuleType.MEDIUM -> ModuleType.HARD
-                ModuleType.HARD   -> ModuleType.HARD
+                ModuleType.HARD, ModuleType.KNOWLEDGE_LEVEL -> ModuleType.HARD
             }
             accuracy <= 0.4f -> when (lastDifficultyUsed) {
                 ModuleType.HARD   -> ModuleType.MEDIUM
                 ModuleType.MEDIUM -> ModuleType.EASY
-                ModuleType.EASY   -> ModuleType.EASY
+                ModuleType.EASY, ModuleType.KNOWLEDGE_LEVEL -> ModuleType.EASY
             }
             else -> lastDifficultyUsed
         }
@@ -292,6 +293,7 @@ class AiTutorEngine(
             ModuleType.EASY   -> if (isFilipinoMode) "🟢 Madali (Easy)" else "🟢 Easy Quiz"
             ModuleType.MEDIUM -> if (isFilipinoMode) "🟡 Katamtaman (Medium)" else "🟡 Medium Quiz"
             ModuleType.HARD   -> if (isFilipinoMode) "🔴 Mahirap (Hard)" else "🔴 Hard Quiz"
+            ModuleType.KNOWLEDGE_LEVEL -> if (isFilipinoMode) "💎 Antas ng Kaalaman" else "💎 Knowledge Level"
         }
         val topicLabel = pendingQuestionTopic?.displayName ?: ""
 

@@ -22,6 +22,7 @@ fun AdminManagementScreen(
     onManageUsers: () -> Unit,
     onManageModules: () -> Unit,
     onManageQuestions: () -> Unit = {},
+    onManageKnowledgeLevels: () -> Unit = {},
     onManageSimulations: () -> Unit = {},
     onManageGamification: () -> Unit = {},
     onReviewAnswers: () -> Unit = {},
@@ -75,6 +76,13 @@ fun AdminManagementScreen(
                     icon = Icons.Rounded.Quiz,
                     iconTint = AmberYellow,
                     onClick = onManageQuestions
+                ),
+                AdminHubCardSpec(
+                    title = "Knowledge Levels (1–60)",
+                    description = "Author 60 progressive levels, assign questions, and manage progression resets.",
+                    icon = Icons.Rounded.School,
+                    iconTint = BadgeGold,
+                    onClick = onManageKnowledgeLevels
                 ),
                 AdminHubCardSpec(
                     title = "Hazard Decision Trials",

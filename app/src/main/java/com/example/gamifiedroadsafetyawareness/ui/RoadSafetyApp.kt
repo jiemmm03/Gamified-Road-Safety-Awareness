@@ -115,11 +115,14 @@ import com.example.gamifiedroadsafetyawareness.ui.screens.AdminSystemSettingsScr
 import com.example.gamifiedroadsafetyawareness.ui.screens.SuperAdminSecurityScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SettingsScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.CloudMonitoringScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.KnowledgeLevelScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminKnowledgeLevelScreen
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.LanguageManager
 import androidx.compose.material.icons.rounded.RateReview
 import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.School
 import com.example.gamifiedroadsafetyawareness.ui.theme.NavyPrimary
 import com.example.gamifiedroadsafetyawareness.ui.theme.PoliceBlue
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
@@ -164,6 +167,8 @@ sealed class Screen(
     object AdminAiActivity : Screen("admin_ai_activity", "AI Activity Feed", { Icons.Rounded.AutoAwesome }, Permission.VIEW_SYSTEM_OVERVIEW)
     object AdminSystemSettings : Screen("admin_system_settings", "System Control Center", { Icons.Rounded.Settings }, Permission.VIEW_ADMIN_PANEL)
     object SuperAdminSecurity : Screen("super_admin_security", "Super Admin Security", { Icons.Rounded.Security }, Permission.VIEW_ADMIN_PANEL)
+    object KnowledgeLevelSelector : Screen("knowledge_levels", "Knowledge Levels", { Icons.Rounded.School }, Permission.VIEW_ASSESSMENT)
+    object AdminKnowledgeLevel : Screen("admin_knowledge_levels", "Knowledge Level Admin", { Icons.Rounded.School }, Permission.MANAGE_CONTENT)
 }
 
 // ─── Context-Aware Focus Mode ────────────────────────────────────────────────
@@ -576,6 +581,8 @@ fun RoadSafetyApp() {
                         Screen.AdminModuleAnalytics -> "Module Analytics"
                         Screen.AdminQuizAttempts -> "Quiz Attempts"
                         Screen.AdminAnswerReview -> "Answer Review"
+                        Screen.KnowledgeLevelSelector -> "Knowledge Levels (1–60)"
+                        Screen.AdminKnowledgeLevel -> "Knowledge Level Admin"
                         else -> currentScreen.title
                     },
                     subtitle = when (currentScreen) {
@@ -747,6 +754,7 @@ fun RoadSafetyApp() {
                         username = loggedInUsername,
                         xpManager = xpManager,
                         onLaunchSimulation = { navigateTo(Screen.Simulation) },
+                        onOpenKnowledgeLevels = { navigateTo(Screen.KnowledgeLevelSelector) },
                         onStartQuiz = { moduleId ->
                             if (!com.example.gamifiedroadsafetyawareness.model.GamificationConstants.ContentSettings.isModuleEnabled(moduleId)) {
                                 Toast.makeText(context, "This module is currently disabled by the administrator.", Toast.LENGTH_SHORT).show()
@@ -977,6 +985,9 @@ fun RoadSafetyApp() {
                         onManageQuestions = {
                             navigateTo(Screen.AdminQuestionManagement)
                         },
+                        onManageKnowledgeLevels = {
+                            navigateTo(Screen.AdminKnowledgeLevel)
+                        },
                         onManageSimulations = {
                             navigateTo(Screen.AdminSimulationManagement)
                         },
@@ -999,6 +1010,9 @@ fun RoadSafetyApp() {
                         },
                         onManageQuestions = {
                             navigateTo(Screen.AdminQuestionManagement)
+                        },
+                        onManageKnowledgeLevels = {
+                            navigateTo(Screen.AdminKnowledgeLevel)
                         },
                         onManageSimulations = {
                             navigateTo(Screen.AdminSimulationManagement)
@@ -1144,6 +1158,25 @@ fun RoadSafetyApp() {
                     SuperAdminSecurityScreen(
                         currentSuperAdminUsername = loggedInUsername,
                         authManager = authManager,
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.KnowledgeLevelSelector -> {
+                    KnowledgeLevelScreen(
+                        username = loggedInUsername,
+                        onStartLevel = { levelNumber ->
+                            activeQuizModuleId = "knowledge_level_$levelNumber"
+                            navigateTo(Screen.QuizTaking)
+                        },
+                        onBackClick = { goBack() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminKnowledgeLevel -> {
+                    AdminKnowledgeLevelScreen(
+                        currentAdminUsername = loggedInUsername,
+                        currentUserRole = currentUserRole,
                         onBackClick = { goBack() },
                         modifier = Modifier.padding(innerPadding)
                     )
