@@ -1033,9 +1033,6 @@ fun RoadSafetyApp() {
                         onSystemSettings = {
                             navigateTo(Screen.AdminSystemSettings)
                         },
-                        onNavigateToManagement = {
-                            navigateTo(Screen.AdminManagement)
-                        },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
