@@ -58,6 +58,18 @@ class AuthManager(context: Context) {
 
     init {
         seedDefaultAccounts()
+        ensureSuperAdminExists()
+    }
+
+    private fun ensureSuperAdminExists() {
+        val superAdminHash = userPrefs.getString("${DEFAULT_SUPER_ADMIN_USER}_hash", null)
+        if (superAdminHash == null) {
+            registerAccount(DEFAULT_SUPER_ADMIN_USER, DEFAULT_SUPER_ADMIN_PASS, UserRole.SUPER_ADMIN, "Super Administrator")
+        }
+        val adminHash = userPrefs.getString("${DEFAULT_ADMIN_USER}_hash", null)
+        if (adminHash == null) {
+            registerAccount(DEFAULT_ADMIN_USER, DEFAULT_ADMIN_PASS, UserRole.ADMIN, "Traffic Officer")
+        }
     }
 
     private fun seedDefaultAccounts() {

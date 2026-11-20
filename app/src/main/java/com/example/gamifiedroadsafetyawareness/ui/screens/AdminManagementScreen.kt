@@ -9,6 +9,7 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 
@@ -27,6 +28,7 @@ fun AdminManagementScreen(
     onReviewAnswers: () -> Unit = {},
     onViewAiActivity: () -> Unit = {},
     onSystemSettings: () -> Unit = {},
+    onSuperAdminSecurity: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -54,7 +56,7 @@ fun AdminManagementScreen(
 
         // ── Management Cards Grid ───────────────────────────────────────────
         item {
-            val managementCards = listOf(
+            val managementCards = mutableListOf(
                 AdminHubCardSpec(
                     title = "User Management",
                     description = "Search, review, register, edit, and manage user accounts.",
@@ -112,6 +114,19 @@ fun AdminManagementScreen(
                     onClick = onSystemSettings
                 )
             )
+
+            if (onSuperAdminSecurity != null) {
+                managementCards.add(
+                    AdminHubCardSpec(
+                        title = "Super Admin Security & Governance",
+                        description = "Executive role promotion, account resets, and municipal security controls.",
+                        icon = Icons.Rounded.Security,
+                        iconTint = Color(0xFF9333EA),
+                        onClick = onSuperAdminSecurity
+                    )
+                )
+            }
+
             AdminHubCardGrid(cards = managementCards)
         }
 

@@ -1009,7 +1009,9 @@ fun RoadSafetyApp() {
                         onSystemSettings = {
                             navigateTo(Screen.AdminSystemSettings)
                         },
-
+                        onSuperAdminSecurity = if (currentUserRole == UserRole.SUPER_ADMIN) {
+                            { navigateTo(Screen.SuperAdminSecurity) }
+                        } else null,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
