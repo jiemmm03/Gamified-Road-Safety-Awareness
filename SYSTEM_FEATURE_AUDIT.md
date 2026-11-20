@@ -6,12 +6,12 @@
 
 ## 📌 Executive Summary
 
-This document provides an exhaustive, line-by-line architectural and functional audit of the **RoadSafe AI** platform. The system is engineered as an enterprise-grade hybrid **mobile and web-based driver education, traffic rule compliance, gamified learning, real-time administrative monitoring, central configuration control, and live activity logging ecosystem** purpose-built for the **Municipality of Dagami, Leyte** in coordination with the Philippine National Police (PNP) Dagami Municipal Police Station (MPS) and the Land Transportation Office (LTO).
+This document provides an exhaustive, line-by-line architectural and functional audit of the **RoadSafe AI** platform. The system is engineered as an enterprise-grade native **Android mobile driver education, traffic rule compliance, educational mastery, real-time administrative monitoring, central configuration control, and live activity logging platform** purpose-built for the **Municipality of Dagami, Leyte** in coordination with the Philippine National Police (PNP) Dagami Municipal Police Station (MPS) and the Land Transportation Office (LTO).
 
 ### Primary System Subsystems:
-1. **Android Mobile Application (`/app`)**: Built with **Kotlin 2.0 & Jetpack Compose (Material 3)**, utilizing an **Offline-First Architecture** with **Room SQLite v7** for local persistence and real-time bidirectional synchronization with **Google Cloud Firestore**. Features unified design tokens, smart question/answer randomization, dual user/admin dashboards, an offline AI driving tutor, and an official 60-question LTO road signage examination module.
-2. **Admin Web Command Center (`/admin-web`)**: A high-performance single-page command dashboard and central configuration console powered by **Vanilla JavaScript (ES6+), Modern CSS3 PNP Gold/Navy Design Tokens, Chart.js 4.4, and the Firebase Web SDK**. Hosted live at **`https://roadsafedrive.com`**.
-3. **Cloud Infrastructure & Backend Services (`/firebase`)**: Real-time **Google Cloud Firestore NoSQL Database**, **Firebase Authentication (with Anonymous Admin Auth integration)**, **Firebase Hosting (`roadsafedrive.com`)**, and an automated **GitHub Actions CI/CD release pipeline**.
+1. **Android Mobile Application (`/app`)**: Built with **Kotlin 2.0 & Jetpack Compose (Material 3)**, utilizing an **Offline-First Architecture** with **Room SQLite v8** for local persistence and real-time bidirectional synchronization with **Google Cloud Firestore**. Features unified design tokens, smart question/answer randomization, dual user/admin dashboards, an offline AI driving tutor, 60 Knowledge Levels, and an official 60-question LTO road signage curriculum.
+2. **Mobile Admin & Super Admin Command Center**: Fully integrated into the native Android application with complete role-based governance (Learner, Admin/Traffic Officer, and Executive Super Administrator). Includes User Management, Curriculum/Module Management, Question Bank, Knowledge Levels 1–60, Hazard Decision Simulations, Answer Review, and System Control Center.
+3. **Cloud Infrastructure & Backend Services**: Real-time **Google Cloud Firestore NoSQL Database**, **Firebase Authentication**, security rules (`firestore.rules`), and an automated **GitHub Actions CI/CD release pipeline**.
 
 ---
 
@@ -335,42 +335,24 @@ To ensure complete operational sovereignty directly from Android mobile devices 
 
 ---
 
-## 🖥️ Detailed Feature Audit: Admin Web Command Center & Dual-Portal
+## 📱 Detailed Feature Audit: Native Mobile Admin & Super Admin Command Center
 
-The Admin Web Command Center is located in `/admin-web` and is hosted live at **`https://roadsafedrive.com`** (and `https://roadsafedrive.com/admin`).
+All administrative control, monitoring, and governance functions are fully integrated directly within the native Android Mobile Application, eliminating external web dependencies while providing complete feature parity for Municipal Administrators, Traffic Officers, and the Super Admin.
 
-```
-admin-web/
-├── index.html        (12-Tab single-page Command Center, Dual-Portal UI & Modals)
-├── download.html     (Mobile APK download landing page with dynamic QR code)
-├── app.js            (6,000+ lines of real-time Firebase, SPA router & control logic)
-├── styles.css        (Custom CSS3 PNP Gold/Navy glassmorphism design system)
-├── RoadSafe-AI.apk   (Latest Android 27.6 MB binary ready for wireless deployment)
-└── logo.png          (Dagami MPS official seal)
-```
+### 1. Unified Mobile Governance Architecture
+- **Admin Command Center (`AdminDashboardScreen.kt`)**: Professional dashboard displaying real-time database records (Total registered learners, active users, assessment completion metrics, and recent activity).
+- **Executive Super Admin Hub (`SuperAdminSecurityScreen.kt`)**: Dedicated to the `SUPER_ADMIN` role (Chief of Police / Municipal Executive) for officer promotion, role assignments, security overrides, and system audits.
+- **Management Subsystems**:
+  - `User Management` → Search, review, register, edit, activate/deactivate user accounts.
+  - `Module Curriculum` → Manage road safety modules, lessons, and visibility.
+  - `Official Question Bank` → Inspect official signage, text questions, and manage custom items.
+  - `Knowledge Levels (1–60)` → Author 60 progressive levels, assign questions, and manage progression resets.
+  - `Hazard Decision Trials` → Review 20 situational scenarios, friction loss, and test decisions.
+  - `Answer Review` → Inspect individual submitted attempts and question answers.
+  - `AI Activity Feed` → Live stream of driver AI coaching queries and topic telemetry.
+  - `System Control Center` → Configure passing thresholds, timers, languages, and maintenance.
 
-### 1. Dual-Portal Architecture
-- **Admin Command Mode**: Full administrative command center for traffic officers and municipal admins with 12 tabs, data tables, real-time analytics, and configuration controls.
-- **Driver/Learner Simulation Portal**: A dedicated web simulation interface allowing administrators to experience the mobile learner journey directly in the browser (interactive curriculum, test quizzes, simulated driving scenarios, and real-time XP counters).
-- **Seamless Portal Switcher**: Top-bar toggle allows one-click switching between `Admin Command Portal` and `Learner Simulation Portal` without losing session state.
-
-### 2. Client-Side SPA Routing Engine
-- Built-in router mapping clean URLs to views via the HTML5 History API:
-  - `/dashboard` → Command Overview & Key Metrics
-  - `/users` → Driver Directory & Account Control
-  - `/modules` → Road Safety Curriculum
-  - `/quiz` or `/quizzes` → Assessment Question Bank & Attempts
-  - `/simulation` or `/scenarios` → Hazard Decision Trials
-  - `/leaderboard` or `/gamification` → Municipal Leaderboard & Badge Catalog
-  - `/ai-activity` → Real-Time AI Traffic Tutor Feed
-  - `/devices` → Connected Android Fleet Telemetry
-  - `/history` or `/logins` → System Event Stream & Access Logs
-  - `/analytics` → Safety Analytics & Chart.js Dashboards
-  - `/settings` → Mobile App Configuration & Control Center
-  - `/download` or `/apk` → Direct APK Download & QR Portal
-  - `/login` / `/register` → Authentication & Driver Registration
-
-### 3. Web Command Center Tabs Breakdown:
+### 2. Mobile Command Center Capabilities:
 
 | Tab | Feature Name | Description & Detailed Capabilities |
 | :---: | :--- | :--- |
@@ -582,16 +564,15 @@ graph TD
   - `XP_AWARDED` / `LEVEL_UP` / `ACHIEVEMENT_UNLOCKED`: Gamification achievements and reward metrics.
   - `ADMIN_ACTION`: System parameter alterations, role modifications, and policy updates.
 
-### 2. Live Administrative Activity Monitor (`/admin-web`)
+### 2. Live Administrative Activity Monitor (Native Mobile)
 - **Real User Identity Resolution**: Resolves and renders actual `displayName` and `@username` badges, eliminating anonymous or generic placeholders.
-- **Philippine Standard Time (PST, UTC+8)**: Timestamps are formatted in Asia/Manila standard time alongside dynamic relative time badges ("Just now", "2m ago", "1h ago") that auto-refresh every 30 seconds.
-- **Interactive Multi-Criteria Filtering**: Instant client-side filtering across Role (All, Admin, User), Event Category (All, Logins, Quizzes, XP & Gamification, Admin Actions), Date Ranges (Today, 7 Days, 30 Days, All Time), and dynamic text search.
-- **Activity Payload Inspector**: High-detail inspector modal displaying structured event metadata with automatic sanitization of sensitive credentials.
-- **CSV Data Export**: One-click administrative report export with standardized columns.
+- **Philippine Standard Time (PST, UTC+8)**: Timestamps are formatted in Asia/Manila standard time.
+- **Interactive Multi-Criteria Filtering**: Native Android filtering across Role, Category, and dynamic search.
+- **CSV Data Export**: One-click administrative report export with standardized columns directly from the mobile app.
 
-### 3. Cross-Platform Login & Profile Synchronization
-- **Bidirectional Cloud Identity**: Mobile app detects and synchronizes user profiles created on the Web Admin console into local Room SQLite upon login.
-- **Registration Overwrite Protection**: Safeguards existing accounts against accidental local SQLite overwrite during registration attempts.
+### 3. Cloud & Offline Profile Synchronization
+- **Bidirectional Cloud Identity**: Mobile app synchronizes user profiles, progression, and attempts directly with Cloud Firestore.
+- **Registration Overwrite Protection**: Safeguards existing accounts against accidental overwrite during registration attempts.
 
 ---
 
@@ -600,14 +581,14 @@ graph TD
 | Module / Feature | Implementation Status | Storage Type | Real-Time Sync |
 | :--- | :---: | :---: | :---: |
 | **End-to-End Account Role System** | ✅ 100% Fully Implemented | Cloud Firestore + Room | Yes (Real-Time Stream) |
-| **Authentication & Cross-Platform Sync** | ✅ 100% Fully Implemented | Local Room + Firestore | Yes (Bidirectional) |
-| **Complete Redesigned User Dashboard (7 Sections)** | ✅ 100% Fully Implemented | Compose State + Room DB | Real-time |
-| **Complete Redesigned Admin Dashboard (7 Sections)** | ✅ 100% Fully Implemented | Compose State + Room DB | Real-time |
+| **Authentication & Profile Sync** | ✅ 100% Fully Implemented | Local Room + Firestore | Yes (Bidirectional) |
+| **User Educational Dashboard** | ✅ 100% Fully Implemented | Compose State + Room DB | Real-time |
+| **Admin & Super Admin Command Center** | ✅ 100% Fully Implemented | Compose State + Room DB | Real-time |
 | **Unified Design System & Shape Tokens (`Shape.kt`)** | ✅ 100% Fully Implemented | M3 Theme Tokens | N/A |
 | **Smart Question & Option Randomization Engine** | ✅ 100% Fully Implemented | `QuizRandomizationEngine` | Real-time |
 | **Official 60-Question LTO Road Signage Subsystem** | ✅ 100% Fully Implemented | Vector Assets + Room | Yes |
-| **Real-Time User Activity Stream (`/activities`)** | ✅ 100% Fully Implemented | Firestore + Web Console | Yes (Live onSnapshot) |
-| **Activity Inspector Modal & CSV Exporter** | ✅ 100% Fully Implemented | Client-Side DOM & Web | Real-time |
+| **Real-Time User Activity & Audit Stream** | ✅ 100% Fully Implemented | Firestore + Mobile Console | Yes (Live onSnapshot) |
+| **CSV Data Exporter** | ✅ 100% Fully Implemented | Android Native Export | Local / Share |
 | **Session-Exclusive Language Selector (EN/FIL)** | ✅ 100% Fully Implemented | Room v7 + Firestore | Yes |
 | **Dynamic Exam & Assessment Engine** | ✅ 100% Fully Implemented | Room SQLite + Firestore | Yes |
 | **Visual Simulations (20 Scenarios)** | ✅ 100% Fully Implemented | In-Memory + Room DB | Yes |
@@ -617,25 +598,20 @@ graph TD
 | **AI On-Topic Guard & Bilingual Auto-Detect** | ✅ 100% Fully Implemented | In-Memory (Rule-Based) | N/A |
 | **Mobile App Configuration Center (11 Areas)** | ✅ 100% Fully Implemented | Firestore `system_settings/app_config` | Yes (Bidirectional) |
 | **System Maintenance Mode Lock** | ✅ 100% Fully Implemented | AppConfig Stream | Real-time |
-| **Dual-Portal Mode (Admin & Learner Sim)** | ✅ 100% Fully Implemented | Client-Side State & DOM | Real-time |
-| **SPA Client-Side Routing (Clean URLs)** | ✅ 100% Fully Implemented | HTML5 History API | Real-time |
 | **Security Audit Trail & Telemetry** | ✅ 100% Fully Implemented | Room DB + Firestore `audit_logs` | Yes |
-| **Admin Web Command Center (12 Tabs)** | ✅ 100% Fully Implemented | Cloud Firestore + Web Client | Yes |
-| **Admin Web AI Activity Feed** | ✅ 100% Fully Implemented | Firestore `ai_interactions` | Yes |
-| **Native 8-Card Mobile Admin Command Hub** | ✅ 100% Fully Implemented | Jetpack Compose + Room | Real-time |
+| **Native Mobile Admin Command Hub** | ✅ 100% Fully Implemented | Jetpack Compose + Room | Real-time |
 | **Native Question Bank Management (CRUD)** | ✅ 100% Fully Implemented | Room SQLite + Firestore | Yes (Bidirectional) |
 | **Native Hazard Simulation Management (20 Scenarios)** | ✅ 100% Fully Implemented | Compose + Telemetry | Real-time |
 | **Native Real-Time AI Activity Feed & Inspector** | ✅ 100% Fully Implemented | Firestore `ai_interactions` | Yes (Live Stream) |
 | **Native System Control Center & Policy Editor** | ✅ 100% Fully Implemented | Firestore `system_settings/app_config` | Yes (Bidirectional) |
 | **Native Super Admin Security & Governance** | ✅ 100% Fully Implemented | Firestore + Hash RBAC | Yes |
 | **Native Mobile User & Module CRUD** | ✅ 100% Fully Implemented | Room + Firestore Sync | Yes (Bidirectional) |
-| **Dynamic High-Res QR Code Distributor** | ✅ 100% Fully Implemented | Dynamic HTML5 Canvas | Real-time |
-| **Automated CI/CD Workflow & Release APK** | ✅ 100% Fully Implemented | GitHub Actions (27.6 MB APK) | Automated |
+| **Automated CI/CD Workflow & Release APK** | ✅ 100% Fully Implemented | GitHub Actions Release Pipeline | Automated |
 
 ---
 
 ## 🎯 Conclusion
 
-The **RoadSafe AI** system (**v4.1.0**) is an enterprise-grade, highly resilient dual-platform road safety solution developed for the **Municipality of Dagami, Leyte**. The Android mobile application operates with full offline resilience via **Room SQLite v7**, while synchronizing in real time with **Google Cloud Firestore**. 
+The **RoadSafe AI** system is an enterprise-grade, highly resilient native Android road safety educational platform developed for the **Municipality of Dagami, Leyte**. The mobile application operates with full offline resilience via **Room SQLite v8**, while synchronizing in real time with **Google Cloud Firestore**. Complete administrative monitoring and executive Super Admin governance are natively integrated directly within the mobile application. 
 
 With the achievement of **100% Full Native Mobile Admin Parity**—including the **8-Card Mobile Command Matrix**, **Native Question Bank CRUD**, **Hazard Simulation Management with Test Trial launcher**, **Real-Time AI Activity Feed & Query Inspector**, **In-App System Control Center (`app_config`)**, **Super Admin Security & Role Provisioning**, and **Mobile Citizen Registration/Management**—municipal administrators and PNP traffic enforcers can now operate and govern the entire RoadSafe AI ecosystem directly and securely from standard Android mobile hardware in the field.
