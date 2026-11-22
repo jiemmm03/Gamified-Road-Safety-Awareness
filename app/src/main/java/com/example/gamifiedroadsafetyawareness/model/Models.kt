@@ -102,12 +102,14 @@ data class SimulationScenario(
     val safetyPrinciple: String = "",
     val recommendedAction: String = "",
     val topicTag: String = "",
+    val legalReference: String = "",
     val titleFil: String = "",
     val descriptionFil: String = "",
     val promptFil: String = "",
     val hazardsFil: List<String> = emptyList(),
     val safetyPrincipleFil: String = "",
-    val recommendedActionFil: String = ""
+    val recommendedActionFil: String = "",
+    val legalReferenceFil: String = ""
 )
 
 data class BadgeItem(

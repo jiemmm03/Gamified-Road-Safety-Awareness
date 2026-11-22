@@ -14,8 +14,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -36,6 +35,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.gamifiedroadsafetyawareness.model.*
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
@@ -583,6 +584,14 @@ private fun AiFeedbackSection(
     onNext: () -> Unit,
     isLastScenario: Boolean
 ) {
+    val metadata = remember(scenario.scenarioNumber) {
+        SimulationAssetRegistry.getMetadata(scenario.scenarioNumber)
+    }
+    val correctOption = remember(scenario) {
+        scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
+    }
+    var showDemoForCorrect by remember { mutableStateOf(false) }
+
     AppCard(
         modifier = Modifier.fillMaxWidth(),
         containerColor = if (isCorrect) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
@@ -600,104 +609,182 @@ private fun AiFeedbackSection(
                     modifier = Modifier.size(24.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = if (isCorrect) {
-                        if (isFilipino) "✓ Tamang Desisyon" else "✓ Correct Decision"
-                    } else {
-                        if (isFilipino) "⚠ Suriin ang Iyong Desisyon" else "⚠ Review Your Decision"
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = if (isCorrect) EmeraldGreen else TrafficRed
-                )
+                Column {
+                    Text(
+                        text = if (isCorrect) {
+                            if (isFilipino) "✓ Tamang Desisyon!" else "✓ Correct Answer!"
+                        } else {
+                            if (isFilipino) "Maling Sagot – Alamin ang Tamang Kilos sa Pagmamaneho" else "Incorrect Answer – Let's Learn the Proper Driving Response."
+                        },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = if (isCorrect) EmeraldGreen else TrafficRed
+                    )
+                    Text(
+                        text = if (isCorrect) {
+                            if (isFilipino) "Mahusay! Naipamalas mo ang tamang hakbang sa kaligtasan sa kalsada." else "Excellent! You demonstrated the proper defensive driving decision."
+                        } else {
+                            if (isFilipino) "Suriin ang panganib sa iyong sagot at panoorin ang 3D demonstration sa ibaba:" else "Review why your response is unsafe, then learn through the 3D demonstration below:"
+                        },
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Explanation of User's Decision
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = if (isCorrect) EmeraldGreen.copy(alpha = 0.12f) else TrafficRed.copy(alpha = 0.12f),
+                border = BorderStroke(1.dp, if (isCorrect) EmeraldGreen.copy(alpha = 0.4f) else TrafficRed.copy(alpha = 0.4f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(
+                        text = if (isCorrect) {
+                            if (isFilipino) "Bakit Tama ang Iyong Sagot:" else "Why Your Choice is Safe and Correct:"
+                        } else {
+                            if (isFilipino) "Bakit Delikado ang Iyong Pinili:" else "Why Your Choice is Dangerous / Unsafe:"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isCorrect) EmeraldGreen else TrafficRed
+                    )
+                    Spacer(modifier = Modifier.height(3.dp))
+                    Text(
+                        text = chosenOption.explanation,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        lineHeight = 19.sp
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Why?
-            Text(
-                text = if (isFilipino) "Bakit?" else "Why?",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = chosenOption.explanation,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                lineHeight = 20.sp
-            )
-
-            // When the user clicked WRONG: launch the Proper Way Visual Demonstration
-            if (!isCorrect) {
-                Spacer(modifier = Modifier.height(14.dp))
-                val correctOption = remember(scenario) {
-                    scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
+            // Official Philippine Traffic Law Reference Banner
+            val legalRef = if (isFilipino) {
+                scenario.legalReference.ifBlank { metadata.legalReferenceFil }
+            } else {
+                scenario.legalReference.ifBlank { metadata.legalReference }
+            }
+            if (legalRef.isNotBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Gavel,
+                            contentDescription = "Statutory Reference",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Column {
+                            Text(
+                                text = if (isFilipino) "BATAS TRAPIKO AT OPISYAL NA ALITUNTUNIN" else "PHILIPPINE TRAFFIC LAW & STATUTORY MANDATE",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp),
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = legalRef,
+                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 11.sp),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                    }
                 }
+                Spacer(modifier = Modifier.height(10.dp))
+            }
+
+            // Hazard Identified & Recommended Action Callouts
+            if (scenario.hazardIdentified.isNotBlank()) {
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(text = "⚠️", fontSize = 12.sp)
+                    Column {
+                        Text(
+                            text = if (isFilipino) "Natukoy na Panganib:" else "Hazard Identified:",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = scenario.hazardIdentified,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            if (scenario.recommendedAction.isNotBlank()) {
+                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(text = "💡", fontSize = 12.sp)
+                    Column {
+                        Text(
+                            text = if (isFilipino) "Rekomendadong Aksyon ng Defensive Driver:" else "Recommended Defensive Action:",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = scenario.recommendedAction,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            // AUTOMATIC 3D DEMONSTRATION ON INCORRECT ANSWER
+            if (!isCorrect) {
                 ProperManeuverDemoCard(
                     scenario = scenario,
                     chosenOption = chosenOption,
                     correctOption = correctOption,
                     isFilipino = isFilipino
                 )
-            }
+                Spacer(modifier = Modifier.height(14.dp))
+            } else {
+                // OPTIONAL 3D DEMONSTRATION BUTTON ON CORRECT ANSWER
+                AppOutlinedButton(
+                    text = if (showDemoForCorrect) {
+                        if (isFilipino) "Itago ang 3D Video Demonstration ✕" else "Hide 3D Video Demonstration ✕"
+                    } else {
+                        if (isFilipino) "🎬 Panoorin ang 3D Demonstration" else "🎬 Watch 3D Demonstration"
+                    },
+                    onClick = { showDemoForCorrect = !showDemoForCorrect },
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Hazard Identified
-            if (scenario.hazardIdentified.isNotBlank()) {
-                Text(
-                    text = if (isFilipino) "Natukoy na Panganib:" else "Hazard Identified:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = scenario.hazardIdentified,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            // Safety Principle
-            if (scenario.safetyPrinciple.isNotBlank()) {
-                Text(
-                    text = if (isFilipino) "Prinsipyo sa Kaligtasan:" else "Safety Principle:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = scenario.safetyPrinciple,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            // Recommended Action
-            if (scenario.recommendedAction.isNotBlank()) {
-                Text(
-                    text = if (isFilipino) "Rekomendadong Aksyon:" else "Recommended Action:",
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = scenario.recommendedAction,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
+                if (showDemoForCorrect) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    ProperManeuverDemoCard(
+                        scenario = scenario,
+                        chosenOption = chosenOption,
+                        correctOption = correctOption,
+                        isFilipino = isFilipino
+                    )
+                }
                 Spacer(modifier = Modifier.height(14.dp))
             }
 
-            // Next button
+            // Continue to Next Scenario / View Results Button
             AppButton(
                 text = if (isLastScenario) {
                     if (isFilipino) "Tingnan ang Resulta ng Simulation 🎉" else "View Simulation Results 🎉"
                 } else {
-                    if (isFilipino) "Susunod na Senaryo →" else "Next Scenario →"
+                    if (isFilipino) "Magpatuloy sa Susunod na Senaryo →" else "Continue to Next Scenario →"
                 },
                 onClick = onNext,
                 modifier = Modifier.fillMaxWidth()
@@ -707,7 +794,7 @@ private fun AiFeedbackSection(
 }
 
 // ────────────────────────────────────────────────────────────────────────────
-// PROPER WAY DEMO PLAYER & ANIMATED VISUAL DEMONSTRATION (3RD-PERSON CHASE CAM)
+// PROPER WAY DEMO PLAYER & ANIMATED 3D VISUAL DEMONSTRATION (CHASE CAM)
 // ────────────────────────────────────────────────────────────────────────────
 
 private data class StepExplanation(
@@ -791,7 +878,14 @@ private fun ProperManeuverDemoCard(
 ) {
     val coroutineScope = rememberCoroutineScope()
     var isPlaying by remember { mutableStateOf(true) }
+    var isSoundEnabled by remember { mutableStateOf(true) }
+    var isExpandedDialog by remember { mutableStateOf(false) }
+    var isHazardReviewMode by remember { mutableStateOf(false) }
     val playbackProgress = remember { Animatable(0f) }
+
+    val metadata = remember(scenario.scenarioNumber) {
+        SimulationAssetRegistry.getMetadata(scenario.scenarioNumber)
+    }
 
     LaunchedEffect(scenario.id, isPlaying) {
         if (isPlaying) {
@@ -815,22 +909,17 @@ private fun ProperManeuverDemoCard(
         else -> 0
     }
     val isBraking = t >= 0.35f
-    val safeGapMeters = when {
-        t < 0.35f -> 12f - (t * 10f)
-        t < 0.75f -> (8.5f - ((t - 0.35f) / 0.40f) * 3.5f).coerceAtLeast(5.0f)
-        else -> 5.0f
-    }
     val hazardLabel = getScenarioHazardLabel(scenario.scenarioNumber, isFilipino)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.5.dp, EmeraldGreen.copy(alpha = 0.5f)),
+        border = BorderStroke(1.5.dp, if (isHazardReviewMode) TrafficRed.copy(alpha = 0.5f) else EmeraldGreen.copy(alpha = 0.5f)),
         shadowElevation = 3.dp
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
-            // Header Row: Badge & Status
+            // Header Row: Badge & Mode Indicator
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -845,28 +934,36 @@ private fun ProperManeuverDemoCard(
                         modifier = Modifier
                             .size(34.dp)
                             .clip(CircleShape)
-                            .background(EmeraldGreen.copy(alpha = 0.15f)),
+                            .background((if (isHazardReviewMode) TrafficRed else EmeraldGreen).copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.PlayCircle,
+                            imageVector = if (isHazardReviewMode) Icons.Rounded.Warning else Icons.Rounded.PlayCircle,
                             contentDescription = null,
-                            tint = EmeraldGreen,
+                            tint = if (isHazardReviewMode) TrafficRed else EmeraldGreen,
                             modifier = Modifier.size(22.dp)
                         )
                     }
 
                     Column {
                         Text(
-                            text = if (isFilipino) "3RD-PERSON VIDEO: ANG TAMANG PARAAN" else "PROPER WAY: 3RD-PERSON VIDEO DEMO",
+                            text = if (isHazardReviewMode) {
+                                if (isFilipino) "3D DEMO: ANO ANG MALING KILOS" else "3D DEMO: HAZARD REVIEW MODE"
+                            } else {
+                                if (isFilipino) "3D DEMO: ANG TAMANG PARAAN" else "PROPER WAY: 3D VIDEO DEMO"
+                            },
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.ExtraBold,
                                 letterSpacing = 0.5.sp
                             ),
-                            color = EmeraldGreen
+                            color = if (isHazardReviewMode) TrafficRed else EmeraldGreen
                         )
                         Text(
-                            text = if (isFilipino) "Panoorin ang tamang kilos mula sa labas ng sasakyan" else "Watch the defensive maneuver from behind your car",
+                            text = if (isHazardReviewMode) {
+                                if (isFilipino) "Ipinapakita ang panganib ng maling desisyon" else "Visualizing the danger of the incorrect choice"
+                            } else {
+                                if (isFilipino) "Panoorin ang tamang kilos mula sa labas ng sasakyan" else "Watch the defensive maneuver from behind your car"
+                            },
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -875,17 +972,77 @@ private fun ProperManeuverDemoCard(
 
                 Surface(
                     shape = RoundedCornerShape(8.dp),
-                    color = EmeraldGreen.copy(alpha = 0.12f),
-                    border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f))
+                    color = (if (isHazardReviewMode) TrafficRed else EmeraldGreen).copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, (if (isHazardReviewMode) TrafficRed else EmeraldGreen).copy(alpha = 0.4f))
                 ) {
                     Text(
-                        text = if (t >= 0.75f) (if (isFilipino) "LIGTAS NA HUMINTO" else "SAFE RESOLUTION") else if (isBraking) (if (isFilipino) "NAGPAPAHINAY" else "DECELERATING") else (if (isFilipino) "CRUISING (40 KM/H)" else "CRUISING (40 KM/H)"),
+                        text = if (t >= 0.75f) {
+                            if (isFilipino) "LIGTAS NA HUMINTO" else "SAFE RESOLUTION"
+                        } else if (isBraking) {
+                            if (isFilipino) "NAGPAPAHINAY" else "DECELERATING"
+                        } else {
+                            if (isFilipino) "CRUISING (40 KM/H)" else "CRUISING (40 KM/H)"
+                        },
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp
                         ),
-                        color = EmeraldGreen,
+                        color = if (isHazardReviewMode) TrafficRed else EmeraldGreen,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Mode Selector: Defensive Proper Way vs Hazard Review
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (!isHazardReviewMode) EmeraldGreen.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                    border = BorderStroke(1.2.dp, if (!isHazardReviewMode) EmeraldGreen else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { isHazardReviewMode = false }
+                ) {
+                    Text(
+                        text = if (isFilipino) "🛡️ Ang Tamang Paraan" else "🛡️ The Proper Maneuver",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = if (!isHazardReviewMode) FontWeight.Bold else FontWeight.Medium,
+                            fontSize = 10.5.sp
+                        ),
+                        color = if (!isHazardReviewMode) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 6.dp),
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (isHazardReviewMode) TrafficRed.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                    border = BorderStroke(1.2.dp, if (isHazardReviewMode) TrafficRed else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { isHazardReviewMode = true }
+                ) {
+                    Text(
+                        text = if (isFilipino) "⚠️ Maling Kilos (Panganib)" else "⚠️ What Went Wrong",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = if (isHazardReviewMode) FontWeight.Bold else FontWeight.Medium,
+                            fontSize = 10.5.sp
+                        ),
+                        color = if (isHazardReviewMode) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 6.dp),
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -940,7 +1097,7 @@ private fun ProperManeuverDemoCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Animated Video Canvas Player Box (Third-Person Chase Cam)
+            // Animated 3D Video Canvas Player Box (Elevated Chase Cam View)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -949,7 +1106,7 @@ private fun ProperManeuverDemoCard(
                     .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
                     .background(Color(0xFF1E272E))
             ) {
-                // Canvas Drawing (Third-Person Perspective with all 20 scenario hazards)
+                // Canvas Drawing (Realistic Third-Person Perspective with all 20 scenario hazards)
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     drawAnimatedProperWayScene(
                         scenarioNumber = scenario.scenarioNumber,
@@ -958,6 +1115,15 @@ private fun ProperManeuverDemoCard(
                         height = size.height,
                         isBraking = isBraking
                     )
+                }
+
+                // Hazard Review Red Alert Overlay when in What Went Wrong mode
+                if (isHazardReviewMode) {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(TrafficRed.copy(alpha = 0.14f))
+                    ) {}
                 }
 
                 // Overlay: Top-Left 3rd-Person Chase Cam Tag
@@ -1010,35 +1176,37 @@ private fun ProperManeuverDemoCard(
                     }
                 }
 
-                // Overlay: Top-Center Hazard Callout Banner (Clear Label of Obstacle Ahead)
+                // Overlay: Top-Center Hazard Callout Banner
                 Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = Color.Black.copy(alpha = 0.85f),
-                    border = BorderStroke(1.dp, AmberYellow),
+                    border = BorderStroke(1.dp, if (isHazardReviewMode) TrafficRed else AmberYellow),
                     modifier = Modifier
                         .padding(top = 36.dp, start = 8.dp, end = 8.dp)
                         .align(Alignment.TopCenter)
                 ) {
                     Text(
-                        text = "⚠️ $hazardLabel",
+                        text = if (isHazardReviewMode) "⚠️ HAZARD DETECTED: AVOID AGGRESSIVE MOVES" else "⚠️ $hazardLabel",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.ExtraBold,
                             fontSize = 10.sp
                         ),
-                        color = AmberYellow,
+                        color = if (isHazardReviewMode) TrafficRed else AmberYellow,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                // Overlay: Floating Callout Directly Above Our Vehicle
+                // Overlay: Floating Callout Directly Above Vehicle
                 val carStatusText = when {
+                    isHazardReviewMode -> if (isFilipino) "⚠️ MALING KILOS • MAPANGANIB" else "⚠️ UNSAFE MANEUVER • HAZARD"
                     t >= 0.75f -> if (isFilipino) "🚗 IKAW • NAKAHINTO (0 KM/H)" else "🚗 YOUR CAR • STOPPED (0 KM/H)"
                     isBraking -> if (isFilipino) "🚗 IKAW • NAGPAPAHINAY (PRENO NAKAILAW)" else "🚗 YOUR CAR • BRAKING (BRAKE LIGHTS ON)"
                     else -> if (isFilipino) "🚗 IKAW • NAKASULONG (40 KM/H)" else "🚗 YOUR CAR • CRUISING (40 KM/H)"
                 }
                 val carStatusColor = when {
+                    isHazardReviewMode -> TrafficRed
                     t >= 0.75f -> EmeraldGreen
                     isBraking -> TrafficRed
                     else -> PureWhite
@@ -1111,7 +1279,7 @@ private fun ProperManeuverDemoCard(
                                 .weight(1f)
                                 .height(5.dp)
                                 .clip(RoundedCornerShape(2.5.dp)),
-                            color = EmeraldGreen,
+                            color = if (isHazardReviewMode) TrafficRed else EmeraldGreen,
                             trackColor = PureWhite.copy(alpha = 0.25f)
                         )
 
@@ -1120,27 +1288,76 @@ private fun ProperManeuverDemoCard(
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                             color = PureWhite.copy(alpha = 0.85f)
                         )
+
+                        // Sound Toggle Button
+                        IconButton(
+                            onClick = { isSoundEnabled = !isSoundEnabled },
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isSoundEnabled) Icons.AutoMirrored.Rounded.VolumeUp else Icons.AutoMirrored.Rounded.VolumeOff,
+                                contentDescription = "Toggle Audio SFX",
+                                tint = if (isSoundEnabled) PureWhite else Color(0xFFEF5350),
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+
+                        // Fullscreen / Expanded Mode Button
+                        IconButton(
+                            onClick = { isExpandedDialog = true },
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Fullscreen,
+                                contentDescription = "Fullscreen 3D View",
+                                tint = PureWhite,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
                     }
                 }
             }
 
+            // Audio SFX Indicator Tag
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (isSoundEnabled) {
+                        if (isFilipino) "🔊 Aktibo ang Audio SFX: Tunog ng Makina at Preno" else "🔊 Audio SFX Active: Engine & Brake Cues"
+                    } else {
+                        if (isFilipino) "🔇 Naka-mute ang Audio" else "🔇 Audio Muted"
+                    },
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = if (isFilipino) "I-tap ang ⛶ para sa Fullscreen" else "Tap ⛶ for Fullscreen",
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Dynamic Step-by-Step Educational Explanation Banner (Prominent & Clear)
+            // Dynamic Step-by-Step Educational Explanation Banner (Using Registry Captions)
             val stepExplanation = when {
                 t < 0.35f -> {
                     val title = if (isFilipino) "HAKBANG 1: MAAGANG PAGTUKOY SA PANGANIB" else "STEP 1: EARLY HAZARD DETECTION (CRUISING)"
-                    val desc = if (isFilipino) "Tukuyin ang panganib sa unahan habang nasa normal na takbo (40 km/h). Ang maingat na driver ay nagmamasid 30-50 metro bago maabot ang sitwasyon." else "Identify the hazard ahead while cruising at 40 km/h. A defensive driver scans 30-50 meters ahead to recognize obstacles early."
+                    val desc = if (isFilipino) metadata.step1CaptionFil else metadata.step1CaptionEn
                     StepExplanation(title, desc, AmberYellow, Icons.Rounded.Warning)
                 }
                 t < 0.75f -> {
-                    val title = if (isFilipino) "HAKBANG 2: MAINGAT NA PAGPRENO (NAKAILAW ANG PRENO)" else "STEP 2: CONTROLLED BRAKING (BRAKE LIGHTS ON)"
-                    val desc = if (isFilipino) "Bitawan ang silinyador at dahan-dahang ilapat ang preno. Mapapansing umiilaw ang pulang brake lights sa likod upang babalaan ang mga kasunod na sasakyan." else "Release accelerator and apply smooth, progressive brake pressure. Notice your bright red brake lights turn on, warning vehicles behind you."
+                    val title = if (isFilipino) "HAKBANG 2: MAINGAT NA PAGPRENO AT PAGKONTROL" else "STEP 2: CONTROLLED BRAKING & STABILITY"
+                    val desc = if (isFilipino) metadata.step2CaptionFil else metadata.step2CaptionEn
                     StepExplanation(title, desc, TrafficRed, Icons.Rounded.StopCircle)
                 }
                 else -> {
-                    val title = if (isFilipino) "HAKBANG 3: LIGTAS NA NAKAHINTO (5.0m NA AGWAT)" else "STEP 3: FULL SAFE STOP (5.0m BUFFER YIELDED)"
-                    val desc = if (isFilipino) "Ligtas na huminto ang sasakyan bago ang panganib na may hindi bababa sa 5 metrong ligtas na agwat. Walang banggaan at ligtas ang lahat!" else "Your car safely comes to a full stop before the obstacle with a 5.0-meter safety buffer. No collision occurred and the path is safe!"
+                    val title = if (isFilipino) "HAKBANG 3: LIGTAS NA RESOLUSYON (5.0m AGWAT)" else "STEP 3: SAFE RESOLUTION (5.0m BUFFER YIELDED)"
+                    val desc = if (isFilipino) metadata.step3CaptionFil else metadata.step3CaptionEn
                     StepExplanation(title, desc, EmeraldGreen, Icons.Rounded.CheckCircle)
                 }
             }
@@ -1288,6 +1505,135 @@ private fun ProperManeuverDemoCard(
                             )
                         }
                     }
+                }
+            }
+        }
+    }
+
+    // FULLSCREEN / EXPANDED 3D DEMONSTRATION DIALOG
+    if (isExpandedDialog) {
+        Dialog(
+            onDismissRequest = { isExpandedDialog = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFF0F172A)),
+                color = Color(0xFF0F172A)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp)
+                ) {
+                    // Dialog Header Bar
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(imageVector = Icons.Rounded.Visibility, contentDescription = null, tint = BadgeGold)
+                            Text(
+                                text = "FULLSCREEN 3D SIMULATION • SCENARIO ${String.format(Locale.US, "%02d", scenario.scenarioNumber)}",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = PureWhite
+                            )
+                        }
+
+                        IconButton(onClick = { isExpandedDialog = false }) {
+                            Icon(imageVector = Icons.Rounded.Close, contentDescription = "Close", tint = PureWhite)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    // Large 3D Demonstration Canvas
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                            .clip(RoundedCornerShape(16.dp))
+                            .border(2.dp, BadgeGold.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
+                    ) {
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            drawAnimatedProperWayScene(
+                                scenarioNumber = scenario.scenarioNumber,
+                                t = t,
+                                width = size.width,
+                                height = size.height,
+                                isBraking = isBraking
+                            )
+                        }
+
+                        // Top Speedometer & Hazard Callout
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = Color.Black.copy(alpha = 0.85f),
+                            modifier = Modifier
+                                .padding(12.dp)
+                                .align(Alignment.TopEnd)
+                        ) {
+                            Text(
+                                text = "⚡ $currentSpeed KM/H",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = EmeraldGreen,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Fullscreen Playback Scrubber & Controls
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        IconButton(onClick = { isPlaying = !isPlaying }) {
+                            Icon(
+                                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = null,
+                                tint = PureWhite
+                            )
+                        }
+                        IconButton(onClick = {
+                            coroutineScope.launch {
+                                isPlaying = true
+                                playbackProgress.snapTo(0f)
+                            }
+                        }) {
+                            Icon(
+                                imageVector = Icons.Rounded.Replay,
+                                contentDescription = null,
+                                tint = PureWhite
+                            )
+                        }
+                        LinearProgressIndicator(
+                            progress = { t },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(3.dp)),
+                            color = EmeraldGreen,
+                            trackColor = PureWhite.copy(alpha = 0.3f)
+                        )
+                        Text(
+                            text = String.format(Locale.US, "%.1fs / 4.5s", t * 4.5f),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = PureWhite
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    AppButton(
+                        text = if (isFilipino) "Bumalik sa Pagsusuri" else "Return to Review",
+                        onClick = { isExpandedDialog = false },
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
         }
@@ -2394,6 +2740,75 @@ private fun SimulationCompleteView(
                         Row(modifier = Modifier.padding(vertical = 2.dp)) {
                             Text(text = "• ", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                             Text(text = topic, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+            }
+        }
+
+        // Detailed Review of Scenarios Requiring Improvement
+        if (incorrectScenarios.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(18.dp))
+            AppCard(
+                modifier = Modifier.fillMaxWidth(),
+                containerColor = MaterialTheme.colorScheme.surface,
+                borderColor = TrafficRed.copy(alpha = 0.4f)
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                            contentDescription = null,
+                            tint = TrafficRed,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isFilipino) "MGA SENARYONG DAPAT BALIKAN (${incorrectScenarios.size})" else "SCENARIOS TO REVIEW (${incorrectScenarios.size})",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = TrafficRed
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    incorrectScenarios.forEach { sc ->
+                        val meta = SimulationAssetRegistry.getMetadata(sc.scenarioNumber)
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(10.dp)) {
+                                Text(
+                                    text = sc.title,
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(3.dp))
+                                Text(
+                                    text = "💡 ${sc.recommendedAction.ifBlank { if (isFilipino) meta.safeActionSummaryFil else meta.safeActionSummary }}",
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                                    color = EmeraldGreen
+                                )
+                                val lawRef = if (isFilipino) {
+                                    sc.legalReference.ifBlank { meta.legalReferenceFil }
+                                } else {
+                                    sc.legalReference.ifBlank { meta.legalReference }
+                                }
+                                if (lawRef.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = "⚖️ $lawRef",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
                         }
                     }
                 }

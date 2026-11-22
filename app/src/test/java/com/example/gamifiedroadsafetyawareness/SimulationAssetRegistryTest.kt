@@ -1,0 +1,112 @@
+package com.example.gamifiedroadsafetyawareness
+
+import com.example.gamifiedroadsafetyawareness.model.*
+import org.junit.Assert.*
+import org.junit.Test
+
+/**
+ * Rigorous Unit Test Suite for RoadSafe AI's 20-Scenario Simulation Engine,
+ * Asset Registry, Philippine Traffic Law References, and Bilingual Parity.
+ */
+class SimulationAssetRegistryTest {
+
+    @Test
+    fun testRegistryValidationPasses() {
+        val result = SimulationAssetRegistry.validateRegistry()
+        assertTrue("Asset registry issues: ${result.issues.joinToString()}", result.isValid)
+        assertEquals(20, result.totalMapped)
+        assertTrue(result.missingScenarios.isEmpty())
+        assertTrue(result.issues.isEmpty())
+    }
+
+    @Test
+    fun testAllTwentyScenariosPresentInCatalog() {
+        val allScenarios = ChatScenarios.all
+        assertEquals(20, allScenarios.size)
+
+        val scenarioNumbers = allScenarios.map { it.scenarioNumber }.sorted()
+        assertEquals((1..20).toList(), scenarioNumbers)
+
+        val uniqueIds = allScenarios.map { it.id }.toSet()
+        assertEquals(20, uniqueIds.size)
+
+        for (i in 1..20) {
+            val expectedId = String.format("sim_%02d", i)
+            val scenario = allScenarios.find { it.scenarioNumber == i }
+            assertNotNull("Scenario $i must exist", scenario)
+            assertEquals(expectedId, scenario?.id)
+            assertTrue("Scenario $i title must not be blank", scenario!!.title.isNotBlank())
+            assertTrue("Scenario $i description must not be blank", scenario.description.isNotBlank())
+        }
+    }
+
+    @Test
+    fun testScenarioOptionsIntegrity() {
+        val allScenarios = ChatScenarios.all
+
+        for (scenario in allScenarios) {
+            assertEquals("Scenario ${scenario.scenarioNumber} must have exactly 4 choices", 4, scenario.options.size)
+
+            val correctOptions = scenario.options.filter { it.isCorrect }
+            assertEquals("Scenario ${scenario.scenarioNumber} must have exactly 1 correct answer", 1, correctOptions.size)
+
+            for (option in scenario.options) {
+                assertTrue("Scenario ${scenario.scenarioNumber} option ${option.id} description must not be blank", option.description.isNotBlank())
+                assertTrue("Scenario ${scenario.scenarioNumber} option ${option.id} explanation must not be blank", option.explanation.isNotBlank())
+            }
+        }
+    }
+
+    @Test
+    fun testDifficultyDistribution() {
+        val allScenarios = ChatScenarios.all
+
+        for (scenario in allScenarios) {
+            when (scenario.scenarioNumber) {
+                in 1..5 -> assertEquals("Scenario ${scenario.scenarioNumber} must be EASY", SimulationDifficulty.EASY, scenario.difficulty)
+                in 6..15 -> assertEquals("Scenario ${scenario.scenarioNumber} must be MEDIUM", SimulationDifficulty.MEDIUM, scenario.difficulty)
+                in 16..20 -> assertEquals("Scenario ${scenario.scenarioNumber} must be HARD", SimulationDifficulty.HARD, scenario.difficulty)
+                else -> fail("Invalid scenario number: ${scenario.scenarioNumber}")
+            }
+        }
+    }
+
+    @Test
+    fun testPhilippineTrafficLawReferences() {
+        for (i in 1..20) {
+            val meta = SimulationAssetRegistry.getMetadata(i)
+            assertTrue("Scenario $i must have a non-blank legal reference", meta.legalReference.isNotBlank())
+            assertTrue("Scenario $i must have a non-blank Filipino legal reference", meta.legalReferenceFil.isNotBlank())
+
+            val hasAuthoritativeKeyword = meta.legalReference.contains("R.A.") ||
+                meta.legalReference.contains("Republic Act") ||
+                meta.legalReference.contains("DPWH") ||
+                meta.legalReference.contains("LTO") ||
+                meta.legalReference.contains("Traffic Standards") ||
+                meta.legalReference.contains("Defensive Driving")
+
+            assertTrue("Scenario $i legal reference must cite authoritative Philippine law: ${meta.legalReference}", hasAuthoritativeKeyword)
+        }
+    }
+
+    @Test
+    fun testBilingualLocalizationParityForAllTwentyScenarios() {
+        val allScenarios = ChatScenarios.all
+
+        for (scenario in allScenarios) {
+            val localized = SimulationLocalization.getLocalizedScenario(scenario, isFilipino = true)
+
+            assertTrue("Scenario ${scenario.scenarioNumber} title must be localized in Filipino", localized.title.isNotBlank())
+            assertTrue("Scenario ${scenario.scenarioNumber} description must be localized in Filipino", localized.description.isNotBlank())
+            assertTrue("Scenario ${scenario.scenarioNumber} prompt must be localized in Filipino", localized.prompt.isNotBlank())
+            assertEquals(4, localized.options.size)
+
+            for (opt in localized.options) {
+                assertTrue("Scenario ${scenario.scenarioNumber} option ${opt.id} must have non-blank Filipino text", opt.description.isNotBlank())
+                assertTrue("Scenario ${scenario.scenarioNumber} option ${opt.id} must have non-blank Filipino explanation", opt.explanation.isNotBlank())
+            }
+
+            assertTrue("Scenario ${scenario.scenarioNumber} must have non-blank Filipino legal reference", localized.legalReference.isNotBlank())
+        }
+    }
+}
