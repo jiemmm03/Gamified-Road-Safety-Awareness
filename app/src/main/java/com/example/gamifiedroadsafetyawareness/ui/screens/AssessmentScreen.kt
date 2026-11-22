@@ -163,7 +163,7 @@ fun AssessmentScreen(
             }
         }
 
-        // ── Fourth Quiz Classification: Knowledge Level 1–60 Hero Card ────────
+        // ── Comprehensive Knowledge Assessment: 60 Questions & Choices ────────
         item {
             AppCard(
                 modifier = Modifier.fillMaxWidth(),
@@ -182,7 +182,7 @@ fun AssessmentScreen(
                             border = BorderStroke(1.dp, BadgeGold)
                         ) {
                             Text(
-                                text = "FOURTH QUIZ CLASSIFICATION",
+                                text = "OFFICIAL COMPREHENSIVE ASSESSMENT",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = BadgeGold,
@@ -196,7 +196,7 @@ fun AssessmentScreen(
                             color = PureWhite.copy(alpha = 0.15f)
                         ) {
                             Text(
-                                text = "60 Levels • 6 Stages",
+                                text = "60 Questions & Choices",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = PureWhite,
@@ -206,42 +206,73 @@ fun AssessmentScreen(
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "Knowledge Level (Levels 1–60)",
+                        text = "Comprehensive Road Safety Assessment",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.ExtraBold,
                         color = PureWhite
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "60 progressive road safety levels across 6 mastery stages: Basics, Signs, Laws, Applied Driving, Hazards, and Decision-Making. Each level has its own unique, legally verified question set.",
+                        text = "Official 60-question Philippine licensing exam curriculum with multiple choices covering road signs, right-of-way, Republic Acts (R.A. 4136, 10913, 10586), and defensive driving techniques.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = PureWhite.copy(alpha = 0.85f),
                         lineHeight = 20.sp
                     )
                     Spacer(modifier = Modifier.height(14.dp))
-                    Button(
-                        onClick = onOpenKnowledgeLevels,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
-                        shape = RoundedCornerShape(12.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.School,
-                            contentDescription = null,
-                            tint = NavyPrimary,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "EXPLORE KNOWLEDGE LEVELS (1–60)",
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = NavyPrimary,
-                            maxLines = 1,
-                            softWrap = false
-                        )
+                        Button(
+                            onClick = { onStartQuiz("comprehensive_quiz") },
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayArrow,
+                                contentDescription = null,
+                                tint = NavyPrimary,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "START QUIZ",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = NavyPrimary,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
+
+                        OutlinedButton(
+                            onClick = onOpenKnowledgeLevels,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp),
+                            border = BorderStroke(1.dp, BadgeGold),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = PureWhite),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.School,
+                                contentDescription = null,
+                                tint = BadgeGold,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "VIEW QUESTIONS",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = PureWhite,
+                                maxLines = 1,
+                                softWrap = false
+                            )
+                        }
                     }
                 }
             }

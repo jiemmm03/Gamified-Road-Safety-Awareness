@@ -438,14 +438,14 @@ fun DashboardScreen(
                 )
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
-                // Hero Knowledge Level 1–60 Card
+                // Hero Comprehensive Knowledge Assessment Card
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(Dimens.cardCornerRadius))
                         .clickable(
                             role = Role.Button,
-                            onClickLabel = "Open Knowledge Levels 1–60",
+                            onClickLabel = "Open Comprehensive Road Safety Assessment",
                             onClick = onNavigateToKnowledgeLevels
                         ),
                     shape = RoundedCornerShape(Dimens.cardCornerRadius),
@@ -464,14 +464,14 @@ fun DashboardScreen(
                                 border = BorderStroke(1.dp, BadgeGold)
                             ) {
                                 Text(
-                                    text = "FOURTH QUIZ CLASSIFICATION",
+                                    text = "OFFICIAL COMPREHENSIVE ASSESSMENT",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.5.sp),
                                     color = BadgeGold,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
                             Text(
-                                text = "60 Unique Levels",
+                                text = "60 Questions & Choices",
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = PureWhite
                             )
@@ -480,12 +480,12 @@ fun DashboardScreen(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Text(
-                            text = "Knowledge Level (Levels 1–60)",
+                            text = "Comprehensive Road Safety Assessment",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                             color = PureWhite
                         )
                         Text(
-                            text = "6 Progressive Stages: Basics, Signs, Laws, Applied Driving, Hazards, and Decision-Making. Legally verified LTO questions.",
+                            text = "60 official questions with multiple choices across traffic signs, right-of-way, Philippine traffic laws, and defensive driving.",
                             style = MaterialTheme.typography.bodySmall,
                             color = PureWhite.copy(alpha = 0.85f),
                             maxLines = 2,
@@ -500,7 +500,7 @@ fun DashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Stages 1–60 Curriculum",
+                                text = "Questions & Choices Bank",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = BadgeGold
                             )

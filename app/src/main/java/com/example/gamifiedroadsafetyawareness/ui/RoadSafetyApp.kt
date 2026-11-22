@@ -572,8 +572,8 @@ fun RoadSafetyApp() {
                         Screen.AdminModuleAnalytics -> "Module Analytics"
                         Screen.AdminQuizAttempts -> "Quiz Attempts"
                         Screen.AdminAnswerReview -> "Answer Review"
-                        Screen.KnowledgeLevelSelector -> "Knowledge Levels (1–60)"
-                        Screen.AdminKnowledgeLevel -> "Knowledge Level Admin"
+                        Screen.KnowledgeLevelSelector -> "Comprehensive Assessment"
+                        Screen.AdminKnowledgeLevel -> "Question Bank & Assessments"
                         else -> currentScreen.title
                     },
                     subtitle = when (currentScreen) {
@@ -1135,7 +1135,15 @@ fun RoadSafetyApp() {
                     KnowledgeLevelScreen(
                         username = loggedInUsername,
                         onStartLevel = { levelNumber ->
-                            activeQuizModuleId = "knowledge_level_$levelNumber"
+                            if (levelNumber <= 0) {
+                                activeQuizModuleId = "comprehensive_quiz"
+                            } else {
+                                activeQuizModuleId = "knowledge_level_$levelNumber"
+                            }
+                            navigateTo(Screen.QuizTaking)
+                        },
+                        onStartComprehensive = {
+                            activeQuizModuleId = "comprehensive_quiz"
                             navigateTo(Screen.QuizTaking)
                         },
                         onBackClick = { goBack() },

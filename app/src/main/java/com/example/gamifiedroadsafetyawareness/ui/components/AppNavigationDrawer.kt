@@ -364,8 +364,8 @@ fun AppNavigationDrawer(
                 )
 
                 SidebarMenuItem(
-                    label = "Knowledge Levels (1–60)",
-                    subtitle = "60 progressive road safety trials & inspection",
+                    label = "Question Bank & Assessments",
+                    subtitle = "60 verified road safety questions & choices",
                     icon = Icons.Rounded.School,
                     isActive = currentScreen == Screen.AdminKnowledgeLevel,
                     onClick = { onNavigateTo(Screen.AdminKnowledgeLevel) }
@@ -488,8 +488,8 @@ fun AppNavigationDrawer(
                 )
 
                 SidebarMenuItem(
-                    label = "Knowledge Levels (1–60)",
-                    subtitle = "60 progressive road safety trials",
+                    label = "Comprehensive Assessment",
+                    subtitle = "60 questions and choices",
                     icon = Icons.Rounded.School,
                     isActive = currentScreen == Screen.KnowledgeLevelSelector,
                     onClick = { onNavigateTo(Screen.KnowledgeLevelSelector) }

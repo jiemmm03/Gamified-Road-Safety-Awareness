@@ -78,12 +78,19 @@ fun QuizScreen(
 ) {
     val context = LocalContext.current
     val quiz = remember(quizId) {
-        if (quizId.startsWith("knowledge_level_")) {
+        if (quizId == "comprehensive_quiz" || quizId == "knowledge_level_all" || quizId == "mod_comprehensive_quiz") {
+            com.example.gamifiedroadsafetyawareness.model.Quiz(
+                id = quizId,
+                title = "Comprehensive Road Safety Assessment",
+                moduleType = com.example.gamifiedroadsafetyawareness.model.ModuleType.KNOWLEDGE_LEVEL,
+                questions = com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelDatabase.all60Questions
+            )
+        } else if (quizId.startsWith("knowledge_level_")) {
             val lvlNum = quizId.removePrefix("knowledge_level_").toIntOrNull() ?: 1
             val lvlDef = com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelDatabase.getLevel(lvlNum)
             com.example.gamifiedroadsafetyawareness.model.Quiz(
                 id = quizId,
-                title = "Level $lvlNum: ${lvlDef.title}",
+                title = "Question $lvlNum: ${lvlDef.title}",
                 moduleType = com.example.gamifiedroadsafetyawareness.model.ModuleType.KNOWLEDGE_LEVEL,
                 questions = lvlDef.questions
             )
@@ -113,10 +120,12 @@ fun QuizScreen(
     val eligibleQuestions = remember(quizId) { quiz.questions }
     val shouldRandomizeQuestions = true
     val shouldRandomizeChoices = true
+    val isComprehensive = quizId == "comprehensive_quiz" || quizId == "knowledge_level_all" || quizId == "mod_comprehensive_quiz"
     val randomizedAttempt = remember(quizId, sessionSeed, shouldRandomizeQuestions, shouldRandomizeChoices) {
+        val requiredCount = if (isComprehensive) minOf(60, eligibleQuestions.size) else minOf(20, eligibleQuestions.size)
         QuizRandomizationEngine.generateAttempt(
             questions = eligibleQuestions,
-            requiredCount = minOf(20, eligibleQuestions.size),
+            requiredCount = requiredCount,
             questionId = QuizQuestion::id,
             answerIds = QuizQuestion::answerIds,
             correctAnswerId = { question -> question.answerIds.getOrNull(question.correctAnswerIndex) ?: "" },
@@ -227,7 +236,7 @@ fun QuizScreen(
                 selectedLanguage = sessionLanguage ?: "en"
             )
             highestScorePercentEver = xpManager.getHighestScorePercent(username, quiz.id)
-            if (quizId.startsWith("knowledge_level_")) {
+            if (quizId.startsWith("knowledge_level_") && quizId != "knowledge_level_all") {
                 val lvlNum = quizId.removePrefix("knowledge_level_").toIntOrNull() ?: 1
                 com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelManager.getInstance(context)
                     .recordAttempt(username, lvlNum, score, activeQuestions.size, result.totalAwarded)

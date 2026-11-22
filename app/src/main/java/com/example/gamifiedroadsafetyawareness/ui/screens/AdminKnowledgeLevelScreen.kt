@@ -34,7 +34,7 @@ import com.example.gamifiedroadsafetyawareness.audit.RiskLevel
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
 import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelDatabase
 import com.example.gamifiedroadsafetyawareness.model.KnowledgeLevelManager
-import com.example.gamifiedroadsafetyawareness.model.KnowledgeStage
+import com.example.gamifiedroadsafetyawareness.model.ModuleType
 import com.example.gamifiedroadsafetyawareness.model.QuizQuestion
 import com.example.gamifiedroadsafetyawareness.model.db.KnowledgeLevelQuestionEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
@@ -46,14 +46,14 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
 import kotlinx.coroutines.launch
 
 /**
- * RoadSafe AI — Admin & Super Admin Knowledge Level Management Screen.
- * Allows administrators and super administrators to:
- * - Inspect, manage, and configure all 60 Knowledge Levels.
- * - View question sets for Levels 1–60.
- * - Add custom questions, edit existing questions, and delete questions.
- * - Preview questions in bilingual English and Tagalog with correct answer keys.
- * - Reset individual learner progression or execute municipal-wide progression resets.
- * - Full audit trail integration for security governance.
+ * RoadSafe AI — Admin Question Bank & Assessment Management Screen.
+ *
+ * Direct questions & multiple-choice management matching the other criteria:
+ * - Search, filter, inspect, and manage the official 60 questions and choices.
+ * - Filter by standard difficulty (Easy, Medium, Hard).
+ * - Full visibility of choices A, B, C, D, correct answer keys, and legal rationale.
+ * - Add custom questions, edit existing questions, or remove obsolete items.
+ * - Citizen progression resets and municipal-wide management with audit logging.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,60 +68,74 @@ fun AdminKnowledgeLevelScreen(
     val auditManager = remember { AuditManager(context) }
     val coroutineScope = rememberCoroutineScope()
 
-    var selectedStage by remember { mutableStateOf<KnowledgeStage?>(null) }
-    var selectedLevelNumber by remember { mutableIntStateOf(1) }
+    var selectedDifficulty by remember { mutableStateOf<ModuleType?>(null) }
     var searchQuery by remember { mutableStateOf("") }
 
     // Dialog states
     var showAddQuestionDialog by remember { mutableStateOf(false) }
-    var questionToEdit by remember { mutableStateOf<QuizQuestion?>(null) }
-    var questionToDelete by remember { mutableStateOf<QuizQuestion?>(null) }
+    var questionToDelete by remember { mutableStateOf<Pair<Int, QuizQuestion>?>(null) }
     var showResetUserDialog by remember { mutableStateOf(false) }
     var showMunicipalResetDialog by remember { mutableStateOf(false) }
     var resetTargetUsername by remember { mutableStateOf("") }
-
-    // Custom questions loaded for the selected level
-    var customQuestions by remember { mutableStateOf<List<KnowledgeLevelQuestionEntity>>(emptyList()) }
     var reloadTrigger by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(selectedLevelNumber, reloadTrigger) {
-        customQuestions = knowledgeManager.getCustomQuestionsForLevel(selectedLevelNumber)
-    }
+    val base60Questions = remember { KnowledgeLevelDatabase.all60Questions }
 
-    val currentLevelDef = remember(selectedLevelNumber) {
-        KnowledgeLevelDatabase.getLevel(selectedLevelNumber)
-    }
+    // Custom questions loaded from local Room DB
+    var customQuestionsMap by remember { mutableStateOf<Map<Int, List<KnowledgeLevelQuestionEntity>>>(emptyMap()) }
 
-    val staticQuestions = remember(selectedLevelNumber) {
-        currentLevelDef.questions
-    }
-
-    // Merge static and custom questions for the selected level
-    val allQuestionsForLevel = remember(staticQuestions, customQuestions, searchQuery) {
-        val mappedCustom = customQuestions.map { entity ->
-            val opts = entity.answerOptions.split("|||").filter { it.isNotBlank() }
-            val optsFil = if (entity.answerOptionsFil.isNotBlank()) entity.answerOptionsFil.split("|||").filter { it.isNotBlank() } else emptyList()
-            QuizQuestion(
-                id = entity.questionId.hashCode(),
-                question = entity.questionText,
-                options = if (opts.isNotEmpty()) opts else listOf("Option A", "Option B", "Option C", "Option D"),
-                correctAnswerIndex = entity.correctAnswerIndex,
-                questionFil = entity.questionFil,
-                optionsFil = optsFil,
-                explanation = entity.explanation,
-                explanationFil = entity.explanationFil,
-                officialReference = entity.officialReference
-            )
+    LaunchedEffect(reloadTrigger) {
+        val map = mutableMapOf<Int, List<KnowledgeLevelQuestionEntity>>()
+        for (i in 1..60) {
+            val list = knowledgeManager.getCustomQuestionsForLevel(i)
+            if (list.isNotEmpty()) map[i] = list
         }
-        val combined = (staticQuestions + mappedCustom).distinctBy { it.id }
-        if (searchQuery.isBlank()) {
-            combined
-        } else {
-            combined.filter {
-                it.question.contains(searchQuery, ignoreCase = true) ||
-                it.questionFil.contains(searchQuery, ignoreCase = true) ||
-                it.officialReference.contains(searchQuery, ignoreCase = true)
+        customQuestionsMap = map
+    }
+
+    // Build the complete list of questions with their question number and difficulty tier
+    val allQuestionsWithMeta = remember(base60Questions, customQuestionsMap, searchQuery, selectedDifficulty) {
+        val list = mutableListOf<Triple<Int, ModuleType, QuizQuestion>>()
+
+        base60Questions.forEachIndexed { index, question ->
+            val questionNumber = index + 1
+            val tier = when {
+                index < 20 -> ModuleType.EASY
+                index < 40 -> ModuleType.MEDIUM
+                else -> ModuleType.HARD
             }
+            list.add(Triple(questionNumber, tier, question))
+
+            // Add any custom questions associated with this number
+            customQuestionsMap[questionNumber]?.forEach { entity ->
+                val opts = entity.answerOptions.split("|||").filter { it.isNotBlank() }
+                val optsFil = if (entity.answerOptionsFil.isNotBlank()) entity.answerOptionsFil.split("|||").filter { it.isNotBlank() } else emptyList()
+                val customQ = QuizQuestion(
+                    id = entity.questionId.hashCode(),
+                    question = entity.questionText,
+                    options = if (opts.isNotEmpty()) opts else listOf("Option A", "Option B", "Option C", "Option D"),
+                    correctAnswerIndex = entity.correctAnswerIndex,
+                    questionFil = entity.questionFil,
+                    optionsFil = optsFil,
+                    explanation = entity.explanation,
+                    explanationFil = entity.explanationFil,
+                    officialReference = entity.officialReference
+                )
+                list.add(Triple(questionNumber, tier, customQ))
+            }
+        }
+
+        list.filter { (num, tier, q) ->
+            val matchesTier = selectedDifficulty == null || tier == selectedDifficulty
+            val matchesSearch = searchQuery.isBlank() ||
+                q.question.contains(searchQuery, ignoreCase = true) ||
+                q.questionFil.contains(searchQuery, ignoreCase = true) ||
+                q.options.any { it.contains(searchQuery, ignoreCase = true) } ||
+                q.explanation.contains(searchQuery, ignoreCase = true) ||
+                q.officialReference.contains(searchQuery, ignoreCase = true) ||
+                "question $num".contains(searchQuery, ignoreCase = true)
+
+            matchesTier && matchesSearch
         }
     }
 
@@ -143,7 +157,7 @@ fun AdminKnowledgeLevelScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(12.dp),
+                            .padding(14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -154,7 +168,7 @@ fun AdminKnowledgeLevelScreen(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "Progression overrides & curriculum maintenance",
+                                text = "Progression management & assessment maintenance",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -188,142 +202,55 @@ fun AdminKnowledgeLevelScreen(
                 }
             }
 
-            // ── Stage Selector Filter ────────────────────────────────────────
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "1. Filter by Stage",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        item {
-                            FilterChip(
-                                selected = selectedStage == null,
-                                onClick = { selectedStage = null },
-                                label = { Text("All Stages") }
-                            )
-                        }
-                        items(KnowledgeStage.entries) { stage ->
-                            FilterChip(
-                                selected = selectedStage == stage,
-                                onClick = {
-                                    selectedStage = stage
-                                    selectedLevelNumber = stage.levelRange.first
-                                },
-                                label = { Text("Stage ${stage.stageNumber}: ${stage.title}") }
-                            )
-                        }
-                    }
-                }
-            }
-
-            // ── Level Selector Dropdown / Chips (Levels 1 to 60) ─────────────
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "2. Select Level (1–60)",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    val selectableRange = selectedStage?.levelRange ?: 1..60
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        items(selectableRange.toList()) { lvl ->
-                            val isSelected = lvl == selectedLevelNumber
-                            Surface(
-                                onClick = { selectedLevelNumber = lvl },
-                                shape = RoundedCornerShape(10.dp),
-                                color = if (isSelected) NavyPrimary else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                                border = BorderStroke(1.dp, if (isSelected) BadgeGold else Color.Transparent)
-                            ) {
-                                Text(
-                                    text = "Lvl $lvl",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (isSelected) PureWhite else MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            // ── Level Summary Overview Card ──────────────────────────────────
+            // ── Question Bank Overview Card ─────────────────────────────────
             item {
                 AppCard(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    elevation = 2
+                    containerColor = NavyPrimary,
+                    elevation = 4
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            Text(
+                                text = "QUESTION BANK MANAGEMENT",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = BadgeGold,
+                                letterSpacing = 0.8.sp
+                            )
                             Surface(
                                 shape = RoundedCornerShape(8.dp),
-                                color = NavyPrimary.copy(alpha = 0.12f)
+                                color = PureWhite.copy(alpha = 0.15f)
                             ) {
                                 Text(
-                                    text = "LEVEL $selectedLevelNumber • STAGE ${currentLevelDef.stage.stageNumber}",
+                                    text = "60 Items Seeded",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = NavyPrimary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
-                            }
-
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = BadgeGold.copy(alpha = 0.2f),
-                                border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.5f))
-                            ) {
-                                Text(
-                                    text = "Passing: ${currentLevelDef.passingScorePercent}%",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = BadgeGold,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                    color = PureWhite,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                                 )
                             }
                         }
 
                         Text(
-                            text = currentLevelDef.title,
+                            text = "Official Assessment Questions & Choices",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = "Filipino: ${currentLevelDef.titleFil}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = PureWhite
                         )
 
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-
                         Text(
-                            text = "Objective: ${currentLevelDef.learningObjective}",
+                            text = "Full inventory of 60 official questions with 4 choices each. Manage question text, answer keys, explanations, and statutory references.",
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = "Layunin: ${currentLevelDef.learningObjectiveFil}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = PureWhite.copy(alpha = 0.85f),
+                            lineHeight = 18.sp
                         )
 
                         Row(
@@ -331,24 +258,61 @@ fun AdminKnowledgeLevelScreen(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "Complexity: ${currentLevelDef.complexity}",
+                                text = "Easy: 20 Items",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold
+                                color = PureWhite.copy(alpha = 0.8f)
                             )
                             Text(
-                                text = "Passing Mark: ${currentLevelDef.passingScorePercent}%",
+                                text = "Medium: 20 Items",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = EmeraldGreen,
-                                fontWeight = FontWeight.SemiBold
+                                color = PureWhite.copy(alpha = 0.8f)
                             )
                             Text(
-                                text = "${allQuestionsForLevel.size} Questions Active",
+                                text = "Hard: 20 Items",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontWeight = FontWeight.SemiBold
+                                color = PureWhite.copy(alpha = 0.8f)
                             )
                         }
+                    }
+                }
+            }
+
+            // ── Difficulty Filter Chips (Matching Other Criteria) ───────────
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "Filter by Difficulty",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        FilterChip(
+                            selected = selectedDifficulty == null,
+                            onClick = { selectedDifficulty = null },
+                            label = { Text("All (60)") },
+                            leadingIcon = if (selectedDifficulty == null) {
+                                { Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                            } else null
+                        )
+                        FilterChip(
+                            selected = selectedDifficulty == ModuleType.EASY,
+                            onClick = { selectedDifficulty = ModuleType.EASY },
+                            label = { Text("🟢 Easy (20)") }
+                        )
+                        FilterChip(
+                            selected = selectedDifficulty == ModuleType.MEDIUM,
+                            onClick = { selectedDifficulty = ModuleType.MEDIUM },
+                            label = { Text("🟡 Medium (20)") }
+                        )
+                        FilterChip(
+                            selected = selectedDifficulty == ModuleType.HARD,
+                            onClick = { selectedDifficulty = ModuleType.HARD },
+                            label = { Text("🔴 Hard (20)") }
+                        )
                     }
                 }
             }
@@ -358,8 +322,8 @@ fun AdminKnowledgeLevelScreen(
                 AppTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    label = "Search Level $selectedLevelNumber Questions",
-                    placeholder = "Search by question, translation, or statute...",
+                    label = "Search Question Bank",
+                    placeholder = "Search by question, choice, law, or rationale...",
                     leadingIcon = Icons.Rounded.Search,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -373,14 +337,14 @@ fun AdminKnowledgeLevelScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Questions for Level $selectedLevelNumber (${allQuestionsForLevel.size})",
+                        text = "Questions & Choices (${allQuestionsWithMeta.size})",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Text(
-                        text = "Strict Retrieval Active",
+                        text = "Official Answer Keys",
                         style = MaterialTheme.typography.labelSmall,
                         color = EmeraldGreen,
                         fontWeight = FontWeight.SemiBold
@@ -389,7 +353,7 @@ fun AdminKnowledgeLevelScreen(
             }
 
             // ── Question Items List ──────────────────────────────────────────
-            if (allQuestionsForLevel.isEmpty()) {
+            if (allQuestionsWithMeta.isEmpty()) {
                 item {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
@@ -416,13 +380,14 @@ fun AdminKnowledgeLevelScreen(
                     }
                 }
             } else {
-                items(allQuestionsForLevel, key = { it.id }) { question ->
-                    val isCustom = customQuestions.any { it.questionId.hashCode() == question.id }
+                items(allQuestionsWithMeta, key = { "${it.first}_${it.third.id}" }) { (questionNumber, tier, question) ->
+                    val isCustom = customQuestionsMap[questionNumber]?.any { it.questionId.hashCode() == question.id } == true
                     AdminQuestionItemCard(
+                        questionNumber = questionNumber,
+                        tier = tier,
                         question = question,
                         isCustom = isCustom,
-                        onEdit = { questionToEdit = question },
-                        onDelete = { questionToDelete = question }
+                        onDelete = { questionToDelete = questionNumber to question }
                     )
                 }
             }
@@ -446,13 +411,13 @@ fun AdminKnowledgeLevelScreen(
     // ── Add Custom Question Dialog ───────────────────────────────────────────
     if (showAddQuestionDialog) {
         AddKnowledgeQuestionDialog(
-            levelNumber = selectedLevelNumber,
+            defaultTier = selectedDifficulty ?: ModuleType.EASY,
             onDismiss = { showAddQuestionDialog = false },
             onSave = { entity ->
                 coroutineScope.launch {
                     val success = knowledgeManager.saveCustomQuestion(entity)
                     if (success) {
-                        Toast.makeText(context, "Question added to Level $selectedLevelNumber", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Question added successfully", Toast.LENGTH_SHORT).show()
                         auditManager.logAction(
                             userId = currentAdminUsername,
                             fullName = currentAdminUsername,
@@ -460,7 +425,7 @@ fun AdminKnowledgeLevelScreen(
                             role = currentUserRole.name,
                             actionType = ActionType.RECORD_CREATED,
                             module = AuditModule.CONTENT_DATA,
-                            description = "Admin added question '${entity.questionId}' to Knowledge Level $selectedLevelNumber",
+                            description = "Admin added custom question '${entity.questionId}' to Question Bank",
                             result = AuditResult.SUCCESS,
                             riskLevel = RiskLevel.MEDIUM
                         )
@@ -475,17 +440,17 @@ fun AdminKnowledgeLevelScreen(
     }
 
     // ── Delete Confirmation Dialog ───────────────────────────────────────────
-    questionToDelete?.let { q ->
+    questionToDelete?.let { (num, q) ->
         ConfirmActionDialog(
             title = "Delete Question?",
-            message = "Are you sure you want to delete this question from Level $selectedLevelNumber? This action will be audited.",
+            message = "Are you sure you want to delete Question #$num? This action will be audited.",
             confirmLabel = "Delete",
             destructive = true,
             onConfirm = {
                 val toDelete = q
                 questionToDelete = null
                 coroutineScope.launch {
-                    val matchingCustom = customQuestions.find { it.questionId.hashCode() == toDelete.id }
+                    val matchingCustom = customQuestionsMap[num]?.find { it.questionId.hashCode() == toDelete.id }
                     if (matchingCustom != null) {
                         knowledgeManager.deleteCustomQuestion(matchingCustom.questionId)
                     }
@@ -496,7 +461,7 @@ fun AdminKnowledgeLevelScreen(
                         role = currentUserRole.name,
                         actionType = ActionType.RECORD_DELETED,
                         module = AuditModule.CONTENT_DATA,
-                        description = "Admin removed question ID ${toDelete.id} from Knowledge Level $selectedLevelNumber",
+                        description = "Admin removed question ID ${toDelete.id} from Question Bank",
                         result = AuditResult.SUCCESS,
                         riskLevel = RiskLevel.MEDIUM
                     )
@@ -522,12 +487,12 @@ fun AdminKnowledgeLevelScreen(
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
                     Text(
-                        text = "Reset Learner Progression",
+                        text = "Reset Learner Assessment",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Reset all 60 Knowledge Levels for a specific learner to Level 1. Historical attempt logs will be preserved.",
+                        text = "Reset the comprehensive assessment progress for a specific learner. Historical attempt logs will be preserved.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -558,7 +523,7 @@ fun AdminKnowledgeLevelScreen(
                                 coroutineScope.launch {
                                     val success = knowledgeManager.resetUserProgression(currentAdminUsername, target)
                                     if (success) {
-                                        Toast.makeText(context, "Reset Knowledge Levels for @$target", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "Reset assessment progress for @$target", Toast.LENGTH_SHORT).show()
                                     } else {
                                         Toast.makeText(context, "Failed to reset progression", Toast.LENGTH_SHORT).show()
                                     }
@@ -576,7 +541,7 @@ fun AdminKnowledgeLevelScreen(
     if (showMunicipalResetDialog) {
         ConfirmActionDialog(
             title = "⚠️ MUNICIPAL-WIDE PROGRESSION RESET",
-            message = "CRITICAL ACTION: This will reset all 60 Knowledge Level completions across the entire Municipality of Dagami. Historical quiz attempts remain in the audit log. Are you sure you wish to execute this wipe?",
+            message = "CRITICAL ACTION: This will reset all assessment completions across the entire Municipality of Dagami. Historical quiz attempts remain in the audit log. Are you sure you wish to execute this wipe?",
             confirmLabel = "EXECUTE MUNICIPAL RESET",
             destructive = true,
             onConfirm = {
@@ -597,12 +562,27 @@ fun AdminKnowledgeLevelScreen(
 
 @Composable
 private fun AdminQuestionItemCard(
+    questionNumber: Int,
+    tier: ModuleType,
     question: QuizQuestion,
     isCustom: Boolean,
-    onEdit: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val tierLabel = when (tier) {
+        ModuleType.EASY -> "🟢 Easy"
+        ModuleType.MEDIUM -> "🟡 Medium"
+        ModuleType.HARD -> "🔴 Hard"
+        else -> "Question"
+    }
+
+    val tierColor = when (tier) {
+        ModuleType.EASY -> EmeraldGreen
+        ModuleType.MEDIUM -> AmberYellow
+        ModuleType.HARD -> TrafficRed
+        else -> MaterialTheme.colorScheme.primary
+    }
+
     AppCard(
         modifier = modifier.fillMaxWidth(),
         containerColor = MaterialTheme.colorScheme.surface,
@@ -617,20 +597,53 @@ private fun AdminQuestionItemCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Surface(
-                    shape = RoundedCornerShape(6.dp),
-                    color = if (isCustom) BadgeGold.copy(alpha = 0.2f) else NavyPrimary.copy(alpha = 0.1f)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(
-                        text = if (isCustom) "CUSTOM QUESTION" else "OFFICIAL SEED",
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isCustom) BadgeGold else NavyPrimary,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = NavyPrimary.copy(alpha = 0.1f)
+                    ) {
+                        Text(
+                            text = "Question #$questionNumber",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = NavyPrimary,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = tierColor.copy(alpha = 0.12f)
+                    ) {
+                        Text(
+                            text = tierLabel,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = tierColor,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+
+                    if (isCustom) {
+                        Surface(
+                            shape = RoundedCornerShape(6.dp),
+                            color = BadgeGold.copy(alpha = 0.2f)
+                        ) {
+                            Text(
+                                text = "CUSTOM",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = BadgeGold,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
                 }
 
-                Row {
+                if (isCustom) {
                     IconButton(onClick = onDelete, modifier = Modifier.size(28.dp)) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
@@ -660,9 +673,11 @@ private fun AdminQuestionItemCard(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f))
 
             // Options list with correct marked in green
+            val optionLabels = listOf("A", "B", "C", "D")
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 question.options.forEachIndexed { index, option ->
                     val isCorrect = index == question.correctAnswerIndex
+                    val label = optionLabels.getOrElse(index) { "${index + 1}" }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -674,7 +689,7 @@ private fun AdminQuestionItemCard(
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
-                            text = option,
+                            text = "$label) $option",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = if (isCorrect) FontWeight.Bold else FontWeight.Normal,
                             color = if (isCorrect) EmeraldGreen else MaterialTheme.colorScheme.onSurface
@@ -712,14 +727,15 @@ private fun AdminQuestionItemCard(
 }
 
 /**
- * Dialog to add a custom question to a specific Knowledge Level.
+ * Dialog to add a custom question to the Question Bank.
  */
 @Composable
 private fun AddKnowledgeQuestionDialog(
-    levelNumber: Int,
+    defaultTier: ModuleType,
     onDismiss: () -> Unit,
     onSave: (KnowledgeLevelQuestionEntity) -> Unit
 ) {
+    var selectedTier by remember { mutableStateOf(defaultTier) }
     var questionText by remember { mutableStateOf("") }
     var questionFil by remember { mutableStateOf("") }
     var optionA by remember { mutableStateOf("") }
@@ -748,10 +764,34 @@ private fun AddKnowledgeQuestionDialog(
             ) {
                 item {
                     Text(
-                        text = "Add Question to Level $levelNumber",
+                        text = "Add Question to Question Bank",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
+                }
+
+                item {
+                    Text(
+                        text = "Select Difficulty Tier",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        listOf(
+                            ModuleType.EASY to "🟢 Easy",
+                            ModuleType.MEDIUM to "🟡 Medium",
+                            ModuleType.HARD to "🔴 Hard"
+                        ).forEach { (tier, label) ->
+                            FilterChip(
+                                selected = selectedTier == tier,
+                                onClick = { selectedTier = tier },
+                                label = { Text(label, style = MaterialTheme.typography.labelSmall) }
+                            )
+                        }
+                    }
                 }
 
                 item {
@@ -875,9 +915,15 @@ private fun AddKnowledgeQuestionDialog(
                             text = "Save Question",
                             enabled = questionText.isNotBlank() && optionA.isNotBlank() && optionB.isNotBlank() && optionC.isNotBlank() && optionD.isNotBlank(),
                             onClick = {
+                                val targetLevel = when (selectedTier) {
+                                    ModuleType.EASY -> 1
+                                    ModuleType.MEDIUM -> 21
+                                    ModuleType.HARD -> 41
+                                    else -> 1
+                                }
                                 val entity = KnowledgeLevelQuestionEntity(
-                                    questionId = "custom_lvl${levelNumber}_${System.currentTimeMillis()}",
-                                    levelNumber = levelNumber,
+                                    questionId = "custom_q_${System.currentTimeMillis()}",
+                                    levelNumber = targetLevel,
                                     questionText = questionText.trim(),
                                     questionFil = questionFil.trim(),
                                     answerOptions = listOf(optionA, optionB, optionC, optionD).joinToString("|||") { it.trim() },
