@@ -1301,94 +1301,203 @@ private fun DrawScope.drawAnimatedProperWayScene(
     height: Float,
     isBraking: Boolean
 ) {
-    val horizonY = height * 0.32f
+    val horizonY = height * 0.35f
 
-    // 1. Third-Person Sky & Ground Base
-    val skyColor = when (scenarioNumber) {
-        5, 16, 20 -> Color(0xFF37474F) // Overcast / Rain Storm
-        12, 14 -> Color(0xFF0F172A)    // Night / Late Night
-        else -> Color(0xFF87CEEB)      // Daylight
+    // 1. Photorealistic Environment & Multi-Lane Road
+    drawThirdPersonEnvironment(
+        scenarioNumber = scenarioNumber,
+        t = t,
+        width = width,
+        height = height,
+        horizonY = horizonY
+    )
+
+    // 2. Scenario-Specific Realistic Hazards (All 20 Philippine Scenarios)
+    drawThirdPersonHazard(
+        scenarioNumber = scenarioNumber,
+        t = t,
+        width = width,
+        height = height,
+        horizonY = horizonY
+    )
+
+    // 3. Clear Educational HUD & Maneuver Trajectory Buffers
+    drawUnderstandabilityHUD(
+        scenarioNumber = scenarioNumber,
+        t = t,
+        width = width,
+        height = height,
+        horizonY = horizonY,
+        isBraking = isBraking
+    )
+
+    // 4. Realistic Third-Person Learner Vehicle (Chase Camera View)
+    drawThirdPersonLearnerVehicle(
+        scenarioNumber = scenarioNumber,
+        t = t,
+        width = width,
+        height = height,
+        isBraking = isBraking
+    )
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// THIRD-PERSON REALISTIC ENVIRONMENT & SCENERY
+// ────────────────────────────────────────────────────────────────────────────
+
+private fun DrawScope.drawThirdPersonEnvironment(
+    scenarioNumber: Int,
+    t: Float,
+    width: Float,
+    height: Float,
+    horizonY: Float
+) {
+    val isRain = scenarioNumber == 5 || scenarioNumber == 16 || scenarioNumber == 20
+    val isNight = scenarioNumber == 12 || scenarioNumber == 14
+
+    // Atmospheric Sky Gradient
+    val skyColors = when {
+        isRain -> listOf(Color(0xFF263238), Color(0xFF37474F), Color(0xFF455A64))
+        isNight -> listOf(Color(0xFF050B14), Color(0xFF0F172A), Color(0xFF1E293B))
+        else -> listOf(Color(0xFF1565C0), Color(0xFF42A5F5), Color(0xFF90CAF9), Color(0xFFE3F2FD))
     }
-    val roadColor = when (scenarioNumber) {
-        5, 16, 20 -> Color(0xFF1E272E) // Wet Asphalt
-        12, 14 -> Color(0xFF17202A)    // Night Road
-        else -> Color(0xFF2C3138)      // Dry Asphalt
-    }
+    drawRect(
+        brush = Brush.verticalGradient(skyColors, startY = 0f, endY = horizonY),
+        size = Size(width, horizonY)
+    )
 
-    // Sky
-    drawRect(color = skyColor, size = Size(width, horizonY))
-
-    // Distant mountain / tree line silhouette on horizon
-    val treePath = Path().apply {
+    // Distant Mountain Ridges on Horizon
+    val mountainPath1 = Path().apply {
         moveTo(0f, horizonY)
-        for (i in 0..12) {
-            val tx = width * (i / 12f)
-            val ty = horizonY - if (i % 2 == 0) 14f else 8f
-            lineTo(tx, ty)
-        }
+        lineTo(width * 0.18f, horizonY - 22f)
+        lineTo(width * 0.38f, horizonY - 12f)
+        lineTo(width * 0.58f, horizonY - 26f)
+        lineTo(width * 0.82f, horizonY - 16f)
+        lineTo(width, horizonY - 20f)
         lineTo(width, horizonY)
         close()
     }
-    drawPath(treePath, color = if (scenarioNumber == 12 || scenarioNumber == 14) Color(0xFF0A0F1D) else Color(0xFF2E7D32).copy(alpha = 0.5f))
+    val mountainColor1 = when {
+        isNight -> Color(0xFF091322)
+        isRain -> Color(0xFF2F3C48)
+        else -> Color(0xFF5C8A99)
+    }
+    drawPath(mountainPath1, color = mountainColor1)
 
-    // Grass / Ground
+    // Nearer Hill Silhouettes & Foliage
+    val mountainPath2 = Path().apply {
+        moveTo(0f, horizonY)
+        lineTo(width * 0.25f, horizonY - 14f)
+        lineTo(width * 0.48f, horizonY - 8f)
+        lineTo(width * 0.72f, horizonY - 16f)
+        lineTo(width * 0.90f, horizonY - 10f)
+        lineTo(width, horizonY - 12f)
+        lineTo(width, horizonY)
+        close()
+    }
+    val mountainColor2 = when {
+        isNight -> Color(0xFF0D1D30)
+        isRain -> Color(0xFF263A38)
+        else -> Color(0xFF38683B)
+    }
+    drawPath(mountainPath2, color = mountainColor2)
+
+    // Celestial Bodies: Sun for day, Moon and stars for night
+    if (isNight) {
+        drawCircle(color = Color(0xFFFFF9C4), radius = 10f, center = Offset(width * 0.82f, horizonY * 0.38f))
+        drawCircle(color = Color(0xFF0F172A), radius = 8f, center = Offset(width * 0.84f, horizonY * 0.35f))
+        // Twinkling stars
+        drawCircle(color = PureWhite.copy(alpha = 0.8f), radius = 1.2f, center = Offset(width * 0.12f, horizonY * 0.25f))
+        drawCircle(color = PureWhite.copy(alpha = 0.6f), radius = 1f, center = Offset(width * 0.28f, horizonY * 0.45f))
+        drawCircle(color = PureWhite.copy(alpha = 0.85f), radius = 1.4f, center = Offset(width * 0.52f, horizonY * 0.20f))
+        drawCircle(color = PureWhite.copy(alpha = 0.7f), radius = 1.1f, center = Offset(width * 0.68f, horizonY * 0.35f))
+    } else if (!isRain) {
+        drawCircle(color = Color(0x33FFF59D), radius = 24f, center = Offset(width * 0.84f, horizonY * 0.36f))
+        drawCircle(color = Color(0xFFFFF9C4), radius = 12f, center = Offset(width * 0.84f, horizonY * 0.36f))
+    }
+
+    // Roadside Terrain (Lush grass or night ground)
+    val groundColor = if (isNight) Color(0xFF0A1520) else if (isRain) Color(0xFF1B3820) else Color(0xFF2E7D32)
     drawRect(
-        color = if (scenarioNumber == 12 || scenarioNumber == 14) Color(0xFF0D1B2A) else Color(0xFF4A7043),
+        color = groundColor,
         topLeft = Offset(0f, horizonY),
         size = Size(width, height - horizonY)
     )
 
-    // Road (Perspective trapezoid converging to horizon)
-    val roadTopLeftX = width * 0.36f
-    val roadTopRightX = width * 0.64f
-    val roadBottomLeftX = -width * 0.08f
-    val roadBottomRightX = width * 1.08f
+    // Utility Poles along the right verge
+    val poleX1 = width * 0.88f
+    val poleX2 = width * 0.78f
+    val poleX3 = width * 0.70f
+    drawRect(color = Color(0xFF3E2723), topLeft = Offset(poleX1, horizonY - 45f), size = Size(3.5f, 75f))
+    drawLine(color = Color(0xFF3E2723), start = Offset(poleX1 - 8f, horizonY - 35f), end = Offset(poleX1 + 8f, horizonY - 35f), strokeWidth = 2f)
+    drawRect(color = Color(0xFF3E2723), topLeft = Offset(poleX2, horizonY - 26f), size = Size(2.5f, 48f))
+    drawLine(color = Color(0xFF3E2723), start = Offset(poleX2 - 5f, horizonY - 20f), end = Offset(poleX2 + 5f, horizonY - 20f), strokeWidth = 1.5f)
+    drawRect(color = Color(0xFF3E2723), topLeft = Offset(poleX3, horizonY - 14f), size = Size(1.8f, 28f))
+    // Power cables hanging between poles
+    drawLine(color = Color(0x66212121), start = Offset(poleX3, horizonY - 12f), end = Offset(poleX2, horizonY - 20f), strokeWidth = 1f)
+    drawLine(color = Color(0x66212121), start = Offset(poleX2, horizonY - 20f), end = Offset(poleX1, horizonY - 35f), strokeWidth = 1f)
 
+    // Perspective Multi-Lane Asphalt Road
+    val roadTopL = width * 0.35f
+    val roadTopR = width * 0.65f
+    val roadBotL = -width * 0.12f
+    val roadBotR = width * 1.12f
+
+    val roadColors = when {
+        isRain -> listOf(Color(0xFF21272E), Color(0xFF181F26), Color(0xFF12171D))
+        isNight -> listOf(Color(0xFF1C242B), Color(0xFF141A20), Color(0xFF0F1318))
+        else -> listOf(Color(0xFF37474F), Color(0xFF263238), Color(0xFF1C2229))
+    }
     val roadPath = Path().apply {
-        moveTo(roadTopLeftX, horizonY)
-        lineTo(roadTopRightX, horizonY)
-        lineTo(roadBottomRightX, height)
-        lineTo(roadBottomLeftX, height)
+        moveTo(roadTopL, horizonY)
+        lineTo(roadTopR, horizonY)
+        lineTo(roadBotR, height)
+        lineTo(roadBotL, height)
         close()
     }
-    drawPath(roadPath, color = roadColor)
+    drawPath(roadPath, brush = Brush.verticalGradient(roadColors, startY = horizonY, endY = height))
 
-    // Curbs & Shoulder solid lines
-    drawLine(color = Color(0xFFCFD8DC), start = Offset(roadTopLeftX, horizonY), end = Offset(roadBottomLeftX, height), strokeWidth = 5f)
-    drawLine(color = Color(0xFFCFD8DC), start = Offset(roadTopRightX, horizonY), end = Offset(roadBottomRightX, height), strokeWidth = 5f)
-    drawLine(color = PureWhite, start = Offset(roadTopLeftX + 6f, horizonY), end = Offset(width * 0.06f, height), strokeWidth = 2.5f)
-    drawLine(color = PureWhite, start = Offset(roadTopRightX - 6f, horizonY), end = Offset(width * 0.94f, height), strokeWidth = 2.5f)
+    // Concrete Sidewalks with Alternating Red & White Safety Curbs
+    val numCurbSegments = 10
+    for (i in 0 until numCurbSegments) {
+        val yFrac1 = (i.toFloat() / numCurbSegments).let { it * it }
+        val yFrac2 = ((i + 1).toFloat() / numCurbSegments).let { it * it }
+        val cy1 = horizonY + (height - horizonY) * yFrac1
+        val cy2 = horizonY + (height - horizonY) * yFrac2
+        val curbColor = if (i % 2 == 0) Color(0xFFD32F2F) else PureWhite
 
-    // Center divider markings (Broken or Double Yellow for Scenario 8)
+        // Left curb
+        val clX1 = roadTopL + (roadBotL - roadTopL) * yFrac1
+        val clX2 = roadTopL + (roadBotL - roadTopL) * yFrac2
+        drawLine(color = curbColor, start = Offset(clX1, cy1), end = Offset(clX2, cy2), strokeWidth = 5f + yFrac2 * 6f)
+
+        // Right curb
+        val crX1 = roadTopR + (roadBotR - roadTopR) * yFrac1
+        val crX2 = roadTopR + (roadBotR - roadTopR) * yFrac2
+        drawLine(color = curbColor, start = Offset(crX1, cy1), end = Offset(crX2, cy2), strokeWidth = 5f + yFrac2 * 6f)
+    }
+
+    // Outer Edge White Fog Lines
+    drawLine(color = PureWhite.copy(alpha = 0.9f), start = Offset(roadTopL + 4f, horizonY), end = Offset(width * 0.04f, height), strokeWidth = 3f)
+    drawLine(color = PureWhite.copy(alpha = 0.9f), start = Offset(roadTopR - 4f, horizonY), end = Offset(width * 0.96f, height), strokeWidth = 3f)
+
+    // Center Lane Dividers (Double Yellow for Scenario 8, Broken Yellow for others)
     if (scenarioNumber == 8) {
-        // Solid Double Yellow Line (Strictly No Overtaking)
-        drawLine(color = Color(0xFFF1C40F), start = Offset(width * 0.49f, horizonY), end = Offset(width * 0.48f, height), strokeWidth = 3f)
-        drawLine(color = Color(0xFFF1C40F), start = Offset(width * 0.51f, horizonY), end = Offset(width * 0.52f, height), strokeWidth = 3f)
+        // Solid Double Yellow Line (Strictly No Overtaking on Curve)
+        drawLine(color = Color(0xFFF1C40F), start = Offset(width * 0.492f, horizonY), end = Offset(width * 0.485f, height), strokeWidth = 3.5f)
+        drawLine(color = Color(0xFFF1C40F), start = Offset(width * 0.508f, horizonY), end = Offset(width * 0.515f, height), strokeWidth = 3.5f)
     } else {
-        // Center broken yellow line (scrolling when moving t < 0.75f)
-        if (t < 0.75f) {
-            val scrollOffset = (t * 7f) % 1f
-            for (i in 0 until 5) {
-                val raw = (i.toFloat() + scrollOffset) / 5f
-                if (raw in 0.05f..0.98f) {
-                    val y1 = horizonY + (height - horizonY) * raw
-                    val y2 = horizonY + (height - horizonY) * (raw + 0.12f).coerceAtMost(0.98f)
-                    val lw = 3f * (1f + raw * 2.2f)
-                    drawLine(
-                        color = Color(0xFFF1C40F),
-                        start = Offset(width * 0.50f, y1),
-                        end = Offset(width * 0.50f, y2),
-                        strokeWidth = lw
-                    )
-                }
-            }
-        } else {
-            // Stationary dashed line when stopped
-            for (i in 0 until 5) {
-                val raw = i.toFloat() / 5f
-                val y1 = horizonY + (height - horizonY) * raw
-                val y2 = horizonY + (height - horizonY) * (raw + 0.12f).coerceAtMost(0.98f)
-                val lw = 3f * (1f + raw * 2.2f)
+        // Perspective Broken Yellow Lines with smooth scrolling while moving
+        val isMoving = t < 0.75f
+        val scrollOffset = if (isMoving) (t * 6f) % 1f else 0f
+        for (i in 0 until 6) {
+            val raw = if (isMoving) ((i.toFloat() + scrollOffset) / 6f) else (i.toFloat() / 6f)
+            if (raw in 0.04f..0.96f) {
+                val yProgress1 = raw * raw
+                val yProgress2 = (raw + 0.10f).coerceAtMost(0.98f).let { it * it }
+                val y1 = horizonY + (height - horizonY) * yProgress1
+                val y2 = horizonY + (height - horizonY) * yProgress2
+                val lw = 2.5f + yProgress2 * 5.5f
                 drawLine(
                     color = Color(0xFFF1C40F),
                     start = Offset(width * 0.50f, y1),
@@ -1398,312 +1507,544 @@ private fun DrawScope.drawAnimatedProperWayScene(
             }
         }
     }
+}
 
-    // 2. Scenario-Specific Animated Hazard Ahead on the Road (Mid-Ground)
-    val hazardY = height * 0.48f
+// ────────────────────────────────────────────────────────────────────────────
+// SCENARIO-SPECIFIC HAZARDS (DETAILED, ACCURATE ANATOMY FOR ALL 20 SCENARIOS)
+// ────────────────────────────────────────────────────────────────────────────
+
+private fun DrawScope.drawThirdPersonHazard(
+    scenarioNumber: Int,
+    t: Float,
+    width: Float,
+    height: Float,
+    horizonY: Float
+) {
+    val hazardY = height * 0.50f
+
     when (scenarioNumber) {
         1 -> {
-            // 01 — Pedestrian Crosswalk & Pedestrian Crossing Ahead
+            // 01 — Crosswalk & Realistic Pedestrian Crossing
             val stripeY = hazardY
             val stripeHeight = height * 0.08f
             for (i in 0..7) {
-                val startX = width * (0.24f + i * 0.07f)
-                drawRect(color = PureWhite, topLeft = Offset(startX, stripeY), size = Size(width * 0.045f, stripeHeight))
+                val startX = width * (0.22f + i * 0.075f)
+                drawRect(color = PureWhite, topLeft = Offset(startX, stripeY), size = Size(width * 0.05f, stripeHeight))
             }
-            drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, stripeY + stripeHeight + 2f), size = Size(width * 0.56f, 6f))
+            // Stop Bar before crosswalk
+            drawRect(color = PureWhite, topLeft = Offset(width * 0.20f, stripeY + stripeHeight + 4f), size = Size(width * 0.60f, 6f))
+
+            // Pedestrian walking right to left
             val pedProgress = (t * 1.25f).coerceIn(0f, 1f)
-            val pedX = width * (0.80f - pedProgress * 0.45f)
+            val pedX = width * (0.78f - pedProgress * 0.44f)
             val pedY = stripeY + stripeHeight * 0.35f
-            drawCircle(color = Color(0xFF1E272E), radius = 7f, center = Offset(pedX, pedY - 20f))
-            drawRoundRect(color = Color(0xFFD32F2F), topLeft = Offset(pedX - 5f, pedY - 13f), size = Size(10f, 22f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
-            drawRect(color = Color(0xFF757575), topLeft = Offset(width * 0.82f, horizonY + 8f), size = Size(3f, 38f))
-            drawCircle(color = Color(0xFFFFD54F), radius = 10f, center = Offset(width * 0.82f + 1.5f, horizonY + 8f))
+            // Ground shadow
+            drawOval(color = Color(0x66000000), topLeft = Offset(pedX - 9f, pedY + 12f), size = Size(18f, 6f))
+            // Legs (walking stride)
+            val legSwing = if (t < 0.85f) ((t * 24f) % 2f - 1f) * 6f else 0f
+            drawLine(color = Color(0xFF1E272E), start = Offset(pedX, pedY), end = Offset(pedX - legSwing, pedY + 12f), strokeWidth = 3f)
+            drawLine(color = Color(0xFF1E272E), start = Offset(pedX, pedY), end = Offset(pedX + legSwing, pedY + 12f), strokeWidth = 3f)
+            // Torso (Shirt)
+            drawRoundRect(color = Color(0xFFD32F2F), topLeft = Offset(pedX - 6f, pedY - 14f), size = Size(12f, 15f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            // Head & Hair
+            drawCircle(color = Color(0xFFFFCC80), radius = 6.5f, center = Offset(pedX, pedY - 20f))
+            drawCircle(color = Color(0xFF212121), radius = 5.5f, center = Offset(pedX, pedY - 23f))
+
+            // Official DPWH Yellow Pedestrian Crossing Diamond Sign on Right Curb
+            val poleX = width * 0.82f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 18f), size = Size(3.5f, 50f))
+            drawCircle(color = Color(0xFFF1C40F), radius = 13f, center = Offset(poleX + 1.75f, horizonY - 18f))
+            drawCircle(color = Color(0xFF212121), radius = 4f, center = Offset(poleX + 1.75f, horizonY - 21f))
         }
 
         2 -> {
-            // 02 — Traffic Light Ahead (Amber to Red)
-            val poleX = width * 0.68f
-            drawRect(color = Color(0xFF424242), topLeft = Offset(poleX, horizonY - 25f), size = Size(5f, 65f))
-            drawRect(color = Color(0xFF424242), topLeft = Offset(width * 0.46f, horizonY - 28f), size = Size(width * 0.24f, 5f))
-            val boxX = width * 0.49f
-            val boxY = horizonY - 48f
-            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(boxX, boxY), size = Size(28f, 56f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
+            // 02 — Overhead Traffic Signal (Amber to Radiant Red)
+            val mastX = width * 0.70f
+            drawRect(color = Color(0xFF37474F), topLeft = Offset(mastX, horizonY - 32f), size = Size(6f, 75f))
+            drawRect(color = Color(0xFF37474F), topLeft = Offset(width * 0.44f, horizonY - 34f), size = Size(width * 0.28f, 6f))
+
+            val signalX = width * 0.48f
+            val signalY = horizonY - 56f
             val isRedLight = t >= 0.30f
+
+            // Signal Box with Visors
+            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(signalX, signalY), size = Size(30f, 64f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
+            drawRoundRect(color = Color(0xFF455A64), topLeft = Offset(signalX, signalY), size = Size(30f, 64f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f), style = Stroke(width = 1.5f))
+
             if (isRedLight) {
-                drawCircle(color = Color(0x66FF1744), radius = 12f, center = Offset(boxX + 14f, boxY + 13f))
-                drawCircle(color = TrafficRed, radius = 7f, center = Offset(boxX + 14f, boxY + 13f))
-                drawCircle(color = Color(0xFFFFCDD2), radius = 4f, center = Offset(boxX + 14f, boxY + 13f))
-                drawCircle(color = Color(0xFF4A3B0B), radius = 5.5f, center = Offset(boxX + 14f, boxY + 28f))
-                drawCircle(color = Color(0xFF0B3B18), radius = 5.5f, center = Offset(boxX + 14f, boxY + 43f))
+                // Radiant Glowing Red Light with flare halo
+                drawCircle(color = Color(0x66FF1744), radius = 18f, center = Offset(signalX + 15f, signalY + 14f))
+                drawCircle(color = TrafficRed, radius = 8f, center = Offset(signalX + 15f, signalY + 14f))
+                drawCircle(color = Color(0xFFFFEBEE), radius = 4f, center = Offset(signalX + 15f, signalY + 14f))
+                // Inactive amber and green
+                drawCircle(color = Color(0xFF3E2723), radius = 6.5f, center = Offset(signalX + 15f, signalY + 32f))
+                drawCircle(color = Color(0xFF1B5E20).copy(alpha = 0.4f), radius = 6.5f, center = Offset(signalX + 15f, signalY + 50f))
             } else {
-                drawCircle(color = Color(0xFF4A1010), radius = 5.5f, center = Offset(boxX + 14f, boxY + 13f))
-                drawCircle(color = Color(0x66FFB300), radius = 12f, center = Offset(boxX + 14f, boxY + 28f))
-                drawCircle(color = Color(0xFFFFB300), radius = 7f, center = Offset(boxX + 14f, boxY + 28f))
-                drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(boxX + 14f, boxY + 28f))
-                drawCircle(color = Color(0xFF0B3B18), radius = 5.5f, center = Offset(boxX + 14f, boxY + 43f))
+                // Radiant Amber Light
+                drawCircle(color = Color(0xFF3E2723), radius = 6.5f, center = Offset(signalX + 15f, signalY + 14f))
+                drawCircle(color = Color(0x66FFB300), radius = 18f, center = Offset(signalX + 15f, signalY + 32f))
+                drawCircle(color = Color(0xFFFFB300), radius = 8f, center = Offset(signalX + 15f, signalY + 32f))
+                drawCircle(color = Color(0xFFFFFDE7), radius = 4f, center = Offset(signalX + 15f, signalY + 32f))
+                drawCircle(color = Color(0xFF1B5E20).copy(alpha = 0.4f), radius = 6.5f, center = Offset(signalX + 15f, signalY + 50f))
             }
-            drawRect(color = PureWhite, topLeft = Offset(width * 0.24f, hazardY + 12f), size = Size(width * 0.52f, 7f))
-        }
 
-        3 -> {
-            // 03 — Motorcycle in Left Blind Spot Overtaking
-            val mcX = width * 0.30f
-            val mcY = hazardY + (height * 0.16f * (t * 1.1f).coerceIn(0f, 1f))
-            drawCircle(color = Color(0xFF1E272E), radius = 8f, center = Offset(mcX, mcY - 14f))
-            drawRoundRect(color = Color(0xFFD32F2F), topLeft = Offset(mcX - 8f, mcY - 6f), size = Size(16f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
-            drawCircle(color = Color(0xFFFFF59D), radius = 6f, center = Offset(mcX, mcY + 14f))
-            drawLine(color = EmeraldGreen, start = Offset(width * 0.40f, hazardY), end = Offset(width * 0.40f, height * 0.70f), strokeWidth = 3f)
-        }
-
-        4 -> {
-            // 04 — Sudden Braking Lead Car Ahead
-            val leadW = width * 0.28f
-            val leadH = height * 0.18f
-            val leadX = (width - leadW) / 2f
-            val leadY = hazardY - 10f
-            drawOval(color = Color(0x66000000), topLeft = Offset(leadX + 4f, leadY + leadH - 4f), size = Size(leadW - 8f, 10f))
-            drawRoundRect(color = Color(0xFFC0392B), topLeft = Offset(leadX, leadY + leadH * 0.25f), size = Size(leadW, leadH * 0.70f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
-            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(leadX + leadW * 0.12f, leadY), size = Size(leadW * 0.76f, leadH * 0.40f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
-            drawCircle(color = Color(0x66FF1744), radius = 10f, center = Offset(leadX + 8f, leadY + leadH * 0.55f))
-            drawCircle(color = TrafficRed, radius = 6f, center = Offset(leadX + 8f, leadY + leadH * 0.55f))
-            drawCircle(color = Color(0x66FF1744), radius = 10f, center = Offset(leadX + leadW - 8f, leadY + leadH * 0.55f))
-            drawCircle(color = TrafficRed, radius = 6f, center = Offset(leadX + leadW - 8f, leadY + leadH * 0.55f))
-        }
-
-        5 -> {
-            // 05 — Heavy Rain & Low Visibility
-            val rainShift = (t * 22f) % 1f
-            for (i in 0..24) {
-                val rx = width * ((i * 0.05f + rainShift * 0.05f) % 1f)
-                val ry = height * ((i * 0.08f + rainShift) % 1f)
-                drawLine(color = Color(0xFF81D4FA).copy(alpha = 0.65f), start = Offset(rx, ry), end = Offset(rx - 7f, ry + 18f), strokeWidth = 1.8f)
-            }
-            drawOval(color = Color(0x33B0BEC5), topLeft = Offset(width * 0.30f, hazardY), size = Size(width * 0.40f, 16f))
-        }
-
-        6 -> {
-            // 06 — Road Obstruction Ahead (Traffic Warning Cones)
-            val coneY = hazardY + 6f
-            for (i in 0..2) {
-                val cx = width * (0.42f + i * 0.07f)
-                val conePath = Path().apply {
-                    moveTo(cx, coneY - 18f)
-                    lineTo(cx + 8f, coneY)
-                    lineTo(cx - 8f, coneY)
-                    close()
-                }
-                drawPath(conePath, color = Color(0xFFFF6D00))
-                drawRect(color = PureWhite, topLeft = Offset(cx - 4f, coneY - 10f), size = Size(8f, 3.5f))
-            }
-        }
-
-        7 -> {
-            // 07 — Approaching Ambulance (Yield to Shoulder)
-            val isBeaconRed = (t * 8f).toInt() % 2 == 0
-            val ambX = width * 0.26f
-            val ambY = hazardY - 14f
-            val ambW = width * 0.24f
-            val ambH = height * 0.20f
-            drawRoundRect(color = PureWhite, topLeft = Offset(ambX, ambY), size = Size(ambW, ambH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
-            drawRect(color = TrafficRed, topLeft = Offset(ambX + ambW / 2f - 2f, ambY + ambH * 0.35f), size = Size(4f, 14f))
-            drawRect(color = TrafficRed, topLeft = Offset(ambX + ambW / 2f - 7f, ambY + ambH * 0.35f + 5f), size = Size(14f, 4f))
-            drawCircle(color = if (isBeaconRed) TrafficRed else Color(0xFF2980B9), radius = 12f, center = Offset(ambX + ambW * 0.35f, ambY - 4f))
-            drawCircle(color = if (!isBeaconRed) TrafficRed else Color(0xFF2980B9), radius = 12f, center = Offset(ambX + ambW * 0.65f, ambY - 4f))
-        }
-
-        8 -> {
-            // 08 — Unsafe Overtaking on Curve (Slow Tricycle in Lane, Oncoming Truck Ahead)
-            val triX = width * 0.56f
-            val triY = hazardY + 4f
-            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(triX - 12f, triY - 14f), size = Size(24f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
-            drawCircle(color = Color(0xFF111111), radius = 6f, center = Offset(triX - 10f, triY + 6f))
-            drawCircle(color = Color(0xFF111111), radius = 6f, center = Offset(triX + 10f, triY + 6f))
-            // Oncoming truck in opposite lane
-            val truckX = width * 0.34f
-            val truckY = horizonY + 8f
-            drawRoundRect(color = Color(0xFF2980B9), topLeft = Offset(truckX, truckY), size = Size(26f, 28f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
-            drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(truckX + 5f, truckY + 22f))
-            drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(truckX + 21f, truckY + 22f))
-        }
-
-        9 -> {
-            // 09 — School Zone (Yellow Diamond Sign & Children on Sidewalk)
-            val poleX = width * 0.80f
-            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 15f), size = Size(3.5f, 50f))
-            val signCenter = Offset(poleX + 1.75f, horizonY - 15f)
-            drawCircle(color = Color(0xFFF1C40F), radius = 14f, center = signCenter)
-            // School children on right sidewalk
-            val child1X = width * 0.74f
-            val childY = hazardY + 8f
-            drawCircle(color = Color(0xFF1E272E), radius = 5f, center = Offset(child1X, childY - 16f))
-            drawRoundRect(color = Color(0xFF2980B9), topLeft = Offset(child1X - 4f, childY - 11f), size = Size(8f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
-            val child2X = width * 0.77f
-            drawCircle(color = Color(0xFF1E272E), radius = 4.5f, center = Offset(child2X, childY - 14f))
-            drawRoundRect(color = Color(0xFFE91E63), topLeft = Offset(child2X - 3.5f, childY - 9.5f), size = Size(7f, 14f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
-        }
-
-        10 -> {
-            // 10 — Motorcycle Traffic Lane-Filtering (Realistic Bikes & Riders)
-            val mc1X = width * 0.26f
-            val mc1Y = hazardY + (height * 0.12f * (t * 0.9f).coerceIn(0f, 1f))
-            // Left Bike
-            drawOval(color = Color(0xFF111111), topLeft = Offset(mc1X - 5f, mc1Y + 10f), size = Size(10f, 22f))
-            drawRoundRect(color = Color(0xFFC0392B), topLeft = Offset(mc1X - 10f, mc1Y - 2f), size = Size(20f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
-            drawLine(color = Color(0xFF111111), start = Offset(mc1X - 16f, mc1Y + 2f), end = Offset(mc1X + 16f, mc1Y + 2f), strokeWidth = 3f)
-            drawCircle(color = Color(0x66FFF59D), radius = 14f, center = Offset(mc1X, mc1Y + 6f))
-            drawCircle(color = Color(0xFFFFF9C4), radius = 6f, center = Offset(mc1X, mc1Y + 6f))
-            drawCircle(color = Color(0xFF2C3E50), radius = 9f, center = Offset(mc1X, mc1Y - 18f))
-            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(mc1X - 7f, mc1Y - 20f), size = Size(14f, 5f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5f, 1.5f))
-
-            // Right Bike
-            val mc2X = width * 0.74f
-            val mc2Y = hazardY + 8f + (height * 0.10f * (t * 0.8f).coerceIn(0f, 1f))
-            drawOval(color = Color(0xFF111111), topLeft = Offset(mc2X - 5f, mc2Y + 10f), size = Size(10f, 22f))
-            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(mc2X - 10f, mc2Y - 2f), size = Size(20f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
-            drawLine(color = Color(0xFF111111), start = Offset(mc2X - 16f, mc2Y + 2f), end = Offset(mc2X + 16f, mc2Y + 2f), strokeWidth = 3f)
-            drawCircle(color = Color(0x66FFF59D), radius = 14f, center = Offset(mc2X, mc2Y + 6f))
-            drawCircle(color = Color(0xFFFFF9C4), radius = 6f, center = Offset(mc2X, mc2Y + 6f))
-            drawCircle(color = Color(0xFFF1C40F), radius = 9f, center = Offset(mc2X, mc2Y - 18f))
-            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(mc2X - 7f, mc2Y - 20f), size = Size(14f, 5f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5f, 1.5f))
-        }
-
-        11 -> {
-            // 11 — Uncontrolled Intersection Conflict (Cross Vehicle Entering from Right)
-            drawRect(color = Color(0xFF2C3138), topLeft = Offset(0f, hazardY - 6f), size = Size(width, 28f))
-            val crossCarProgress = (t * 1.1f).coerceIn(0f, 1f)
-            val crossCarX = width * (0.88f - crossCarProgress * 0.42f)
-            val crossCarY = hazardY - 2f
-            drawRoundRect(color = Color(0xFF7F8C8D), topLeft = Offset(crossCarX, crossCarY), size = Size(36f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
-            drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, hazardY + 24f), size = Size(width * 0.56f, 6f))
-        }
-
-        12 -> {
-            // 12 — Night Driving (Low-Beam Headlight Illumination & Edge Fog Line)
-            val beamPath = Path().apply {
-                moveTo(width * 0.36f, height * 0.72f)
-                lineTo(width * 0.24f, hazardY + 12f)
-                lineTo(width * 0.76f, hazardY + 12f)
-                lineTo(width * 0.64f, height * 0.72f)
-                close()
-            }
-            drawPath(beamPath, color = Color(0x33FFF59D))
-            val onX = width * 0.35f
-            val onY = horizonY + 6f
-            drawCircle(color = Color(0xFFFFFDE7), radius = 8f, center = Offset(onX, onY))
-            drawCircle(color = Color(0xFFFFFDE7), radius = 8f, center = Offset(onX + 16f, onY))
-        }
-
-        13 -> {
-            // 13 — Distracted Driving / Mobile Phone Ringing (Phone Prohibited Symbol)
-            val poleX = width * 0.78f
-            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 10f), size = Size(3.5f, 45f))
-            val signCenter = Offset(poleX + 1.75f, horizonY - 10f)
-            drawCircle(color = PureWhite, radius = 14f, center = signCenter)
-            drawCircle(color = TrafficRed, radius = 14f, center = signCenter, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.5f))
-            drawLine(color = TrafficRed, start = Offset(signCenter.x - 10f, signCenter.y - 10f), end = Offset(signCenter.x + 10f, signCenter.y + 10f), strokeWidth = 2.5f)
-        }
-
-        14 -> {
-            // 14 — Fatigued Driving / Rest Area (Blue Rest Stop Sign on Right)
-            val poleX = width * 0.78f
-            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 15f), size = Size(3.5f, 50f))
-            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(poleX - 10f, horizonY - 35f), size = Size(26f, 22f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
-            drawRect(color = PureWhite, topLeft = Offset(poleX - 4f, horizonY - 26f), size = Size(14f, 5f))
-        }
-
-        15 -> {
-            // 15 — Regulatory STOP Sign
-            val poleX = width * 0.76f
-            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 10f), size = Size(3.5f, 45f))
-            val signRadius = 14f
-            val signCenter = Offset(poleX + 1.75f, horizonY - 10f)
-            drawCircle(color = TrafficRed, radius = signRadius, center = signCenter)
-            drawCircle(color = PureWhite, radius = signRadius - 1.5f, center = signCenter, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5f))
+            // Stop Line on Road
             drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, hazardY + 10f), size = Size(width * 0.56f, 7f))
         }
 
-        16 -> {
-            // 16 — Slippery Road (Warning Diamond Sign & Counter-Steer)
+        3 -> {
+            // 03 — Motorcycle Overtaking on Left Blind Spot
+            val mcX = width * 0.28f
+            val mcY = hazardY + (height * 0.18f * (t * 1.15f).coerceIn(0f, 1f))
+            // Bike Shadow
+            drawOval(color = Color(0x66000000), topLeft = Offset(mcX - 10f, mcY + 14f), size = Size(20f, 8f))
+            // Rubber Wheels
+            drawOval(color = Color(0xFF111111), topLeft = Offset(mcX - 4f, mcY + 6f), size = Size(8f, 18f))
+            // Chrome Chassis & Engine
+            drawRoundRect(color = Color(0xFF78909C), topLeft = Offset(mcX - 7f, mcY - 4f), size = Size(14f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            // Headlight Glow
+            drawCircle(color = Color(0x55FFF59D), radius = 14f, center = Offset(mcX, mcY - 8f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 5f, center = Offset(mcX, mcY - 8f))
+            // Rider in riding jacket & helmet
+            drawRoundRect(color = Color(0xFF1565C0), topLeft = Offset(mcX - 8f, mcY - 14f), size = Size(16f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0xFF212121), radius = 8f, center = Offset(mcX, mcY - 22f))
+            drawRoundRect(color = Color(0xFFECEFF1), topLeft = Offset(mcX - 6f, mcY - 24f), size = Size(12f, 4f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1f, 1f))
+        }
+
+        4 -> {
+            // 04 — Sudden Braking Red Compact SUV Ahead
+            val leadW = width * 0.30f
+            val leadH = height * 0.20f
+            val leadX = (width - leadW) / 2f
+            val leadY = hazardY - 16f
+            // Ground shadow
+            drawOval(color = Color(0x66000000), topLeft = Offset(leadX + 6f, leadY + leadH - 2f), size = Size(leadW - 12f, 12f))
+            // Rubber tires
+            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(leadX + 4f, leadY + leadH * 0.65f), size = Size(leadW * 0.16f, leadH * 0.35f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(leadX + leadW - leadW * 0.16f - 4f, leadY + leadH * 0.65f), size = Size(leadW * 0.16f, leadH * 0.35f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            // Red Metallic Body
+            drawRoundRect(color = Color(0xFFC0392B), topLeft = Offset(leadX, leadY + leadH * 0.30f), size = Size(leadW, leadH * 0.60f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f))
+            // Upper Cabin & Tinted Glass
+            drawRoundRect(color = Color(0xFF962D22), topLeft = Offset(leadX + leadW * 0.10f, leadY), size = Size(leadW * 0.80f, leadH * 0.45f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(10f, 10f))
+            drawRoundRect(color = Color(0xFF0F172A), topLeft = Offset(leadX + leadW * 0.15f, leadY + 4f), size = Size(leadW * 0.70f, leadH * 0.32f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
+            // Active Bright Red Brake Lights with Halos
+            drawCircle(color = Color(0x66FF1744), radius = 14f, center = Offset(leadX + 10f, leadY + leadH * 0.52f))
+            drawCircle(color = TrafficRed, radius = 7f, center = Offset(leadX + 10f, leadY + leadH * 0.52f))
+            drawCircle(color = Color(0xFFFFCDD2), radius = 3.5f, center = Offset(leadX + 10f, leadY + leadH * 0.52f))
+            drawCircle(color = Color(0x66FF1744), radius = 14f, center = Offset(leadX + leadW - 10f, leadY + leadH * 0.52f))
+            drawCircle(color = TrafficRed, radius = 7f, center = Offset(leadX + leadW - 10f, leadY + leadH * 0.52f))
+            drawCircle(color = Color(0xFFFFCDD2), radius = 3.5f, center = Offset(leadX + leadW - 10f, leadY + leadH * 0.52f))
+            // Third Brake Light
+            drawRoundRect(color = TrafficRed, topLeft = Offset(leadX + leadW * 0.38f, leadY + 5f), size = Size(leadW * 0.24f, 4f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1f, 1f))
+        }
+
+        5 -> {
+            // 05 — Heavy Rain, Water Puddles & Reduced Visibility
+            val rainShift = (t * 26f) % 1f
+            for (i in 0..32) {
+                val rx = width * ((i * 0.04f + rainShift * 0.05f) % 1f)
+                val ry = height * ((i * 0.07f + rainShift) % 1f)
+                drawLine(color = Color(0xFF81D4FA).copy(alpha = 0.75f), start = Offset(rx, ry), end = Offset(rx - 8f, ry + 22f), strokeWidth = 1.6f)
+            }
+            // Wet asphalt reflection pool
+            drawOval(color = Color(0x44607D8B), topLeft = Offset(width * 0.28f, hazardY), size = Size(width * 0.44f, 20f))
+            drawOval(color = Color(0x33B0BEC5), topLeft = Offset(width * 0.34f, hazardY + 4f), size = Size(width * 0.32f, 10f))
+        }
+
+        6 -> {
+            // 06 — Road Work Construction Drums & Cones Ahead
+            val coneY = hazardY + 12f
+            for (i in 0..2) {
+                val cx = width * (0.38f + i * 0.08f)
+                // Shadow
+                drawOval(color = Color(0x55000000), topLeft = Offset(cx - 10f, coneY + 2f), size = Size(20f, 6f))
+                // Orange Cone Body
+                val conePath = Path().apply {
+                    moveTo(cx, coneY - 26f)
+                    lineTo(cx + 10f, coneY)
+                    lineTo(cx - 10f, coneY)
+                    close()
+                }
+                drawPath(conePath, color = Color(0xFFFF6D00))
+                // White Reflective Collars
+                drawRect(color = PureWhite, topLeft = Offset(cx - 5f, coneY - 16f), size = Size(10f, 4f))
+                drawRect(color = PureWhite, topLeft = Offset(cx - 7f, coneY - 9f), size = Size(14f, 4.5f))
+            }
+            // Warning Detour Sign on Tripod
+            val signX = width * 0.65f
+            val signY = hazardY - 14f
+            drawRect(color = Color(0xFF424242), topLeft = Offset(signX + 11f, signY), size = Size(3f, 32f))
+            drawRoundRect(color = Color(0xFFFF6D00), topLeft = Offset(signX, signY - 20f), size = Size(25f, 25f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = PureWhite, radius = 8f, center = Offset(signX + 12.5f, signY - 7.5f))
+        }
+
+        7 -> {
+            // 07 — Approaching Emergency Ambulance (Yield to Shoulder)
+            val isBeaconRed = (t * 8f).toInt() % 2 == 0
+            val ambX = width * 0.24f
+            val ambY = hazardY - 18f
+            val ambW = width * 0.26f
+            val ambH = height * 0.22f
+            // Shadow
+            drawOval(color = Color(0x66000000), topLeft = Offset(ambX + 4f, ambY + ambH - 2f), size = Size(ambW - 8f, 12f))
+            // Body
+            drawRoundRect(color = PureWhite, topLeft = Offset(ambX, ambY), size = Size(ambW, ambH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
+            drawRoundRect(color = Color(0xFFCFD8DC), topLeft = Offset(ambX, ambY), size = Size(ambW, ambH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f), style = Stroke(width = 1.5f))
+            // Red Medical Cross
+            drawRect(color = TrafficRed, topLeft = Offset(ambX + ambW / 2f - 3f, ambY + ambH * 0.35f), size = Size(6f, 20f))
+            drawRect(color = TrafficRed, topLeft = Offset(ambX + ambW / 2f - 10f, ambY + ambH * 0.35f + 7f), size = Size(20f, 6f))
+            // Chevrons on lower bumper
+            for (c in 0..4) {
+                val cx = ambX + c * (ambW / 5f)
+                drawRect(color = if (c % 2 == 0) TrafficRed else Color(0xFFF1C40F), topLeft = Offset(cx, ambY + ambH * 0.82f), size = Size(ambW / 5f, ambH * 0.16f))
+            }
+            // Flashing Emergency Lightbars
+            drawCircle(color = if (isBeaconRed) TrafficRed else Color(0xFF1976D2), radius = 14f, center = Offset(ambX + ambW * 0.30f, ambY - 6f))
+            drawCircle(color = if (isBeaconRed) PureWhite else Color(0xFF90CAF9), radius = 5f, center = Offset(ambX + ambW * 0.30f, ambY - 6f))
+            drawCircle(color = if (!isBeaconRed) TrafficRed else Color(0xFF1976D2), radius = 14f, center = Offset(ambX + ambW * 0.70f, ambY - 6f))
+            drawCircle(color = if (!isBeaconRed) PureWhite else Color(0xFF90CAF9), radius = 5f, center = Offset(ambX + ambW * 0.70f, ambY - 6f))
+        }
+
+        8 -> {
+            // 08 — Slow Motorized Tricycle Ahead on Blind Curve (Strictly No Overtaking)
+            val triX = width * 0.56f
+            val triY = hazardY + 8f
+            // Passenger Sidecar Cab
+            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(triX - 16f, triY - 18f), size = Size(32f, 24f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
+            drawRect(color = PureWhite, topLeft = Offset(triX - 14f, triY - 14f), size = Size(28f, 8f))
+            // Tricycle Wheels & Mudguards
+            drawCircle(color = Color(0xFF111111), radius = 7f, center = Offset(triX - 12f, triY + 8f))
+            drawCircle(color = Color(0xFF111111), radius = 7f, center = Offset(triX + 12f, triY + 8f))
+            drawCircle(color = Color(0xFFCFD8DC), radius = 3.5f, center = Offset(triX - 12f, triY + 8f))
+            drawCircle(color = Color(0xFFCFD8DC), radius = 3.5f, center = Offset(triX + 12f, triY + 8f))
+            // Oncoming Heavy Truck around Curve in Opposite Lane
+            val truckX = width * 0.32f
+            val truckY = horizonY + 10f
+            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(truckX, truckY), size = Size(30f, 32f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 5f, center = Offset(truckX + 6f, truckY + 24f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 5f, center = Offset(truckX + 24f, truckY + 24f))
+        }
+
+        9 -> {
+            // 09 — School Zone: Children on Sidewalk & DPWH Pentagon Sign
+            val poleX = width * 0.80f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 24f), size = Size(3.5f, 60f))
+            // DPWH Fluorescent Yellow-Green Pentagon
+            val pentagonCenter = Offset(poleX + 1.75f, horizonY - 24f)
+            drawCircle(color = Color(0xFFF1C40F), radius = 15f, center = pentagonCenter)
+            drawCircle(color = Color(0xFF212121), radius = 3.5f, center = Offset(pentagonCenter.x - 3f, pentagonCenter.y - 4f))
+            drawCircle(color = Color(0xFF212121), radius = 3f, center = Offset(pentagonCenter.x + 4f, pentagonCenter.y - 2f))
+
+            // School Children walking safely on right sidewalk behind red/white curb
+            val child1X = width * 0.74f
+            val childY = hazardY + 12f
+            // Child 1
+            drawCircle(color = Color(0xFFFFCC80), radius = 5f, center = Offset(child1X, childY - 18f))
+            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(child1X - 4.5f, childY - 13f), size = Size(9f, 15f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+            // School backpack
+            drawRoundRect(color = Color(0xFFE91E63), topLeft = Offset(child1X + 2f, childY - 12f), size = Size(5f, 10f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+            // Child 2
+            val child2X = width * 0.78f
+            drawCircle(color = Color(0xFFFFCC80), radius = 4.5f, center = Offset(child2X, childY - 16f))
+            drawRoundRect(color = Color(0xFFE91E63), topLeft = Offset(child2X - 4f, childY - 11.5f), size = Size(8f, 13f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+        }
+
+        10 -> {
+            // 10 — Motorcycle Traffic Lane-Filtering (Detailed Sport Motorcycle & Scooter)
+            // Left Underbone Sport Motorcycle
+            val mc1X = width * 0.25f
+            val mc1Y = hazardY + (height * 0.14f * (t * 0.85f).coerceIn(0f, 1f))
+            // Shadow
+            drawOval(color = Color(0x66000000), topLeft = Offset(mc1X - 10f, mc1Y + 16f), size = Size(20f, 8f))
+            // Rubber wheel & spoked rim
+            drawOval(color = Color(0xFF111111), topLeft = Offset(mc1X - 5f, mc1Y + 8f), size = Size(10f, 24f))
+            drawCircle(color = Color(0xFFCFD8DC), radius = 4f, center = Offset(mc1X, mc1Y + 20f))
+            // Red Sport Fairing & Chrome Exhaust
+            drawRoundRect(color = Color(0xFFC0392B), topLeft = Offset(mc1X - 11f, mc1Y - 4f), size = Size(22f, 20f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawLine(color = Color(0xFFCFD8DC), start = Offset(mc1X - 10f, mc1Y + 12f), end = Offset(mc1X - 16f, mc1Y + 4f), strokeWidth = 2.5f)
+            // Crystal Headlight Glow
+            drawCircle(color = Color(0x66FFF59D), radius = 16f, center = Offset(mc1X, mc1Y + 4f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 6f, center = Offset(mc1X, mc1Y + 4f))
+            // Rider in protective gear & helmet
+            drawRoundRect(color = Color(0xFF263238), topLeft = Offset(mc1X - 9f, mc1Y - 14f), size = Size(18f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0xFFC0392B), radius = 9f, center = Offset(mc1X, mc1Y - 22f))
+            drawRoundRect(color = Color(0xFF212121), topLeft = Offset(mc1X - 7f, mc1Y - 24f), size = Size(14f, 5f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5f, 1.5f))
+
+            // Right Commuter Scooter
+            val mc2X = width * 0.75f
+            val mc2Y = hazardY + 6f + (height * 0.12f * (t * 0.75f).coerceIn(0f, 1f))
+            // Shadow
+            drawOval(color = Color(0x66000000), topLeft = Offset(mc2X - 10f, mc2Y + 16f), size = Size(20f, 8f))
+            drawOval(color = Color(0xFF111111), topLeft = Offset(mc2X - 5f, mc2Y + 8f), size = Size(10f, 24f))
+            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(mc2X - 11f, mc2Y - 4f), size = Size(22f, 20f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0x66FFF59D), radius = 16f, center = Offset(mc2X, mc2Y + 4f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 6f, center = Offset(mc2X, mc2Y + 4f))
+            // Rider with High-Vis Helmet
+            drawRoundRect(color = Color(0xFF37474F), topLeft = Offset(mc2X - 9f, mc2Y - 14f), size = Size(18f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0xFFF1C40F), radius = 9f, center = Offset(mc2X, mc2Y - 22f))
+            drawRoundRect(color = Color(0xFF212121), topLeft = Offset(mc2X - 7f, mc2Y - 24f), size = Size(14f, 5f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5f, 1.5f))
+        }
+
+        11 -> {
+            // 11 — Uncontrolled 4-Way Intersection Conflict (Cross Vehicle Entering)
+            // Crossroad asphalt strip
+            drawRect(color = Color(0xFF21272E), topLeft = Offset(0f, hazardY - 10f), size = Size(width, 32f))
+            // Dotted yield line
+            val crossCarProgress = (t * 1.1f).coerceIn(0f, 1f)
+            val crossCarX = width * (0.86f - crossCarProgress * 0.40f)
+            val crossCarY = hazardY - 4f
+            // Cross Vehicle
+            drawRoundRect(color = Color(0xFF78909C), topLeft = Offset(crossCarX, crossCarY), size = Size(42f, 20f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
+            drawRoundRect(color = Color(0xFF0F172A), topLeft = Offset(crossCarX + 8f, crossCarY - 6f), size = Size(24f, 12f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(crossCarX + 2f, crossCarY + 12f))
+            // Stop Bar
+            drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, hazardY + 26f), size = Size(width * 0.56f, 6f))
+        }
+
+        12 -> {
+            // 12 — Night Driving: Low-Beam Headlight Illumination on Dark Road
+            val beamPath = Path().apply {
+                moveTo(width * 0.36f, height * 0.72f)
+                lineTo(width * 0.20f, hazardY + 8f)
+                lineTo(width * 0.80f, hazardY + 8f)
+                lineTo(width * 0.64f, height * 0.72f)
+                close()
+            }
+            drawPath(beamPath, brush = Brush.verticalGradient(listOf(Color(0x10FFF9C4), Color(0x44FFF9C4)), startY = hazardY, endY = height * 0.72f))
+
+            // Cat's Eyes (Reflective road studs) glowing along center line
+            for (i in 0..4) {
+                val ry = hazardY + (height * 0.22f) * (i / 4f)
+                drawCircle(color = Color(0xFFFFEB3B), radius = 2.5f, center = Offset(width * 0.50f, ry))
+            }
+            // Oncoming vehicle in distance with courteous low beams
+            val onX = width * 0.36f
+            val onY = horizonY + 8f
+            drawCircle(color = Color(0xFFFFFDE7), radius = 7f, center = Offset(onX, onY))
+            drawCircle(color = Color(0xFFFFFDE7), radius = 7f, center = Offset(onX + 18f, onY))
+        }
+
+        13 -> {
+            // 13 — Anti-Distracted Driving (R.A. 10913 Hands-Free Dashboard Phone)
             val poleX = width * 0.78f
-            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 10f), size = Size(3.5f, 45f))
-            drawCircle(color = Color(0xFFF1C40F), radius = 13f, center = Offset(poleX + 1.75f, horizonY - 10f))
-            drawOval(color = Color(0x44B0BEC5), topLeft = Offset(width * 0.32f, hazardY), size = Size(width * 0.36f, 16f))
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 14f), size = Size(3.5f, 48f))
+            val signCenter = Offset(poleX + 1.75f, horizonY - 14f)
+            // Official Prohibitory Red Circle with Diagonal Slash
+            drawCircle(color = PureWhite, radius = 15f, center = signCenter)
+            drawCircle(color = TrafficRed, radius = 15f, center = signCenter, style = Stroke(width = 3f))
+            drawLine(color = TrafficRed, start = Offset(signCenter.x - 11f, signCenter.y - 11f), end = Offset(signCenter.x + 11f, signCenter.y + 11f), strokeWidth = 3f)
+            // Phone silhouette inside
+            drawRoundRect(color = Color(0xFF212121), topLeft = Offset(signCenter.x - 4f, signCenter.y - 8f), size = Size(8f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.5f, 1.5f))
+        }
+
+        14 -> {
+            // 14 — Driver Fatigue: Illuminated Rest Area Highway Exit on Right
+            val poleX = width * 0.80f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 20f), size = Size(3.5f, 55f))
+            // Blue International Service Sign (P + Bed/Coffee)
+            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(poleX - 12f, horizonY - 42f), size = Size(30f, 26f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawRoundRect(color = PureWhite, topLeft = Offset(poleX - 12f, horizonY - 42f), size = Size(30f, 26f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f), style = Stroke(width = 1.5f))
+            // White "P" symbol
+            drawRect(color = PureWhite, topLeft = Offset(poleX - 7f, horizonY - 37f), size = Size(3.5f, 16f))
+            drawRoundRect(color = PureWhite, topLeft = Offset(poleX - 7f, horizonY - 37f), size = Size(10f, 9f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+            // Exit Lane asphalt flare on right
+            val exitPath = Path().apply {
+                moveTo(width * 0.65f, horizonY)
+                lineTo(width * 0.85f, horizonY)
+                lineTo(width * 1.05f, height)
+                lineTo(width * 0.90f, height)
+                close()
+            }
+            drawPath(exitPath, color = Color(0xFF1A232E))
+        }
+
+        15 -> {
+            // 15 — Regulatory STOP Sign & Solid Stop Bar
+            val poleX = width * 0.76f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 14f), size = Size(3.5f, 50f))
+            val signCenter = Offset(poleX + 1.75f, horizonY - 14f)
+            val signRadius = 16f
+            // Octagonal Red Sign
+            drawCircle(color = TrafficRed, radius = signRadius, center = signCenter)
+            drawCircle(color = PureWhite, radius = signRadius - 1.5f, center = signCenter, style = Stroke(width = 1.5f))
+            // White "STOP" bar representation
+            drawRect(color = PureWhite, topLeft = Offset(signCenter.x - 10f, signCenter.y - 3f), size = Size(20f, 6f))
+            // Stop Bar on asphalt
+            drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, hazardY + 12f), size = Size(width * 0.56f, 7f))
+        }
+
+        16 -> {
+            // 16 — Slippery Wet Road & Rainbow Oil Sheen Patch
+            val poleX = width * 0.78f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 14f), size = Size(3.5f, 48f))
+            drawCircle(color = Color(0xFFF1C40F), radius = 14f, center = Offset(poleX + 1.75f, horizonY - 14f))
+            // Oil sheen puddle
+            drawOval(
+                brush = Brush.horizontalGradient(listOf(Color(0x44FF5722), Color(0x444CAF50), Color(0x442196F3), Color(0x449C27B0))),
+                topLeft = Offset(width * 0.32f, hazardY + 2f),
+                size = Size(width * 0.36f, 18f)
+            )
         }
 
         17 -> {
-            // 17 — Aggressive Driver Tailgating (SUV in Rear Mirror / Adjacent Lane Pass)
+            // 17 — Aggressive Driver Tailgating (Lifted Black Pickup Truck Passing Safely)
             val passProgress = (t * 1.3f).coerceIn(0f, 1f)
-            val suvX = width * 0.28f
-            val suvY = height * (0.85f - passProgress * 0.55f)
-            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(suvX - 12f, suvY - 16f), size = Size(24f, 32f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
-            drawCircle(color = Color(0xFFFFFDE7), radius = 5f, center = Offset(suvX - 8f, suvY - 14f))
-            drawCircle(color = Color(0xFFFFFDE7), radius = 5f, center = Offset(suvX + 8f, suvY - 14f))
+            val truckX = width * 0.26f
+            val truckY = height * (0.84f - passProgress * 0.52f)
+            // Aggressive black pickup truck body
+            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(truckX - 16f, truckY - 20f), size = Size(32f, 40f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
+            // High beam headlights
+            drawCircle(color = Color(0x66FFF59D), radius = 12f, center = Offset(truckX - 10f, truckY - 18f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 6f, center = Offset(truckX - 10f, truckY - 18f))
+            drawCircle(color = Color(0x66FFF59D), radius = 12f, center = Offset(truckX + 10f, truckY - 18f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 6f, center = Offset(truckX + 10f, truckY - 18f))
         }
 
         18 -> {
-            // 18 — Sudden Pedestrian from Behind Passenger Jeepney
+            // 18 — Authentic Philippine Jeepney Dropping Off Passenger at Curb
             val jeepX = width * 0.68f
-            val jeepY = hazardY - 14f
-            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(jeepX, jeepY), size = Size(width * 0.24f, height * 0.22f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
-            drawRect(color = PureWhite, topLeft = Offset(jeepX + 4f, jeepY + 6f), size = Size(width * 0.22f, 10f))
-            val pedX = jeepX - 8f - ((t * 2f).coerceAtMost(1f) * 16f)
-            val pedY = hazardY + 6f
-            drawCircle(color = Color(0xFF1E272E), radius = 6f, center = Offset(pedX, pedY - 16f))
-            drawRoundRect(color = Color(0xFFE74C3C), topLeft = Offset(pedX - 4f, pedY - 10f), size = Size(8f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+            val jeepY = hazardY - 16f
+            val jeepW = width * 0.25f
+            val jeepH = height * 0.24f
+            // Jeepney Body with Chrome Grille & Stainless Accents
+            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(jeepX, jeepY), size = Size(jeepW, jeepH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
+            drawRect(color = PureWhite, topLeft = Offset(jeepX + 4f, jeepY + 6f), size = Size(jeepW * 0.88f, 10f))
+            // Route Banner
+            drawRect(color = Color(0xFFF1C40F), topLeft = Offset(jeepX + 4f, jeepY + jeepH * 0.40f), size = Size(jeepW * 0.88f, 8f))
+            // Wheels
+            drawCircle(color = Color(0xFF111111), radius = 8f, center = Offset(jeepX + 8f, jeepY + jeepH))
+            drawCircle(color = Color(0xFF111111), radius = 8f, center = Offset(jeepX + jeepW - 8f, jeepY + jeepH))
+            // Passenger stepping down safely on sidewalk
+            val pedX = jeepX - 12f - ((t * 1.5f).coerceAtMost(1f) * 14f)
+            val pedY = hazardY + 8f
+            drawCircle(color = Color(0xFFFFCC80), radius = 6f, center = Offset(pedX, pedY - 18f))
+            drawRoundRect(color = Color(0xFFE74C3C), topLeft = Offset(pedX - 4f, pedY - 12f), size = Size(8f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
         }
 
         19 -> {
-            // 19 — Tire Blowout / Vehicle Problem (Coasting to Shoulder with Hazards)
-            val debrisX = width * 0.44f
-            val debrisY = hazardY + 12f
-            drawOval(color = Color(0xFF111111), topLeft = Offset(debrisX, debrisY), size = Size(14f, 6f))
-            drawOval(color = Color(0xFF111111), topLeft = Offset(debrisX + 16f, debrisY + 4f), size = Size(10f, 5f))
+            // 19 — Tire Problem / Highway Shoulder with Early Warning Device (EWD)
+            val ewdX = width * 0.45f
+            val ewdY = hazardY + 14f
+            // Orange Reflective Warning Triangle on road
+            val trianglePath = Path().apply {
+                moveTo(ewdX, ewdY - 18f)
+                lineTo(ewdX + 12f, ewdY)
+                lineTo(ewdX - 12f, ewdY)
+                close()
+            }
+            drawPath(trianglePath, color = Color(0xFFFF6D00))
+            drawPath(trianglePath, color = PureWhite, style = Stroke(width = 2f))
         }
 
         20 -> {
-            // 20 — Complex Multi-Hazard (Rain + Tricycle + Jeepney + Umbrella Pedestrian)
-            val rainShift = (t * 22f) % 1f
-            for (i in 0..16) {
-                val rx = width * ((i * 0.07f + rainShift * 0.05f) % 1f)
-                val ry = height * ((i * 0.10f + rainShift) % 1f)
-                drawLine(color = Color(0xFF81D4FA).copy(alpha = 0.60f), start = Offset(rx, ry), end = Offset(rx - 6f, ry + 16f), strokeWidth = 1.5f)
+            // 20 — Complex Compound Multi-Hazard (Rain, Jeepney, Tricycle, Umbrella Pedestrian)
+            val rainShift = (t * 26f) % 1f
+            for (i in 0..24) {
+                val rx = width * ((i * 0.05f + rainShift * 0.05f) % 1f)
+                val ry = height * ((i * 0.08f + rainShift) % 1f)
+                drawLine(color = Color(0xFF81D4FA).copy(alpha = 0.65f), start = Offset(rx, ry), end = Offset(rx - 7f, ry + 18f), strokeWidth = 1.5f)
             }
-            // Jeepney on right curb
+            // Jeepney at right curb
             val jX = width * 0.72f
-            val jY = hazardY - 10f
-            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(jX, jY), size = Size(width * 0.20f, height * 0.18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
-            // Pedestrian with umbrella crossing
-            val pedX = width * 0.46f
+            val jY = hazardY - 12f
+            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(jX, jY), size = Size(width * 0.22f, height * 0.20f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
+            // Pedestrian with Purple Umbrella Crossing
+            val pedX = width * 0.44f
             val pedY = hazardY + 8f
-            drawArc(color = Color(0xFF9C27B0), startAngle = 180f, sweepAngle = 180f, useCenter = true, topLeft = Offset(pedX - 10f, pedY - 24f), size = Size(20f, 12f))
-            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(pedX - 3f, pedY - 12f), size = Size(6f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+            drawArc(color = Color(0xFF9C27B0), startAngle = 180f, sweepAngle = 180f, useCenter = true, topLeft = Offset(pedX - 14f, pedY - 26f), size = Size(28f, 14f))
+            drawCircle(color = Color(0xFFFFCC80), radius = 5f, center = Offset(pedX, pedY - 15f))
+            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(pedX - 4f, pedY - 10f), size = Size(8f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
         }
 
         else -> {
-            // Fallback Hazard
             drawRect(color = PureWhite, topLeft = Offset(width * 0.25f, hazardY + 10f), size = Size(width * 0.50f, 6f))
             drawCircle(color = AmberYellow, radius = 9f, center = Offset(width * 0.50f, hazardY))
         }
     }
+}
 
-    // 3. Projected Green Safe Buffer Zone on Asphalt (Ahead of our car)
-    if (isBraking) {
-        val bufferTopY = hazardY + 16f
-        val bufferBottomY = height * 0.64f
-        val bufferPath = Path().apply {
-            moveTo(width * 0.30f, bufferTopY)
-            lineTo(width * 0.70f, bufferTopY)
-            lineTo(width * 0.82f, bufferBottomY)
-            lineTo(width * 0.18f, bufferBottomY)
-            close()
-        }
-        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.22f))
-        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.80f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.5f))
-        drawLine(color = EmeraldGreen, start = Offset(width * 0.28f, bufferTopY), end = Offset(width * 0.72f, bufferTopY), strokeWidth = 3.5f)
+// ────────────────────────────────────────────────────────────────────────────
+// CLEAR VISUAL UNDERSTANDABILITY INDICATORS & TRAJECTORY BUFFERS
+// ────────────────────────────────────────────────────────────────────────────
+
+private fun DrawScope.drawUnderstandabilityHUD(
+    scenarioNumber: Int,
+    t: Float,
+    width: Float,
+    height: Float,
+    horizonY: Float,
+    isBraking: Boolean
+) {
+    val hazardY = height * 0.50f
+
+    // 1. Scenario 10: Special Central Lane Guideline Corridors (User's Exact Scenario)
+    if (scenarioNumber == 10) {
+        val corridorTopY = horizonY + 12f
+        val corridorBotY = height * 0.70f
+        // Left safe corridor border
+        drawLine(
+            color = EmeraldGreen.copy(alpha = 0.85f),
+            start = Offset(width * 0.38f, corridorTopY),
+            end = Offset(width * 0.32f, corridorBotY),
+            strokeWidth = 3f
+        )
+        // Right safe corridor border
+        drawLine(
+            color = EmeraldGreen.copy(alpha = 0.85f),
+            start = Offset(width * 0.62f, corridorTopY),
+            end = Offset(width * 0.68f, corridorBotY),
+            strokeWidth = 3f
+        )
     }
 
-    // 4. Third-Person Learner Vehicle (Seen From Behind / Elevated Chase Cam)
-    val lateralShift = if (scenarioNumber == 7 || scenarioNumber == 14 || scenarioNumber == 17 || scenarioNumber == 19) (t * 0.18f).coerceAtMost(0.18f) else 0f
+    // 2. Projected Green Safe Stopping Buffer Zone on Asphalt (Ahead of our car)
+    if (isBraking) {
+        val bufferTopY = hazardY + 14f
+        val bufferBottomY = height * 0.64f
+        val bufferPath = Path().apply {
+            moveTo(width * 0.32f, bufferTopY)
+            lineTo(width * 0.68f, bufferTopY)
+            lineTo(width * 0.80f, bufferBottomY)
+            lineTo(width * 0.20f, bufferBottomY)
+            close()
+        }
+        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.20f))
+        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.80f), style = Stroke(width = 2.5f))
+        drawLine(color = EmeraldGreen, start = Offset(width * 0.30f, bufferTopY), end = Offset(width * 0.70f, bufferTopY), strokeWidth = 3.5f)
+    }
+
+    // 3. Lane Change Trajectory Indicator for Shoulder Yield / Lane Change Scenarios
+    if (scenarioNumber == 7 || scenarioNumber == 14 || scenarioNumber == 17 || scenarioNumber == 19) {
+        val arrowProgress = (t * 1.5f).coerceIn(0f, 1f)
+        val arrowStartY = height * 0.78f
+        val arrowEndY = height * 0.60f
+        val arrowStartX = width * 0.50f
+        val arrowEndX = width * (0.50f + arrowProgress * 0.16f)
+
+        val trajectoryPath = Path().apply {
+            moveTo(arrowStartX, arrowStartY)
+            quadraticTo(width * 0.58f, (arrowStartY + arrowEndY) / 2f, arrowEndX, arrowEndY)
+        }
+        drawPath(trajectoryPath, color = EmeraldGreen.copy(alpha = 0.85f), style = Stroke(width = 3.5f))
+        drawCircle(color = EmeraldGreen, radius = 5f, center = Offset(arrowEndX, arrowEndY))
+    }
+}
+
+// ────────────────────────────────────────────────────────────────────────────
+// REALISTIC 3RD-PERSON LEARNER VEHICLE (CHASE CAMERA ELEVATED VIEW)
+// ────────────────────────────────────────────────────────────────────────────
+
+private fun DrawScope.drawThirdPersonLearnerVehicle(
+    scenarioNumber: Int,
+    t: Float,
+    width: Float,
+    height: Float,
+    isBraking: Boolean
+) {
+    val lateralShift = if (scenarioNumber == 7 || scenarioNumber == 14 || scenarioNumber == 17 || scenarioNumber == 19) {
+        (t * 0.18f).coerceAtMost(0.18f)
+    } else 0f
+
     val carCenterX = width * (0.50f + lateralShift)
     val carCenterY = if (t >= 0.75f) height * 0.74f else height * (0.76f - (t * 0.02f))
 
@@ -1712,68 +2053,100 @@ private fun DrawScope.drawAnimatedProperWayScene(
     val carLeft = carCenterX - carW / 2f
     val carTop = carCenterY - carH / 2f
 
-    // A. Ground Shadow
+    // A. Realistic Soft Contact Patch Ground Shadow
     drawOval(
         color = Color(0x66000000),
-        topLeft = Offset(carLeft + 6f, carTop + carH * 0.86f),
-        size = Size(carW - 12f, 16f)
+        topLeft = Offset(carLeft + 4f, carTop + carH * 0.86f),
+        size = Size(carW - 8f, 18f)
     )
 
-    // B. Rear Rubber Tires
+    // B. Wide Deep-Treaded Rubber Tires
     val tireW = carW * 0.16f
     val tireH = carH * 0.40f
     drawRoundRect(
         color = Color(0xFF111111),
-        topLeft = Offset(carLeft + 6f, carTop + carH * 0.58f),
+        topLeft = Offset(carLeft + 5f, carTop + carH * 0.58f),
         size = Size(tireW, tireH),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f)
     )
     drawRoundRect(
         color = Color(0xFF111111),
-        topLeft = Offset(carLeft + carW - 6f - tireW, carTop + carH * 0.58f),
+        topLeft = Offset(carLeft + carW - 5f - tireW, carTop + carH * 0.58f),
         size = Size(tireW, tireH),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f)
     )
 
-    // C. Aerodynamic Side Mirrors
+    // C. Aerodynamic Side Mirrors with Glass Reflections
     drawRoundRect(
-        color = Color(0xFF1C3761),
-        topLeft = Offset(carLeft - 8f, carTop + carH * 0.28f),
-        size = Size(9f, 13f),
-        cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f)
+        color = Color(0xFF15335B),
+        topLeft = Offset(carLeft - 9f, carTop + carH * 0.26f),
+        size = Size(10f, 14f),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f)
     )
     drawRoundRect(
-        color = Color(0xFF1C3761),
-        topLeft = Offset(carLeft + carW - 1f, carTop + carH * 0.28f),
-        size = Size(9f, 13f),
-        cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f)
+        color = Color(0xFFB0BEC5),
+        topLeft = Offset(carLeft - 8f, carTop + carH * 0.28f),
+        size = Size(3f, 10f),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(1f, 1f)
+    )
+    drawRoundRect(
+        color = Color(0xFF15335B),
+        topLeft = Offset(carLeft + carW - 1f, carTop + carH * 0.26f),
+        size = Size(10f, 14f),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f)
+    )
+    drawRoundRect(
+        color = Color(0xFFB0BEC5),
+        topLeft = Offset(carLeft + carW + 5f, carTop + carH * 0.28f),
+        size = Size(3f, 10f),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(1f, 1f)
     )
 
-    // D. Main Bumper & Lower Body (Metallic Navy Blue Sedan)
+    // D. Main Metallic Navy Blue Sedan Bumper & Lower Body
+    val bodyGradient = Brush.verticalGradient(
+        listOf(Color(0xFF24487C), Color(0xFF15335B), Color(0xFF0F223D)),
+        startY = carTop + carH * 0.30f,
+        endY = carTop + carH * 0.94f
+    )
     drawRoundRect(
-        color = Color(0xFF1C3761),
-        topLeft = Offset(carLeft, carTop + carH * 0.32f),
-        size = Size(carW, carH * 0.62f),
+        brush = bodyGradient,
+        topLeft = Offset(carLeft, carTop + carH * 0.30f),
+        size = Size(carW, carH * 0.64f),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(14f, 14f)
     )
 
-    // Dark Bumper Lip & Diffuser
-    drawRoundRect(
-        color = Color(0xFF17243A),
-        topLeft = Offset(carLeft + 8f, carTop + carH * 0.70f),
-        size = Size(carW - 16f, carH * 0.24f),
-        cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f)
+    // Subtle Metallic Specular Highlight Line
+    drawLine(
+        color = Color(0x44FFFFFF),
+        start = Offset(carLeft + 8f, carTop + carH * 0.32f),
+        end = Offset(carLeft + carW - 8f, carTop + carH * 0.32f),
+        strokeWidth = 2f
     )
 
-    // Twin Exhaust Tips
-    drawCircle(color = Color(0xFFB0BEC5), radius = 3.5f, center = Offset(carLeft + 18f, carTop + carH * 0.85f))
-    drawCircle(color = Color(0xFFB0BEC5), radius = 3.5f, center = Offset(carLeft + carW - 18f, carTop + carH * 0.85f))
+    // Lower Bumper Diffuser & Parking Sensors
+    drawRoundRect(
+        color = Color(0xFF0A1524),
+        topLeft = Offset(carLeft + 8f, carTop + carH * 0.72f),
+        size = Size(carW - 16f, carH * 0.22f),
+        cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f)
+    )
+    // 4 Ultrasonic Parking Sensors
+    for (s in 0..3) {
+        val sensorX = carLeft + 16f + s * ((carW - 32f) / 3f)
+        drawCircle(color = Color(0xFF212121), radius = 2f, center = Offset(sensorX, carTop + carH * 0.76f))
+    }
 
-    // Philippine License Plate (Centered on Bumper)
-    val plateW = carW * 0.34f
+    // Chrome Dual Exhaust Tips
+    drawCircle(color = Color(0xFFCFD8DC), radius = 4f, center = Offset(carLeft + 18f, carTop + carH * 0.86f))
+    drawCircle(color = Color(0xFF212121), radius = 2.5f, center = Offset(carLeft + 18f, carTop + carH * 0.86f))
+    drawCircle(color = Color(0xFFCFD8DC), radius = 4f, center = Offset(carLeft + carW - 18f, carTop + carH * 0.86f))
+    drawCircle(color = Color(0xFF212121), radius = 2.5f, center = Offset(carLeft + carW - 18f, carTop + carH * 0.86f))
+
+    // Philippine Official License Plate (Centered on Bumper)
+    val plateW = carW * 0.36f
     val plateH = carH * 0.18f
     val plateLeft = carCenterX - plateW / 2f
-    val plateTop = carTop + carH * 0.68f
+    val plateTop = carTop + carH * 0.66f
     drawRoundRect(
         color = PureWhite,
         topLeft = Offset(plateLeft, plateTop),
@@ -1785,15 +2158,21 @@ private fun DrawScope.drawAnimatedProperWayScene(
         topLeft = Offset(plateLeft, plateTop),
         size = Size(plateW, plateH),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f),
-        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5f)
+        style = Stroke(width = 1.5f)
     )
+    // Green Philippine LTO Header & Number Representation
     drawRect(
         color = EmeraldGreen,
-        topLeft = Offset(plateLeft + plateW * 0.25f, plateTop + plateH * 0.40f),
-        size = Size(plateW * 0.50f, 3.5f)
+        topLeft = Offset(plateLeft + plateW * 0.15f, plateTop + 2.5f),
+        size = Size(plateW * 0.70f, 2.5f)
+    )
+    drawRect(
+        color = Color(0xFF212121),
+        topLeft = Offset(plateLeft + plateW * 0.20f, plateTop + plateH * 0.42f),
+        size = Size(plateW * 0.60f, 3.5f)
     )
 
-    // E. Upper Cabin & Rear Windshield
+    // E. Upper Aerodynamic Cabin & Dark-Tinted Rear Windshield
     val cabinW = carW * 0.76f
     val cabinH = carH * 0.42f
     val cabinLeft = carCenterX - cabinW / 2f
@@ -1804,7 +2183,7 @@ private fun DrawScope.drawAnimatedProperWayScene(
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(14f, 14f)
     )
 
-    // Dark Tinted Rear Glass
+    // Tinted Rear Glass with Defroster Lines
     val glassW = cabinW * 0.82f
     val glassH = cabinH * 0.68f
     val glassLeft = carCenterX - glassW / 2f
@@ -1815,11 +2194,14 @@ private fun DrawScope.drawAnimatedProperWayScene(
         size = Size(glassW, glassH),
         cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f)
     )
-    // Defogger grid lines
-    drawLine(color = Color(0x55FF9800), start = Offset(glassLeft + 4f, glassTop + glassH * 0.35f), end = Offset(glassLeft + glassW - 4f, glassTop + glassH * 0.35f), strokeWidth = 1f)
-    drawLine(color = Color(0x55FF9800), start = Offset(glassLeft + 4f, glassTop + glassH * 0.65f), end = Offset(glassLeft + glassW - 4f, glassTop + glassH * 0.65f), strokeWidth = 1f)
+    // Interior headrests silhouette visible through tinted glass
+    drawCircle(color = Color(0xFF1E293B), radius = 5.5f, center = Offset(glassLeft + glassW * 0.30f, glassTop + glassH * 0.55f))
+    drawCircle(color = Color(0xFF1E293B), radius = 5.5f, center = Offset(glassLeft + glassW * 0.70f, glassTop + glassH * 0.55f))
+    // Orange defogger heating grid lines
+    drawLine(color = Color(0x66FF9800), start = Offset(glassLeft + 4f, glassTop + glassH * 0.36f), end = Offset(glassLeft + glassW - 4f, glassTop + glassH * 0.36f), strokeWidth = 1f)
+    drawLine(color = Color(0x66FF9800), start = Offset(glassLeft + 4f, glassTop + glassH * 0.64f), end = Offset(glassLeft + glassW - 4f, glassTop + glassH * 0.64f), strokeWidth = 1f)
 
-    // F. DYNAMIC ACTIVE BRAKE TAILLIGHTS
+    // F. DYNAMIC ACTIVE TAILLIGHTS (NEON RED BRAKE LIGHTS WITH HALO ILLUMINATION)
     val tlW = carW * 0.22f
     val tlH = carH * 0.20f
     val tlLeft = carLeft + 5f
@@ -1833,19 +2215,20 @@ private fun DrawScope.drawAnimatedProperWayScene(
     val isBlinking = (scenarioNumber == 7 || scenarioNumber == 14 || scenarioNumber == 17 || scenarioNumber == 19) && ((t * 6f).toInt() % 2 == 0)
 
     if (isBraking) {
-        // Glowing Brake Light Halos (Radial illumination)
-        drawCircle(color = Color(0x55FF1744), radius = 24f, center = Offset(tlLeft + tlW / 2f, tlTop + tlH / 2f))
-        drawCircle(color = Color(0x55FF1744), radius = 24f, center = Offset(tlRight + tlW / 2f, tlTop + tlH / 2f))
+        // Glowing Brake Light Halos (Ambient Radial Illumination)
+        drawCircle(color = Color(0x55FF1744), radius = 26f, center = Offset(tlLeft + tlW / 2f, tlTop + tlH / 2f))
+        drawCircle(color = Color(0x55FF1744), radius = 26f, center = Offset(tlRight + tlW / 2f, tlTop + tlH / 2f))
         drawOval(color = Color(0x66FF1744), topLeft = Offset(chmslLeft - 8f, chmslTop - 6f), size = Size(chmslW + 16f, 16f))
 
-        // Neon Red Taillights
+        // Intense Neon Red Taillights
         drawRoundRect(color = TrafficRed, topLeft = Offset(tlLeft, tlTop), size = Size(tlW, tlH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
         drawRoundRect(color = TrafficRed, topLeft = Offset(tlRight, tlTop), size = Size(tlW, tlH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
         drawRoundRect(color = TrafficRed, topLeft = Offset(chmslLeft, chmslTop), size = Size(chmslW, chmslH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
 
-        // White-hot center filament
+        // White-Hot High-Intensity Core Filament
         drawRoundRect(color = Color(0xFFFFCDD2), topLeft = Offset(tlLeft + 3f, tlTop + 3f), size = Size(tlW - 6f, tlH - 6f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
         drawRoundRect(color = Color(0xFFFFCDD2), topLeft = Offset(tlRight + 3f, tlTop + 3f), size = Size(tlW - 6f, tlH - 6f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+        drawRoundRect(color = Color(0xFFFFEBEE), topLeft = Offset(chmslLeft + 2f, chmslTop + 1f), size = Size(chmslW - 4f, chmslH - 2f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1f, 1f))
     } else {
         // Cruising: Subtle Ruby Red Parking Lights
         drawRoundRect(color = Color(0xFF8B0000), topLeft = Offset(tlLeft, tlTop), size = Size(tlW, tlH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
@@ -1853,11 +2236,13 @@ private fun DrawScope.drawAnimatedProperWayScene(
         drawRoundRect(color = Color(0xFF8B0000), topLeft = Offset(chmslLeft, chmslTop), size = Size(chmslW, chmslH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
     }
 
-    // Hazard / Turn Blinkers (Amber)
+    // Hazard / Turn Blinkers (Amber Flashers)
     if (isBlinking) {
-        drawCircle(color = Color(0xFFFFAB00), radius = 8f, center = Offset(tlRight + tlW - 3f, tlTop + tlH / 2f))
+        drawCircle(color = Color(0xFFFFAB00), radius = 9f, center = Offset(tlRight + tlW - 3f, tlTop + tlH / 2f))
+        drawCircle(color = Color(0xFFFFF8E1), radius = 4f, center = Offset(tlRight + tlW - 3f, tlTop + tlH / 2f))
         if (scenarioNumber == 19) {
-            drawCircle(color = Color(0xFFFFAB00), radius = 8f, center = Offset(tlLeft + 3f, tlTop + tlH / 2f))
+            drawCircle(color = Color(0xFFFFAB00), radius = 9f, center = Offset(tlLeft + 3f, tlTop + tlH / 2f))
+            drawCircle(color = Color(0xFFFFF8E1), radius = 4f, center = Offset(tlLeft + 3f, tlTop + tlH / 2f))
         }
     }
 }
