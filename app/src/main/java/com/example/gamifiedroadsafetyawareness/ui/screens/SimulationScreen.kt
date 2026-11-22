@@ -707,8 +707,79 @@ private fun AiFeedbackSection(
 }
 
 // ────────────────────────────────────────────────────────────────────────────
-// PROPER WAY DEMO PLAYER & ANIMATED VISUAL DEMONSTRATION
+// PROPER WAY DEMO PLAYER & ANIMATED VISUAL DEMONSTRATION (3RD-PERSON CHASE CAM)
 // ────────────────────────────────────────────────────────────────────────────
+
+private data class StepExplanation(
+    val title: String,
+    val description: String,
+    val color: Color,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+)
+
+private fun getScenarioHazardLabel(scenarioNumber: Int, isFilipino: Boolean): String {
+    return when (scenarioNumber) {
+        1 -> if (isFilipino) "TAWIRAN NG MGA TAO (CROSSWALK)" else "PEDESTRIAN CROSSING"
+        2 -> if (isFilipino) "PULANG ILAW SA INTERSECTION" else "RED TRAFFIC SIGNAL"
+        3 -> if (isFilipino) "MOTORSIKLO SA KALIWANG BLIND SPOT" else "MOTORCYCLE IN BLIND SPOT"
+        4 -> if (isFilipino) "BIGLANG NAGPRENO ANG KOTSE SA HARAP" else "LEAD VEHICLE BRAKING SUDDENLY"
+        5 -> if (isFilipino) "MALAKAS NA ULAN AT DULAS NG KALSADA" else "HEAVY RAIN & WET ROAD"
+        6 -> if (isFilipino) "BARIKADA AT MGA CONE SA KALSADA" else "ROAD CONES & OBSTRUCTION"
+        7 -> if (isFilipino) "PARATING NA AMBULANSYA (BIGYANG-DAAN)" else "APPROACHING AMBULANCE (YIELD)"
+        8 -> if (isFilipino) "DOBLE DILAW NA LINYA (BAWAL LUMUSOT)" else "DOUBLE YELLOW LINE (NO OVERTAKING)"
+        9 -> if (isFilipino) "SCHOOL ZONE (MGA BATA SA BANGKETA)" else "SCHOOL ZONE (CHILDREN NEAR ROAD)"
+        10 -> if (isFilipino) "MGA MOTORSIKLO SA PALIGID (MANATILI SA LINYA)" else "MOTORCYCLE TRAFFIC (STAY IN LANE)"
+        11 -> if (isFilipino) "INTERSECTION NA WALANG ILAW (MAGBIGAY-DAAN)" else "UNCONTROLLED INTERSECTION CONFLICT"
+        12 -> if (isFilipino) "GABING PAGMAMANEHO (LOW BEAM HEADLIGHTS)" else "NIGHT DRIVING (USE LOW BEAMS)"
+        13 -> if (isFilipino) "BAWAL MAG-CELLPHONE (R.A. 10913)" else "NO PHONE DISTRACTION (R.A. 10913)"
+        14 -> if (isFilipino) "PAGOD AT ANTOK (HUMINTO SA REST AREA)" else "DRIVER FATIGUE (PULL OVER TO REST)"
+        15 -> if (isFilipino) "OPISYAL NA STOP SIGN (FULL STOP)" else "OFFICIAL STOP SIGN (FULL STOP)"
+        16 -> if (isFilipino) "MADULAS NA KALSADA (MAINGAT NA PAGMANEHO)" else "SLIPPERY ROAD (COUNTER-STEER)"
+        17 -> if (isFilipino) "MAPUSOK NA DRIVER (DE-ESCALATE & YIELD)" else "AGGRESSIVE TAILGATER (DE-ESCALATE)"
+        18 -> if (isFilipino) "TAONG LUMABAS SA HARAP NG JEEPNEY" else "PEDESTRIAN IN JEEPNEY BLIND SPOT"
+        19 -> if (isFilipino) "PUMUTOK NA GULONG (MANATILING DERETSO)" else "TIRE BLOWOUT (STEER STRAIGHT)"
+        20 -> if (isFilipino) "MARAMING PANGANIB (ULAN, TAO, JEEPNEY)" else "COMPOUND MULTI-HAZARD (YIELD FIRST)"
+        else -> if (isFilipino) "PANGANIB SA KALSADA" else "ROAD HAZARD AHEAD"
+    }
+}
+
+@Composable
+private fun PhaseNavTab(
+    stepNumber: String,
+    label: String,
+    isActive: Boolean,
+    activeColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = if (isActive) activeColor.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        border = BorderStroke(
+            1.5.dp,
+            if (isActive) activeColor else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+        ),
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+    ) {
+        Column(
+            modifier = Modifier.padding(vertical = 7.dp, horizontal = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = if (isActive) FontWeight.ExtraBold else FontWeight.SemiBold,
+                    fontSize = 10.sp
+                ),
+                color = if (isActive) activeColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
 
 @Composable
 private fun ProperManeuverDemoCard(
@@ -718,6 +789,7 @@ private fun ProperManeuverDemoCard(
     isFilipino: Boolean,
     modifier: Modifier = Modifier
 ) {
+    val coroutineScope = rememberCoroutineScope()
     var isPlaying by remember { mutableStateOf(true) }
     val playbackProgress = remember { Animatable(0f) }
 
@@ -748,6 +820,7 @@ private fun ProperManeuverDemoCard(
         t < 0.75f -> (8.5f - ((t - 0.35f) / 0.40f) * 3.5f).coerceAtLeast(5.0f)
         else -> 5.0f
     }
+    val hazardLabel = getScenarioHazardLabel(scenario.scenarioNumber, isFilipino)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -765,11 +838,12 @@ private fun ProperManeuverDemoCard(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(34.dp)
                             .clip(CircleShape)
                             .background(EmeraldGreen.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
@@ -778,13 +852,13 @@ private fun ProperManeuverDemoCard(
                             imageVector = Icons.Rounded.PlayCircle,
                             contentDescription = null,
                             tint = EmeraldGreen,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(22.dp)
                         )
                     }
 
                     Column {
                         Text(
-                            text = if (isFilipino) "3RD-PERSON DEMO SA TAMANG PARAAN" else "PROPER WAY 3RD-PERSON VIDEO DEMO",
+                            text = if (isFilipino) "3RD-PERSON VIDEO: ANG TAMANG PARAAN" else "PROPER WAY: 3RD-PERSON VIDEO DEMO",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.ExtraBold,
                                 letterSpacing = 0.5.sp
@@ -792,7 +866,7 @@ private fun ProperManeuverDemoCard(
                             color = EmeraldGreen
                         )
                         Text(
-                            text = if (isFilipino) "Tanawin mula sa likod ng sasakyan (Chase Camera)" else "Third-person chase camera view of proper defensive maneuver",
+                            text = if (isFilipino) "Panoorin ang tamang kilos mula sa labas ng sasakyan" else "Watch the defensive maneuver from behind your car",
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -805,15 +879,63 @@ private fun ProperManeuverDemoCard(
                     border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f))
                 ) {
                     Text(
-                        text = if (t >= 0.75f) (if (isFilipino) "LIGTAS NA HUMINTO" else "SAFE RESOLUTION") else (if (isFilipino) "NAGPAPAHINAY" else "DECELERATING"),
+                        text = if (t >= 0.75f) (if (isFilipino) "LIGTAS NA HUMINTO" else "SAFE RESOLUTION") else if (isBraking) (if (isFilipino) "NAGPAPAHINAY" else "DECELERATING") else (if (isFilipino) "CRUISING (40 KM/H)" else "CRUISING (40 KM/H)"),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp
                         ),
                         color = EmeraldGreen,
-                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                     )
                 }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Interactive Phase Selector Tabs (Jump directly to any phase)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                PhaseNavTab(
+                    stepNumber = "1",
+                    label = if (isFilipino) "1. Panganib" else "1. Spot Hazard",
+                    isActive = t < 0.35f,
+                    activeColor = AmberYellow,
+                    onClick = {
+                        coroutineScope.launch {
+                            isPlaying = false
+                            playbackProgress.snapTo(0.15f)
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                PhaseNavTab(
+                    stepNumber = "2",
+                    label = if (isFilipino) "2. Magpreno" else "2. Apply Brakes",
+                    isActive = t in 0.35f..<0.75f,
+                    activeColor = TrafficRed,
+                    onClick = {
+                        coroutineScope.launch {
+                            isPlaying = false
+                            playbackProgress.snapTo(0.55f)
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+                PhaseNavTab(
+                    stepNumber = "3",
+                    label = if (isFilipino) "3. Ligtas na Hinto" else "3. Safe Stop (5m)",
+                    isActive = t >= 0.75f,
+                    activeColor = EmeraldGreen,
+                    onClick = {
+                        coroutineScope.launch {
+                            isPlaying = false
+                            playbackProgress.snapTo(0.90f)
+                        }
+                    },
+                    modifier = Modifier.weight(1f)
+                )
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -822,12 +944,12 @@ private fun ProperManeuverDemoCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(240.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+                    .height(250.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
                     .background(Color(0xFF1E272E))
             ) {
-                // Canvas Drawing (Third-Person Perspective)
+                // Canvas Drawing (Third-Person Perspective with all 20 scenario hazards)
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     drawAnimatedProperWayScene(
                         scenarioNumber = scenario.scenarioNumber,
@@ -838,144 +960,121 @@ private fun ProperManeuverDemoCard(
                     )
                 }
 
-                // Overlay: Top HUD (Speedometer & 3rd-Person Tag)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(8.dp)
-                        .align(Alignment.TopCenter),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = Color.Black.copy(alpha = 0.75f)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Speed,
-                                contentDescription = null,
-                                tint = if (currentSpeed > 20) AmberYellow else EmeraldGreen,
-                                modifier = Modifier.size(14.dp)
-                            )
-                            Text(
-                                text = "$currentSpeed KM/H",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 11.sp
-                                ),
-                                color = PureWhite
-                            )
-                        }
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = Color.Black.copy(alpha = 0.75f),
-                        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.6f))
-                    ) {
-                        Text(
-                            text = "🎥 3RD-PERSON CHASE CAM",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
-                            ),
-                            color = BadgeGold,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
-                        )
-                    }
-                }
-
-                // Dynamic Action Guidance Banner
-                val actionBannerText = when {
-                    t < 0.35f -> if (isFilipino) "⚠️ 1. NAKITA ANG PANGANIB — NAGMAMASID (40 KM/H)" else "⚠️ 1. HAZARD DETECTED AHEAD — CRUISING (40 KM/H)"
-                    t < 0.75f -> if (isFilipino) "🛑 2. NAKAPRENO — MAINGAT NA PAGPAPAHINAY (PRENO NAKAILAW)" else "🛑 2. APPLYING BRAKES — SMOOTH DECELERATION"
-                    else -> if (isFilipino) "✅ 3. LIGTAS NA HUMINTO — 5.0m LIGTAS NA AGWAT NAIBIGAY" else "✅ 3. SAFELY STOPPED — 5.0m BUFFER DISTANCE YIELDED"
-                }
-                val actionBannerColor = when {
-                    t < 0.35f -> AmberYellow
-                    t < 0.75f -> TrafficRed
-                    else -> EmeraldGreen
-                }
+                // Overlay: Top-Left 3rd-Person Chase Cam Tag
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = Color.Black.copy(alpha = 0.85f),
-                    border = BorderStroke(1.dp, actionBannerColor),
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color.Black.copy(alpha = 0.75f),
+                    border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.6f)),
                     modifier = Modifier
-                        .padding(horizontal = 8.dp)
-                        .padding(top = 38.dp)
-                        .align(Alignment.TopCenter)
+                        .padding(8.dp)
+                        .align(Alignment.TopStart)
                 ) {
                     Text(
-                        text = actionBannerText,
+                        text = "🎥 3RD-PERSON CHASE CAM",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 10.sp
                         ),
-                        color = actionBannerColor,
+                        color = BadgeGold,
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
+                    )
+                }
+
+                // Overlay: Top-Right Speedometer Tag
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color.Black.copy(alpha = 0.75f),
+                    modifier = Modifier
+                        .padding(8.dp)
+                        .align(Alignment.TopEnd)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Speed,
+                            contentDescription = null,
+                            tint = if (currentSpeed > 20) AmberYellow else EmeraldGreen,
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Text(
+                            text = "$currentSpeed KM/H",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp
+                            ),
+                            color = PureWhite
+                        )
+                    }
+                }
+
+                // Overlay: Top-Center Hazard Callout Banner (Clear Label of Obstacle Ahead)
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = Color.Black.copy(alpha = 0.85f),
+                    border = BorderStroke(1.dp, AmberYellow),
+                    modifier = Modifier
+                        .padding(top = 36.dp, start = 8.dp, end = 8.dp)
+                        .align(Alignment.TopCenter)
+                ) {
+                    Text(
+                        text = "⚠️ $hazardLabel",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 10.sp
+                        ),
+                        color = AmberYellow,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                // Overlay: Bottom Telemetry HUD (Brake & Safe Distance Gap)
-                Row(
+                // Overlay: Floating Callout Directly Above Our Vehicle
+                val carStatusText = when {
+                    t >= 0.75f -> if (isFilipino) "🚗 IKAW • NAKAHINTO (0 KM/H)" else "🚗 YOUR CAR • STOPPED (0 KM/H)"
+                    isBraking -> if (isFilipino) "🚗 IKAW • NAGPAPAHINAY (PRENO NAKAILAW)" else "🚗 YOUR CAR • BRAKING (BRAKE LIGHTS ON)"
+                    else -> if (isFilipino) "🚗 IKAW • NAKASULONG (40 KM/H)" else "🚗 YOUR CAR • CRUISING (40 KM/H)"
+                }
+                val carStatusColor = when {
+                    t >= 0.75f -> EmeraldGreen
+                    isBraking -> TrafficRed
+                    else -> PureWhite
+                }
+                Surface(
+                    shape = RoundedCornerShape(6.dp),
+                    color = Color.Black.copy(alpha = 0.80f),
+                    border = BorderStroke(1.dp, carStatusColor),
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 32.dp)
-                        .align(Alignment.BottomCenter),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(bottom = 44.dp)
+                        .align(Alignment.BottomCenter)
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = if (isBraking) TrafficRed.copy(alpha = 0.85f) else Color.Black.copy(alpha = 0.65f)
-                    ) {
-                        Text(
-                            text = if (isBraking) (if (isFilipino) "● PRENO: INILALAPAT" else "● BRAKE: APPLIED (DECELERATING)") else (if (isFilipino) "THROTTLE IDLE" else "THROTTLE IDLE"),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
-                            ),
-                            color = PureWhite,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
-                        )
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(6.dp),
-                        color = Color.Black.copy(alpha = 0.75f)
-                    ) {
-                        Text(
-                            text = if (t >= 0.75f) (if (isFilipino) "LIGTAS NA AGWAT: 5.0m" else "SAFE BUFFER: 5.0m") else String.format(Locale.US, "GAP: %.1fm", safeGapMeters),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
-                            ),
-                            color = if (t >= 0.75f) EmeraldGreen else AmberYellow,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
-                        )
-                    }
+                    Text(
+                        text = carStatusText,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 10.sp
+                        ),
+                        color = carStatusColor,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                    )
                 }
 
-                // Overlay: Bottom Scrubber & Play/Pause Controls Bar
+                // Overlay: Bottom Controls & Scrubber Bar
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
                         .align(Alignment.BottomCenter),
-                    color = Color.Black.copy(alpha = 0.85f)
+                    color = Color.Black.copy(alpha = 0.90f)
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         IconButton(
                             onClick = { isPlaying = !isPlaying },
@@ -986,6 +1085,23 @@ private fun ProperManeuverDemoCard(
                                 contentDescription = if (isPlaying) "Pause Demo" else "Play Demo",
                                 tint = PureWhite,
                                 modifier = Modifier.size(18.dp)
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                coroutineScope.launch {
+                                    isPlaying = true
+                                    playbackProgress.snapTo(0f)
+                                }
+                            },
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Replay,
+                                contentDescription = "Restart Demo",
+                                tint = PureWhite.copy(alpha = 0.85f),
+                                modifier = Modifier.size(16.dp)
                             )
                         }
 
@@ -1002,7 +1118,7 @@ private fun ProperManeuverDemoCard(
                         Text(
                             text = String.format(Locale.US, "%.1fs / 4.5s", t * 4.5f),
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                            color = PureWhite.copy(alpha = 0.8f)
+                            color = PureWhite.copy(alpha = 0.85f)
                         )
                     }
                 }
@@ -1010,11 +1126,123 @@ private fun ProperManeuverDemoCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Correct Action Highlight
+            // Dynamic Step-by-Step Educational Explanation Banner (Prominent & Clear)
+            val stepExplanation = when {
+                t < 0.35f -> {
+                    val title = if (isFilipino) "HAKBANG 1: MAAGANG PAGTUKOY SA PANGANIB" else "STEP 1: EARLY HAZARD DETECTION (CRUISING)"
+                    val desc = if (isFilipino) "Tukuyin ang panganib sa unahan habang nasa normal na takbo (40 km/h). Ang maingat na driver ay nagmamasid 30-50 metro bago maabot ang sitwasyon." else "Identify the hazard ahead while cruising at 40 km/h. A defensive driver scans 30-50 meters ahead to recognize obstacles early."
+                    StepExplanation(title, desc, AmberYellow, Icons.Rounded.Warning)
+                }
+                t < 0.75f -> {
+                    val title = if (isFilipino) "HAKBANG 2: MAINGAT NA PAGPRENO (NAKAILAW ANG PRENO)" else "STEP 2: CONTROLLED BRAKING (BRAKE LIGHTS ON)"
+                    val desc = if (isFilipino) "Bitawan ang silinyador at dahan-dahang ilapat ang preno. Mapapansing umiilaw ang pulang brake lights sa likod upang babalaan ang mga kasunod na sasakyan." else "Release accelerator and apply smooth, progressive brake pressure. Notice your bright red brake lights turn on, warning vehicles behind you."
+                    StepExplanation(title, desc, TrafficRed, Icons.Rounded.StopCircle)
+                }
+                else -> {
+                    val title = if (isFilipino) "HAKBANG 3: LIGTAS NA NAKAHINTO (5.0m NA AGWAT)" else "STEP 3: FULL SAFE STOP (5.0m BUFFER YIELDED)"
+                    val desc = if (isFilipino) "Ligtas na huminto ang sasakyan bago ang panganib na may hindi bababa sa 5 metrong ligtas na agwat. Walang banggaan at ligtas ang lahat!" else "Your car safely comes to a full stop before the obstacle with a 5.0-meter safety buffer. No collision occurred and the path is safe!"
+                    StepExplanation(title, desc, EmeraldGreen, Icons.Rounded.CheckCircle)
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = stepExplanation.color.copy(alpha = 0.09f),
+                border = BorderStroke(1.5.dp, stepExplanation.color.copy(alpha = 0.6f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(
+                            imageVector = stepExplanation.icon,
+                            contentDescription = null,
+                            tint = stepExplanation.color,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = stepExplanation.title,
+                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                            color = stepExplanation.color
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stepExplanation.description,
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontSize = 11.5.sp,
+                            lineHeight = 16.sp
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Comparison Review: "What Went Wrong" vs "The Proper Way"
+            // Card A: What Went Wrong (Your Decision)
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = TrafficRed.copy(alpha = 0.08f),
+                border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.4f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(10.dp),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Cancel,
+                        contentDescription = null,
+                        tint = TrafficRed,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Column {
+                        Text(
+                            text = if (isFilipino) "Ang Iyong Piniling Desisyon (Mali):" else "What Went Wrong (Your Choice):",
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp
+                            ),
+                            color = TrafficRed
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = chosenOption.description,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 11.5.sp
+                            ),
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        if (chosenOption.explanation.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = "⚠️ ${chosenOption.explanation}",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontSize = 10.5.sp,
+                                    lineHeight = 14.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Card B: The Proper Way (Correct Action)
             Surface(
                 shape = RoundedCornerShape(10.dp),
                 color = EmeraldGreen.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.35f)),
+                border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -1032,7 +1260,7 @@ private fun ProperManeuverDemoCard(
                     )
                     Column {
                         Text(
-                            text = if (isFilipino) "Tamang Hakbang Ayon sa Batas Trapiko:" else "Proper Defensive Action (Correct Answer):",
+                            text = if (isFilipino) "Ang Tamang Paraan (Ayon sa Batas Trapiko):" else "The Proper Defensive Maneuver (Correct Action):",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.sp
@@ -1044,91 +1272,24 @@ private fun ProperManeuverDemoCard(
                             text = correctOption.description,
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.SemiBold,
-                                fontSize = 12.sp
+                                fontSize = 11.5.sp
                             ),
                             color = MaterialTheme.colorScheme.onSurface
                         )
+                        if (scenario.recommendedAction.isNotBlank()) {
+                            Spacer(modifier = Modifier.height(3.dp))
+                            Text(
+                                text = "💡 ${scenario.recommendedAction}",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontSize = 10.5.sp,
+                                    lineHeight = 14.sp
+                                ),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // 3-Step Defensive Driving Walkthrough
-            Text(
-                text = if (isFilipino) "Mga Hakbang sa Tamang Pagmamaneho:" else "3-Step Defensive Driving Protocol:",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 11.sp
-                ),
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            DemoStepItem(
-                stepNumber = "1",
-                title = if (isFilipino) "Maagang Pagtukoy (Early Recognition)" else "Early Recognition",
-                description = if (isFilipino) "Tukuyin ang panganib 30-50 metro bago maabot upang makapagplano nang mahinahon." else "Spot the hazard 30-50m ahead to plan without sudden panic."
-            )
-            DemoStepItem(
-                stepNumber = "2",
-                title = if (isFilipino) "Dahang-dahang Pagpreno (Controlled Deceleration)" else "Controlled Deceleration",
-                description = if (isFilipino) "Bitawan ang silinyador at dahan-dahang tapakan ang preno; i-check ang rear mirror." else "Release accelerator and apply progressive braking; check rear-view mirror."
-            )
-            DemoStepItem(
-                stepNumber = "3",
-                title = if (isFilipino) "Ligtas na Paghinto o Pag-iwas (Safe Yielding)" else "Safe Buffer & Yielding",
-                description = if (isFilipino) "Panatilihin ang hindi bababa sa 3-5 metrong distansya at magbigay-daan bago umabante." else "Maintain at least 3-5m buffer distance and yield right-of-way before proceeding."
-            )
-        }
-    }
-}
-
-@Composable
-private fun DemoStepItem(
-    stepNumber: String,
-    title: String,
-    description: String
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.Top
-    ) {
-        Box(
-            modifier = Modifier
-                .size(18.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = stepNumber,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 10.sp
-                ),
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-        Column {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 11.sp
-                ),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = description,
-                style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
-                ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }
@@ -1140,18 +1301,18 @@ private fun DrawScope.drawAnimatedProperWayScene(
     height: Float,
     isBraking: Boolean
 ) {
-    val horizonY = height * 0.36f
+    val horizonY = height * 0.32f
 
     // 1. Third-Person Sky & Ground Base
     val skyColor = when (scenarioNumber) {
-        5, 16 -> Color(0xFF37474F) // Overcast / Rain
-        12 -> Color(0xFF0F172A)    // Night
-        else -> Color(0xFF87CEEB)  // Daylight
+        5, 16, 20 -> Color(0xFF37474F) // Overcast / Rain Storm
+        12, 14 -> Color(0xFF0F172A)    // Night / Late Night
+        else -> Color(0xFF87CEEB)      // Daylight
     }
     val roadColor = when (scenarioNumber) {
-        5, 16 -> Color(0xFF1E272E) // Wet Asphalt
-        12 -> Color(0xFF17202A)    // Night Road
-        else -> Color(0xFF2C3138)  // Dry Asphalt
+        5, 16, 20 -> Color(0xFF1E272E) // Wet Asphalt
+        12, 14 -> Color(0xFF17202A)    // Night Road
+        else -> Color(0xFF2C3138)      // Dry Asphalt
     }
 
     // Sky
@@ -1168,20 +1329,20 @@ private fun DrawScope.drawAnimatedProperWayScene(
         lineTo(width, horizonY)
         close()
     }
-    drawPath(treePath, color = if (scenarioNumber == 12) Color(0xFF0A0F1D) else Color(0xFF2E7D32).copy(alpha = 0.5f))
+    drawPath(treePath, color = if (scenarioNumber == 12 || scenarioNumber == 14) Color(0xFF0A0F1D) else Color(0xFF2E7D32).copy(alpha = 0.5f))
 
     // Grass / Ground
     drawRect(
-        color = if (scenarioNumber == 12) Color(0xFF0D1B2A) else Color(0xFF4A7043),
+        color = if (scenarioNumber == 12 || scenarioNumber == 14) Color(0xFF0D1B2A) else Color(0xFF4A7043),
         topLeft = Offset(0f, horizonY),
         size = Size(width, height - horizonY)
     )
 
     // Road (Perspective trapezoid converging to horizon)
-    val roadTopLeftX = width * 0.35f
-    val roadTopRightX = width * 0.65f
-    val roadBottomLeftX = -width * 0.05f
-    val roadBottomRightX = width * 1.05f
+    val roadTopLeftX = width * 0.36f
+    val roadTopRightX = width * 0.64f
+    val roadBottomLeftX = -width * 0.08f
+    val roadBottomRightX = width * 1.08f
 
     val roadPath = Path().apply {
         moveTo(roadTopLeftX, horizonY)
@@ -1195,15 +1356,36 @@ private fun DrawScope.drawAnimatedProperWayScene(
     // Curbs & Shoulder solid lines
     drawLine(color = Color(0xFFCFD8DC), start = Offset(roadTopLeftX, horizonY), end = Offset(roadBottomLeftX, height), strokeWidth = 5f)
     drawLine(color = Color(0xFFCFD8DC), start = Offset(roadTopRightX, horizonY), end = Offset(roadBottomRightX, height), strokeWidth = 5f)
-    drawLine(color = PureWhite, start = Offset(roadTopLeftX + 6f, horizonY), end = Offset(width * 0.08f, height), strokeWidth = 2.5f)
-    drawLine(color = PureWhite, start = Offset(roadTopRightX - 6f, horizonY), end = Offset(width * 0.92f, height), strokeWidth = 2.5f)
+    drawLine(color = PureWhite, start = Offset(roadTopLeftX + 6f, horizonY), end = Offset(width * 0.06f, height), strokeWidth = 2.5f)
+    drawLine(color = PureWhite, start = Offset(roadTopRightX - 6f, horizonY), end = Offset(width * 0.94f, height), strokeWidth = 2.5f)
 
-    // Scrolling broken center lines (when in motion t < 0.75f)
-    if (t < 0.75f) {
-        val scrollOffset = (t * 7f) % 1f
-        for (i in 0 until 5) {
-            val raw = (i.toFloat() + scrollOffset) / 5f
-            if (raw in 0.05f..0.98f) {
+    // Center divider markings (Broken or Double Yellow for Scenario 8)
+    if (scenarioNumber == 8) {
+        // Solid Double Yellow Line (Strictly No Overtaking)
+        drawLine(color = Color(0xFFF1C40F), start = Offset(width * 0.49f, horizonY), end = Offset(width * 0.48f, height), strokeWidth = 3f)
+        drawLine(color = Color(0xFFF1C40F), start = Offset(width * 0.51f, horizonY), end = Offset(width * 0.52f, height), strokeWidth = 3f)
+    } else {
+        // Center broken yellow line (scrolling when moving t < 0.75f)
+        if (t < 0.75f) {
+            val scrollOffset = (t * 7f) % 1f
+            for (i in 0 until 5) {
+                val raw = (i.toFloat() + scrollOffset) / 5f
+                if (raw in 0.05f..0.98f) {
+                    val y1 = horizonY + (height - horizonY) * raw
+                    val y2 = horizonY + (height - horizonY) * (raw + 0.12f).coerceAtMost(0.98f)
+                    val lw = 3f * (1f + raw * 2.2f)
+                    drawLine(
+                        color = Color(0xFFF1C40F),
+                        start = Offset(width * 0.50f, y1),
+                        end = Offset(width * 0.50f, y2),
+                        strokeWidth = lw
+                    )
+                }
+            }
+        } else {
+            // Stationary dashed line when stopped
+            for (i in 0 until 5) {
+                val raw = i.toFloat() / 5f
                 val y1 = horizonY + (height - horizonY) * raw
                 val y2 = horizonY + (height - horizonY) * (raw + 0.12f).coerceAtMost(0.98f)
                 val lw = 3f * (1f + raw * 2.2f)
@@ -1215,146 +1397,92 @@ private fun DrawScope.drawAnimatedProperWayScene(
                 )
             }
         }
-    } else {
-        // Stationary dashed line when vehicle is stopped
-        for (i in 0 until 5) {
-            val raw = i.toFloat() / 5f
-            val y1 = horizonY + (height - horizonY) * raw
-            val y2 = horizonY + (height - horizonY) * (raw + 0.12f).coerceAtMost(0.98f)
-            val lw = 3f * (1f + raw * 2.2f)
-            drawLine(
-                color = Color(0xFFF1C40F),
-                start = Offset(width * 0.50f, y1),
-                end = Offset(width * 0.50f, y2),
-                strokeWidth = lw
-            )
-        }
     }
 
     // 2. Scenario-Specific Animated Hazard Ahead on the Road (Mid-Ground)
-    val hazardY = height * 0.52f
+    val hazardY = height * 0.48f
     when (scenarioNumber) {
-        1, 9, 18 -> {
-            // Pedestrian Crosswalk & Pedestrian Crossing Ahead
+        1 -> {
+            // 01 — Pedestrian Crosswalk & Pedestrian Crossing Ahead
             val stripeY = hazardY
             val stripeHeight = height * 0.08f
             for (i in 0..7) {
                 val startX = width * (0.24f + i * 0.07f)
-                drawRect(
-                    color = PureWhite,
-                    topLeft = Offset(startX, stripeY),
-                    size = Size(width * 0.045f, stripeHeight)
-                )
+                drawRect(color = PureWhite, topLeft = Offset(startX, stripeY), size = Size(width * 0.045f, stripeHeight))
             }
-
-            // White Stop Line ahead of crosswalk
-            drawRect(
-                color = PureWhite,
-                topLeft = Offset(width * 0.22f, stripeY + stripeHeight + 2f),
-                size = Size(width * 0.56f, 6f)
-            )
-
-            // Pedestrian walking safely across from right side
+            drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, stripeY + stripeHeight + 2f), size = Size(width * 0.56f, 6f))
             val pedProgress = (t * 1.25f).coerceIn(0f, 1f)
             val pedX = width * (0.80f - pedProgress * 0.45f)
             val pedY = stripeY + stripeHeight * 0.35f
-            // Head & Body
             drawCircle(color = Color(0xFF1E272E), radius = 7f, center = Offset(pedX, pedY - 20f))
-            drawRoundRect(
-                color = Color(0xFFD32F2F),
-                topLeft = Offset(pedX - 5f, pedY - 13f),
-                size = Size(10f, 22f),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f)
-            )
-            // Pedestrian Crossing Roadside Sign
+            drawRoundRect(color = Color(0xFFD32F2F), topLeft = Offset(pedX - 5f, pedY - 13f), size = Size(10f, 22f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
             drawRect(color = Color(0xFF757575), topLeft = Offset(width * 0.82f, horizonY + 8f), size = Size(3f, 38f))
             drawCircle(color = Color(0xFFFFD54F), radius = 10f, center = Offset(width * 0.82f + 1.5f, horizonY + 8f))
         }
 
         2 -> {
-            // Traffic Light Ahead (Overhead/Curbside changing from Amber to Red)
+            // 02 — Traffic Light Ahead (Amber to Red)
             val poleX = width * 0.68f
             drawRect(color = Color(0xFF424242), topLeft = Offset(poleX, horizonY - 25f), size = Size(5f, 65f))
             drawRect(color = Color(0xFF424242), topLeft = Offset(width * 0.46f, horizonY - 28f), size = Size(width * 0.24f, 5f))
-
             val boxX = width * 0.49f
             val boxY = horizonY - 48f
-            drawRoundRect(
-                color = Color(0xFF1E272E),
-                topLeft = Offset(boxX, boxY),
-                size = Size(28f, 56f),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f)
-            )
-
+            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(boxX, boxY), size = Size(28f, 56f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(5f, 5f))
             val isRedLight = t >= 0.30f
             if (isRedLight) {
-                // Red glowing
                 drawCircle(color = Color(0x66FF1744), radius = 12f, center = Offset(boxX + 14f, boxY + 13f))
                 drawCircle(color = TrafficRed, radius = 7f, center = Offset(boxX + 14f, boxY + 13f))
                 drawCircle(color = Color(0xFFFFCDD2), radius = 4f, center = Offset(boxX + 14f, boxY + 13f))
                 drawCircle(color = Color(0xFF4A3B0B), radius = 5.5f, center = Offset(boxX + 14f, boxY + 28f))
                 drawCircle(color = Color(0xFF0B3B18), radius = 5.5f, center = Offset(boxX + 14f, boxY + 43f))
             } else {
-                // Amber glowing
                 drawCircle(color = Color(0xFF4A1010), radius = 5.5f, center = Offset(boxX + 14f, boxY + 13f))
                 drawCircle(color = Color(0x66FFB300), radius = 12f, center = Offset(boxX + 14f, boxY + 28f))
                 drawCircle(color = Color(0xFFFFB300), radius = 7f, center = Offset(boxX + 14f, boxY + 28f))
                 drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(boxX + 14f, boxY + 28f))
                 drawCircle(color = Color(0xFF0B3B18), radius = 5.5f, center = Offset(boxX + 14f, boxY + 43f))
             }
-
-            // White Stop Line ahead
             drawRect(color = PureWhite, topLeft = Offset(width * 0.24f, hazardY + 12f), size = Size(width * 0.52f, 7f))
         }
 
-        3, 10 -> {
-            // Motorcycle in adjacent left lane
-            val mcX = width * 0.32f
-            val mcY = hazardY + 8f
+        3 -> {
+            // 03 — Motorcycle in Left Blind Spot Overtaking
+            val mcX = width * 0.30f
+            val mcY = hazardY + (height * 0.16f * (t * 1.1f).coerceIn(0f, 1f))
             drawCircle(color = Color(0xFF1E272E), radius = 8f, center = Offset(mcX, mcY - 14f))
             drawRoundRect(color = Color(0xFFD32F2F), topLeft = Offset(mcX - 8f, mcY - 6f), size = Size(16f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
             drawCircle(color = Color(0xFFFFF59D), radius = 6f, center = Offset(mcX, mcY + 14f))
-
-            // Lateral safety buffer highlight
-            drawLine(color = EmeraldGreen, start = Offset(width * 0.40f, hazardY), end = Offset(width * 0.40f, height * 0.72f), strokeWidth = 3f)
+            drawLine(color = EmeraldGreen, start = Offset(width * 0.40f, hazardY), end = Offset(width * 0.40f, height * 0.70f), strokeWidth = 3f)
         }
 
-        4, 17 -> {
-            // Sudden Braking Lead Vehicle Ahead
+        4 -> {
+            // 04 — Sudden Braking Lead Car Ahead
             val leadW = width * 0.28f
             val leadH = height * 0.18f
             val leadX = (width - leadW) / 2f
             val leadY = hazardY - 10f
-
             drawOval(color = Color(0x66000000), topLeft = Offset(leadX + 4f, leadY + leadH - 4f), size = Size(leadW - 8f, 10f))
             drawRoundRect(color = Color(0xFFC0392B), topLeft = Offset(leadX, leadY + leadH * 0.25f), size = Size(leadW, leadH * 0.70f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(8f, 8f))
             drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(leadX + leadW * 0.12f, leadY), size = Size(leadW * 0.76f, leadH * 0.40f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
-            // Lead car bright brake lights
             drawCircle(color = Color(0x66FF1744), radius = 10f, center = Offset(leadX + 8f, leadY + leadH * 0.55f))
             drawCircle(color = TrafficRed, radius = 6f, center = Offset(leadX + 8f, leadY + leadH * 0.55f))
             drawCircle(color = Color(0x66FF1744), radius = 10f, center = Offset(leadX + leadW - 8f, leadY + leadH * 0.55f))
             drawCircle(color = TrafficRed, radius = 6f, center = Offset(leadX + leadW - 8f, leadY + leadH * 0.55f))
         }
 
-        5, 16 -> {
-            // Heavy Rain & Slippery Wet Road
+        5 -> {
+            // 05 — Heavy Rain & Low Visibility
             val rainShift = (t * 22f) % 1f
-            for (i in 0..18) {
-                val rx = width * ((i * 0.06f + rainShift * 0.05f) % 1f)
-                val ry = height * ((i * 0.09f + rainShift) % 1f)
-                drawLine(
-                    color = Color(0xFF81D4FA).copy(alpha = 0.65f),
-                    start = Offset(rx, ry),
-                    end = Offset(rx - 7f, ry + 18f),
-                    strokeWidth = 1.8f
-                )
+            for (i in 0..24) {
+                val rx = width * ((i * 0.05f + rainShift * 0.05f) % 1f)
+                val ry = height * ((i * 0.08f + rainShift) % 1f)
+                drawLine(color = Color(0xFF81D4FA).copy(alpha = 0.65f), start = Offset(rx, ry), end = Offset(rx - 7f, ry + 18f), strokeWidth = 1.8f)
             }
-            // Wet asphalt reflection oval
             drawOval(color = Color(0x33B0BEC5), topLeft = Offset(width * 0.30f, hazardY), size = Size(width * 0.40f, 16f))
         }
 
         6 -> {
-            // Road Obstruction Ahead (Traffic Cones)
+            // 06 — Road Obstruction Ahead (Traffic Warning Cones)
             val coneY = hazardY + 6f
             for (i in 0..2) {
                 val cx = width * (0.42f + i * 0.07f)
@@ -1370,24 +1498,76 @@ private fun DrawScope.drawAnimatedProperWayScene(
         }
 
         7 -> {
-            // Approaching Ambulance / Emergency Vehicle
+            // 07 — Approaching Ambulance (Yield to Shoulder)
             val isBeaconRed = (t * 8f).toInt() % 2 == 0
             val ambX = width * 0.26f
             val ambY = hazardY - 14f
             val ambW = width * 0.24f
             val ambH = height * 0.20f
-            // Ambulance Body
             drawRoundRect(color = PureWhite, topLeft = Offset(ambX, ambY), size = Size(ambW, ambH), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
-            // Red cross
             drawRect(color = TrafficRed, topLeft = Offset(ambX + ambW / 2f - 2f, ambY + ambH * 0.35f), size = Size(4f, 14f))
             drawRect(color = TrafficRed, topLeft = Offset(ambX + ambW / 2f - 7f, ambY + ambH * 0.35f + 5f), size = Size(14f, 4f))
-            // Emergency Lightbar
             drawCircle(color = if (isBeaconRed) TrafficRed else Color(0xFF2980B9), radius = 12f, center = Offset(ambX + ambW * 0.35f, ambY - 4f))
             drawCircle(color = if (!isBeaconRed) TrafficRed else Color(0xFF2980B9), radius = 12f, center = Offset(ambX + ambW * 0.65f, ambY - 4f))
         }
 
+        8 -> {
+            // 08 — Unsafe Overtaking on Curve (Slow Tricycle in Lane, Oncoming Truck Ahead)
+            val triX = width * 0.56f
+            val triY = hazardY + 4f
+            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(triX - 12f, triY - 14f), size = Size(24f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0xFF111111), radius = 6f, center = Offset(triX - 10f, triY + 6f))
+            drawCircle(color = Color(0xFF111111), radius = 6f, center = Offset(triX + 10f, triY + 6f))
+            // Oncoming truck in opposite lane
+            val truckX = width * 0.34f
+            val truckY = horizonY + 8f
+            drawRoundRect(color = Color(0xFF2980B9), topLeft = Offset(truckX, truckY), size = Size(26f, 28f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(truckX + 5f, truckY + 22f))
+            drawCircle(color = Color(0xFFFFF9C4), radius = 4f, center = Offset(truckX + 21f, truckY + 22f))
+        }
+
+        9 -> {
+            // 09 — School Zone (Yellow Diamond Sign & Children on Sidewalk)
+            val poleX = width * 0.80f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 15f), size = Size(3.5f, 50f))
+            val signCenter = Offset(poleX + 1.75f, horizonY - 15f)
+            drawCircle(color = Color(0xFFF1C40F), radius = 14f, center = signCenter)
+            // School children on right sidewalk
+            val child1X = width * 0.74f
+            val childY = hazardY + 8f
+            drawCircle(color = Color(0xFF1E272E), radius = 5f, center = Offset(child1X, childY - 16f))
+            drawRoundRect(color = Color(0xFF2980B9), topLeft = Offset(child1X - 4f, childY - 11f), size = Size(8f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+            val child2X = width * 0.77f
+            drawCircle(color = Color(0xFF1E272E), radius = 4.5f, center = Offset(child2X, childY - 14f))
+            drawRoundRect(color = Color(0xFFE91E63), topLeft = Offset(child2X - 3.5f, childY - 9.5f), size = Size(7f, 14f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+        }
+
+        10 -> {
+            // 10 — Motorcycle Traffic Lane-Filtering
+            val mc1X = width * 0.28f
+            val mc1Y = hazardY + 6f
+            drawCircle(color = Color(0xFF1E272E), radius = 7f, center = Offset(mc1X, mc1Y - 12f))
+            drawRoundRect(color = Color(0xFF3498DB), topLeft = Offset(mc1X - 6f, mc1Y - 5f), size = Size(12f, 14f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            drawCircle(color = Color(0xFFFFF59D), radius = 5f, center = Offset(mc1X, mc1Y + 10f))
+            val mc2X = width * 0.72f
+            val mc2Y = hazardY + 12f
+            drawCircle(color = Color(0xFF1E272E), radius = 7f, center = Offset(mc2X, mc2Y - 12f))
+            drawRoundRect(color = Color(0xFFE74C3C), topLeft = Offset(mc2X - 6f, mc2Y - 5f), size = Size(12f, 14f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            drawCircle(color = Color(0xFFFFF59D), radius = 5f, center = Offset(mc2X, mc2Y + 10f))
+        }
+
+        11 -> {
+            // 11 — Uncontrolled Intersection Conflict (Cross Vehicle Entering from Right)
+            drawRect(color = Color(0xFF2C3138), topLeft = Offset(0f, hazardY - 6f), size = Size(width, 28f))
+            val crossCarProgress = (t * 1.1f).coerceIn(0f, 1f)
+            val crossCarX = width * (0.88f - crossCarProgress * 0.42f)
+            val crossCarY = hazardY - 2f
+            drawRoundRect(color = Color(0xFF7F8C8D), topLeft = Offset(crossCarX, crossCarY), size = Size(36f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, hazardY + 24f), size = Size(width * 0.56f, 6f))
+        }
+
         12 -> {
-            // Night Driving Headlight Beams illuminating road
+            // 12 — Night Driving (Low-Beam Headlight Illumination & Edge Fog Line)
             val beamPath = Path().apply {
                 moveTo(width * 0.36f, height * 0.72f)
                 lineTo(width * 0.24f, hazardY + 12f)
@@ -1396,23 +1576,100 @@ private fun DrawScope.drawAnimatedProperWayScene(
                 close()
             }
             drawPath(beamPath, color = Color(0x33FFF59D))
+            val onX = width * 0.35f
+            val onY = horizonY + 6f
+            drawCircle(color = Color(0xFFFFFDE7), radius = 8f, center = Offset(onX, onY))
+            drawCircle(color = Color(0xFFFFFDE7), radius = 8f, center = Offset(onX + 16f, onY))
+        }
+
+        13 -> {
+            // 13 — Distracted Driving / Mobile Phone Ringing (Phone Prohibited Symbol)
+            val poleX = width * 0.78f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 10f), size = Size(3.5f, 45f))
+            val signCenter = Offset(poleX + 1.75f, horizonY - 10f)
+            drawCircle(color = PureWhite, radius = 14f, center = signCenter)
+            drawCircle(color = TrafficRed, radius = 14f, center = signCenter, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.5f))
+            drawLine(color = TrafficRed, start = Offset(signCenter.x - 10f, signCenter.y - 10f), end = Offset(signCenter.x + 10f, signCenter.y + 10f), strokeWidth = 2.5f)
+        }
+
+        14 -> {
+            // 14 — Fatigued Driving / Rest Area (Blue Rest Stop Sign on Right)
+            val poleX = width * 0.78f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 15f), size = Size(3.5f, 50f))
+            drawRoundRect(color = Color(0xFF1976D2), topLeft = Offset(poleX - 10f, horizonY - 35f), size = Size(26f, 22f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(3f, 3f))
+            drawRect(color = PureWhite, topLeft = Offset(poleX - 4f, horizonY - 26f), size = Size(14f, 5f))
         }
 
         15 -> {
-            // Official STOP Sign on Roadside
+            // 15 — Regulatory STOP Sign
             val poleX = width * 0.76f
             drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 10f), size = Size(3.5f, 45f))
-            // Octagonal STOP sign
-            val signRadius = 13f
+            val signRadius = 14f
             val signCenter = Offset(poleX + 1.75f, horizonY - 10f)
             drawCircle(color = TrafficRed, radius = signRadius, center = signCenter)
-            drawCircle(color = PureWhite, radius = signRadius - 1.5f, center = signCenter, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.2f))
-            // Stop bar on road
+            drawCircle(color = PureWhite, radius = signRadius - 1.5f, center = signCenter, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5f))
             drawRect(color = PureWhite, topLeft = Offset(width * 0.22f, hazardY + 10f), size = Size(width * 0.56f, 7f))
         }
 
+        16 -> {
+            // 16 — Slippery Road (Warning Diamond Sign & Counter-Steer)
+            val poleX = width * 0.78f
+            drawRect(color = Color(0xFF757575), topLeft = Offset(poleX, horizonY - 10f), size = Size(3.5f, 45f))
+            drawCircle(color = Color(0xFFF1C40F), radius = 13f, center = Offset(poleX + 1.75f, horizonY - 10f))
+            drawOval(color = Color(0x44B0BEC5), topLeft = Offset(width * 0.32f, hazardY), size = Size(width * 0.36f, 16f))
+        }
+
+        17 -> {
+            // 17 — Aggressive Driver Tailgating (SUV in Rear Mirror / Adjacent Lane Pass)
+            val passProgress = (t * 1.3f).coerceIn(0f, 1f)
+            val suvX = width * 0.28f
+            val suvY = height * (0.85f - passProgress * 0.55f)
+            drawRoundRect(color = Color(0xFF111111), topLeft = Offset(suvX - 12f, suvY - 16f), size = Size(24f, 32f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            drawCircle(color = Color(0xFFFFFDE7), radius = 5f, center = Offset(suvX - 8f, suvY - 14f))
+            drawCircle(color = Color(0xFFFFFDE7), radius = 5f, center = Offset(suvX + 8f, suvY - 14f))
+        }
+
+        18 -> {
+            // 18 — Sudden Pedestrian from Behind Passenger Jeepney
+            val jeepX = width * 0.68f
+            val jeepY = hazardY - 14f
+            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(jeepX, jeepY), size = Size(width * 0.24f, height * 0.22f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(6f, 6f))
+            drawRect(color = PureWhite, topLeft = Offset(jeepX + 4f, jeepY + 6f), size = Size(width * 0.22f, 10f))
+            val pedX = jeepX - 8f - ((t * 2f).coerceAtMost(1f) * 16f)
+            val pedY = hazardY + 6f
+            drawCircle(color = Color(0xFF1E272E), radius = 6f, center = Offset(pedX, pedY - 16f))
+            drawRoundRect(color = Color(0xFFE74C3C), topLeft = Offset(pedX - 4f, pedY - 10f), size = Size(8f, 18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+        }
+
+        19 -> {
+            // 19 — Tire Blowout / Vehicle Problem (Coasting to Shoulder with Hazards)
+            val debrisX = width * 0.44f
+            val debrisY = hazardY + 12f
+            drawOval(color = Color(0xFF111111), topLeft = Offset(debrisX, debrisY), size = Size(14f, 6f))
+            drawOval(color = Color(0xFF111111), topLeft = Offset(debrisX + 16f, debrisY + 4f), size = Size(10f, 5f))
+        }
+
+        20 -> {
+            // 20 — Complex Multi-Hazard (Rain + Tricycle + Jeepney + Umbrella Pedestrian)
+            val rainShift = (t * 22f) % 1f
+            for (i in 0..16) {
+                val rx = width * ((i * 0.07f + rainShift * 0.05f) % 1f)
+                val ry = height * ((i * 0.10f + rainShift) % 1f)
+                drawLine(color = Color(0xFF81D4FA).copy(alpha = 0.60f), start = Offset(rx, ry), end = Offset(rx - 6f, ry + 16f), strokeWidth = 1.5f)
+            }
+            // Jeepney on right curb
+            val jX = width * 0.72f
+            val jY = hazardY - 10f
+            drawRoundRect(color = Color(0xFFE67E22), topLeft = Offset(jX, jY), size = Size(width * 0.20f, height * 0.18f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(4f, 4f))
+            // Pedestrian with umbrella crossing
+            val pedX = width * 0.46f
+            val pedY = hazardY + 8f
+            drawArc(color = Color(0xFF9C27B0), startAngle = 180f, sweepAngle = 180f, useCenter = true, topLeft = Offset(pedX - 10f, pedY - 24f), size = Size(20f, 12f))
+            drawRoundRect(color = Color(0xFF1E272E), topLeft = Offset(pedX - 3f, pedY - 12f), size = Size(6f, 16f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(2f, 2f))
+        }
+
         else -> {
-            // General Hazard Marker / Stop Bar
+            // Fallback Hazard
             drawRect(color = PureWhite, topLeft = Offset(width * 0.25f, hazardY + 10f), size = Size(width * 0.50f, 6f))
             drawCircle(color = AmberYellow, radius = 9f, center = Offset(width * 0.50f, hazardY))
         }
@@ -1421,28 +1678,26 @@ private fun DrawScope.drawAnimatedProperWayScene(
     // 3. Projected Green Safe Buffer Zone on Asphalt (Ahead of our car)
     if (isBraking) {
         val bufferTopY = hazardY + 16f
-        val bufferBottomY = height * 0.66f
+        val bufferBottomY = height * 0.64f
         val bufferPath = Path().apply {
-            moveTo(width * 0.32f, bufferTopY)
-            lineTo(width * 0.68f, bufferTopY)
-            lineTo(width * 0.78f, bufferBottomY)
-            lineTo(width * 0.22f, bufferBottomY)
+            moveTo(width * 0.30f, bufferTopY)
+            lineTo(width * 0.70f, bufferTopY)
+            lineTo(width * 0.82f, bufferBottomY)
+            lineTo(width * 0.18f, bufferBottomY)
             close()
         }
-        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.20f))
-        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.75f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2f))
-        // Distance marker bar
-        drawLine(color = EmeraldGreen, start = Offset(width * 0.30f, bufferTopY), end = Offset(width * 0.70f, bufferTopY), strokeWidth = 3f)
+        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.22f))
+        drawPath(bufferPath, color = EmeraldGreen.copy(alpha = 0.80f), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.5f))
+        drawLine(color = EmeraldGreen, start = Offset(width * 0.28f, bufferTopY), end = Offset(width * 0.72f, bufferTopY), strokeWidth = 3.5f)
     }
 
-    // 4. Third-Person Learner Vehicle (Seen From Behind / Chase Cam)
-    // Lateral position: smoothly shifts right if pulling to shoulder (Scenario 7, 19)
-    val lateralShift = if (scenarioNumber == 7 || scenarioNumber == 19) (t * 0.16f).coerceAtMost(0.16f) else 0f
+    // 4. Third-Person Learner Vehicle (Seen From Behind / Elevated Chase Cam)
+    val lateralShift = if (scenarioNumber == 7 || scenarioNumber == 14 || scenarioNumber == 17 || scenarioNumber == 19) (t * 0.18f).coerceAtMost(0.18f) else 0f
     val carCenterX = width * (0.50f + lateralShift)
-    val carCenterY = if (t >= 0.75f) height * 0.78f else height * (0.80f - (t * 0.03f))
+    val carCenterY = if (t >= 0.75f) height * 0.74f else height * (0.76f - (t * 0.02f))
 
-    val carW = width * 0.42f
-    val carH = height * 0.26f
+    val carW = width * 0.34f
+    val carH = height * 0.22f
     val carLeft = carCenterX - carW / 2f
     val carTop = carCenterY - carH / 2f
 
@@ -1564,7 +1819,7 @@ private fun DrawScope.drawAnimatedProperWayScene(
     val chmslLeft = carCenterX - chmslW / 2f
     val chmslTop = glassTop + 2f
 
-    val isBlinking = (scenarioNumber == 7 || scenarioNumber == 19) && ((t * 6f).toInt() % 2 == 0)
+    val isBlinking = (scenarioNumber == 7 || scenarioNumber == 14 || scenarioNumber == 17 || scenarioNumber == 19) && ((t * 6f).toInt() % 2 == 0)
 
     if (isBraking) {
         // Glowing Brake Light Halos (Radial illumination)
