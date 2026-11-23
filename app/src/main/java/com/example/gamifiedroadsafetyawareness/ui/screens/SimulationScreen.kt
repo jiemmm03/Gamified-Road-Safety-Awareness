@@ -5,6 +5,7 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -28,6 +29,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +46,8 @@ import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
 import com.example.gamifiedroadsafetyawareness.ui.components.LanguageSwitchPill
+import com.example.gamifiedroadsafetyawareness.ui.components.Media3SimulationVideoPlayer
+import com.example.gamifiedroadsafetyawareness.ui.components.ScenarioAssetLoader
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -1097,25 +1102,40 @@ private fun ProperManeuverDemoCard(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Animated 3D Video Canvas Player Box (Elevated Chase Cam View)
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(250.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
-                    .background(Color(0xFF1E272E))
-            ) {
-                // Canvas Drawing (Realistic Third-Person Perspective with all 20 scenario hazards)
-                Canvas(modifier = Modifier.fillMaxSize()) {
-                    drawAnimatedProperWayScene(
-                        scenarioNumber = scenario.scenarioNumber,
-                        t = t,
-                        width = size.width,
-                        height = size.height,
-                        isBraking = isBraking
-                    )
-                }
+            val context = LocalContext.current
+            val hasVideo = remember(scenario.scenarioNumber) {
+                ScenarioAssetLoader.hasVideoAsset(context, scenario.scenarioNumber)
+            }
+
+            if (hasVideo) {
+                Media3SimulationVideoPlayer(
+                    scenarioNumber = scenario.scenarioNumber,
+                    isProperManeuver = !isHazardReviewMode,
+                    isFilipino = isFilipino,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                )
+            } else {
+                // Animated 3D Video Canvas Player Box (Elevated Chase Cam View)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(250.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
+                        .background(Color(0xFF1E272E))
+                ) {
+                    // Canvas Drawing (Realistic Third-Person Perspective with all 20 scenario hazards)
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        drawAnimatedProperWayScene(
+                            scenarioNumber = scenario.scenarioNumber,
+                            t = t,
+                            width = size.width,
+                            height = size.height,
+                            isBraking = isBraking
+                        )
+                    }
 
                 // Hazard Review Red Alert Overlay when in What Went Wrong mode
                 if (isHazardReviewMode) {
@@ -1317,6 +1337,7 @@ private fun ProperManeuverDemoCard(
                     }
                 }
             }
+        }
 
             // Audio SFX Indicator Tag
             Spacer(modifier = Modifier.height(6.dp))
@@ -2853,47 +2874,66 @@ private fun MetricItem(label: String, value: String, color: Color) {
 }
 
 /**
- * VisualSimulationScene draws realistic, educational driver-perspective road scene illustrations
- * for each of the 20 Philippine road scenarios using custom Jetpack Compose Canvas graphics.
+ * VisualSimulationScene renders high-resolution photorealistic 3D driving scenarios.
+ * Loads AAA 3D simulator renders from assets/scenarios/scenario_XX.jpg.
+ * If an image is loading or missing, it seamlessly falls back to procedural Compose Canvas graphics.
+ * Features an interactive HUD overlay and full-resolution 1080p expand dialog.
  */
 @Composable
 fun VisualSimulationScene(
     scenarioNumber: Int,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val width = size.width
-            val height = size.height
+    val context = LocalContext.current
+    val scenarioBitmap = remember(scenarioNumber) {
+        ScenarioAssetLoader.loadScenarioImage(context, scenarioNumber)
+    }
+    var isExpandedView by remember { mutableStateOf(false) }
 
-            when (scenarioNumber) {
-                1 -> drawPedestrianCrossingScene(width, height)
-                2 -> drawChangingTrafficLightScene(width, height)
-                3 -> drawMotorcycleBlindSpotScene(width, height)
-                4 -> drawSuddenBrakingScene(width, height)
-                5 -> drawHeavyRainScene(width, height)
-                6 -> drawRoadObstructionScene(width, height)
-                7 -> drawEmergencyVehicleScene(width, height)
-                8 -> drawUnsafeOvertakingScene(width, height)
-                9 -> drawSchoolZoneScene(width, height)
-                10 -> drawMotorcycleTrafficScene(width, height)
-                11 -> drawIntersectionConflictScene(width, height)
-                12 -> drawNightDrivingScene(width, height)
-                13 -> drawDistractedDrivingScene(width, height)
-                14 -> drawFatiguedDrivingScene(width, height)
-                15 -> drawTrafficSignScene(width, height)
-                16 -> drawSlipperyRoadScene(width, height)
-                17 -> drawAggressiveDriverScene(width, height)
-                18 -> drawSuddenPedestrianHazardScene(width, height)
-                19 -> drawVehicleTireProblemScene(width, height)
-                else -> drawComplexMultiHazardScene(width, height)
+    Box(modifier = modifier) {
+        if (scenarioBitmap != null) {
+            Image(
+                bitmap = scenarioBitmap,
+                contentDescription = "Realistic Scenario $scenarioNumber 3D Render",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable { isExpandedView = true }
+            )
+        } else {
+            Canvas(modifier = Modifier.fillMaxSize().clickable { isExpandedView = true }) {
+                val width = size.width
+                val height = size.height
+
+                when (scenarioNumber) {
+                    1 -> drawPedestrianCrossingScene(width, height)
+                    2 -> drawChangingTrafficLightScene(width, height)
+                    3 -> drawMotorcycleBlindSpotScene(width, height)
+                    4 -> drawSuddenBrakingScene(width, height)
+                    5 -> drawHeavyRainScene(width, height)
+                    6 -> drawRoadObstructionScene(width, height)
+                    7 -> drawEmergencyVehicleScene(width, height)
+                    8 -> drawUnsafeOvertakingScene(width, height)
+                    9 -> drawSchoolZoneScene(width, height)
+                    10 -> drawMotorcycleTrafficScene(width, height)
+                    11 -> drawIntersectionConflictScene(width, height)
+                    12 -> drawNightDrivingScene(width, height)
+                    13 -> drawDistractedDrivingScene(width, height)
+                    14 -> drawFatiguedDrivingScene(width, height)
+                    15 -> drawTrafficSignScene(width, height)
+                    16 -> drawSlipperyRoadScene(width, height)
+                    17 -> drawAggressiveDriverScene(width, height)
+                    18 -> drawSuddenPedestrianHazardScene(width, height)
+                    19 -> drawVehicleTireProblemScene(width, height)
+                    else -> drawComplexMultiHazardScene(width, height)
+                }
             }
         }
 
         // Educational Overlay Badge: Perspective & Context
         Surface(
             shape = RoundedCornerShape(bottomEnd = 10.dp),
-            color = Color.Black.copy(alpha = 0.75f),
+            color = Color.Black.copy(alpha = 0.80f),
             modifier = Modifier.align(Alignment.TopStart)
         ) {
             Row(
@@ -2908,7 +2948,7 @@ fun VisualSimulationScene(
                     modifier = Modifier.size(12.dp)
                 )
                 Text(
-                    text = "REALISTIC DRIVER VIEW • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}",
+                    text = "PHOTOREALISTIC 3D • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}",
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 9.sp,
@@ -2916,6 +2956,86 @@ fun VisualSimulationScene(
                     ),
                     color = PureWhite
                 )
+            }
+        }
+
+        // Fullscreen expand button
+        IconButton(
+            onClick = { isExpandedView = true },
+            modifier = Modifier
+                .padding(6.dp)
+                .size(28.dp)
+                .align(Alignment.TopEnd)
+                .background(Color.Black.copy(alpha = 0.65f), CircleShape)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Fullscreen,
+                contentDescription = "Expand 1080p View",
+                tint = PureWhite,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+
+    if (isExpandedView) {
+        Dialog(
+            onDismissRequest = { isExpandedView = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+            ) {
+                if (scenarioBitmap != null) {
+                    Image(
+                        bitmap = scenarioBitmap,
+                        contentDescription = "Scenario $scenarioNumber Fullscreen",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val width = size.width
+                        val height = size.height
+                        when (scenarioNumber) {
+                            1 -> drawPedestrianCrossingScene(width, height)
+                            2 -> drawChangingTrafficLightScene(width, height)
+                            3 -> drawMotorcycleBlindSpotScene(width, height)
+                            4 -> drawSuddenBrakingScene(width, height)
+                            5 -> drawHeavyRainScene(width, height)
+                            6 -> drawRoadObstructionScene(width, height)
+                            7 -> drawEmergencyVehicleScene(width, height)
+                            8 -> drawUnsafeOvertakingScene(width, height)
+                            9 -> drawSchoolZoneScene(width, height)
+                            10 -> drawMotorcycleTrafficScene(width, height)
+                            11 -> drawIntersectionConflictScene(width, height)
+                            12 -> drawNightDrivingScene(width, height)
+                            13 -> drawDistractedDrivingScene(width, height)
+                            14 -> drawFatiguedDrivingScene(width, height)
+                            15 -> drawTrafficSignScene(width, height)
+                            16 -> drawSlipperyRoadScene(width, height)
+                            17 -> drawAggressiveDriverScene(width, height)
+                            18 -> drawSuddenPedestrianHazardScene(width, height)
+                            19 -> drawVehicleTireProblemScene(width, height)
+                            else -> drawComplexMultiHazardScene(width, height)
+                        }
+                    }
+                }
+
+                IconButton(
+                    onClick = { isExpandedView = false },
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .align(Alignment.TopEnd)
+                        .background(Color.Black.copy(alpha = 0.7f), CircleShape)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Close,
+                        contentDescription = "Close",
+                        tint = PureWhite
+                    )
+                }
             }
         }
     }

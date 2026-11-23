@@ -1,0 +1,611 @@
+package com.example.gamifiedroadsafetyawareness.ui.components
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.annotation.OptIn
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
+import com.example.gamifiedroadsafetyawareness.model.SimulationAssetRegistry
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import java.io.InputStream
+
+// RoadSafe AI Navy & Gold Palette
+private val RoadSafeNavyDark = Color(0xFF0A1628)
+private val RoadSafeNavyMid = Color(0xFF10264A)
+private val RoadSafeGold = Color(0xFFD4A62E)
+private val RoadSafeGoldLight = Color(0xFFFFD56B)
+private val RoadSafeGreen = Color(0xFF2E7D32)
+private val RoadSafeRed = Color(0xFFC62828)
+private val PureWhite = Color(0xFFFFFFFF)
+
+/**
+ * Helper to dynamically load a photorealistic scenario image from assets/scenarios/
+ * If the asset is missing, returns null so the caller can fall back to custom Canvas drawing.
+ */
+object ScenarioAssetLoader {
+    private val memoryCache = mutableMapOf<String, ImageBitmap>()
+
+    fun loadScenarioImage(context: Context, scenarioNumber: Int): ImageBitmap? {
+        val cacheKey = "scenario_%02d".format(scenarioNumber)
+        memoryCache[cacheKey]?.let { return it }
+
+        val candidatePaths = listOf(
+            "scenarios/scenario_%02d.webp".format(scenarioNumber),
+            "scenarios/scenario_%02d.png".format(scenarioNumber),
+            "scenarios/scenario_%02d.jpg".format(scenarioNumber),
+            "scenarios/scenario_$scenarioNumber.jpg",
+            "scenarios/scenario_$scenarioNumber.png",
+            "scenarios/scenario_$scenarioNumber.webp"
+        )
+
+        for (path in candidatePaths) {
+            try {
+                context.assets.open(path).use { inputStream: InputStream ->
+                    val bitmap = BitmapFactory.decodeStream(inputStream)
+                    if (bitmap != null) {
+                        val imageBitmap = bitmap.asImageBitmap()
+                        memoryCache[cacheKey] = imageBitmap
+                        return imageBitmap
+                    }
+                }
+            } catch (_: Exception) {
+                // Try next candidate
+            }
+        }
+        return null
+    }
+
+    fun hasVideoAsset(context: Context, scenarioNumber: Int): Boolean {
+        val candidatePaths = listOf(
+            "demonstrations/scenario_%02d.mp4".format(scenarioNumber),
+            "demonstrations/scenario_$scenarioNumber.mp4"
+        )
+        for (path in candidatePaths) {
+            try {
+                context.assets.open(path).use { return true }
+            } catch (_: Exception) {
+                // Not found
+            }
+        }
+        return false
+    }
+
+    fun getVideoAssetUri(context: Context, scenarioNumber: Int): Uri? {
+        val candidatePaths = listOf(
+            "demonstrations/scenario_%02d.mp4".format(scenarioNumber),
+            "demonstrations/scenario_$scenarioNumber.mp4"
+        )
+        for (path in candidatePaths) {
+            try {
+                context.assets.open(path).use {
+                    return Uri.parse("asset:///$path")
+                }
+            } catch (_: Exception) {
+                // Next
+            }
+        }
+        return null
+    }
+}
+
+/**
+ * Modern Media3 ExoPlayer Composable with RoadSafe AI Navy & Gold styling.
+ *
+ * Implements hardware-accelerated 3D instructional demonstration video playback with:
+ * - 16:9 cinematic aspect ratio with rounded corners and subtle shadow.
+ * - Auto-fallback to custom composable canvas if video file is missing or buffering.
+ * - Custom player controls: Play/Pause, Replay, Scrubber Bar, Audio/Mute SFX, Speed selector.
+ * - Fullscreen expanded dialog mode with landscape support.
+ * - Synchronized bilingual (English/Filipino) step captions with 4-phase storyboard.
+ */
+@OptIn(UnstableApi::class)
+@Composable
+fun Media3SimulationVideoPlayer(
+    scenarioNumber: Int,
+    isProperManeuver: Boolean,
+    isFilipino: Boolean,
+    modifier: Modifier = Modifier,
+    fallbackContent: (@Composable () -> Unit)? = null
+) {
+    val context = LocalContext.current
+    val metadata = remember(scenarioNumber) { SimulationAssetRegistry.getMetadata(scenarioNumber) }
+
+    var isFullscreen by remember { mutableStateOf(false) }
+    var isMuted by remember { mutableStateOf(false) }
+    var playbackSpeed by remember { mutableFloatStateOf(1.0f) }
+    var isPlaying by remember { mutableStateOf(true) }
+    var currentPositionMs by remember { mutableLongStateOf(0L) }
+    var totalDurationMs by remember { mutableLongStateOf(18000L) }
+    var videoError by remember { mutableStateOf(false) }
+    var isVideoReady by remember { mutableStateOf(false) }
+    var showControls by remember { mutableStateOf(true) }
+
+    val videoUri = remember(scenarioNumber) {
+        ScenarioAssetLoader.getVideoAssetUri(context, scenarioNumber)
+    }
+
+    // Prepare ExoPlayer instance if video asset is present
+    val exoPlayer = remember(scenarioNumber, videoUri) {
+        if (videoUri != null) {
+            try {
+                ExoPlayer.Builder(context).build().apply {
+                    val mediaItem = MediaItem.fromUri(videoUri)
+                    setMediaItem(mediaItem)
+                    repeatMode = Player.REPEAT_MODE_ALL
+                    prepare()
+                    playWhenReady = true
+                }
+            } catch (_: Exception) {
+                null
+            }
+        } else {
+            null
+        }
+    }
+
+    // Attach ExoPlayer listener and progress polling
+    DisposableEffect(exoPlayer) {
+        if (exoPlayer != null) {
+            val listener = object : Player.Listener {
+                override fun onPlaybackStateChanged(playbackState: Int) {
+                    when (playbackState) {
+                        Player.STATE_READY -> {
+                            isVideoReady = true
+                            videoError = false
+                            val dur = exoPlayer.duration
+                            if (dur > 0) totalDurationMs = dur
+                        }
+                        Player.STATE_ENDED -> {
+                            isPlaying = false
+                        }
+                        else -> Unit
+                    }
+                }
+
+                override fun onPlayerError(error: PlaybackException) {
+                    videoError = true
+                    isVideoReady = false
+                }
+
+                override fun onIsPlayingChanged(playing: Boolean) {
+                    isPlaying = playing
+                }
+            }
+            exoPlayer.addListener(listener)
+
+            onDispose {
+                exoPlayer.removeListener(listener)
+                exoPlayer.release()
+            }
+        } else {
+            onDispose { }
+        }
+    }
+
+    // Continuous progress tracking
+    LaunchedEffect(exoPlayer, isVideoReady) {
+        while (isActive) {
+            if (exoPlayer != null && isVideoReady) {
+                currentPositionMs = exoPlayer.currentPosition.coerceAtLeast(0L)
+                val dur = exoPlayer.duration
+                if (dur > 0) totalDurationMs = dur
+            }
+            delay(100)
+        }
+    }
+
+    // Update player parameters when speed or mute state changes
+    LaunchedEffect(isMuted, playbackSpeed, exoPlayer) {
+        exoPlayer?.let { player ->
+            player.volume = if (isMuted) 0f else 1f
+            player.playbackParameters = PlaybackParameters(playbackSpeed)
+        }
+    }
+
+    // Autohide controls after 3 seconds of inactivity
+    LaunchedEffect(showControls, isPlaying) {
+        if (showControls && isPlaying) {
+            delay(3500)
+            showControls = false
+        }
+    }
+
+    // Current phase calculation (4 phases: 0-3s approach, 3-7s hazard, 7-17s maneuver, 17-25s legal)
+    val progressRatio = (currentPositionMs.toFloat() / totalDurationMs.toFloat()).coerceIn(0f, 1f)
+    val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata) {
+        when {
+            progressRatio < 0.20f -> if (isFilipino) metadata.step1CaptionFil else metadata.step1CaptionEn
+            progressRatio < 0.50f -> if (isFilipino) metadata.hazardIdentifiedFil else metadata.hazardIdentified
+            progressRatio < 0.85f -> {
+                if (isProperManeuver) {
+                    if (isFilipino) metadata.step2CaptionFil else metadata.step2CaptionEn
+                } else {
+                    if (isFilipino) metadata.unsafeConsequenceSummaryFil else metadata.unsafeConsequenceSummary
+                }
+            }
+            else -> {
+                if (isProperManeuver) {
+                    if (isFilipino) metadata.step3CaptionFil else metadata.step3CaptionEn
+                } else {
+                    if (isFilipino) "Babala: Ang maling aksyon ay labag sa ${metadata.legalReferenceFil}" else "Safety Alert: Unsafe maneuver violates ${metadata.legalReference}"
+                }
+            }
+        }
+    }
+
+    // Embed Content
+    val content: @Composable (isFull: Boolean) -> Unit = { isFull ->
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (isFull) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))
+                .clip(RoundedCornerShape(if (isFull) 0.dp else 16.dp))
+                .background(RoadSafeNavyDark)
+                .border(
+                    width = 1.5.dp,
+                    color = if (isProperManeuver) RoadSafeGreen.copy(alpha = 0.6f) else RoadSafeRed.copy(alpha = 0.6f),
+                    shape = RoundedCornerShape(if (isFull) 0.dp else 16.dp)
+                )
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null
+                ) {
+                    showControls = !showControls
+                }
+        ) {
+            // LAYER 1: Hardware-accelerated Video or Fallback
+            if (exoPlayer != null && isVideoReady && !videoError) {
+                AndroidView(
+                    factory = { ctx ->
+                        PlayerView(ctx).apply {
+                            player = exoPlayer
+                            useController = false
+                            layoutParams = FrameLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT
+                            )
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else if (fallbackContent != null) {
+                fallbackContent()
+            } else {
+                // Default high-tech telemetry HUD standby
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(RoadSafeNavyMid, RoadSafeNavyDark)
+                            )
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Movie,
+                            contentDescription = null,
+                            tint = RoadSafeGold,
+                            modifier = Modifier.size(36.dp)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = if (isFilipino) "3D DEMONSTRASYON: SITWASYON #${scenarioNumber}" else "3D DEMONSTRATION: SCENARIO #${scenarioNumber}",
+                            style = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                                color = PureWhite
+                            )
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = metadata.hazardCategory,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                color = RoadSafeGoldLight
+                            )
+                        )
+                    }
+                }
+            }
+
+            // LAYER 2: TOP HUD OVERLAY (Scenario ID, Perspective, Mode Badge, Fullscreen & SFX Toggles)
+            AnimatedVisibility(
+                visible = showControls,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier.align(Alignment.TopCenter)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(Color.Black.copy(alpha = 0.85f), Color.Transparent)
+                            )
+                        )
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Badge: Mode & Scenario #
+                    Surface(
+                        shape = RoundedCornerShape(6.dp),
+                        color = if (isProperManeuver) RoadSafeGreen.copy(alpha = 0.9f) else RoadSafeRed.copy(alpha = 0.9f)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = if (isProperManeuver) Icons.Rounded.VerifiedUser else Icons.Rounded.Warning,
+                                contentDescription = null,
+                                tint = PureWhite,
+                                modifier = Modifier.size(12.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = if (isProperManeuver) "PROPER 3D DEMO • #%02d".format(scenarioNumber) else "HAZARD REPLAY • #%02d".format(scenarioNumber),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 0.5.sp
+                                ),
+                                color = PureWhite
+                            )
+                        }
+                    }
+
+                    // Action Controls: Speed, Audio, Fullscreen
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        // Playback Speed Toggle (1.0x -> 0.75x -> 0.5x -> 1.0x)
+                        Surface(
+                            shape = RoundedCornerShape(4.dp),
+                            color = Color.Black.copy(alpha = 0.6f),
+                            modifier = Modifier.clickable {
+                                playbackSpeed = when (playbackSpeed) {
+                                    1.0f -> 0.75f
+                                    0.75f -> 0.5f
+                                    else -> 1.0f
+                                }
+                            }
+                        ) {
+                            Text(
+                                text = "${playbackSpeed}x",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                color = RoadSafeGoldLight,
+                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                            )
+                        }
+
+                        // Mute/Audio SFX Toggle
+                        IconButton(
+                            onClick = { isMuted = !isMuted },
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isMuted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+                                contentDescription = "Audio SFX",
+                                tint = PureWhite,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+
+                        // Fullscreen Toggle
+                        IconButton(
+                            onClick = { isFullscreen = !isFullscreen },
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isFull) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                                contentDescription = "Fullscreen",
+                                tint = PureWhite,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
+            // LAYER 3: SYNCHRONIZED EDUCATIONAL SUBTITLE BAR (Bottom Overlay)
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.92f))
+                        )
+                    )
+                    .padding(horizontal = 12.dp, vertical = 6.dp)
+            ) {
+                // Live Step Caption
+                Text(
+                    text = activeCaption,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.Medium,
+                        lineHeight = 15.sp
+                    ),
+                    color = PureWhite,
+                    maxLines = 2,
+                    textAlign = TextAlign.Start,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                // LAYER 4: TRANSPORT CONTROLS & SCRUBBER (Show/Hide with touch)
+                AnimatedVisibility(
+                    visible = showControls,
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    Column {
+                        // Interactive Scrubber Bar
+                        LinearProgressIndicator(
+                            progress = { progressRatio },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(2.dp)),
+                            color = RoadSafeGold,
+                            trackColor = Color.White.copy(alpha = 0.25f)
+                        )
+
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        // Play/Pause, Replay, Timestamp Row
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                // Play / Pause Button
+                                IconButton(
+                                    onClick = {
+                                        exoPlayer?.let { player ->
+                                            if (player.isPlaying) player.pause() else player.play()
+                                        } ?: run {
+                                            isPlaying = !isPlaying
+                                        }
+                                    },
+                                    modifier = Modifier.size(26.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                        contentDescription = "Play/Pause",
+                                        tint = RoadSafeGold,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                }
+
+                                // Replay Button
+                                IconButton(
+                                    onClick = {
+                                        exoPlayer?.seekTo(0)
+                                        exoPlayer?.play()
+                                        currentPositionMs = 0L
+                                        isPlaying = true
+                                    },
+                                    modifier = Modifier.size(26.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Replay,
+                                        contentDescription = "Replay",
+                                        tint = PureWhite.copy(alpha = 0.85f),
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+
+                                Spacer(modifier = Modifier.width(4.dp))
+
+                                // Current Time / Total Time
+                                val curSec = (currentPositionMs / 1000).toInt()
+                                val totSec = (totalDurationMs / 1000).toInt().coerceAtLeast(1)
+                                Text(
+                                    text = "%02d:%02d / %02d:%02d".format(curSec / 60, curSec % 60, totSec / 60, totSec % 60),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 9.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    ),
+                                    color = PureWhite.copy(alpha = 0.8f)
+                                )
+                            }
+
+                            // Legal Tag Pill
+                            Surface(
+                                shape = RoundedCornerShape(4.dp),
+                                color = RoadSafeNavyMid.copy(alpha = 0.85f),
+                                border = androidx.compose.foundation.BorderStroke(0.5.dp, RoadSafeGold.copy(alpha = 0.5f))
+                            ) {
+                                Text(
+                                    text = metadata.legalReference.substringBefore(" (").take(22),
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 8.5.sp,
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = RoadSafeGoldLight,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Normal In-Screen Card View
+    content(false)
+
+    // Fullscreen Dialog View
+    if (isFullscreen) {
+        Dialog(
+            onDismissRequest = { isFullscreen = false },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                dismissOnBackPress = true,
+                dismissOnClickOutside = false
+            )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+            ) {
+                content(true)
+            }
+        }
+    }
+}
