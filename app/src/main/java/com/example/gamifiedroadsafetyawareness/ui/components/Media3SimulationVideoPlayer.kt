@@ -314,13 +314,14 @@ fun Media3SimulationVideoPlayer(
                     showControls = !showControls
                 }
         ) {
-            // LAYER 1: Hardware-accelerated Video or Fallback
-            if (exoPlayer != null && isVideoReady && !videoError) {
+            // LAYER 1: Hardware-accelerated ExoPlayer PlayerView (attached immediately to provide Surface)
+            if (exoPlayer != null && !videoError) {
                 AndroidView(
                     factory = { ctx ->
                         PlayerView(ctx).apply {
                             player = exoPlayer
                             useController = false
+                            setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
                             layoutParams = FrameLayout.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT,
                                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -331,8 +332,15 @@ fun Media3SimulationVideoPlayer(
                 )
             } else if (fallbackContent != null) {
                 fallbackContent()
-            } else {
-                // High-tech 3D Simulation standby poster with photorealistic render backdrop
+            }
+
+            // LAYER 1.5: Standby / Loading Poster Overlay (Smoothly fades out once video is ready)
+            AnimatedVisibility(
+                visible = !isVideoReady || videoError,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier.fillMaxSize()
+            ) {
                 val posterBitmap = remember(scenarioNumber) {
                     ScenarioAssetLoader.loadScenarioImage(context, scenarioNumber)
                 }
@@ -350,7 +358,7 @@ fun Media3SimulationVideoPlayer(
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .background(Color.Black.copy(alpha = 0.45f))
+                                .background(Color.Black.copy(alpha = 0.35f))
                         )
                     } else {
                         Box(
@@ -364,30 +372,32 @@ fun Media3SimulationVideoPlayer(
                         )
                     }
 
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        CircularProgressIndicator(
-                            color = RoadSafeGold,
-                            modifier = Modifier.size(36.dp),
-                            strokeWidth = 3.dp
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            text = if (isFilipino) "3D DEMONSTRASYON: SITWASYON #${scenarioNumber}" else "3D DEMONSTRATION: SCENARIO #${scenarioNumber}",
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                fontWeight = FontWeight.Bold,
-                                color = PureWhite
+                    if (!videoError) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            CircularProgressIndicator(
+                                color = RoadSafeGold,
+                                modifier = Modifier.size(36.dp),
+                                strokeWidth = 3.dp
                             )
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = metadata.hazardCategory,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = RoadSafeGoldLight
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(
+                                text = if (isFilipino) "3D DEMONSTRASYON: SITWASYON #${scenarioNumber}" else "3D DEMONSTRATION: SCENARIO #${scenarioNumber}",
+                                style = MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    color = PureWhite
+                                )
                             )
-                        )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = metadata.hazardCategory,
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    color = RoadSafeGoldLight
+                                )
+                            )
+                        }
                     }
                 }
             }
