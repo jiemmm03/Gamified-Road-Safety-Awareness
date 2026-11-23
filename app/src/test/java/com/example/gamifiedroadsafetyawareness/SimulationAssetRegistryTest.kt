@@ -109,4 +109,34 @@ class SimulationAssetRegistryTest {
             assertTrue("Scenario ${scenario.scenarioNumber} must have non-blank Filipino legal reference", localized.legalReference.isNotBlank())
         }
     }
+
+    @Test
+    fun testAllTwentyPhotorealisticScenarioImagesExist() {
+        val assetsDir = java.io.File("src/main/assets/scenarios")
+        val altAssetsDir = java.io.File("app/src/main/assets/scenarios")
+        val dir = if (assetsDir.exists()) assetsDir else altAssetsDir
+        assertTrue("Scenarios asset directory must exist", dir.exists())
+
+        for (i in 1..20) {
+            val fileName = String.format(java.util.Locale.US, "scenario_%02d.jpg", i)
+            val file = java.io.File(dir, fileName)
+            assertTrue("Scenario image $fileName must exist on disk", file.exists())
+            assertTrue("Scenario image $fileName must be at least 100KB (actual: ${file.length()} bytes)", file.length() > 100_000)
+        }
+    }
+
+    @Test
+    fun testAllTwentyAuthenticThreeDimensionalDemonstrationVideosExist() {
+        val assetsDir = java.io.File("src/main/assets/demonstrations")
+        val altAssetsDir = java.io.File("app/src/main/assets/demonstrations")
+        val dir = if (assetsDir.exists()) assetsDir else altAssetsDir
+        assertTrue("Demonstrations asset directory must exist", dir.exists())
+
+        for (i in 1..20) {
+            val fileName = String.format(java.util.Locale.US, "scenario_%02d.mp4", i)
+            val file = java.io.File(dir, fileName)
+            assertTrue("Demonstration video $fileName must exist on disk", file.exists())
+            assertTrue("Demonstration video $fileName must be at least 500KB (actual: ${file.length()} bytes)", file.length() > 500_000)
+        }
+    }
 }

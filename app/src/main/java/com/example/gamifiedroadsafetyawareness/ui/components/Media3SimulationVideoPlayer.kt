@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.view.ViewGroup
@@ -9,6 +10,7 @@ import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -48,6 +50,7 @@ import androidx.media3.ui.PlayerView
 import com.example.gamifiedroadsafetyawareness.model.SimulationAssetRegistry
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import java.util.Locale
 import java.io.InputStream
 
 // RoadSafe AI Navy & Gold Palette
@@ -61,35 +64,52 @@ private val PureWhite = Color(0xFFFFFFFF)
 
 /**
  * Helper to dynamically load a photorealistic scenario image from assets/scenarios/
- * If the asset is missing, returns null so the caller can fall back to custom Canvas drawing.
+ * Uses robust in-memory byte decoding to bypass Android AssetInputStream seek constraints.
  */
 object ScenarioAssetLoader {
     private val memoryCache = mutableMapOf<String, ImageBitmap>()
 
     fun loadScenarioImage(context: Context, scenarioNumber: Int): ImageBitmap? {
-        val cacheKey = "scenario_%02d".format(scenarioNumber)
-        memoryCache[cacheKey]?.let { return it }
+        val cacheKey = String.format(Locale.US, "scenario_%02d", scenarioNumber)
+        synchronized(memoryCache) {
+            memoryCache[cacheKey]?.let { return it }
+        }
 
         val candidatePaths = listOf(
-            "scenarios/scenario_%02d.webp".format(scenarioNumber),
-            "scenarios/scenario_%02d.png".format(scenarioNumber),
-            "scenarios/scenario_%02d.jpg".format(scenarioNumber),
-            "scenarios/scenario_$scenarioNumber.jpg",
-            "scenarios/scenario_$scenarioNumber.png",
-            "scenarios/scenario_$scenarioNumber.webp"
+            String.format(Locale.US, "scenarios/scenario_%02d.jpg", scenarioNumber),
+            String.format(Locale.US, "scenarios/scenario_%d.jpg", scenarioNumber),
+            String.format(Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber),
+            String.format(Locale.US, "scenarios/scenario_%02d.png", scenarioNumber)
         )
 
         for (path in candidatePaths) {
             try {
-                context.assets.open(path).use { inputStream: InputStream ->
-                    val bitmap = BitmapFactory.decodeStream(inputStream)
+                val bytes = context.assets.open(path).use { it.readBytes() }
+                if (bytes.isNotEmpty()) {
+                    val opts = BitmapFactory.Options().apply {
+                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                    }
+                    var bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                    if (bitmap == null) {
+                        // In case of memory pressure, decode at half resolution
+                        val fallbackOpts = BitmapFactory.Options().apply {
+                            inSampleSize = 2
+                            inPreferredConfig = Bitmap.Config.RGB_565
+                        }
+                        bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, fallbackOpts)
+                    }
                     if (bitmap != null) {
                         val imageBitmap = bitmap.asImageBitmap()
-                        memoryCache[cacheKey] = imageBitmap
+                        synchronized(memoryCache) {
+                            if (memoryCache.size >= 8) {
+                                memoryCache.clear() // Prevent memory exhaustion
+                            }
+                            memoryCache[cacheKey] = imageBitmap
+                        }
                         return imageBitmap
                     }
                 }
-            } catch (_: Exception) {
+            } catch (_: Throwable) {
                 // Try next candidate
             }
         }
@@ -98,13 +118,13 @@ object ScenarioAssetLoader {
 
     fun hasVideoAsset(context: Context, scenarioNumber: Int): Boolean {
         val candidatePaths = listOf(
-            "demonstrations/scenario_%02d.mp4".format(scenarioNumber),
-            "demonstrations/scenario_$scenarioNumber.mp4"
+            String.format(Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber),
+            String.format(Locale.US, "demonstrations/scenario_%d.mp4", scenarioNumber)
         )
         for (path in candidatePaths) {
             try {
                 context.assets.open(path).use { return true }
-            } catch (_: Exception) {
+            } catch (_: Throwable) {
                 // Not found
             }
         }
@@ -113,15 +133,15 @@ object ScenarioAssetLoader {
 
     fun getVideoAssetUri(context: Context, scenarioNumber: Int): Uri? {
         val candidatePaths = listOf(
-            "demonstrations/scenario_%02d.mp4".format(scenarioNumber),
-            "demonstrations/scenario_$scenarioNumber.mp4"
+            String.format(Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber),
+            String.format(Locale.US, "demonstrations/scenario_%d.mp4", scenarioNumber)
         )
         for (path in candidatePaths) {
             try {
                 context.assets.open(path).use {
                     return Uri.parse("asset:///$path")
                 }
-            } catch (_: Exception) {
+            } catch (_: Throwable) {
                 // Next
             }
         }
@@ -312,28 +332,48 @@ fun Media3SimulationVideoPlayer(
             } else if (fallbackContent != null) {
                 fallbackContent()
             } else {
-                // Default high-tech telemetry HUD standby
+                // High-tech 3D Simulation standby poster with photorealistic render backdrop
+                val posterBitmap = remember(scenarioNumber) {
+                    ScenarioAssetLoader.loadScenarioImage(context, scenarioNumber)
+                }
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(RoadSafeNavyMid, RoadSafeNavyDark)
-                            )
-                        ),
+                    modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
+                    if (posterBitmap != null) {
+                        Image(
+                            bitmap = posterBitmap,
+                            contentDescription = "Scenario $scenarioNumber 3D Preview",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(Color.Black.copy(alpha = 0.45f))
+                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(
+                                        colors = listOf(RoadSafeNavyMid, RoadSafeNavyDark)
+                                    )
+                                )
+                        )
+                    }
+
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.padding(16.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Movie,
-                            contentDescription = null,
-                            tint = RoadSafeGold,
-                            modifier = Modifier.size(36.dp)
+                        CircularProgressIndicator(
+                            color = RoadSafeGold,
+                            modifier = Modifier.size(36.dp),
+                            strokeWidth = 3.dp
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             text = if (isFilipino) "3D DEMONSTRASYON: SITWASYON #${scenarioNumber}" else "3D DEMONSTRATION: SCENARIO #${scenarioNumber}",
                             style = MaterialTheme.typography.titleMedium.copy(
