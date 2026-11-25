@@ -21,7 +21,7 @@ def analyze_video(filepath):
     h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     size_bytes = os.path.getsize(filepath)
 
-    sample_times = [1.0, 3.5, 6.0, 8.5]
+    sample_times = [1.0, 3.0, 5.0, 7.0]
     frames = []
     for t in sample_times:
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(fps * t))
