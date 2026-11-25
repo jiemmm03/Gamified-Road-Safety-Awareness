@@ -182,9 +182,10 @@ fun Media3SimulationVideoPlayer(
     var showControls by remember { mutableStateOf(true) }
     var resolvedUri by remember { mutableStateOf<Uri?>(null) }
 
-    LaunchedEffect(scenarioNumber) {
+    LaunchedEffect(scenarioNumber, isProperManeuver) {
+        isVideoReady = false
         val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
-        resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo)
+        resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver)
     }
 
     // Prepare ExoPlayer instance if video asset is present
@@ -241,6 +242,10 @@ fun Media3SimulationVideoPlayer(
 
                 override fun onIsPlayingChanged(playing: Boolean) {
                     isPlaying = playing
+                    if (playing) {
+                        isVideoReady = true
+                        videoError = false
+                    }
                 }
             }
             exoPlayer.addListener(listener)
@@ -251,6 +256,17 @@ fun Media3SimulationVideoPlayer(
             }
         } else {
             onDispose { }
+        }
+    }
+
+    // Safety watchdog: ensure loading poster fades out smoothly once player is ready or playing
+    LaunchedEffect(exoPlayer) {
+        if (exoPlayer != null) {
+            delay(600)
+            if (exoPlayer.playbackState == Player.STATE_READY || exoPlayer.isPlaying) {
+                isVideoReady = true
+                videoError = false
+            }
         }
     }
 
@@ -327,20 +343,27 @@ fun Media3SimulationVideoPlayer(
         ) {
             // LAYER 1: Hardware-accelerated ExoPlayer PlayerView (attached immediately to provide Surface)
             if (exoPlayer != null && !videoError) {
-                AndroidView(
-                    factory = { ctx ->
-                        PlayerView(ctx).apply {
-                            player = exoPlayer
-                            useController = false
-                            setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
-                            layoutParams = FrameLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT
-                            )
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize()
-                )
+                key(resolvedUri) {
+                    AndroidView(
+                        factory = { ctx ->
+                            PlayerView(ctx).apply {
+                                player = exoPlayer
+                                useController = false
+                                setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+                                layoutParams = FrameLayout.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT,
+                                    ViewGroup.LayoutParams.MATCH_PARENT
+                                )
+                            }
+                        },
+                        update = { playerView ->
+                            if (playerView.player != exoPlayer) {
+                                playerView.player = exoPlayer
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
             } else if (fallbackContent != null) {
                 fallbackContent()
             }

@@ -156,6 +156,10 @@ fun DrivingDemoPlayer(
 
             override fun onIsPlayingChanged(playing: Boolean) {
                 isPlaying = playing
+                if (playing) {
+                    isVideoReady = true
+                    videoError = false
+                }
             }
         }
         player.addListener(listener)
@@ -163,6 +167,17 @@ fun DrivingDemoPlayer(
         onDispose {
             player.removeListener(listener)
             player.release()
+        }
+    }
+
+    // Safety watchdog: ensure loading poster fades out smoothly once player is ready or playing
+    LaunchedEffect(exoPlayer) {
+        if (exoPlayer != null) {
+            delay(600)
+            if (exoPlayer.playbackState == Player.STATE_READY || exoPlayer.isPlaying) {
+                isVideoReady = true
+                videoError = false
+            }
         }
     }
 
@@ -227,20 +242,27 @@ fun DrivingDemoPlayer(
         ) {
             // LAYER 1: ExoPlayer Hardware Surface
             if (exoPlayer != null && !videoError) {
-                AndroidView(
-                    factory = { ctx ->
-                        PlayerView(ctx).apply {
-                            player = exoPlayer
-                            useController = false
-                            setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
-                            layoutParams = FrameLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT,
-                                ViewGroup.LayoutParams.MATCH_PARENT
-                            )
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize()
-                )
+                key(resolvedUri) {
+                    AndroidView(
+                        factory = { ctx ->
+                            PlayerView(ctx).apply {
+                                player = exoPlayer
+                                useController = false
+                                setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+                                layoutParams = FrameLayout.LayoutParams(
+                                    ViewGroup.LayoutParams.MATCH_PARENT,
+                                    ViewGroup.LayoutParams.MATCH_PARENT
+                                )
+                            }
+                        },
+                        update = { playerView ->
+                            if (playerView.player != exoPlayer) {
+                                playerView.player = exoPlayer
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize()
+                    )
+                }
             }
 
             // LAYER 1.5: Standby / Loading Poster (Fades out when video is ready)

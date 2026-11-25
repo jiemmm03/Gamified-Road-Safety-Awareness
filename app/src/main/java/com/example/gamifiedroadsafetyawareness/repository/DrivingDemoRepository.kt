@@ -192,43 +192,69 @@ object DrivingDemoRepository {
     /**
      * Resolves the playable video URI for ExoPlayer.
      * Extracts asset MP4 to app cache if not already cached, providing a direct File URI.
-     * This eliminates AssetInputStream seek failures and guarantees hardware decoding.
+     * Supports both "The Proper Maneuver" and "What Went Wrong" separate video demonstrations.
      */
-    suspend fun resolvePlayableVideoUri(context: Context, demo: DrivingDemoMetadata): Uri {
+    suspend fun resolvePlayableVideoUri(
+        context: Context,
+        demo: DrivingDemoMetadata,
+        isProperManeuver: Boolean = true
+    ): Uri {
         return withContext(Dispatchers.IO) {
             // 1. If remote video URL is configured and network is preferred, return remote URI
             if (!demo.remoteVideoUrl.isNullOrBlank()) {
                 return@withContext Uri.parse(demo.remoteVideoUrl)
             }
 
-            // 2. Check local disk cache
+            val suffix = if (isProperManeuver) "proper" else "wrong"
             val cacheDir = File(context.cacheDir, "demonstrations")
             if (!cacheDir.exists()) cacheDir.mkdirs()
 
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4")
+            // Version 3 ensures any previous incomplete or old 2D/static cached files are superseded
+            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v3.mp4")
             if (targetFile.exists() && targetFile.length() > 50000L) {
                 return@withContext Uri.fromFile(targetFile)
             }
 
-            // 3. Extract asset to cache file safely
-            try {
-                context.assets.open(demo.videoAssetPath).use { input ->
-                    val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.tmp")
-                    FileOutputStream(tempFile).use { output ->
-                        input.copyTo(output)
+            // 2. Try extract candidate from assets
+            val candidatePaths = listOf(
+                "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}.mp4",
+                "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4",
+                demo.videoAssetPath
+            )
+
+            for (path in candidatePaths) {
+                try {
+                    context.assets.open(path).use { input ->
+                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v3.tmp")
+                        FileOutputStream(tempFile).use { output ->
+                            input.copyTo(output)
+                        }
+                        if (targetFile.exists()) {
+                            targetFile.delete()
+                        }
+                        if (tempFile.renameTo(targetFile)) {
+                            return@withContext Uri.fromFile(targetFile)
+                        } else if (tempFile.exists() && tempFile.length() > 50000L) {
+                            tempFile.copyTo(targetFile, overwrite = true)
+                            tempFile.delete()
+                            if (targetFile.exists() && targetFile.length() > 50000L) {
+                                return@withContext Uri.fromFile(targetFile)
+                            }
+                        }
                     }
-                    if (tempFile.renameTo(targetFile)) {
-                        return@withContext Uri.fromFile(targetFile)
-                    } else if (targetFile.exists() && targetFile.length() > 50000L) {
-                        return@withContext Uri.fromFile(targetFile)
-                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed extracting candidate asset $path", e)
                 }
-            } catch (e: Exception) {
-                Log.w(TAG, "Asset extraction fallback: ${e.message}")
             }
 
-            // 4. Ultimate fallback to direct asset Uri
-            Uri.parse("asset:///${demo.videoAssetPath}")
+            // 3. Fallback to direct asset Uri with proper suffix first
+            val directAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}.mp4"
+            try {
+                context.assets.open(directAssetPath).close()
+                Uri.parse("asset:///$directAssetPath")
+            } catch (_: Exception) {
+                Uri.parse("asset:///demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4")
+            }
         }
     }
 
