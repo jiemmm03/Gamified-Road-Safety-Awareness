@@ -31,7 +31,23 @@ data class DrivingDemoMetadata(
     val viewCount: Int = 0,
     val completionCount: Int = 0,
     val associatedTopics: List<String> = emptyList(),
-    val associatedQuestionIds: List<Int> = emptyList()
+    val associatedQuestionIds: List<Int> = emptyList(),
+    // Extended Metadata Mapping (Section 12 of Master Specification)
+    val scenarioId: String = "sim_${String.format(java.util.Locale.US, "%02d", scenarioNumber)}",
+    val questionId: Int = scenarioNumber,
+    val scenarioTitle: String = title,
+    val properManeuverVideoUrl: String? = remoteVideoUrl,
+    val whatWentWrongVideoUrl: String? = null,
+    val properManeuverAssetPath: String = "demonstrations/scenario_${String.format(java.util.Locale.US, "%02d", scenarioNumber)}_proper.mp4",
+    val whatWentWrongAssetPath: String = "demonstrations/scenario_${String.format(java.util.Locale.US, "%02d", scenarioNumber)}_wrong.mp4",
+    val incorrectAnswerMapping: Map<String, String> = emptyMap(),
+    val hazardDescription: String = description,
+    val recommendedAction: String = "",
+    val safetyPrinciple: String = legalReference,
+    val weatherCondition: String = "Clear Daylight",
+    val roadCondition: String = "Dry Asphalt",
+    val videoDurationSec: Int = 12,
+    val videoStatus: String = "VERIFIED_3D_MOTION"
 ) {
     val durationMs: Long
         get() = stages.lastOrNull()?.endMs ?: 12000L

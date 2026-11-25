@@ -75,6 +75,7 @@ object DrivingDemoRepository {
             )
 
             val topics = extractTopicsForScenario(i)
+            val sc = com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.getOrNull(i - 1)
 
             val demo = DrivingDemoMetadata(
                 demoId = demoId,
@@ -96,7 +97,22 @@ object DrivingDemoRepository {
                 viewCount = 0,
                 completionCount = 0,
                 associatedTopics = topics,
-                associatedQuestionIds = emptyList()
+                associatedQuestionIds = listOf(i),
+                scenarioId = sc?.id ?: "sim_${String.format(Locale.US, "%02d", i)}",
+                questionId = i,
+                scenarioTitle = sc?.title ?: meta.title,
+                properManeuverVideoUrl = null,
+                whatWentWrongVideoUrl = null,
+                properManeuverAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}_proper.mp4",
+                whatWentWrongAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}_wrong.mp4",
+                incorrectAnswerMapping = sc?.options?.filter { !it.isCorrect }?.associate { it.label to it.riskLevel } ?: emptyMap(),
+                hazardDescription = sc?.hazardIdentified ?: meta.hazardIdentified,
+                recommendedAction = sc?.recommendedAction ?: meta.safeActionSummary,
+                safetyPrinciple = sc?.safetyPrinciple ?: meta.legalReference,
+                weatherCondition = sc?.weather ?: "Clear Daylight",
+                roadCondition = sc?.roadGripReduction ?: "0% Grip Loss",
+                videoDurationSec = 12,
+                videoStatus = "VERIFIED_3D_MOTION"
             )
 
             demoCatalog[demoId] = demo
@@ -324,6 +340,41 @@ object DrivingDemoRepository {
                     ),
                     SetOptions.merge()
                 )
+        } catch (_: Throwable) {
+            // Offline fallback
+        }
+    }
+
+    /**
+     * Synchronize all 20 simulation demonstration metadata mappings to Google Cloud Firestore.
+     */
+    fun syncMetadataToFirestore() {
+        try {
+            val firestore = FirebaseFirestore.getInstance()
+            for (demo in demoCatalog.values) {
+                val data = mapOf(
+                    "scenarioId" to demo.scenarioId,
+                    "questionId" to demo.questionId,
+                    "scenarioTitle" to demo.scenarioTitle,
+                    "properManeuverVideoUrl" to demo.properManeuverVideoUrl,
+                    "whatWentWrongVideoUrl" to demo.whatWentWrongVideoUrl,
+                    "properManeuverAssetPath" to demo.properManeuverAssetPath,
+                    "whatWentWrongAssetPath" to demo.whatWentWrongAssetPath,
+                    "incorrectAnswerMapping" to demo.incorrectAnswerMapping,
+                    "hazardDescription" to demo.hazardDescription,
+                    "recommendedAction" to demo.recommendedAction,
+                    "safetyPrinciple" to demo.safetyPrinciple,
+                    "weatherCondition" to demo.weatherCondition,
+                    "roadCondition" to demo.roadCondition,
+                    "videoDuration" to demo.videoDurationSec,
+                    "videoStatus" to demo.videoStatus,
+                    "viewCount" to demo.viewCount,
+                    "completionCount" to demo.completionCount,
+                    "lastSync" to FieldValue.serverTimestamp()
+                )
+                firestore.collection(DEMO_COLLECTION).document(demo.demoId)
+                    .set(data, SetOptions.merge())
+            }
         } catch (_: Throwable) {
             // Offline fallback
         }
