@@ -180,26 +180,25 @@ fun Media3SimulationVideoPlayer(
     var videoError by remember { mutableStateOf(false) }
     var isVideoReady by remember { mutableStateOf(false) }
     var showControls by remember { mutableStateOf(true) }
+    var resolvedUri by remember { mutableStateOf<Uri?>(null) }
 
-    val videoUri = remember(scenarioNumber) {
-        ScenarioAssetLoader.getVideoAssetUri(context, scenarioNumber)
+    LaunchedEffect(scenarioNumber) {
+        val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
+        resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo)
     }
 
     // Prepare ExoPlayer instance if video asset is present
-    val exoPlayer = remember(scenarioNumber, videoUri) {
-        if (videoUri != null) {
-            try {
-                ExoPlayer.Builder(context).build().apply {
-                    val mediaItem = MediaItem.fromUri(videoUri)
-                    setMediaItem(mediaItem)
-                    repeatMode = Player.REPEAT_MODE_ALL
-                    prepare()
-                    playWhenReady = true
-                }
-            } catch (_: Exception) {
-                null
+    val exoPlayer = remember(scenarioNumber, resolvedUri) {
+        val uri = resolvedUri ?: return@remember null
+        try {
+            ExoPlayer.Builder(context).build().apply {
+                val mediaItem = MediaItem.fromUri(uri)
+                setMediaItem(mediaItem)
+                repeatMode = Player.REPEAT_MODE_ALL
+                prepare()
+                playWhenReady = true
             }
-        } else {
+        } catch (_: Exception) {
             null
         }
     }
@@ -207,7 +206,19 @@ fun Media3SimulationVideoPlayer(
     // Attach ExoPlayer listener and progress polling
     DisposableEffect(exoPlayer) {
         if (exoPlayer != null) {
+            if (exoPlayer.playbackState == Player.STATE_READY) {
+                isVideoReady = true
+                videoError = false
+                val dur = exoPlayer.duration
+                if (dur > 0) totalDurationMs = dur
+            }
+
             val listener = object : Player.Listener {
+                override fun onRenderedFirstFrame() {
+                    isVideoReady = true
+                    videoError = false
+                }
+
                 override fun onPlaybackStateChanged(playbackState: Int) {
                     when (playbackState) {
                         Player.STATE_READY -> {

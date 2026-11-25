@@ -15,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -23,9 +24,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.model.ChatScenarios
 import com.example.gamifiedroadsafetyawareness.model.DecisionOption
+import com.example.gamifiedroadsafetyawareness.model.DrivingDemoMetadata
 import com.example.gamifiedroadsafetyawareness.model.SimulationDifficulty
 import com.example.gamifiedroadsafetyawareness.model.SimulationScenario
+import com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
+import com.example.gamifiedroadsafetyawareness.ui.components.DrivingDemoDialog
 import com.example.gamifiedroadsafetyawareness.ui.theme.*
 
 /**
@@ -46,6 +50,7 @@ fun AdminSimulationManagementScreen(
     val scenarios = remember { ChatScenarios.all }
     var searchQuery by remember { mutableStateOf("") }
     var selectedDifficulty by remember { mutableStateOf<SimulationDifficulty?>(null) }
+    var previewDemo by remember { mutableStateOf<DrivingDemoMetadata?>(null) }
 
     val filteredScenarios = remember(scenarios, searchQuery, selectedDifficulty) {
         scenarios.filter { s ->
@@ -182,12 +187,20 @@ fun AdminSimulationManagementScreen(
             items(filteredScenarios, key = { it.id }) { scenario ->
                 ScenarioAdminCard(
                     scenario = scenario,
-                    onLaunch = { onLaunchSimulation(scenario.id) }
+                    onLaunch = { onLaunchSimulation(scenario.id) },
+                    onPreviewDemo = { demo -> previewDemo = demo }
                 )
             }
         }
 
         item { Spacer(modifier = Modifier.height(Dimens.spacingLarge)) }
+    }
+
+    previewDemo?.let { demo ->
+        DrivingDemoDialog(
+            demo = demo,
+            onDismiss = { previewDemo = null }
+        )
     }
 }
 
@@ -229,7 +242,8 @@ private fun ScenarioKpiPill(
 @Composable
 private fun ScenarioAdminCard(
     scenario: SimulationScenario,
-    onLaunch: () -> Unit
+    onLaunch: () -> Unit,
+    onPreviewDemo: (DrivingDemoMetadata) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
 
@@ -281,22 +295,45 @@ private fun ScenarioAdminCard(
                     }
                 }
 
-                FilledTonalButton(
-                    onClick = onLaunch,
-                    shape = AppShapeTokens.Button,
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.primary
-                    ),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.PlayArrow,
-                        contentDescription = "Test Trial",
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text("Test Scenario", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FilledTonalButton(
+                        onClick = {
+                            val demo = DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+                            onPreviewDemo(demo)
+                        },
+                        shape = AppShapeTokens.Button,
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = EmeraldGreen.copy(alpha = 0.18f),
+                            contentColor = EmeraldGreen
+                        ),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.PlayCircle,
+                            contentDescription = "Preview 3D Demo",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("3D Demo", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+
+                    FilledTonalButton(
+                        onClick = onLaunch,
+                        shape = AppShapeTokens.Button,
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.primary
+                        ),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.PlayArrow,
+                            contentDescription = "Test Trial",
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Test", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
                 }
             }
 
@@ -317,6 +354,57 @@ private fun ScenarioAdminCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+
+            // 3D Demonstration Management Strip
+            val demo = remember(scenario.scenarioNumber) {
+                DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+            }
+            var isDemoActive by remember(demo) { mutableStateOf(demo.isEnabled) }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = if (isDemoActive) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
+                border = BorderStroke(1.dp, if (isDemoActive) EmeraldGreen.copy(alpha = 0.3f) else TrafficRed.copy(alpha = 0.3f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isDemoActive) Icons.Rounded.Videocam else Icons.Rounded.VideocamOff,
+                            contentDescription = null,
+                            tint = if (isDemoActive) EmeraldGreen else TrafficRed,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = if (isDemoActive) "3D Demo: Active" else "3D Demo: Disabled",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                            color = if (isDemoActive) EmeraldGreen else TrafficRed
+                        )
+                        Text(
+                            text = "• ${demo.viewCount} views",
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Switch(
+                        checked = isDemoActive,
+                        onCheckedChange = { active ->
+                            isDemoActive = active
+                            DrivingDemoRepository.toggleDemoEnabled(demo.demoId, active)
+                        },
+                        modifier = Modifier.scale(0.7f).height(24.dp)
+                    )
+                }
+            }
 
             // Environmental Physics Strip
             Spacer(modifier = Modifier.height(10.dp))

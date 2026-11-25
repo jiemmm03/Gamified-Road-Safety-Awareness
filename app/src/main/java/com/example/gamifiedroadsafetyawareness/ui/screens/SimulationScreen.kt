@@ -596,6 +596,7 @@ private fun AiFeedbackSection(
         scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
     }
     var showDemoForCorrect by remember { mutableStateOf(false) }
+    var showFullDemoDialog by remember { mutableStateOf(false) }
 
     AppCard(
         modifier = Modifier.fillMaxWidth(),
@@ -753,6 +754,33 @@ private fun AiFeedbackSection(
 
             // AUTOMATIC 3D DEMONSTRATION ON INCORRECT ANSWER
             if (!isCorrect) {
+                Button(
+                    onClick = { showFullDemoDialog = true },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = EmeraldGreen,
+                        contentColor = PureWhite
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.PlayCircle,
+                        contentDescription = null,
+                        tint = PureWhite,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = if (isFilipino) "PANOORIN ANG 3D DEMONSTRASYON" else "WATCH CORRECT DRIVING DEMONSTRATION",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.5.sp
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
                 ProperManeuverDemoCard(
                     scenario = scenario,
                     chosenOption = chosenOption,
@@ -795,6 +823,30 @@ private fun AiFeedbackSection(
                 modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+
+    if (showFullDemoDialog) {
+        val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+        com.example.gamifiedroadsafetyawareness.ui.components.DrivingDemoDialog(
+            demo = demo,
+            triggerContext = com.example.gamifiedroadsafetyawareness.model.DemoTriggerContext(
+                sourceQuizOrScenario = "Simulation Scenario ${scenario.scenarioNumber}",
+                questionId = scenario.id,
+                questionTitle = scenario.title,
+                selectedAnswerText = chosenOption.description,
+                correctAnswerText = correctOption.description,
+                whyIncorrectExplanation = chosenOption.explanation,
+                whyCorrectExplanation = correctOption.explanation,
+                legalReference = scenario.legalReference.ifBlank { metadata.legalReference },
+                isFilipino = isFilipino,
+                demoMetadata = demo
+            ),
+            isFilipino = isFilipino,
+            onDismiss = { showFullDemoDialog = false },
+            onContinue = {
+                showFullDemoDialog = false
+            }
+        )
     }
 }
 
