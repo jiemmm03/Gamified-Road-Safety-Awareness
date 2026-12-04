@@ -118,4 +118,14 @@
     <string name="dashboard_safety_tip">Always maintain a safe following distance and adjust it according to road and weather conditions.</string>
     <string name="dashboard_continue_learning">Continue Learning</string>
     <string name="dashboard_view_all_modules">View All Modules →</string>
+
+    <!-- Splash / Loading screen -->
+    <string name="splash_brand_name">ROADSAFE AI</string>
+    <string name="splash_loading_message">Preparing your journey to safer driving...</string>
+    <string name="splash_stage_initializing">Initializing RoadSafe AI...</string>
+    <string name="splash_stage_resources">Preparing application resources...</string>
+    <string name="splash_stage_account">Checking your account...</string>
+    <string name="splash_stage_dashboard">Preparing your dashboard...</string>
+    <string name="splash_error_title">Startup Interrupted</string>
+    <string name="splash_retry">Retry</string>
 </resources>

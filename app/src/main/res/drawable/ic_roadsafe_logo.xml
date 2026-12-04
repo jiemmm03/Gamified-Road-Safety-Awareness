@@ -1,0 +1,68 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Outer Shield Base (fits comfortably within Android 12+ adaptive safe zone) -->
+    <path
+        android:fillColor="#101D35"
+        android:pathData="M60,18 L94,30 C94,65 60,101 60,101 C60,101 26,65 26,30 Z" />
+
+    <!-- Subtle Secondary Navy Inner Fill -->
+    <path
+        android:fillColor="#142B50"
+        android:pathData="M60,22 L90,32.5 C90,63.5 60,96 60,96 C60,96 30,63.5 30,32.5 Z" />
+
+    <!-- Metallic Gold Outer Shield Frame -->
+    <path
+        android:strokeColor="#D4AF37"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round"
+        android:pathData="M60,18 L94,30 C94,65 60,101 60,101 C60,101 26,65 26,30 Z" />
+
+    <!-- Fine Light-Gold Inner Accent Bevel -->
+    <path
+        android:strokeColor="#F5D77B"
+        android:strokeAlpha="0.65"
+        android:strokeWidth="1.2"
+        android:strokeLineJoin="round"
+        android:pathData="M60,23 L88.5,33.2 C88.5,62.5 60,94 60,94 C60,94 31.5,62.5 31.5,33.2 Z" />
+
+    <!-- Stylized Converging Highway Perspective inside Shield -->
+    <path
+        android:fillColor="#071326"
+        android:pathData="M53.5,52 L66.5,52 L77,82 C70,88 63,92 60,94 C57,92 50,88 43,82 Z" />
+
+    <!-- Highway Left & Right Shoulder Lines -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M53.5,52 L44.5,79.5 M66.5,52 L75.5,79.5" />
+
+    <!-- Highway Dashed Gold Centerline -->
+    <path
+        android:strokeColor="#F5D77B"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M60,55 L60,60 M60,65 L60,72 M60,77 L60,86" />
+
+    <!-- AI Guidance Horizon Arc -->
+    <path
+        android:strokeColor="#F5D77B"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M45,48 Q60,39 75,48" />
+    <path
+        android:strokeColor="#D4AF37"
+        android:strokeAlpha="0.7"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M49,42.5 Q60,35.5 71,42.5" />
+
+    <!-- AI Core Beacon Node -->
+    <path
+        android:fillColor="#F5D77B"
+        android:pathData="M60,30 L62.2,34.5 L67,35.2 L63.5,38.6 L64.3,43.2 L60,41 L55.7,43.2 L56.5,38.6 L53,35.2 L57.8,34.5 Z" />
+</vector>

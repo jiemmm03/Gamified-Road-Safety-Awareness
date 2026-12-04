@@ -2,4 +2,10 @@
 <resources>
 
     <style name="Theme.GamifiedRoadSafetyAwareness" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.RoadSafeAI.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_deep_navy</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_roadsafe_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.GamifiedRoadSafetyAwareness</item>
+    </style>
 </resources>

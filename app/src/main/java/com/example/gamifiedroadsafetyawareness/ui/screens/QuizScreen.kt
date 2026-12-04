@@ -23,7 +23,6 @@ import androidx.compose.material.icons.rounded.HourglassEmpty
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -41,12 +40,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gamifiedroadsafetyawareness.model.DemoTriggerContext
 import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.model.QuestionAnswerRecord
 import com.example.gamifiedroadsafetyawareness.model.QuizData
-import com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
-import com.example.gamifiedroadsafetyawareness.ui.components.DrivingDemoDialog
 import com.example.gamifiedroadsafetyawareness.model.QuizQuestion
 import com.example.gamifiedroadsafetyawareness.model.QuizRandomizationEngine
 import com.example.gamifiedroadsafetyawareness.model.RoadSafetyTopic
@@ -154,8 +150,6 @@ fun QuizScreen(
     var currentQuestionIndex by remember { mutableStateOf(0) }
     var score by remember { mutableStateOf(0) }
     var isFinished by remember { mutableStateOf(false) }
-    var showDemoDialog by remember { mutableStateOf(false) }
-    var activeDemoContext by remember { mutableStateOf<DemoTriggerContext?>(null) }
 
     // Per-question tracking for selection, submission, and deduplicated scoring
     val userSelectedAnswers = remember { mutableStateMapOf<Int, String>() }
@@ -761,55 +755,6 @@ fun QuizScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
                                 )
                             }
-
-                            // ── AUTOMATIC DEMONSTRATION BUTTON ON INCORRECT ANSWER ────────────────
-                            if (!isUserCorrect) {
-                                Spacer(modifier = Modifier.height(14.dp))
-                                Button(
-                                    onClick = {
-                                        val demoMeta = DrivingDemoRepository.getDemoForQuestion(question.id, question.question)
-                                        activeDemoContext = DemoTriggerContext(
-                                            sourceQuizOrScenario = "Road Sign & Driving Quiz",
-                                            questionId = question.id.toString(),
-                                            questionTitle = currentQuestionText,
-                                            selectedAnswerText = if (selectedOptionId.isNotBlank()) {
-                                                val origIdx = question.answerIds.indexOf(selectedOptionId)
-                                                currentOptionsList.getOrElse(origIdx) { "Selected Answer" }
-                                            } else {
-                                                if (isFilipino) "Walang Sagot (Ubos na ang Oras)" else "Unanswered (Timed Out)"
-                                            },
-                                            correctAnswerText = correctText,
-                                            whyIncorrectExplanation = explanationText,
-                                            whyCorrectExplanation = if (safetyTipText.isNotBlank()) safetyTipText else explanationText,
-                                            legalReference = question.officialReference,
-                                            isFilipino = isFilipino,
-                                            demoMetadata = demoMeta
-                                        )
-                                        showDemoDialog = true
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = EmeraldGreen,
-                                        contentColor = PureWhite
-                                    ),
-                                    shape = RoundedCornerShape(12.dp),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(50.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.PlayCircle,
-                                        contentDescription = null,
-                                        tint = PureWhite,
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = if (isFilipino) "PANOORIN ANG 3D DEMONSTRASYON" else "WATCH CORRECT DRIVING DEMONSTRATION",
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 13.5.sp
-                                    )
-                                }
-                            }
                         }
                     }
                 }
@@ -917,21 +862,6 @@ fun QuizScreen(
                 onNavigateBack()
             },
             onDismiss = { showExitConfirm = false }
-        )
-    }
-
-    if (showDemoDialog && activeDemoContext != null) {
-        DrivingDemoDialog(
-            demo = activeDemoContext!!.demoMetadata,
-            triggerContext = activeDemoContext,
-            isFilipino = isFilipino,
-            onDismiss = { showDemoDialog = false },
-            onContinue = {
-                showDemoDialog = false
-                if (currentQuestionIndex < activeQuestions.size - 1) {
-                    currentQuestionIndex++
-                }
-            }
         )
     }
 }

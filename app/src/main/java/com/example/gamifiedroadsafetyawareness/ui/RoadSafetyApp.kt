@@ -3,6 +3,7 @@ package com.example.gamifiedroadsafetyawareness.ui
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -115,6 +116,12 @@ import com.example.gamifiedroadsafetyawareness.ui.screens.SettingsScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.CloudMonitoringScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.KnowledgeLevelScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.AdminKnowledgeLevelScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.RoadSafeSplashScreen
+import com.example.gamifiedroadsafetyawareness.ui.startup.StartupDestination
+import com.example.gamifiedroadsafetyawareness.ui.startup.StartupUiState
+import com.example.gamifiedroadsafetyawareness.ui.startup.StartupViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.LanguageManager
 import androidx.compose.material.icons.rounded.RateReview
@@ -209,27 +216,99 @@ val Screen.focusMode: FocusMode get() = when (this) {
 }
 
 @Composable
-fun RoadSafetyApp() {
+fun RoadSafetyApp(
+    startupViewModel: StartupViewModel = viewModel()
+) {
+    val startupState by startupViewModel.uiState.collectAsStateWithLifecycle()
+    var resolvedReadyState by remember { mutableStateOf<StartupUiState.Ready?>(null) }
+
+    LaunchedEffect(startupState) {
+        val ready = startupState as? StartupUiState.Ready
+        if (ready != null && resolvedReadyState == null) {
+            resolvedReadyState = ready
+        }
+    }
+
+    Crossfade(
+        targetState = resolvedReadyState,
+        animationSpec = tween(durationMillis = 320),
+        label = "startupToAppCrossfade"
+    ) { readyState ->
+        if (readyState == null) {
+            RoadSafeSplashScreen(
+                uiState = startupState,
+                onRetry = { startupViewModel.retryInitialization() }
+            )
+        } else {
+            RoadSafetyAuthenticatedHost(initialStartup = readyState)
+        }
+    }
+}
+
+@Composable
+private fun RoadSafetyAuthenticatedHost(
+    initialStartup: StartupUiState.Ready
+) {
     val context = LocalContext.current
-    val authManager = remember { AuthManager(context) }
-    val auditManager = remember { AuditManager(context) }
-    val xpManager = remember { XpManager(context) }
-    val languageManager = remember { LanguageManager(context) }
-    var languageCode by remember { mutableStateOf(languageManager.getLanguage()) }
+    val prewarmed = initialStartup.services
+    val authManager = remember(initialStartup) { prewarmed?.authManager ?: AuthManager(context) }
+    val auditManager = remember(initialStartup) { prewarmed?.auditManager ?: AuditManager(context) }
+    val xpManager = remember(initialStartup) { prewarmed?.xpManager ?: XpManager(context) }
+    val languageManager = remember(initialStartup) { prewarmed?.languageManager ?: LanguageManager(context) }
+    var languageCode by remember { mutableStateOf(prewarmed?.initialLanguage ?: languageManager.getLanguage()) }
+
+    val initialDestination = initialStartup.destination
+    val initialScreen = when (initialDestination) {
+        is StartupDestination.AdminDashboard -> Screen.AdminDashboard
+        is StartupDestination.UserDashboard -> Screen.Dashboard
+        StartupDestination.Login -> Screen.Login
+    }
 
     // Real back-navigation history.
-    val screenStack = remember { mutableStateListOf<Screen>(Screen.Login) }
+    val screenStack = remember { mutableStateListOf<Screen>(initialScreen) }
     val currentScreen: Screen = screenStack.last()
-    var isCheckingSession by remember { mutableStateOf(true) }
     // Bumped on every login/logout so a new session never resumes a previous session's
     // retained screen state (see SaveableStateProvider key below).
-    var sessionId by remember { mutableIntStateOf(0) }
+    var sessionId by remember {
+        mutableIntStateOf(if (initialDestination is StartupDestination.Login) 0 else 1)
+    }
 
     var lastSubmittedOption by remember { mutableStateOf<DecisionOption?>(null) }
-    var loggedInDisplayName by remember { mutableStateOf("") }
-    var loggedInUsername by remember { mutableStateOf("") }
-    var currentUserRole by remember { mutableStateOf(UserRole.USER) }
-    var currentUserPermissions by remember { mutableStateOf<Set<Permission>>(emptySet()) }
+    var loggedInDisplayName by remember {
+        mutableStateOf(
+            when (initialDestination) {
+                is StartupDestination.UserDashboard -> initialDestination.displayName
+                is StartupDestination.AdminDashboard -> initialDestination.displayName
+                StartupDestination.Login -> ""
+            }
+        )
+    }
+    var loggedInUsername by remember {
+        mutableStateOf(
+            when (initialDestination) {
+                is StartupDestination.UserDashboard -> initialDestination.username
+                is StartupDestination.AdminDashboard -> initialDestination.username
+                StartupDestination.Login -> ""
+            }
+        )
+    }
+    var currentUserRole by remember {
+        mutableStateOf(
+            when (initialDestination) {
+                is StartupDestination.AdminDashboard -> initialDestination.role
+                is StartupDestination.UserDashboard, StartupDestination.Login -> UserRole.USER
+            }
+        )
+    }
+    var currentUserPermissions by remember {
+        mutableStateOf(
+            when (initialDestination) {
+                is StartupDestination.UserDashboard -> initialDestination.permissions
+                is StartupDestination.AdminDashboard -> initialDestination.permissions
+                StartupDestination.Login -> emptySet()
+            }
+        )
+    }
     var activeQuizModuleId by remember { mutableStateOf("") }
     var activeAttemptId by remember { mutableStateOf(0L) }
     var activeAnalyticsQuizId by remember { mutableStateOf("") }
@@ -256,32 +335,6 @@ fun RoadSafetyApp() {
         loggedInUsername = ""
         sessionId++
         resetStackTo(Screen.Login)
-    }
-
-    LaunchedEffect(Unit) {
-        com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().listenToModuleSettings()
-        val saved = authManager.getSavedSession()
-        if (saved is com.example.gamifiedroadsafetyawareness.auth.LoginResult.Success) {
-            val user = authManager.getLoggedInUsername() ?: ""
-            loggedInUsername = user
-            val cloudRole = com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().fetchUserRole(user)
-            val effectiveRole = cloudRole
-            currentUserRole = effectiveRole
-            loggedInDisplayName = saved.displayName
-            currentUserPermissions = authManager.getUserPermissions(user, effectiveRole)
-            authManager.updateCachedRole(user, effectiveRole)
-            sessionId++
-            val startScreen = when (effectiveRole) {
-                UserRole.ADMIN, UserRole.SUPER_ADMIN -> Screen.AdminDashboard
-                UserRole.USER -> Screen.Dashboard
-            }
-            screenStack.clear()
-            screenStack.add(startScreen)
-        } else {
-            screenStack.clear()
-            screenStack.add(Screen.Login)
-        }
-        isCheckingSession = false
     }
 
     // Real-time synchronization of account role from Cloud Firestore
@@ -421,18 +474,6 @@ fun RoadSafetyApp() {
     // Keep the original name so the rest of the file (drawer gesturesEnabled) still compiles
     val showTopBar = !isAuthScreen
     ProvideLocalizedContext(languageCode = languageCode) {
-        if (isCheckingSession) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(color = BadgeGold)
-            }
-            return@ProvideLocalizedContext
-        }
-
         when (currentScreen) {
             Screen.Login -> {
                 if (authManager.hasActiveSession() && loggedInUsername.isNotBlank()) {

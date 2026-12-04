@@ -74,3 +74,12 @@ val EmeraldContainerDark = Color(0xFF0A3324)
 val AmberContainerDark = Color(0xFF452F08)
 val TrafficRedContainerDark = Color(0xFF481212)
 val GoldContainerDark = Color(0xFF453609)
+
+// ── RoadSafe AI Premium Splash Identity Palette ──
+val SplashPrimaryNavy = Color(0xFF101D35)
+val SplashDeepNavy = Color(0xFF071326)
+val SplashSecondaryNavy = Color(0xFF142B50)
+val SplashPrimaryGold = Color(0xFFD4AF37)
+val SplashLightGold = Color(0xFFF5D77B)
+val SplashWhite = Color(0xFFFFFFFF)
+val SplashSoftGray = Color(0xFFD9DEE8)

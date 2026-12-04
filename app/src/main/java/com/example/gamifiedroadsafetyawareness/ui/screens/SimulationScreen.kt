@@ -1320,10 +1320,22 @@ fun VisualSimulationScene(
     val scenarioBitmap = remember(scenarioNumber) {
         ScenarioAssetLoader.loadScenarioImage(context, scenarioNumber)
     }
+    val hasVideo = remember(scenarioNumber) {
+        ScenarioAssetLoader.hasVideoAsset(context, scenarioNumber)
+    }
+    var isLiveMotionMode by remember(scenarioNumber) { mutableStateOf(hasVideo) }
     var isExpandedView by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
-        if (scenarioBitmap != null) {
+        if (isLiveMotionMode && hasVideo) {
+            // Live, Continuous 3D Moving Simulation Video with Vehicles Driving and Pedestrians Moving
+            Media3SimulationVideoPlayer(
+                scenarioNumber = scenarioNumber,
+                isProperManeuver = true,
+                isFilipino = false,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else if (scenarioBitmap != null) {
             Image(
                 bitmap = scenarioBitmap,
                 contentDescription = "Realistic Scenario $scenarioNumber 3D Render",
@@ -1375,50 +1387,92 @@ fun VisualSimulationScene(
             }
         }
 
-        // Educational Overlay Badge: Perspective & Context
-        Surface(
-            shape = RoundedCornerShape(bottomEnd = 10.dp),
-            color = Color.Black.copy(alpha = 0.80f),
-            modifier = Modifier.align(Alignment.TopStart)
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Visibility,
-                    contentDescription = null,
-                    tint = BadgeGold,
-                    modifier = Modifier.size(12.dp)
-                )
-                Text(
-                    text = "${metadata.visualPerspective.uppercase(Locale.US)} • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}",
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 9.sp,
-                        letterSpacing = 0.5.sp
-                    ),
-                    color = PureWhite
-                )
-            }
-        }
-
-        // Fullscreen expand button
-        IconButton(
-            onClick = { isExpandedView = true },
+        // Educational Overlay Badge: Perspective & Mode Toggle
+        Row(
             modifier = Modifier
-                .padding(6.dp)
-                .size(28.dp)
-                .align(Alignment.TopEnd)
-                .background(Color.Black.copy(alpha = 0.65f), CircleShape)
+                .fillMaxWidth()
+                .padding(6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Top
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Fullscreen,
-                contentDescription = "Expand 1080p View",
-                tint = PureWhite,
-                modifier = Modifier.size(16.dp)
-            )
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = Color.Black.copy(alpha = 0.80f)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Visibility,
+                        contentDescription = null,
+                        tint = BadgeGold,
+                        modifier = Modifier.size(12.dp)
+                    )
+                    Text(
+                        text = if (isLiveMotionMode && hasVideo) {
+                            "3D LIVE SIMULATION • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}"
+                        } else {
+                            "${metadata.visualPerspective.uppercase(Locale.US)} • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}"
+                        },
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 9.sp,
+                            letterSpacing = 0.5.sp
+                        ),
+                        color = PureWhite
+                    )
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (hasVideo) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = Color.Black.copy(alpha = 0.75f),
+                        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.6f)),
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { isLiveMotionMode = !isLiveMotionMode }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isLiveMotionMode) Icons.Rounded.PhotoCamera else Icons.Rounded.PlayCircle,
+                                contentDescription = null,
+                                tint = BadgeGold,
+                                modifier = Modifier.size(13.dp)
+                            )
+                            Text(
+                                text = if (isLiveMotionMode) "PHOTO" else "3D MOTION",
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 9.sp
+                                ),
+                                color = BadgeGold
+                            )
+                        }
+                    }
+                }
+
+                IconButton(
+                    onClick = { isExpandedView = true },
+                    modifier = Modifier
+                        .size(28.dp)
+                        .background(Color.Black.copy(alpha = 0.65f), CircleShape)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Fullscreen,
+                        contentDescription = "Expand 1080p View",
+                        tint = PureWhite,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
         }
     }
 

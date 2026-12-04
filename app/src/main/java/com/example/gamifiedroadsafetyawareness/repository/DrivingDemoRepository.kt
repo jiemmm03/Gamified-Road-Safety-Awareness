@@ -225,11 +225,19 @@ object DrivingDemoRepository {
             val cacheDir = File(context.cacheDir, "demonstrations")
             if (!cacheDir.exists()) cacheDir.mkdirs()
 
-            // Version 3 ensures any previous incomplete or old 2D/static cached files are superseded
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v3.mp4")
+            // Version 5 guarantees that all previous static or 2D cached videos are invalidated and superseded
+            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v5.mp4")
             if (targetFile.exists() && targetFile.length() > 50000L) {
                 return@withContext Uri.fromFile(targetFile)
             }
+
+            // Cleanup obsolete legacy versions to prevent storage bloat
+            try {
+                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4").forEach { oldVer ->
+                    val oldFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}$oldVer")
+                    if (oldFile.exists()) oldFile.delete()
+                }
+            } catch (_: Exception) {}
 
             // 2. Try extract candidate from assets
             val candidatePaths = listOf(
@@ -241,7 +249,7 @@ object DrivingDemoRepository {
             for (path in candidatePaths) {
                 try {
                     context.assets.open(path).use { input ->
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v3.tmp")
+                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v5.tmp")
                         FileOutputStream(tempFile).use { output ->
                             input.copyTo(output)
                         }

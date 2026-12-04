@@ -118,4 +118,14 @@
     <string name="dashboard_safety_tip">Palaging panatilihin ang ligtas na distansya sa pagitan ng mga sasakyan at iakma ito ayon sa kalagayan ng kalsada at panahon.</string>
     <string name="dashboard_continue_learning">Magpatuloy sa Pag-aaral</string>
     <string name="dashboard_view_all_modules">Tingnan Lahat ng Module →</string>
+
+    <!-- Splash / Loading screen -->
+    <string name="splash_brand_name">ROADSAFE AI</string>
+    <string name="splash_loading_message">Preparing your journey to safer driving...</string>
+    <string name="splash_stage_initializing">Initializing RoadSafe AI...</string>
+    <string name="splash_stage_resources">Preparing application resources...</string>
+    <string name="splash_stage_account">Checking your account...</string>
+    <string name="splash_stage_dashboard">Preparing your dashboard...</string>
+    <string name="splash_error_title">Startup Interrupted</string>
+    <string name="splash_retry">Retry</string>
 </resources>
