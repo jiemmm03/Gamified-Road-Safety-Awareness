@@ -573,41 +573,49 @@ fun Media3SimulationVideoPlayer(
                 }
             }
 
-            // LAYER 3: SYNCHRONIZED EDUCATIONAL SUBTITLE BAR (Bottom Overlay)
+            // LAYER 3: TRANSPORT CONTROLS & SCRUBBER (Show/Hide with touch; captions sit below 16:9 viewport when !isFull)
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.92f))
-                        )
-                    )
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
             ) {
-                // Live Step Caption
-                Text(
-                    text = activeCaption,
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Medium,
-                        lineHeight = 15.sp
-                    ),
-                    color = PureWhite,
-                    maxLines = 2,
-                    textAlign = TextAlign.Start,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                if (isFull) {
+                    Surface(
+                        color = Color.Black.copy(alpha = 0.72f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = activeCaption,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = 11.5.sp,
+                                fontWeight = FontWeight.Medium,
+                                lineHeight = 15.sp
+                            ),
+                            color = PureWhite,
+                            maxLines = 2,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 5.dp)
+                        )
+                    }
+                }
 
-                Spacer(modifier = Modifier.height(6.dp))
-
-                // LAYER 4: TRANSPORT CONTROLS & SCRUBBER (Show/Hide with touch)
                 AnimatedVisibility(
                     visible = showControls,
                     enter = fadeIn(),
                     exit = fadeOut()
                 ) {
-                    Column {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(Color.Transparent, Color.Black.copy(alpha = 0.90f))
+                                )
+                            )
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
                         // Interactive Scrubber Slider
                         Slider(
                             value = currentPositionMs.toFloat().coerceIn(0f, totalDurationMs.toFloat().coerceAtLeast(1000f)),
@@ -711,8 +719,35 @@ fun Media3SimulationVideoPlayer(
         }
     }
 
-    // Normal In-Screen Card View
-    content(false)
+    // Normal In-Screen Card View (100% unobstructed 16:9 cockpit viewport + synchronized caption bar below)
+    Column(modifier = modifier.fillMaxWidth()) {
+        content(false)
+        Spacer(modifier = Modifier.height(6.dp))
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = RoadSafeNavyDark,
+            border = androidx.compose.foundation.BorderStroke(
+                1.dp,
+                if (isProperManeuver) RoadSafeGreen.copy(alpha = 0.45f) else RoadSafeRed.copy(alpha = 0.45f)
+            ),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = activeCaption,
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    lineHeight = 15.5.sp
+                ),
+                color = PureWhite,
+                maxLines = 2,
+                textAlign = TextAlign.Start,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 7.dp)
+            )
+        }
+    }
 
     // Fullscreen Dialog View
     if (isFullscreen) {

@@ -52,16 +52,16 @@ object DrivingDemoRepository {
                     captionEn = meta.step1CaptionEn,
                     captionFil = meta.step1CaptionFil,
                     startMs = 0L,
-                    endMs = 4200L
+                    endMs = 4400L
                 ),
                 DemoStage(
                     stageNumber = 2,
-                    titleEn = "Proper 3D Driving Maneuver",
-                    titleFil = "Tamang Kilos sa Pagmamaneho (3D)",
+                    titleEn = "Proper First-Person Driving Maneuver",
+                    titleFil = "Tamang Kilos sa Pagmamaneho (Driver POV)",
                     captionEn = meta.step2CaptionEn,
                     captionFil = meta.step2CaptionFil,
-                    startMs = 4200L,
-                    endMs = 9600L
+                    startMs = 4400L,
+                    endMs = 10200L
                 ),
                 DemoStage(
                     stageNumber = 3,
@@ -69,8 +69,8 @@ object DrivingDemoRepository {
                     titleFil = "Alituntunin sa Kaligtasan at Pagsunod sa Batas",
                     captionEn = meta.step3CaptionEn,
                     captionFil = meta.step3CaptionFil,
-                    startMs = 9600L,
-                    endMs = 14000L
+                    startMs = 10200L,
+                    endMs = 14500L
                 )
             )
 
@@ -111,8 +111,8 @@ object DrivingDemoRepository {
                 safetyPrinciple = sc?.safetyPrinciple ?: meta.legalReference,
                 weatherCondition = sc?.weather ?: "Clear Daylight",
                 roadCondition = sc?.roadGripReduction ?: "0% Grip Loss",
-                videoDurationSec = 14,
-                videoStatus = "VERIFIED_3D_MOTION"
+                videoDurationSec = 15,
+                videoStatus = "VERIFIED_FPV_PHOTOREAL_V8"
             )
 
             demoCatalog[demoId] = demo
@@ -225,15 +225,15 @@ object DrivingDemoRepository {
             val cacheDir = File(context.cacheDir, "demonstrations")
             if (!cacheDir.exists()) cacheDir.mkdirs()
 
-            // Version 7 guarantees that all previous cached videos are invalidated and superseded by 3D ModernGL v7
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v7.mp4")
+            // Version 8 guarantees that all previous cached videos are invalidated and superseded by First-Person Photoreal v8
+            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.mp4")
             if (targetFile.exists() && targetFile.length() > 50000L) {
                 return@withContext Uri.fromFile(targetFile)
             }
 
             // Cleanup obsolete legacy versions to prevent storage bloat
             try {
-                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4", "_v6.mp4").forEach { oldVer ->
+                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4", "_v6.mp4", "_v7.mp4").forEach { oldVer ->
                     val oldFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}$oldVer")
                     if (oldFile.exists()) oldFile.delete()
                 }
@@ -249,7 +249,7 @@ object DrivingDemoRepository {
             for (path in candidatePaths) {
                 try {
                     context.assets.open(path).use { input ->
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v7.tmp")
+                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.tmp")
                         FileOutputStream(tempFile).use { output ->
                             input.copyTo(output)
                         }

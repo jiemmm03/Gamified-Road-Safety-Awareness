@@ -469,31 +469,32 @@ fun DrivingDemoPlayer(
                 }
             }
 
-            // LAYER 3: BOTTOM CONTROLS & SUBTITLE OVERLAY
+            // LAYER 3: BOTTOM CONTROLS (Subtitles sit below 16:9 viewport when !isFull so windshield/wheel stay unobstructed)
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
             ) {
-                // High-Contrast Road Safety Subtitle Banner
-                Surface(
-                    color = Color.Black.copy(alpha = 0.75f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = activeCaption,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 11.5.sp,
-                            color = PureWhite
-                        ),
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                if (isFull) {
+                    Surface(
+                        color = Color.Black.copy(alpha = 0.72f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = activeCaption,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 11.5.sp,
+                                color = PureWhite
+                            ),
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 6.dp),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
 
                 // Interactive Controls Strip
@@ -610,10 +611,36 @@ fun DrivingDemoPlayer(
     }
 
     Column(modifier = modifier) {
-        // Embed Player View
+        // Embed Player View (100% unobstructed 16:9 viewport)
         playerContent(false)
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(6.dp))
+
+        // Synchronized Educational Caption Bar Below Viewport
+        Surface(
+            shape = RoundedCornerShape(10.dp),
+            color = DemoNavyDark,
+            border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.45f)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = activeCaption,
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 11.5.sp,
+                    color = PureWhite,
+                    lineHeight = 15.5.sp
+                ),
+                textAlign = TextAlign.Start,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
 
         // 3-STAGE PROGRESSION SELECTOR
         Row(
