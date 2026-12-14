@@ -222,7 +222,6 @@ private fun ReviewSummaryCard(attempt: QuizAttemptEntity) {
                 SummaryRow("Correct", "${attempt.correctCount} / ${attempt.totalQuestions}")
                 SummaryRow("Incorrect", "${attempt.incorrectCount}")
                 SummaryRow("Unanswered", "${attempt.unansweredCount}")
-                SummaryRow("Training XP Earned", "+${attempt.xpEarned}")
                 SummaryRow("Time Spent", formatTime(attempt.timeSpentSeconds))
                 if (attempt.bestComboStreak > 0) {
                     SummaryRow("Best Combo", "${attempt.bestComboStreak}x streak")
@@ -334,9 +333,6 @@ private fun ReviewQuestionCard(answer: QuizAttemptAnswerEntity, quizId: String) 
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     DifficultyBadge(difficulty = difficulty)
-                    if (answer.xpEarned > 0 || answer.pointsEarned > 0) {
-                        XpBadge(xp = answer.xpEarned)
-                    }
                 }
             }
 

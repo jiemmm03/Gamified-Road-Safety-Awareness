@@ -175,7 +175,7 @@ private fun AttemptRow(attempt: QuizAttemptEntity, onClick: () -> Unit) {
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "$dateStr · Attempt #${attempt.attemptNumber} · +${attempt.xpEarned} XP",
+                    text = "$dateStr · Attempt #${attempt.attemptNumber}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

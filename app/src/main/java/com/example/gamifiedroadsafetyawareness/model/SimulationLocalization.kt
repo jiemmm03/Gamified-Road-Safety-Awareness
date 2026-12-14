@@ -1,10 +1,11 @@
 package com.example.gamifiedroadsafetyawareness.model
 
 /**
- * Complete, High-Quality Filipino / Tagalog Translations for all 20 RoadSafe AI Driving Simulation Scenarios.
+ * Complete Bilingual Filipino / Tagalog Localization for all 20 Dagami, Leyte
+ * Visual Driving Hazard Simulation Scenarios.
  *
- * Covers scenarios 01 through 20 with precise situation descriptions, prompts, all 4 options,
- * explanations of risk and safety, hazard identifiers, safety principles, and recommended actions.
+ * Uses the exact official [FIL] Sitwasyon descriptions and accurate translations
+ * for all options, explanations, Philippine traffic law citations, and defensive tips.
  */
 object SimulationLocalization {
 
@@ -23,505 +24,504 @@ object SimulationLocalization {
 
     private val scenarioTranslations: Map<Int, LocalizedScenarioData> = mapOf(
         1 to LocalizedScenarioData(
-            titleFil = "01 — Tawiran ng Tao (Pedestrian Crossing)",
-            descriptionFil = "Nagmamaneho ka nang 35 km/h sa isang karaniwang lansangan sa lungsod. Sa unahan, may nakitang markadong tawiran (zebra crossing) at may mga taong nakatayo sa bangketa na handang tumawid.",
-            promptFil = "Ano ang pinakaligtas at naaayon sa batas na dapat gawin?",
+            titleFil = "01 — Tawiran Malapit sa Dagami Public Market",
+            descriptionFil = "Nagmamaneho ka sa pangunahing kalsada papalapit sa Dagami Public Market sa bilis na 30 km/h. Isang matandang tindera na may dalang basket ang tumapak sa pedestrian lane habang may mga nakaparadang tricycle sa gilid.",
+            promptFil = "Ano ang pinakaligtas at itinatakda ng batas na dapat gawin?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mga taong handang tumawid sa zebra crossing",
-                "⚠️ Panganib 2: Daloy ng trapiko na nangangailangan ng malinaw na senyas"
+                "⚠️ Panganib 1: Matandang tindera na may dalang basket na tumapak sa pedestrian lane",
+                "⚠️ Panganib 2: Mga nakaparadang tricycle sa gilid na nakakaharang sa tanaw"
             ),
             optionDescriptionsFil = mapOf(
-                "s01_a" to "Bilisan nang bahagya ang takbo upang makalagpas bago pa man makatapak sa kalsada ang mga tao.",
-                "s01_b" to "Bumusina nang paulit-ulit at magpatuloy sa pagmamaneho sa parehong bilis.",
-                "s01_c" to "Magdahan-dahan sa pagpreno, ganap na huminto bago ang stop line, at magbigay-daan sa mga tumatawid.",
-                "s01_d" to "Lumipat sa kabilang linya upang iwasan ang tawiran nang hindi humihinto."
+                "s01_a" to "Bumusina nang tuloy-tuloy at kumabig paikot sa tumatawid upang mapanatili ang bilis.",
+                "s01_b" to "Magbawas ng bilis nang maayos, ganap na huminto bago ang linya ng pedestrian lane, at maghintay hanggang makatawid nang buo ang matanda.",
+                "s01_c" to "Magbagal nang bahagya sa 15 km/h at dumaan sa likuran ng tumatawid habang naglalakad pa siya.",
+                "s01_d" to "Mag-flash ng headlights upang madaliin ang matanda sa pagtawid."
             ),
             optionExplanationsFil = mapOf(
-                "s01_a" to "Ang pagbilis sa tapat ng tawiran ay direktang naglalagay sa panganib sa mga tao at labag sa R.A. 4136.",
-                "s01_b" to "Ang pagbusina ay hindi nagbibigay ng karapatan sa driver. Ang mga naglalakad sa zebra crossing ang may prayoridad.",
-                "s01_c" to "Ang maagang pagbagal at pagbibigay-daan ay nagbibigay ng ligtas na tawiran at nag-aalis ng panganib sa banggaan.",
-                "s01_d" to "Ang pagkabig sa kasalubong na linya ay lumilikha ng matinding panganib ng salpukan ng mga sasakyan."
+                "s01_a" to "Ang tuloy-tuloy na pagbusina at pag-iwas sa tumatawid sa loob ng pedestrian lane ay labag sa R.A. 4136, Sec. 42(c) at lubhang mapanganib.",
+                "s01_b" to "Ayon sa R.A. 4136, Sec. 42(c), dapat magbigay-daan at ganap na huminto ang driver bago ang crosswalk hanggang makatawid nang ligtas ang pedestrian.",
+                "s01_c" to "Mapanganib ang paglusot habang naglalakad pa ang matandang may dalang basket dahil maaari siyang matisod o umatras.",
+                "s01_d" to "Ang pananakot gamit ang headlights ay maaaring makagulat sa matandang tumatawid at labag sa kanyang karapatan sa tawiran."
             ),
-            hazardIdentifiedFil = "Mga taong tumatawid sa markadong tawiran na maaaring biglang gumalaw.",
-            safetyPrincipleFil = "R.A. 4136 — Ganap na tungkulin ng driver na magbigay-daan sa mga naglalakad sa markadong tawiran.",
-            recommendedActionFil = "Bitiwan ang silinyador, dahan-dahang tapakan ang preno bago ang puting linya, at maghintay hanggang makatawid nang buo ang mga tao.",
-            legalReferenceFil = "R.A. 4136 Artikulo III Seksyon 42(c)"
+            hazardIdentifiedFil = "Matandang tindera na tumatawid sa pedestrian lane malapit sa Dagami Public Market na may mga nakaparadang tricycle sa gilid.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 42(c) — Right-of-Way ng Pedestrians: Dapat magbigay-daan ang mga driver sa mga taong tumatawid sa markadong pedestrian lane.",
+            recommendedActionFil = "Sa mataong palengke, natatakpan ng mga nakaparadang tricycle ang paningin. Palaging ihanda ang paa sa preno at asahan ang biglang pagtawid ng tao.",
+            legalReferenceFil = "R.A. 4136, Sec. 42(c) — Karapatan sa Daan ng mga Tumatawid sa Markadong Pedestrian Crosswalk."
         ),
         2 to LocalizedScenarioData(
-            titleFil = "02 — Pagpapalit ng Ilaw-Trapiko",
-            descriptionFil = "Papalapit ka sa isang interseksyon nang 40 km/h, humigit-kumulang 35 metro ang layo. Ang ilaw-trapiko ay biglang nagpalit mula berde patungong dilaw (amber).",
-            promptFil = "Ano ang pinakaligtas at naaayon sa batas na desisyon?",
+            titleFil = "02 — Dilaw (Amber) na Traffic Light sa Poblacion Intersection",
+            descriptionFil = "Papalapit sa isang intersection sa Poblacion sa bilis na 40 km/h, nagpalit ang traffic light mula berde patungong dilaw (amber) nang ikaw ay 35 metro pa mula sa stop line, at walang nakatutok na sasakyan sa iyong likuran.",
+            promptFil = "Ano ang pinakaligtas at tamang desisyon ayon sa batas?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Paparating na pulang ilaw",
-                "⚠️ Panganib 2: Mga sasakyan sa kabilang kalsada na naghahandang umabante"
+                "⚠️ Panganib 1: Dilaw na ilaw-trapiko na hudyat ng paparating na pulang ilaw",
+                "⚠️ Panganib 2: Mga sasakyan sa kabilang kanto ng Poblacion na naghahandang umusad"
             ),
             optionDescriptionsFil = mapOf(
-                "s02_a" to "Bilisan agad ang takbo upang maunahan ang pulang ilaw bago ito magbago.",
-                "s02_b" to "Tumingin sa rearview mirror at magpreno nang kontrolado upang huminto bago ang stop line.",
-                "s02_c" to "Biglang apakan ang emergency brake nang hindi tinitingnan ang sumusunod na sasakyan.",
-                "s02_d" to "Bumusina at dumiretso sa interseksyon nang hindi nagbabawas ng bilis."
+                "s02_a" to "Biglang bilisan sa 65 km/h upang maunahan ang pulang ilaw bago ito magpalit.",
+                "s02_b" to "Magpreno nang banayad at kontrolado upang ganap na huminto sa likod ng puting stop line.",
+                "s02_c" to "Panatilihin ang 40 km/h at dumiretso sa intersection sa pag-asang aabot pa ang ilaw.",
+                "s02_d" to "Biglang idiin ang preno sa huling metro at huminto sa gitna mismo ng pedestrian crosswalk."
             ),
             optionExplanationsFil = mapOf(
-                "s02_a" to "Ang pagbilis sa dilaw na ilaw ay karaniwang nagdudulot ng T-bone collision habang umaabante ang kabilang trapiko.",
-                "s02_b" to "Ang dilaw ay babala na maghandang huminto kung ligtas itong magagawa. Sa 35m at 40 km/h, ligtas ang kontroladong paghinto.",
-                "s02_c" to "Ang biglaang pagpreno nang walang pagsusuri sa salamin ay maaaring maging sanhi ng pagkakabangga sa likod.",
-                "s02_d" to "Ang pagbalewala sa dilaw na ilaw ay isang paglabag sa batas trapiko at nagdudulot ng aksidente."
+                "s02_a" to "Ang pagharurot sa 65 km/h upang habulin ang dilaw na ilaw ay pangunahing sanhi ng T-bone collision sa intersection.",
+                "s02_b" to "Sa bilis na 40 km/h at layong 35 metro nang walang nakatutok sa likod, ligtas at obligado ang kontroladong paghinto bago ang stop line.",
+                "s02_c" to "Sa 40 km/h, mahigit 3 segundo bago mo marating ang 35 metro—pula na ang ilaw bago ka makatawid.",
+                "s02_d" to "Ang huling-metrong biglaang pagpreno ay lumalagpas sa stop line at humaharang sa tawiran ng mga tao."
             ),
-            hazardIdentifiedFil = "Dilemma zone sa interseksyon at panganib ng maagang pag-usad ng kabilang linya.",
-            safetyPrincipleFil = "Ang dilaw na ilaw ay hudyat upang maghandang huminto, hindi hudyat upang bilisan ang takbo.",
-            recommendedActionFil = "Suriin ang salamin sa likod, magpreno nang banayad, at huminto bago ang stop line.",
-            legalReferenceFil = "R.A. 4136 Seksyon 52 at DPWH Pamantayan sa Ilaw-Trapiko"
+            hazardIdentifiedFil = "Pagpalit ng traffic light sa dilaw (amber) sa layong 35 metro sa Poblacion intersection.",
+            safetyPrincipleFil = "R.A. 4136 at LTO Traffic Signal Standards — Ang steady yellow light ay babala na malapit nang mag-pula; dapat huminto nang ligtas bago ang crosswalk.",
+            recommendedActionFil = "Alamin ang 'point of no return' batay sa iyong bilis. Sa 40 km/h at 35 metrong agwat, obligado ang ligtas na paghinto upang maiwasan ang salpukan.",
+            legalReferenceFil = "R.A. 4136 at LTO Traffic Signal Standards — Obligasyon na huminto nang ligtas sa dilaw na ilaw-trapiko bago ang stop line."
         ),
         3 to LocalizedScenarioData(
-            titleFil = "03 — Motorsiklo sa Blind Spot",
-            descriptionFil = "Plano mong lumipat sa kaliwang linya. Mukhang malinis ang iyong rearview at side mirror, ngunit nang lumingon ka sa balikat, may nakita kang motorsiklo sa iyong blind spot sa gawing likod.",
-            promptFil = "Ano ang dapat mong gawin bago magsimulang lumipat ng linya?",
+            titleFil = "03 — Uwian sa School Zone ng Dagami Central School",
+            descriptionFil = "Bandang 11:45 AM, nadaanan mo ang asul na babalang 'School Zone / Children Crossing' malapit sa Dagami Central School. Lumalabas ang mga estudyante sa gate at sumasakay sa mga motorsiklo sa gilid ng kalsada.",
+            promptFil = "Ano ang pinakaligtas at itinatakda ng batas na hakbang?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Motorsiklong nakakubli sa rear-quarter blind zone",
-                "⚠️ Panganib 2: Mabilis na paglapit ng mga sasakyang may dalawang gulong"
+                "⚠️ Panganib 1: Mga batang estudyanteng lumalabas sa gate ng Dagami Central School",
+                "⚠️ Panganib 2: Mga magulang at motorsiklong nagsasakay ng bata sa magkabilang gilid"
             ),
             optionDescriptionsFil = mapOf(
-                "s03_a" to "Magpatuloy sa mabilis na paglipat dahil nakabukas na naman ang iyong turn signal.",
-                "s03_b" to "Manatili sa kasalukuyang linya, panatilihin ang bilis, hayaang makalagpas ang motorsiklo, at sumuri muli bago lumipat.",
-                "s03_c" to "Biglang magpreno sa linya upang pilitin ang rider na maunang mag-overtake.",
-                "s03_d" to "Bumusina at dahan-dahang gumawi pakaliwa upang piliting magbigay ang rider."
+                "s03_a" to "Ibaba ang bilis sa 20 km/h o mas mababa, patuloy na magmasid sa magkabilang gilid, at maghanda sa biglaang paghinto.",
+                "s03_b" to "Panatilihin ang 40 km/h dahil wala namang estudyanteng nakatayo sa gitna ng iyong linya.",
+                "s03_c" to "Magbagal sa 30 km/h at gamitin ang kabilang linya upang iwasan ang mga nakaparadang motorsiklo.",
+                "s03_d" to "Bumusina nang paulit-ulit sa bilis na 35 km/h upang hindi tumapak sa kalsada ang mga estudyante."
             ),
             optionExplanationsFil = mapOf(
-                "s03_a" to "Ang signal ay pahiwatig lamang ng layunin, hindi karapatan sa daan. Ang pagkabig sa blind spot ay sanhi ng side-swipe.",
-                "s03_b" to "Ang pananatili sa linya hanggang sa matiyak na malinis ang blind spot ay pumipigil sa nakamamatay na banggaan.",
-                "s03_c" to "Ang biglaang pagpreno sa bukas na kalsada ay lumilikha ng gulo at panganib sa mga kasunod na sasakyan.",
-                "s03_d" to "Ang pamimilit sumiksik sa mga rider ay marahas na pagmamaneho at mapanganib sa buhay."
+                "s03_a" to "Itinatakda ng R.A. 4136, Sec. 35(b) ang 20 km/h maximum speed limit sa school zones upang makahinto agad kung may batang tumakbo.",
+                "s03_b" to "Ang 40 km/h ay doble sa itinakdang 20 km/h limit sa school zone at hindi sapat upang makahinto kung biglang tumawid ang bata.",
+                "s03_c" to "Labag pa rin sa 20 km/h limit ang 30 km/h, at mapanganib ang pagsalubong sa kabilang linya sa tapat ng paaralan.",
+                "s03_d" to "Ang mabilis na takbo habang bumubusina ay maaaring makataranta sa mga bata at labag sa school zone speed limit."
             ),
-            hazardIdentifiedFil = "Motorsiklong bumibiyahe sa lateral blind zone ng sasakyan.",
-            safetyPrincipleFil = "Mirror-Signal-Shoulder Check (MSM / SMOG) — Palaging magsagawa ng physical head check bago lumipat ng linya.",
-            recommendedActionFil = "Manatili sa kasalukuyang linya, hayaang makalagpas ang rider, sumilip muli sa balikat, at saka lumipat nang banayad.",
-            legalReferenceFil = "LTO Kautusan AHS-2008-015 at R.A. 4136 Seksyon 39"
+            hazardIdentifiedFil = "Oras ng labasan sa Dagami Central School kung saan maraming bata at motorsiklo sa gilid ng daan.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 35(b) — Maximum Allowable Speeds: Mahigpit na 20 km/h ang pinakamataas na bilis sa mataong kalsada at school zones.",
+            recommendedActionFil = "Madalas biglang tumatakbo ang mga bata sa pagitan ng mga nakaparadang sasakyan. Panatilihing nakahanda ang paa sa preno sa buong school zone.",
+            legalReferenceFil = "R.A. 4136, Sec. 35(b) — Mahigpit na 20 km/h Maximum Speed Limit sa mga School Zone."
         ),
         4 to LocalizedScenarioData(
-            titleFil = "04 — Biglang Pagpreno ng Nasa Harap",
-            descriptionFil = "Bumibiyahe ka nang 50 km/h sa pambansang lansangan habang nagpapanatili ng 3 segundong agwat. Ang sasakyan sa iyong unahan ay biglang nagpreno nang mariin at umilaw ang brake lights nito.",
-            promptFil = "Ano ang iyong pinakaligtas at kagyat na aksyon?",
+            titleFil = "04 — STOP Sign sa Four-Way Barangay Intersection",
+            descriptionFil = "Nakarating ka sa pulang 'STOP' sign sa sangandaan ng barangay kasabay ng isang pampasaherong multicab na paparating mula sa kalsada sa iyong kanan.",
+            promptFil = "Paano mo dapat sundin ang STOP sign at batas sa right-of-way?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mabilis na pagbagal ng sasakyan sa unahan",
-                "⚠️ Panganib 2: Panganib ng banggaan mula sa sumusunod na trapiko"
+                "⚠️ Panganib 1: Sabay na pagdating ng pampasaherong multicab mula sa iyong kanan",
+                "⚠️ Panganib 2: Pulang octagonal STOP sign na nag-uutos ng ganap na paghinto"
             ),
             optionDescriptionsFil = mapOf(
-                "s04_a" to "Mariin ngunit kontroladong magpreno nang deretso sa iyong linya habang sumusulyap sa rearview mirror.",
-                "s04_b" to "Agad na kumabig sa shoulder ng kalsada nang hindi tinitingnan kung may tao o sagabal.",
-                "s04_c" to "Kumabig sa kasalubong na linya upang iwasan ang pagpreno.",
-                "s04_d" to "Bahagyang tapakan ang preno at mag-flash ng high beam sa pag-asang aabante ang sasakyan sa harap."
+                "s04_a" to "Magbagal lamang nang bahagya (rolling stop) at mabilis na umarangkada upang maunahan ang multicab.",
+                "s04_b" to "Ganap na huminto, ibigay ang right-of-way sa multicab na nasa iyong kanan, at umusad lamang kapag malinis na ang daan.",
+                "s04_c" to "Ganap na huminto, pagkatapos ay maunang tumuloy agad dahil pribadong sasakyan ang minamaneho mo.",
+                "s04_d" to "Huminto at kawayan ang multicab na mauna habang dahan-dahang umuusad papasok sa intersection."
             ),
             optionExplanationsFil = mapOf(
-                "s04_a" to "Ang 3-segundong agwat ay nagbibigay-daan sa kontroladong paghinto nang deretso nang hindi nawawalan ng balanse.",
-                "s04_b" to "Ang biglaang pagkabig sa tabi ay may panganib na makabangga ng tao, mahulog sa kanal, o tumama sa nakaparadang traysikel.",
-                "s04_c" to "Ang pagpunta sa kabilang linya ay may pinakamataas na panganib ng nakamamatay na salpukang head-on.",
-                "s04_d" to "Ang pag-aatubiling magpreno nang buo kapag huminto ang nasa harap ay tiyak na magbubunga ng banggaan sa likod."
+                "s04_a" to "Ang hindi ganap na paghinto sa STOP sign at pag-agaw sa daan ng sasakyan sa kanan ay labag sa R.A. 4136, Sec. 42(a) at sanhi ng salpukan.",
+                "s04_b" to "Ang ganap na paghinto at pagbibigay-daan sa sasakyang nasa kanan kapag sabay dumating ay eksaktong pagsunod sa STOP sign at R.A. 4136, Sec. 42(a).",
+                "s04_c" to "Walang espesyal na prayoridad ang pribadong kotse laban sa multicab; ang sasakyan sa kaliwa ay dapat magparaya sa nasa kanan.",
+                "s04_d" to "Bagama't pinagbigyan ang multicab, ang dahan-dahang pag-usad lampas sa stop line ay nakakalito sa kabilang driver; manatiling nakahinto hanggang makalagpas."
             ),
-            hazardIdentifiedFil = "Emergency braking ng sasakyan sa harap na nangangailangan ng mabilis at kontroladong pagbagal.",
-            safetyPrincipleFil = "3-Second Following Distance Rule at Controlled Threshold Braking.",
-            recommendedActionFil = "Tapakan ang preno nang mariin at deretso, panatilihing tuwid ang manibela, at mag-hazard lights kung ganap na hihinto.",
-            legalReferenceFil = "R.A. 4136 Artikulo III Seksyon 44"
+            hazardIdentifiedFil = "Sabay na pagdating sa sangandaan ng barangay na may STOP sign at multicab sa gawing kanan.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 42(a) — Right-of-Way Rule: Kapag sabay dumating ang dalawang sasakyan sa intersection, ang driver sa kaliwa ay dapat magbigay-daan sa sasakyan sa kanan.",
+            recommendedActionFil = "Palaging ganap na ihinto ang gulong sa octagonal STOP sign, tumingin sa kaliwa-kanan-kaliwa, at makipag-eye contact bago umabante.",
+            legalReferenceFil = "R.A. 4136, Sec. 42(a) — Panuntunan sa Right-of-Way sa Sangandaan (Bigyang-daan ang Sasakyan sa Kanan)."
         ),
         5 to LocalizedScenarioData(
-            titleFil = "05 — Malakas na Ulan at Bawas na Kapit",
-            descriptionFil = "Biglang bumuhos ang malakas na ulan. Bumababa ang kapit ng gulong nang 40%, lumalabo ang paningin sa daan, at mabilis na tumatakbo ang wipers.",
-            promptFil = "Anong mga pagbabago sa pagmamaneho ang dapat mong gawin?",
+            titleFil = "05 — Pagliko Pakanan sa Daraanan ng Bisikleta at Motorsiklo",
+            descriptionFil = "Liliko ka pakanan patungo sa isang municipal side street. Sa iyong side mirror, nakita mo ang isang siklista at isang motorsiklo na dumederetso sa pinakakanang bahagi ng kalsada.",
+            promptFil = "Ano ang tamang paraan upang maisagawa nang ligtas ang pagliko pakanan?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Panganib ng hydroplaning sa mga naipong tubig sa aspalto",
-                "⚠️ Panganib 2: Bawas na paningin at mas mahabang distansya sa pagpreno"
+                "⚠️ Panganib 1: Siklista at motorsiklong dumederetso sa kanang gilid ng kalsada",
+                "⚠️ Panganib 2: Panganib ng 'right-hook' collision kapag humarang sa kanilang daraanan"
             ),
             optionDescriptionsFil = mapOf(
-                "s05_a" to "Buksan ang hazard lights at magpatuloy sa normal na bilis sa highway.",
-                "s05_b" to "Bawasan ang bilis nang 20-30%, doblehin ang following distance, buksan ang low-beam headlights, at iwasan ang biglaang pagkabig.",
-                "s05_c" to "Mag-high beam at tumutok sa likod ng sasakyan sa harap upang sundan ang bakas ng gulong nito.",
-                "s05_d" to "Biglang magpreno tuwing papasok ang gulong sa mga lubak na may naipong tubig."
+                "s05_a" to "Buksan ang kanang signal light at agad na lumiko pakanan sa harap ng siklista.",
+                "s05_b" to "Mag-signal nang 30 metro pa lang, suriin ang salamin at blind spot, pagbigyan munang makalagpas ang siklista at motorsiklo, saka lumiko pakanan.",
+                "s05_c" to "Bilisan upang mag-overtake sa motorsiklo, saka biglang kumabig pakanan sa kanilang harap.",
+                "s05_d" to "Mag-signal pakanan at biglang huminto sa gitna ng pangunahing linya nang hindi tumatabi."
             ),
             optionExplanationsFil = mapOf(
-                "s05_a" to "Ang hazard lights habang umaandar ay nakakalito sa kapwa driver at sumisira sa gamit ng turn signal.",
-                "s05_b" to "Ang mas mabagal na takbo at dagdag na distansya ay pumipigil sa hydroplaning at nagbibigay ng ligtas na pagpreno.",
-                "s05_c" to "Ang high beam sa ulan ay nagdudulot ng nakasisilaw na puting glare pabalik sa mata ng driver.",
-                "s05_d" to "Ang biglang pagpreno sa ibabaw ng tubig ay nagla-lock sa gulong at nagpapasimula ng agarang dulas."
+                "s05_a" to "Ang pagbukas ng signal light ay hindi nagbibigay ng karapatang harangan agad ang dumederetsong siklista.",
+                "s05_b" to "Ang pag-signal nang 30 metro nang maaga at pagpapauna sa dumederetsong siklista at rider ay alinsunod sa R.A. 4136, Sec. 44 at 45.",
+                "s05_c" to "Ang pag-overtake sa dalawang-gulong na sasakyan para lamang biglang lumiko sa harap nito ay nagdudulot ng matinding 'right-hook' crash.",
+                "s05_d" to "Ang biglang paghinto sa gitna ng linya ay maaaring mabangga sa likod at nag-iiwan pa ng siwang sa kanan para sa ibang sumisingit."
             ),
-            hazardIdentifiedFil = "Bawas na traksyon ng gulong at limitadong paningin dulot ng malakas na ulan.",
-            safetyPrincipleFil = "Iangkop ang bilis ayon sa kondisyon ng panahon; gumamit ng low beams sa halip na hazard lights.",
-            recommendedActionFil = "Magbawas ng takbo, buksan ang low beams, palawakin ang agwat sa 5-6 segundo, at magpreno nang banayad.",
-            legalReferenceFil = "R.A. 4136 Artikulo I Seksyon 35"
+            hazardIdentifiedFil = "Dumederetsong siklista at motorsiklo sa kanang gilid habang ikaw ay nakatakdang lumiko pakanan.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 44 at Sec. 45 — Pagbibigay ng Senyas sa Pagliko: Tiyaking ligtas ang pagliko at mag-signal nang hindi bababa sa 30 metro bago lumiko.",
+            recommendedActionFil = "Iwasan ang 'right-hook' collision: huwag kailanman mag-overtake sa siklista o rider para lamang biglang lumiko sa harap nila.",
+            legalReferenceFil = "R.A. 4136, Sec. 44 & Sec. 45 — Obligasyon sa Pag-signal (30 Metro Bago Lumiko) at Ligtas na Pagmamaniobra."
         ),
         6 to LocalizedScenarioData(
-            titleFil = "06 — Sagabal sa Kalsada",
-            descriptionFil = "May nakatirik na delivery truck at mga nakaharang na traffic drum na sumasakop sa iyong linya. May paparating na sasakyan sa kabilang linya.",
-            promptFil = "Paano mo ligtas na lalagpasan ang sagabal na ito?",
+            titleFil = "06 — Agresibong Tumututok (Tailgating) sa Dagami–Tanauan Provincial Road",
+            descriptionFil = "Nagmamaneho ka sa legal na 60 km/h limit sa two-lane provincial road. Isang delivery van ang tumutok nang wala pang isang kotse ang layo sa iyong likuran at paulit-ulit na nag-flash ng headlights.",
+            promptFil = "Paano mo ligtas na haharapin ang agresibong sasakyan sa iyong likuran?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Baradong linya na nangangailangan ng pag-iwas",
-                "⚠️ Panganib 2: Kasalubong na sasakyan na may karapatan sa bukas na linya"
+                "⚠️ Panganib 1: Delivery van na wala pang isang kotse ang agwat sa likod sa bilis na 60 km/h",
+                "⚠️ Panganib 2: Kawalan ng espasyo sa likod kung biglang may huminto sa unahan"
             ),
             optionDescriptionsFil = mapOf(
-                "s06_a" to "Bilisan at piliting lumusot bago makarating ang kasalubong na sasakyan.",
-                "s06_b" to "Magbagal, huminto sa likod ng sagabal sa iyong linya, magbigay-daan sa kasalubong, at lumusot lamang kapag ligtas.",
-                "s06_c" to "Bumusina nang tuloy-tuloy upang piliting huminto ang kasalubong para sa iyo.",
-                "s06_d" to "Umakyat sa bangketa ng mga naglalakad upang lampasan ang nakatirik na trak."
+                "s06_a" to "Tapakan nang bigla ang preno ('brake-check') upang mapilitang dumistansya ang driver ng van.",
+                "s06_b" to "Bilisan sa 85 km/h upang makalayo sa tumututok na van.",
+                "s06_c" to "Panatilihin ang steady na takbo, dagdagan ang distansya sa sasakyan sa harap, mag-signal pakanan, at bahagyang tumabi nang ligtas kapag maluwag upang makalagpas ang van.",
+                "s06_d" to "Magbagal sa 25 km/h sa gitna ng linya upang inisin ang driver sa likod."
             ),
             optionExplanationsFil = mapOf(
-                "s06_a" to "Ang pamimilit sumingit sa masikip na bottleneck laban sa kasalubong ay nagdudulot ng salpukan.",
-                "s06_b" to "Ang sasakyang may sagabal sa linya ang dapat magbigay-daan sa trapikong nasa bukas at malinis na linya.",
-                "s06_c" to "Ang pamimilit sa maling karapatan ay lumilikha ng galit sa kalsada at head-on gridlock.",
-                "s06_d" to "Ang pag-akyat sa bangketa ay mahigpit na ipinagbabawal at naglalagay sa panganib sa mga tao."
+                "s06_a" to "Ang pag-brake-check sa sasakyang nakatutok sa 60 km/h ay halos tiyak na magbubunga ng banggaan sa likod at road rage.",
+                "s06_b" to "Ang pagpapadala sa pressure upang lumampas sa 60 km/h speed limit ay labag sa R.A. 4136 at nagpapataas ng panganib.",
+                "s06_c" to "Ang pagpapalawak ng agwat sa harap at maayos na pagbibigay-daan sa kanan kapag ligtas ay nag-aalis ng panganib alinsunod sa R.A. 4136, Sec. 41(a).",
+                "s06_d" to "Ang sadyang pagbagal upang mang-inis ay nagtutulak sa van na mag-overtake nang delikado sa two-lane highway."
             ),
-            hazardIdentifiedFil = "Nakaharang na bahagi ng kalsada habang may kasalubong na may karapatan sa daan.",
-            safetyPrincipleFil = "Obstruction Priority Rule — Ang linya na may sagabal ay laging nagbibigay-daan sa walang sagabal.",
-            recommendedActionFil = "Maagang magbawas ng bilis, huminto na may sapat na puwang sa likod ng trak, sumilip pakaliwa, at lumusot kapag malinaw.",
-            legalReferenceFil = "DPWH Kautusan Blg. 56 at Batas sa Paggawa sa Kalsada"
+            hazardIdentifiedFil = "Agresibong delivery van na sobrang lapit sa likurang bumper at nagpa-flash ng headlights sa 60 km/h.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 41(a) — Pagbibigay-Daan sa Mas Mabilis na Trapiko: Dapat maayos na magbigay-daan sa kanan kapag nilalampasan upang mapanatili ang kaligtasan.",
+            recommendedActionFil = "Ang pagdagdag ng espasyo sa harap ay nagbibigay sa iyo ng panahong magpreno nang banayad upang hindi ka mabangga mula sa likod.",
+            legalReferenceFil = "R.A. 4136, Sec. 41(a) — Alituntunin sa Pagbibigay-Daan at Defensive Courtesy sa Provincial Highway."
         ),
         7 to LocalizedScenarioData(
-            titleFil = "07 — Paparating na Ambulansya o Emergency Vehicle",
-            descriptionFil = "May ambulansyang mabilis na paparating mula sa likuran sa iyong linya na may umiilaw na pulang-asul na strobe lights at malalakas na sirena.",
-            promptFil = "Ano ang iyong legal na obligasyon at pinakaligtas na gagawin?",
+            titleFil = "07 — Biglaang Malakas na Buhos ng Ulan sa Madulas na Aspalto",
+            descriptionFil = "Pagkatapos ng ilang linggong tag-init, biglang bumuhos ang malakas na ulan sa Dagami. Humalo ang langis sa tubig sa aspalto kaya naging madulas ang kalsada at humina ang visibility.",
+            promptFil = "Anong pag-iingat ang dapat mong agad na gawin?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mabilis na sasakyang pang-emergency na nangangailangan ng daan",
-                "⚠️ Panganib 2: Biglaang pagkabig ng ibang katabing sasakyan upang magbigay-daan"
+                "⚠️ Panganib 1: Langis at tubig-ulan sa aspalto na nagbabawas ng 25% sa kapit ng gulong",
+                "⚠️ Panganib 2: Malabong tanaw sa kalsada dahil sa malakas na buhos ng ulan"
             ),
             optionDescriptionsFil = mapOf(
-                "s07_a" to "Biglang huminto sa gitna mismo ng iyong kasalukuyang linya.",
-                "s07_b" to "Bilisan ang takbo upang maunahan ang ambulansya hanggang makakita ng mapaglikuan.",
-                "s07_c" to "Mag-signal pakanan, maayos na tumabi sa pinakakanang bangketa o shoulder, at huminto.",
-                "s07_d" to "Tumutok nang mahigpit sa likod ng ambulansya upang makalusot sa mabigat na trapiko."
+                "s07_a" to "Buksan ang hazard blinkers habang tumatakbo sa normal na 60 km/h highway speed.",
+                "s07_b" to "Buksan ang low-beam headlights at wipers, bawasan ang bilis nang 20–30%, at doblehin ang following distance sa 4+ na segundo.",
+                "s07_c" to "Buksan ang high-beam headlights upang tumagos ang ilaw sa malakas na ulan.",
+                "s07_d" to "Magmaneho sa 45 km/h gamit ang parking lights lamang upang makatipid sa baterya."
             ),
             optionExplanationsFil = mapOf(
-                "s07_a" to "Ang paghinto sa gitna ng linya ay humaharang sa daraanan ng ambulansya sa halip na magbukas ng daan.",
-                "s07_b" to "Ang pakikipagkarera sa ambulansya ay nagpapatagal sa tulong medikal at lumalabag sa batas.",
-                "s07_c" to "Ayon sa R.A. 4136 Seksyon 49, obligasyon ng lahat ng driver na agad tumabi sa kanang bangketa at huminto.",
-                "s07_d" to "Ang pagsunod sa loob ng 150 metro sa emergency vehicle ay labag sa batas at sanhi ng banggaan."
+                "s07_a" to "Delikado ang 60 km/h sa madulas na kalsada, at ang paggamit ng hazard lights habang umaandar ay nakakalito at pumipigil sa turn signals.",
+                "s07_b" to "Ang low-beam headlights, pagbawas ng 20–30% sa bilis, at 4+ segundong agwat ay tumutugon sa madulas na kalsada ayon sa R.A. 4136, Sec. 35(a).",
+                "s07_c" to "Tumatama pabalik sa iyong mata ang liwanag ng high beam mula sa patak ng ulan at nakakasilaw sa kasalubong.",
+                "s07_d" to "Hindi sapat ang parking lights upang makita ang basang kalsada o upang makita ka agad ng ibang motorista sa gitna ng ulan."
             ),
-            hazardIdentifiedFil = "Aktibong emergency vehicle na may kagyat na pangangailangan sa right-of-way.",
-            safetyPrincipleFil = "R.A. 4136 Seksyon 49 — Ganap na tungkuling tumabi sa kanan at huminto kapag may emergency vehicle.",
-            recommendedActionFil = "Suriin ang kanang salamin, mag-signal pakanan, maayos na tumabi sa tabi ng kalsada, at manatiling nakahinto hanggang makalagpas ito.",
-            legalReferenceFil = "R.A. 4136 Artikulo III Seksyon 49"
+            hazardIdentifiedFil = "Madulas na pinaghalong langis at unang buhos ng ulan sa aspalto kasabay ng mahinang visibility.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 35(a) — Paghihigpit sa Bilis: Ang bawat driver ay dapat magmaneho sa maingat at akmang bilis ayon sa panahon at kondisyon ng kalsada.",
+            recommendedActionFil = "Ang unang 15 minuto ng ulan matapos ang tag-init ang pinakamadulas dahil sa umangat na langis. Huwag gumamit ng hazard lights habang umaandar.",
+            legalReferenceFil = "R.A. 4136, Sec. 35(a) — Maingat at Akmang Bilis Ayon sa Kondisyon ng Panahon at Kalsada."
         ),
         8 to LocalizedScenarioData(
-            titleFil = "08 — Bawal Lumusot sa Kurbada (Double Yellow Line)",
-            descriptionFil = "Sumusunod ka sa isang mabagal na traysikel sa paakyat at palikong kalsada sa probinsya na may linyang solid double yellow at paparating na blind curve.",
-            promptFil = "Ano ang tanging ligtas at legal na desisyon?",
+            titleFil = "08 — Biglaang Paghinto ng Jeepney na Walang Signal o Brake Lights",
+            descriptionFil = "Isang pampasaherong jeepney 25 metro sa iyong unahan ang biglang kumabig sa gilid at nag-preno nang biglaan upang magsakay ng pasahero nang walang gumaganang brake lights o signal.",
+            promptFil = "Ano ang pinakaligtas na kagyat na pagpreno?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Kurbadang walang pananaw sa kasalubong",
-                "⚠️ Panganib 2: Dobleng dilaw na linyang nagbabawal lumusot"
+                "⚠️ Panganib 1: Jeepney na biglang huminto 25 metro sa harap nang walang brake lights",
+                "⚠️ Panganib 2: Mamasa-masang semento na may 15% bawas sa kapit ng gulong"
             ),
             optionDescriptionsFil = mapOf(
-                "s08_a" to "Tumawid agad sa dobleng dilaw na linya upang mag-overtake habang mabagal ang traysikel.",
-                "s08_b" to "Panatilihin ang ligtas na distansya, manatili sa sariling linya, at maghintay ng bahaging may putol-putol na linya.",
-                "s08_c" to "Tumutok nang ilang pulgada sa likod ng traysikel at bumusina nang tuloy-tuloy upang mapilitan itong tumabi sa kanal.",
-                "s08_d" to "Mag-overtake sa kanang gilid (unpaved dirt shoulder) sa tabi ng traysikel."
+                "s08_a" to "Maglapat ng matatag na progressive threshold braking (o tuloy-tuloy na ABS pressure), tumingin sa salamin, at huminto nang kontrolado sa likod ng jeepney.",
+                "s08_b" to "Biglang kumabig sa kabilang linya nang hindi tinitingnan kung may kasalubong.",
+                "s08_c" to "apakan nang bigla ang preno hanggang mag-lock ang gulong at hawakan nang matigas ang manibela.",
+                "s08_d" to "Bilisan at sumingit sa makipot na kanang gilid ng jeepney."
             ),
             optionExplanationsFil = mapOf(
-                "s08_a" to "Ang pagtawid sa dobleng dilaw sa kurbada ay isa sa pinakanakamamatay na paglabag sa batas trapiko.",
-                "s08_b" to "Ang pagpapasensya at pagsunod sa dobleng dilaw ay nagtitiyak na walang panganib ng salpukan sa kasalubong.",
-                "s08_c" to "Ang pananakot sa mabagal na sasakyan ay lumilikha ng takot at sanhi ng pagbaligtad.",
-                "s08_d" to "Ang paglusot sa kanang shoulder ay labag sa batas at may panganib na makabangga ng tao sa tabi."
+                "s08_a" to "Ang tuwid na progressive threshold braking (o ABS) ay nagbibigay ng pinakamalakas at kontroladong paghinto sa basang kalsada nang hindi dumudulas.",
+                "s08_b" to "Ang biglang pagkabig sa kabilang linya nang walang tingin ay maaaring mauwi sa malagim na head-on collision.",
+                "s08_c" to "Kapag nag-lock ang mga gulong sa mamasa-masang kalsada, dudulas nang walang kontrol ang sasakyan at hahaba ang hinto.",
+                "s08_d" to "Ang pagsingit sa kanang gilid ng humihintong jeepney ay tiyak na makakabangga sa pasaherong sasakay."
             ),
-            hazardIdentifiedFil = "Blind curve na walang paningin at solid double yellow no-passing lines.",
-            safetyPrincipleFil = "Pagsunod sa Marka sa Kalsada — Ang solid double yellow line ay mahigpit na nagbabawal mag-overtake sa magkabilang direksyon.",
-            recommendedActionFil = "Lumayo nang bahagya upang luminaw ang tanaw, manatili sa linya, at maghintay hanggang makarating sa tuwid na kalsadang may putol-putol na linya.",
-            legalReferenceFil = "DPWH Markings Manual at R.A. 4136 Seksyon 41"
+            hazardIdentifiedFil = "Pampasaherong jeepney na biglang nagpreno nang walang brake lights o signal sa mamasa-masang kalsada.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 46 — Pagsasakay at Pagbababa at Ligtas na Distansya: Panatilihin ang sapat na agwat sa harap upang makahinto nang ligtas anumang oras.",
+            recommendedActionFil = "Palaging panatilihin ang hindi bababa sa 3-second following rule sa likod ng mga PUV dahil madalas silang biglang huminto para sa pasahero.",
+            legalReferenceFil = "R.A. 4136, Sec. 46 — Alituntunin sa Pagsasakay/Pagbababa at Pagpapanatili ng Ligtas na Agwat sa Harap."
         ),
         9 to LocalizedScenarioData(
-            titleFil = "09 — School Zone at Kaligtasan ng mga Bata",
-            descriptionFil = "Papalapit ka sa isang pampublikong paaralan sa oras ng pagpasok ng mga mag-aaral. May dilaw na warning signs at maraming batang naglalakad sa tabi ng daan.",
-            promptFil = "Paano mo dapat iangkop ang iyong pagmamaneho sa school zone na ito?",
+            titleFil = "09 — Pag-overtake sa Mabagal na Truck ng Palay sa Two-Lane Highway",
+            descriptionFil = "Nakasunod ka sa isang truck ng palay na tumatakbo nang 30 km/h sa tuwid na bahagi na may putol-putol na puting linya. Sa unahan, magsisimula ang solid yellow line sa layong 120 metro bago ang bahagyang ahon.",
+            promptFil = "Dapat ka bang mag-overtake sa truck ng palay ngayon?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mga batang maaaring biglang tumakbo o tumawid sa kalsada",
-                "⚠️ Panganib 2: Siksikang mga traysikel at van na nagbababa ng estudyante"
+                "⚠️ Panganib 1: Solid yellow no-passing line na magsisimula 120 metro sa unahan",
+                "⚠️ Panganib 2: Bahagyang ahon sa kalsada na nagtatago sa mabilis na kasalubong"
             ),
             optionDescriptionsFil = mapOf(
-                "s09_a" to "Panatilihin ang 40 km/h at bumusina nang malakas upang lumayo ang mga bata.",
-                "s09_b" to "Bawasan ang bilis sa 20 km/h o mas mababa, magmasid sa bangketa at pagitan ng mga sasakyan, at ihanda ang paa sa preno.",
-                "s09_c" to "Mabilis na mag-overtake sa nakaparadang mga traysikel upang makalagpas agad sa tapat ng eskwelahan.",
-                "s09_d" to "Tumitig lamang sa bumper ng kotse sa harap at huwag pansinin ang bangketa."
+                "s09_a" to "Magsimulang mag-overtake agad at tapusin ang paglusot sa ibabaw ng solid yellow line sa ahon.",
+                "s09_b" to "Manatili sa likod ng truck sa sariling linya at maghintay hanggang makalagpas sa solid yellow zone at malinaw na ang daan.",
+                "s09_c" to "Tumutok nang malapit sa truck upang sumilip sa kaliwang gilid habang nakatapak sa gitnang linya.",
+                "s09_d" to "Mag-overtake sa kanang lupaing shoulder ng kalsada."
             ),
             optionExplanationsFil = mapOf(
-                "s09_a" to "Ang malalakas na busina ay nanggugulat sa mga bata at maaaring maging sanhi ng biglaang pagtakbo sa kalsada.",
-                "s09_b" to "Ayon sa R.A. 4136, ang pinakamataas na bilis sa school zone ay 20 km/h upang makahinto agad kung kinakailangan.",
-                "s09_c" to "Ang pag-overtake sa tapat ng eskwelahan ay nagtatago sa paningin ng mga batang tumatawid sa harap ng nakaparadang sasakyan.",
-                "s09_d" to "Ang tunnel vision ay pumipigil sa maagang pagkaalam kung may batang bumababa sa kalsada."
+                "s09_a" to "Mahigpit na ipinagbabawal sa R.A. 4136, Sec. 41(b) ang pag-overtake sa solid yellow line at paahon dahil sa panganib ng salpukan.",
+                "s09_b" to "Kulang ang 120 metro upang ligtas na malampasan ang mahabang truck bago ang no-passing zone; ang paghihintay ay pumipigil sa head-on crash.",
+                "s09_c" to "Ang pagtutok sa likod ng malapad na truck ay humaharang sa iyong tanaw at naglalantad sa iyo sa kasalubong.",
+                "s09_d" to "Ilegal at delikado ang paglusot sa hindi sementadong kanang shoulder dahil maaaring mawalan ng kontrol o makasagasa."
             ),
-            hazardIdentifiedFil = "Maraming batang naglalakad at mahinang predictability sa paligid ng paaralan.",
-            safetyPrincipleFil = "School Zone Speed Limits (R.A. 4136 Max 20 km/h) at Cover Braking.",
-            recommendedActionFil = "Magbawas sa 20 km/h o mas mababa, ihambalang ang paa sa ibabaw ng preno (cover braking), at sumilip sa ilalim ng mga nakaparadang sasakyan.",
-            legalReferenceFil = "R.A. 4136 Artikulo I Seksyon 35(b)(4)"
+            hazardIdentifiedFil = "Kulang na distansya (120m) sa likod ng mahabang truck ng palay bago ang solid yellow line at paahong bahagi.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 41(b) at DPWH Pavement Markings — Bawal mag-overtake sa solid yellow line o papalapit sa tuktok ng ahon na limitado ang tanaw.",
+            recommendedActionFil = "Hindi sapat ang 120 metro upang lampasan ang mahabang truck bago ang no-passing zone. Ang pasensya sa kalsada ay pumipigil sa salpukan.",
+            legalReferenceFil = "R.A. 4136, Sec. 41(b) & DPWH Pavement Markings — Pagbabawal sa Pag-overtake sa Solid Yellow Line at Paahon."
         ),
         10 to LocalizedScenarioData(
-            titleFil = "10 — Siksikang Trapiko na may mga Motorsiklo",
-            descriptionFil = "Nagmamaneho ka sa masikip na trapiko sa lungsod kung saan maraming motorsiklo ang sumisingit (lane filtering) at dumidikit sa iyong kaliwa at kanang bahagi.",
-            promptFil = "Ano ang pinakamahusay na estratehiya sa maingat na pagmamaneho?",
+            titleFil = "10 — Biglang Tatawid na Tao Mula sa Harap ng Nakahintong Bus",
+            descriptionFil = "Habang nilalampasan ang nakahintong bus na nagkakarga sa gilid ng kalsada, nakita mo ang mga paa sa ilalim ng unahang bumper ng bus—isang pedestrian ang biglang tatawid sa iyong linya.",
+            promptFil = "Ano ang dapat mong gawing agarang defensive action?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mga motorsiklong sumisingit sa masisikip na blind spot",
-                "⚠️ Panganib 2: Biglaang paghinto at pag-usad sa siksikang trapiko"
+                "⚠️ Panganib 1: Mga paa ng taong nakita sa ilalim ng bumper ng nakahintong bus",
+                "⚠️ Panganib 2: Bulag na pagtawid ng pedestrian na hindi nakikita ang iyong sasakyan"
             ),
             optionDescriptionsFil = mapOf(
-                "s10_a" to "Gumewang-gewang sa loob ng iyong linya upang harangan ang mga motorsiklong sumisingit.",
-                "s10_b" to "Panatilihin ang matatag at gitnang posisyon sa linya, iwasan ang biglaang pagkabig, at mag-signal nang maaga.",
-                "s10_c" to "Bahagyang buksan ang pinto ng sasakyan upang harangin ang mga rider sa kanan.",
-                "s10_d" to "Mabilis na humarurot tuwing may puwang upang maunahan ang lahat ng motorsiklo."
+                "s10_a" to "Panatilihin ang bilis at bumusina nang malakas sa pag-asang aatras ang pedestrian.",
+                "s10_b" to "Magpreno agad, magbigay ng maikling tapik sa busina bilang babala, at maghandang huminto nang buo bago umabot sa harap ng bus.",
+                "s10_c" to "Biglang kumabig tatawid sa double yellow line patungo sa kasalubong na trapiko.",
+                "s10_d" to "Bilisan ang takbo upang makalagpas sa harap ng bus bago pa makalabas ang tao."
             ),
             optionExplanationsFil = mapOf(
-                "s10_a" to "Ang sinasadyang paggewang sa linya ay nagdudulot ng matitinding pagkakasanggi at pagkasugat sa mga rider.",
-                "s10_b" to "Ang pagiging maaasahan sa gitna ng linya at maagang pagsesenyas ay nagbibigay ng oras sa mga motorista na umiwas.",
-                "s10_c" to "Ang pagbubukas ng pinto sa umaandar na trapiko ay isang kriminal na kapabayaan na labag sa batas.",
-                "s10_d" to "Ang agresibong pagharurot sa masikip na trapiko ay nagreresulta sa sunod-sunod na banggaan."
+                "s10_a" to "Labag sa R.A. 4136, Sec. 48 ang hindi pagbagal kapag may natukoy nang panganib ng tatawid na pedestrian.",
+                "s10_b" to "Ang agarang pagpreno at maikling babalang busina ay nagbibigay-alam sa nakakubling pedestrian at tinitiyak na makakahinto ka nang ligtas.",
+                "s10_c" to "Ang biglang pagkabig sa double yellow line ay maglalagay sa iyo sa salpukan sa kasalubong na sasakyan.",
+                "s10_d" to "Ang pagbilis sa tapat ng nakakubling panganib ay lalong nagpapalala sa pinsala kung humakbang ang tao."
             ),
-            hazardIdentifiedFil = "Makapal na daloy ng mga motorsiklo sa magkabilang gilid ng sasakyan.",
-            safetyPrincipleFil = "Disiplina sa Linya at Predictability — Manatili sa gitna at magbigay ng malinaw na hudyat sa paligid.",
-            recommendedActionFil = "Panatilihing nakagitna ang sasakyan sa linya, madalas na sumilip sa salamin, iwasan ang biglaang pagkabig, at mag-signal 30m bago lumiko.",
-            legalReferenceFil = "LTO Kautusan Blg. 2021-039 at R.A. 4136"
+            hazardIdentifiedFil = "Pedestrian na biglang lalabas mula sa harap ng nakahintong provincial bus na nagkakarga sa tabi.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 48 — Reckless Driving at Tungkulin sa Pag-iingat: Obligado ang driver na mag-ingat upang maiwasang makabangga ng pedestrian sa anumang kalsada.",
+            recommendedActionFil = "Ang pagsilip sa ilalim ng mga nakaparadang sasakyan para sa anino o mga paa ay nagbibigay ng mahalagang 1-segundong abiso bago lumabas ang tatawid.",
+            legalReferenceFil = "R.A. 4136, Sec. 48 — Tungkulin ng Driver na Mag-ingat Upang Maiwasan ang Pagbangga sa Sinumang Pedestrian."
         ),
         11 to LocalizedScenarioData(
-            titleFil = "11 — Pagsalubong sa Interseksyon na Walang Ilaw",
-            descriptionFil = "Papalapit ka sa isang 4-way na interseksyon na walang traffic light. May sasakyang mabilis na dumarating mula sa kaliwa na hindi nagbabawas ng takbo.",
-            promptFil = "Kahit ikaw ang may karapatang mauna mula sa kanan, ano ang dapat mong gawin?",
+            titleFil = "11 — Nakasisilaw na High-Beam sa Madilim na Kalsada ng Barangay sa Gabi",
+            descriptionFil = "Nagmamaneho ka sa gabi sa madilim na kalsada sa pagitan ng mga barangay sa Dagami nang may kasalubong na SUV na naka-high beam at ayaw mag-dim kahit nag-flash ka na.",
+            promptFil = "Ano ang pinakaligtas na paraan upang mapanatili ang kontrol sa linya at paningin sa gabi?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Sasakyang hindi nagbibigay-daan sa interseksyong walang ilaw",
-                "⚠️ Panganib 2: Panganib ng matinding T-bone collision sa gilid ng sasakyan"
+                "⚠️ Panganib 1: Nakasisilaw na high-beam ng kasalubong na SUV na nagdudulot ng panandaliang pagkabulag",
+                "⚠️ Panganib 2: Madilim na gilid ng barangay road kung saan maaaring may naglalakad"
             ),
             optionDescriptionsFil = mapOf(
-                "s11_a" to "Bilisan ang pagpasok sa interseksyon upang igiit ang iyong legal na karapatan.",
-                "s11_b" to "Magdahan-dahan, maghandang huminto, at magparaya upang maiwasan ang banggaan.",
-                "s11_c" to "Pumikit, bumusina nang tuloy-tuloy, at panatilihin ang bilis ng pagtakbo.",
-                "s11_d" to "Biglang kumabig sa sulok ng bangketa upang iwasan ang kabilang sasakyan."
+                "s11_a" to "Ilipat din sa high beam ang iyong headlights at iwanang nakabukas bilang ganti.",
+                "s11_b" to "Panatilihin sa low beam ang iyong ilaw, magbawas ng bilis, at ibaling ang tingin sa puting linya sa kanang gilid ng kalsada.",
+                "s11_c" to "Titigan nang direkta ang nakasisilaw na headlights upang tantiyahin ang puwesto ng SUV.",
+                "s11_d" to "Ipikit ang isang mata at panatilihin ang 60 km/h hanggang makalagpas ang sasakyan."
             ),
             optionExplanationsFil = mapOf(
-                "s11_a" to "Ang pagpupumilit sa karapatan laban sa sasakyang hindi hihinto ay tiyak na magbubunga ng matinding banggaan.",
-                "s11_b" to "Prinsipyo sa defensive driving: 'Ang karapatan sa daan ay ibinibigay, hindi ipinagpipilitan.' Ligtas ang magparaya.",
-                "s11_c" to "Ang busina ay hindi pisikal na pipigil sa kabilang sasakyan na pumasok sa iyong daraanan.",
-                "s11_d" to "Ang pagkabig sa bangketa ay naglalagay sa panganib sa mga tao at maaaring magdulot ng pagbaligtad."
+                "s11_a" to "Labag sa R.A. 4136, Sec. 34(c) ang pagganti ng high beam dahil pareho kayong mabubulag ng kasalubong na driver.",
+                "s11_b" to "Ang pananatili sa low beam, pagbagal, at pagtingin sa kanang puting edge line ay nagpoprotekta sa iyong night vision at tamang linya.",
+                "s11_c" to "Ang pagtitig sa malakas na high beam ay sumisira sa night adaptation ng mata at nagdudulot ng ilang segundong pagkabulag.",
+                "s11_d" to "Nawawala ang depth perception kapag nakapikit ang isang mata habang mabilis pa rin ang takbo sa dilim."
             ),
-            hazardIdentifiedFil = "Sasakyang hindi nagpaparaya sa interseksyong walang ilaw-trapiko.",
-            safetyPrincipleFil = "Defensive Priority Rule — Huwag igiit ang karapatan kung magdudulot ito ng panganib; unahin ang pag-iwas sa aksidente.",
-            recommendedActionFil = "Bitiwan ang silinyador, magpreno, hayaang makatawid ang kabilang sasakyan, sumuri sa 4 na sulok, at tumawid kapag 100% ligtas.",
-            legalReferenceFil = "R.A. 4136 Artikulo III Seksyon 42(a)"
+            hazardIdentifiedFil = "Kasalubong na SUV na ayaw magbaba ng nakasisilaw na high-beam headlights sa madilim na kalsada sa Dagami.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 34(c) — Paggamit at Pag-dim ng Headlights: Dapat ibaba sa low beam ang ilaw sa loob ng 200 metro ng kasalubong; ang pagganti ay bumubulag sa parehong driver.",
+            recommendedActionFil = "Ang pagtingin sa puting linya sa kanang gilid ng kalsada ay nagpapanatili ng iyong paningin sa dilim habang nasa tamang linya ang sasakyan.",
+            legalReferenceFil = "R.A. 4136, Sec. 34(c) — Obligasyon sa Pag-dim ng Headlights sa Kasalubong na Sasakyan sa Gabi."
         ),
         12 to LocalizedScenarioData(
-            titleFil = "12 — Gabing Pagmamaneho at Nakakasilaw na Ilaw",
-            descriptionFil = "Nagmamaneho ka sa madilim na pambansang lansangan sa probinsya. May paparating na trak na may nakasisilaw na headlights, habang may madilim na taong naglalakad sa iyong kanang shoulder.",
-            promptFil = "Ano ang pinakaligtas na hakbang sa pagmamaneho sa gabi?",
+            titleFil = "12 — Tumatawid na Kalabaw sa Rural Farm-to-Market Road",
+            descriptionFil = "Pagliko sa bahagyang kurbada sa rural road sa Dagami na napapaligiran ng palayan, nakita mo ang isang magsasaka na may akay na dalawang kalabaw sa gilid, at ang isa ay tumapak sa sementadong kalsada.",
+            promptFil = "Paano ka dapat magbigay-daan o dumaan nang ligtas sa tapat ng magsasaka at mga kalabaw?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Nakasisilaw na high-beam na bumubulag sa paningin sa gabi",
-                "⚠️ Panganib 2: Madilim na taong naglalakad sa gilid ng kalsada"
+                "⚠️ Panganib 1: Kalabaw na nakatapak sa sementadong linya ng farm-to-market road",
+                "⚠️ Panganib 2: Panganib na magulat at biglang tumakbo sa gitna ang hayop kapag binusinahan"
             ),
             optionDescriptionsFil = mapOf(
-                "s12_a" to "Tumitig nang deretso sa headlights ng kasalubong upang masubaybayan ang posisyon nito.",
-                "s12_b" to "Buksan din ang iyong high beam upang gumanti sa kasalubong na trak.",
-                "s12_c" to "Magpalit sa low beam, magbawas ng bilis, at ituon ang tingin sa puting linya sa kanang gilid ng kalsada.",
-                "s12_d" to "Patayin pansamantala ang iyong headlights upang masanay ang mata sa dilim."
+                "s12_a" to "Bumusina nang malakas at matagal upang takutin ang mga kalabaw palayo sa kalsada.",
+                "s12_b" to "Magbagal nang halos gumagapang (10–15 km/h), magbigay ng malaking espasyo nang hindi bumubusina nang malakas, at hintaying maitabi ng magsasaka ang mga kalabaw.",
+                "s12_c" to "Mabilis na umarangkada sa siwang bago pa gumalaw ang pangalawang kalabaw.",
+                "s12_d" to "Mag-flash nang mabilis ng high beam habang dumadaan sa bilis na 40 km/h."
             ),
             optionExplanationsFil = mapOf(
-                "s12_a" to "Ang pagtitig sa maliwanag na ilaw ay nagdudulot ng 3 hanggang 7 segundong panandaliang pagkabulag.",
-                "s12_b" to "Ang pagbulag din sa kasalubong ay nagpapataas ng panganib na kumabig ito nang head-on sa iyong linya.",
-                "s12_c" to "Ang pagtingin sa kanang puting linya ay umiiwas sa silaw habang malinaw na nakikita ang taong naglalakad sa tabi.",
-                "s12_d" to "Ang pagpatay sa ilaw sa gabi habang umaandar ay lilikha ng lubos na pagkabulag at tiyak na kamatayan."
+                "s12_a" to "Nagugulat sa malakas na busina ang mga kalabaw at baka, kaya maaari silang biglang sumugod diretso sa iyong sasakyan.",
+                "s12_b" to "Ang dahan-dahang takbo (10–15 km/h) nang walang malakas na busina ay nakakatulong sa magsasaka na mailayo nang payapa at ligtas ang mga kalabaw.",
+                "s12_c" to "Ang pagharurot malapit sa malaking hayop ay maaaring makagulat dito at magdulot ng matinding banggaan.",
+                "s12_d" to "Masyadong mabilis ang 40 km/h sa makipot na kalsadang may hayop at maputik na shoulder."
             ),
-            hazardIdentifiedFil = "Napakasilaw na ilaw kasabay ng taong naglalakad sa madilim na gilid ng daan.",
-            safetyPrincipleFil = "Night Driving & Anti-Glare Protocol — Paggalang sa low beam at pagtutok sa kanang gilid ng linya.",
-            recommendedActionFil = "I-low beam ang ilaw sa loob ng 150m bago ang kasalubong, bagalan ang takbo, at gabayan ang sarili gamit ang kanang linya.",
-            legalReferenceFil = "R.A. 4136 Artikulo IV Seksyon 34(c)"
+            hazardIdentifiedFil = "Magsasakang may akay na dalawang kalabaw sa makipot na kalsada sa palayan kung saan nakatapak sa semento ang isang hayop.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 35(a) at Rural Road Courtesy — Dapat mag-ingat nang lubos ang mga driver kapag may mga alagang hayop sa kalsada sa kanayunan.",
+            recommendedActionFil = "Huwag bumusina nang malakas sa tapat ng kalabaw o baka dahil natataranta ang mga ito at maaaring tumalon papunta mismo sa iyong daraanan.",
+            legalReferenceFil = "R.A. 4136, Sec. 35(a) & Rural Road Right-of-Way Courtesy — Pag-iingat sa mga Hayop sa Kalsada sa Kanayunan."
         ),
         13 to LocalizedScenarioData(
-            titleFil = "13 — Pagmamaneho nang may Distraksyon (R.A. 10913)",
-            descriptionFil = "Habang nagmamaneho nang 50 km/h sa katamtamang trapiko, biglang tumunog ang iyong cellphone sa dashboard holder na may mahalagang mensahe.",
-            promptFil = "Ayon sa Batas Trapiko ng Pilipinas (R.A. 10913), ano ang dapat mong gawin?",
+            titleFil = "13 — Pagpasok at Pagbibigay-Daan sa Multi-Lane Rotonda",
+            descriptionFil = "Papasok ka sa isang rotonda at balak lumabas sa ikatlong exit (pakaliwa). Sa loob ng rotonda, may isang sedan na umiikot na mula sa iyong kaliwa patungo sa iyong daraanan.",
+            promptFil = "Ano ang tamang alituntunin sa pagpasok at paglabas sa rotonda?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Pagkawala ng konsentrasyon at paningin sa kalsada",
-                "⚠️ Panganib 2: Biglaang pagpreno ng trapiko habang nakatingin sa screen"
+                "⚠️ Panganib 1: Sedan na nasa loob na ng rotonda at paparating mula sa iyong kaliwa",
+                "⚠️ Panganib 2: Salpukan sa paglabas kung maling linya ang ginamit sa ikatlong exit"
             ),
             optionDescriptionsFil = mapOf(
-                "s13_a" to "Mabilis na sumulyap sa ibaba at mag-text ng 1-salitang sagot gamit ang isang kamay.",
-                "s13_b" to "Huwag pansinin ang cellphone habang umaandar ang sasakyan, o ligtas na tumabi sa paradahan bago ito tingnan.",
-                "s13_c" to "Itaas ang cellphone sa tapat mismo ng mga mata upang sabay na makita ang screen at ang kalsada.",
-                "s13_d" to "Pahawakan sa pasahero sa likod ang cellphone sa iyong balikat habang sumasagot ka."
+                "s13_a" to "Pumasok agad sa rotonda sa harap ng umiikot na sedan dahil nasa kanan ka naman.",
+                "s13_b" to "Magbigay-daan sa entry line hanggang makalagpas ang umiikot na sedan, pumasok sa inner lane, at mag-signal pakanan bago lumabas.",
+                "s13_c" to "Huminto sa loob mismo ng rotonda matapos makapasok upang padaanin ang ibang sasakyan.",
+                "s13_d" to "Pumasok sa outer lane at tumawid sa lahat ng linya nang walang signal pagsapit sa ikatlong exit."
             ),
             optionExplanationsFil = mapOf(
-                "s13_a" to "Sa bilis na 50 km/h, ang pagtingin sa screen nang 3 segundo ay katumbas ng 42 metrong bulag na takbo sa daan.",
-                "s13_b" to "Ang hindi paghawak sa telepono habang nagmamaneho ay nag-aalis ng distraksyon at lubos na sumusunod sa R.A. 10913.",
-                "s13_c" to "Mahigpit na ipinagbabawal ng R.A. 10913 ang paglalagay ng screen sa tapat ng paningin (line of sight) ng driver.",
-                "s13_d" to "Ang pag-abot ng pasahero sa tapat ng driver ay nakakasagabal sa paghawak at pagkontrol sa manibela."
+                "s13_a" to "Sa rotonda, ang mga sasakyang umiikot na sa loob ang PALAGING may right-of-way kaysa sa mga papasok pa lamang.",
+                "s13_b" to "Ang pagbibigay-daan sa umiikot na trapiko, paggamit ng inner lane para sa ikatlong exit, at pag-signal pakanan bago lumabas ay pagsunod sa LTO rotonda rules.",
+                "s13_c" to "Ang paghinto sa loob ng umiikot na rotonda ay nagdudulot ng pagkabara at banggaan sa likod.",
+                "s13_d" to "Ang pananatili sa outer lane hanggang ikatlong exit at biglang pagtawid nang walang signal ay sasalpok sa mga palabas mula sa inner lane."
             ),
-            hazardIdentifiedFil = "Distraksyon sa cellphone na nagpapabagal sa reaksyon at nagtatanggal ng tingin sa kalsada.",
-            safetyPrincipleFil = "R.A. 10913 (Anti-Distracted Driving Act) — Mahigpit na pagbabawal sa paggamit ng mobile devices habang nagmamaneho.",
-            recommendedActionFil = "Panatilihin ang dalawang kamay sa manibela at tingin sa kalsada. Kung emergency, tumabi at pumarada muna bago sumagot.",
-            legalReferenceFil = "Batas Republika Blg. 10913 (Anti-Distracted Driving Act)"
+            hazardIdentifiedFil = "Sasakyang umiikot na mula sa kaliwa sa loob ng multi-lane rotonda habang papunta ka sa ikatlong exit.",
+            safetyPrincipleFil = "LTO Rotonda Traffic Rules — Ang mga sasakyang umiikot na sa loob ng rotonda ang palaging may right-of-way laban sa mga papasok pa lamang.",
+            recommendedActionFil = "Palaging pagbigyan ang trapiko mula sa kaliwa bago pumasok sa rotonda, at buksan ang kanang signal pagkalagpas sa exit bago ang iyong lalabasan.",
+            legalReferenceFil = "LTO Rotonda Traffic Rules — Prayoridad at Right-of-Way ng mga Sasakyang Nasa Loob na ng Rotonda."
         ),
         14 to LocalizedScenarioData(
-            titleFil = "14 — Antok at Pagod sa Pagmamaneho",
-            descriptionFil = "Mahigit 4 na oras ka nang tuloy-tuloy na nagmamaneho sa gabi. Madalas ka nang maghikab, humahapdi ang iyong mga mata, at nagsisimulang gumewang ang kotse sa rumble strip.",
-            promptFil = "Ano ang tanging mabisa at medikal na solusyon para sa labis na antok sa pagmamaneho?",
+            titleFil = "14 — Motorsiklong Sumisingit sa Blind Spot ('No-Zone') ng 10-Wheeler Truck",
+            descriptionFil = "Nagmamaneho ka katabi ng isang 10-wheeler wing van papalapit sa makipot na tulay sa Dagami. Isang rider ng motorsiklo ang sumisingit sa pagitan ng iyong sasakyan at ng blind spot ng truck.",
+            promptFil = "Paano mo aalisin ang delikadong pagkaipit (pinch point) bago umabot sa makipot na tulay?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Microsleep o panandaliang pagkawala ng malay sa bilis",
-                "⚠️ Panganib 2: Panganib ng pagkahulog sa bangin o pagsalpok sa likod ng iba"
+                "⚠️ Panganib 1: Rider na sumisingit sa kanang 'No-Zone' blind spot ng 10-wheeler wing van",
+                "⚠️ Panganib 2: Makipot na tulay sa Dagami sa unahan kung saan wala nang espasyo sa gilid"
             ),
             optionDescriptionsFil = mapOf(
-                "s14_a" to "Ibaba ang lahat ng bintana at lakasan nang husto ang radyo.",
-                "s14_b" to "Uminom ng energy drink at bilisan ang takbo upang makarating agad bago makatulog.",
-                "s14_c" to "Mag-signal, lumabas sa pinakamalapit na gasolinahan o rest stop, pumarada nang maayos, at umidlip nang 20-30 minuto.",
-                "s14_d" to "Sampalin ang sarili paminsan-minsan at magpatuloy sa pinakamabilis na express lane."
+                "s14_a" to "Bilisan upang isara ang puwang at pigilan ang motorsiklo na makasingit.",
+                "s14_b" to "Dahan-dahang bitiwan ang silinyador, magpaiwan sa likod ng rear axle ng truck, at bigyan ng espasyo ang truck at motorsiklo na makatawid sa tulay.",
+                "s14_c" to "Panatilihin ang eksaktong pantay na takbo sa tabi ng cab ng truck hanggang makatawid sa makipot na tulay.",
+                "s14_d" to "Kumabig paakyat sa lakaran ng tao (pedestrian walkway) sa tulay upang iwasan ang motorsiklo."
             ),
             optionExplanationsFil = mapOf(
-                "s14_a" to "Ang malamig na hangin at musika ay pansamantalang pampagising lamang; mangyayari pa rin ang microsleep sa utak.",
-                "s14_b" to "Ang pagpapatakbo nang mabilis habang inaantok ay lalong nagpapalubha sa aksidente kapag nakapikit ang mata.",
-                "s14_c" to "Ang pagtulog ang tanging gamot sa antok. Ang maikling power nap ay nagpapanumbalik sa bilis ng pag-iisip at reaksyon.",
-                "s14_d" to "Ang paglaban sa matinding antok sa expressway ay madalas na nagreresulta sa agarang kamatayan."
+                "s14_a" to "Ang pagbilis upang ipitin ang sumisingit na motorsiklo sa tabi ng 10-wheeler bago ang tulay ay maaaring ikamatay ng rider.",
+                "s14_b" to "Ang marahang pagbagal upang pumwesto sa likod ng truck ay agad na nag-aalis ng tatluhang pagkaipit bago pumasok sa makipot na tulay.",
+                "s14_c" to "Mapanganib ang manatiling katabi sa blind spot ng malaking truck sa makipot na tulay dahil hindi kayo nakikita ng truck driver.",
+                "s14_d" to "Ang pag-akyat sa bangketa ng tulay ay maglalagay sa panganib sa mga naglalakad at babangga sa barandilya ng tulay."
             ),
-            hazardIdentifiedFil = "Matinding antok at banta ng microsleep na nagdudulot ng pagkawala ng kontrol sa kotse.",
-            safetyPrincipleFil = "Fatigue Management Protocol — Kilalanin ang babala ng katawan at agad na magpahinga sa ligtas na lugar.",
-            recommendedActionFil = "Lumabas sa susunod na exit o service station, i-lock ang pinto, ihilig ang upuan, at umidlip nang 20-30 minuto.",
-            legalReferenceFil = "R.A. 10586 at LTO Driver Fatigue Guidelines"
+            hazardIdentifiedFil = "Motorsiklong sumisingit sa pagitan ng iyong kotse at kanang blind spot ng 10-wheeler wing van bago ang makipot na tulay.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 41 at Defensive Space Management — Huwag manatiling kaagapay sa blind spot ng malalaking commercial truck kung saan hindi kita ang maliliit na sasakyan.",
+            recommendedActionFil = "Napakalawak ng blind spot sa kanang gilid ng malalaking truck. Ang pagpapaiwan nang 2 segundo ay ganap na nag-aalis ng panganib ng pagkaipit.",
+            legalReferenceFil = "R.A. 4136, Sec. 41 & Defensive Space Management — Pag-iwas sa 'No-Zone' Blind Spot ng Malalaking Truck."
         ),
         15 to LocalizedScenarioData(
-            titleFil = "15 — Pagkilala sa Opisyal na Karatula (STOP Sign)",
-            descriptionFil = "Nasa kanang linya ka at balak mong kumanan sa pulang ilaw. Sa tabi ng ilaw-trapiko, may opisyal na karatulang nagsasabing: 'NO RIGHT TURN ON RED SIGNAL'.",
-            promptFil = "Anong aksyon ang legal na ipinag-uutos ng regulasyong karatulang ito?",
+            titleFil = "15 — Tawag at Urgent Text sa Smartphone Habang Nasa Trapiko",
+            descriptionFil = "Habang nagmamaneho sa mataong kalsada sa bilis na 35 km/h, paulit-ulit na nag-ring ang iyong smartphone sa passenger seat at may lumabas na urgent text message.",
+            promptFil = "Ano ang tanging legal at ligtas na hakbang sa ilalim ng R.A. 10913?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mga taong tumatawid habang may walk signal sa pulang ilaw",
-                "⚠️ Panganib 2: Protektadong daloy ng trapiko mula sa kabilang direksyon"
+                "⚠️ Panganib 1: Pagkaagaw ng atensyon at paningin mula sa tumutunog na cellphone",
+                "⚠️ Panganib 2: Mataong trapiko sa 35 km/h kung saan ang 3 segundong pagtingin sa phone ay halos 30 metrong bulag na takbo"
             ),
             optionDescriptionsFil = mapOf(
-                "s15_a" to "Kumanan pa rin kung walang kasalubong na sasakyan o traffic enforcer sa kanto.",
-                "s15_b" to "Ganap na huminto bago ang stop line at manatiling nakahinto hanggang sa maging berde ang ilaw o arrow.",
-                "s15_c" to "Bumusina nang dalawang beses at dahan-dahang gumulong pakanan nang hindi humihinto.",
-                "s15_d" to "Buksan ang hazard emergency lights upang bigyang-katuwiran ang pagliko pakanan."
+                "s15_a" to "Damputin sandali ang phone gamit ang isang kamay upang basahin ang mensahe habang nagmamaneho sa kabilang kamay.",
+                "s15_b" to "Maghintay hanggang makahinto sa red traffic light, saka hawakan ang phone upang mag-reply nang mabilis.",
+                "s15_c" to "Huwag pansinin ang phone habang umaandar, tumabi nang ligtas sa legal na paradahan, at itaas ang parking brake bago ito tingnan.",
+                "s15_d" to "Ilagay ang phone sa iyong kandungan at pasulyap-sulyap na tumingin sa pagitan ng trapiko."
             ),
             optionExplanationsFil = mapOf(
-                "s15_a" to "Ang pagbalewala sa opisyal na regulatory sign ay isang tahasang paglabag sa batas trapiko.",
-                "s15_b" to "Ang regulatory signs ay mandatoryong utos. Ang paghinto ay nagpoprotekta sa mga tumatawid at sa kabilang trapiko.",
-                "s15_c" to "Ang rolling stop sa pula ay nagbabalewala sa mga taong may karapatang tumawid sa pedestrian lane.",
-                "s15_d" to "Ang hazard lights ay hindi nagbibigay ng exemption o pahintulot na labagin ang batas trapiko."
+                "s15_a" to "Direktang paglabag sa R.A. 10913 ang paghawak at pagbasa ng cellphone habang umaandar.",
+                "s15_b" to "Mahigpit ding ipinagbabawal ng R.A. 10913 ang paghawak o pag-text sa cellphone kahit pansamantalang nakahinto sa red traffic light.",
+                "s15_c" to "Ang pagpaparada muna sa ligtas at legal na lugar nang naka-parking brake bago gamitin ang phone ay ganap na sumusunod sa R.A. 10913.",
+                "s15_d" to "Ang pagsulyap sa kandungan ay nag-aalis ng iyong paningin sa kalsada at naglalagay sa panganib sa mga tumatawid."
             ),
-            hazardIdentifiedFil = "Opisyal na regulatory sign na nagbabawal kumanan habang pula ang ilaw.",
-            safetyPrincipleFil = "DPWH at LTO Regulatory Traffic Sign Compliance — Ang karatulang may pulang gilid o itim na teksto ay batas.",
-            recommendedActionFil = "Ganap na huminto bago ang puting stop line, panatilihing nakabukas ang turn signal, at maghintay sa berdeng ilaw.",
-            legalReferenceFil = "DPWH Pamantayan at R.A. 4136 Seksyon 42"
+            hazardIdentifiedFil = "Tumutunog na smartphone at urgent text message habang nagmamaneho sa 35 km/h sa mataong kalsada.",
+            safetyPrincipleFil = "R.A. 10913 (Anti-Distracted Driving Act) — Mahigpit na ipinagbabawal ang paghawak o paggamit ng cellphone habang nagmamaneho o kahit nakahinto sa red light.",
+            recommendedActionFil = "Sa bilis na 35 km/h, ang 3 segundong pagtingin sa text ay katumbas ng halos 30 metrong pagmamaneho nang nakapikit. Tumabi at pumarada muna nang ligtas.",
+            legalReferenceFil = "R.A. 10913 (Anti-Distracted Driving Act) — Pagbabawal sa Paggamit ng Mobile Device Habang Nagmamaneho o Nasa Red Light."
         ),
         16 to LocalizedScenarioData(
-            titleFil = "16 — Madulas na Kalsada at Pagbawi sa Dulas",
-            descriptionFil = "Pumasok ka sa isang kurbada matapos ang bahagyang ambon na nagpaangat sa langis sa aspalto. Ang likurang gulong ay nagsimulang mawalan ng kapit at dumudulas palabas (oversteer).",
-            promptFil = "Paano mo maibabalik ang kontrol sa manibela upang maiwasan ang pag-ikot ng kotse?",
+            titleFil = "16 — Biglang Pagkawala ng Preno (Brake Fade) sa Matarik na Lusong",
+            descriptionFil = "Pababa sa matarik na upland barangay road sa Dagami, inapakan mo ang brake pedal ngunit lumubog ito nang sagad nang walang preno habang bumibilis ang sasakyan patungo sa matalim na kurbada.",
+            promptFil = "Anong emergency control sequence ang dapat mong gawin agad?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Pagkawala ng kapit ng likurang gulong na nagdudulot ng fishtailing",
-                "⚠️ Panganib 2: Panganib ng ganap na pag-ikot (spin-out) sa kasalubong na linya"
+                "⚠️ Panganib 1: Ganap na pagkawala ng hydraulic brake pressure sa matarik na lusong",
+                "⚠️ Panganib 2: Basang kurbada sa unahan na may 20% bawas sa kapit ng kalsada"
             ),
             optionDescriptionsFil = mapOf(
-                "s16_a" to "Mariing tapakan ang preno sagad sa sahig at biglang kabigin ang manibela sa kabilang direksyon.",
-                "s16_b" to "Dahan-dahang bitiwan ang silinyador, banayad na ikabig ang manibela sa direksyon ng dulas (counter-steer), at iwasan ang biglaang pagpreno.",
-                "s16_c" to "Sagad na apakan ang silinyador upang piliting humarurot lagpas sa kurbada.",
-                "s16_d" to "Biglang hilahin ang emergency handbrake."
+                "s16_a" to "Patayin agad ang ignition key upang huminto ang makina.",
+                "s16_b" to "Bombahin nang mabilis ang brake pedal upang maibalik ang pressure, mag-downshift nang sunod-sunod sa mababang kambyo (L/2/1) para sa engine braking, buksan ang hazard lights, at dahan-dahang hilahin ang parking brake.",
+                "s16_c" to "Hilahin nang buong lakas at biglaan ang mechanical handbrake pataas.",
+                "s16_d" to "Ilagay ang kambyo sa Neutral (N) at hayaang gumulong hanggang pumatag ang kalsada."
             ),
             optionExplanationsFil = mapOf(
-                "s16_a" to "Ang pagpreno habang dumudulas ay nagla-lock sa 4 na gulong, nag-aalis sa manibela, at nagpapabilis sa pag-ikot.",
-                "s16_b" to "Ang pagbitiw sa silinyador ay naglilipat ng timbang sa harap, habang ang banayad na counter-steer ay nagbabalik ng kapit.",
-                "s16_c" to "Ang madiing pagtapak sa silinyador habang dumudulas ay lalong magpapadulas sa gulong at tiyak na iikot.",
-                "s16_d" to "Ang handbrake ay magla-lock agad sa likurang gulong na magdudulot ng agarang pagbaliktad."
+                "s16_a" to "Ang pagpatay ng ignition habang umaandar ay magla-lock sa manibela at mag-aalis ng power steering sa harap mismo ng kurbada.",
+                "s16_b" to "Ang pagbomba sa pedal, pag-downshift sa L/2/1 para sa engine braking, pagbukas ng hazard lights, at marahang paggamit ng handbrake ang tamang paraan upang ligtas na mapabagal ang sasakyan.",
+                "s16_c" to "Ang biglaang paghila ng handbrake ay magla-lock sa likurang gulong at magpapaikot sa sasakyan sa basang lusong.",
+                "s16_d" to "Ang paglipat sa Neutral ay nag-aalis ng engine braking kaya lalong bibilis ang pagbulusok ng sasakyan pababa."
             ),
-            hazardIdentifiedFil = "Oversteer skid sa madulas at may langis na kurbada.",
-            safetyPrincipleFil = "Skid Recovery Protocol — Mag-counter-steer nang banayad sa nais na direksyon nang walang biglaang preno o silinyador.",
-            recommendedActionFil = "Huwag hawakan ang preno; dahan-dahang bitiwan ang gas, ikabig nang maayos sa direksyon ng dulas, at ituwid muli kapag kumapit na.",
-            legalReferenceFil = "LTO Gabay sa Maingat na Pagmamaneho at Skid Recovery"
+            hazardIdentifiedFil = "Biglang paglubog ng brake pedal nang walang preno habang bumubulusok sa matarik at basang upland road sa Dagami.",
+            safetyPrincipleFil = "LTO Defensive Driving & Emergency Vehicle Control Protocol — Huwag papatayin ang ignition dahil magla-lock ang manibela, at huwag mag-Neutral upang mapanatili ang engine braking.",
+            recommendedActionFil = "Huwag kailanman patayin ang susi habang umaandar! Gamitin ang pag-downshift sa mababang gear upang mapabagal ng makina ang sasakyan nang may kontrol sa manibela.",
+            legalReferenceFil = "LTO Defensive Driving & Emergency Vehicle Control Protocol — Tamang Engine Braking at Pagkontrol Kapag Nawalan ng Preno."
         ),
         17 to LocalizedScenarioData(
-            titleFil = "17 — Mapusok na Driver sa Likod (Tailgater)",
-            descriptionFil = "May mapusok na driver ng SUV na nakatutok nang ilang pulgada sa iyong likurang bumper, nagpa-flash ng high beam, at bumubusina upang pilitin kang magpatakbo nang lagpas sa speed limit.",
-            promptFil = "Ano ang pinakaligtas na paraan sa defensive driving upang palamigin ang sitwasyong ito?",
+            titleFil = "17 — Matinding Hydroplaning sa Binabahang Highway",
+            descriptionFil = "Nagmamaneho ka sa bilis na 65 km/h sa gitna ng malakas na ulan nang tumama ang unahang gulong sa malalim na tubig-ulan. Biglang gumaan ang manibela at dumudulas ang unahan ng sasakyan patungo sa gilid.",
+            promptFil = "Paano mo mababawi nang ligtas ang kontrol mula sa hydroplaning?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Mapanirang pagtutok (tailgating) na walang puwang sa paghinto",
-                "⚠️ Panganib 2: Tumitinding banta ng karahasan o road rage sa kalsada"
+                "⚠️ Panganib 1: Paglutang ng unahang gulong sa tubig-ulan (35% bawas sa kapit at magaan na manibela)",
+                "⚠️ Panganib 2: Matinding pag-ikot ng sasakyan kung biglang magpepreno o kakabig"
             ),
             optionDescriptionsFil = mapOf(
-                "s17_a" to "Biglang mag-brake check upang turuan ng leksyon ang agresibong driver sa likod.",
-                "s17_b" to "Panatilihin ang hinahon, mag-signal pakanan, maayos na lumipat sa mas mabagal na linya kung ligtas, at hayaan itong maunang lumagpas.",
-                "s17_c" to "Pantayan ang bilis nito, ibaba ang bintana, at magpakita ng galit na senyas gamit ang kamay.",
-                "s17_d" to "Sadyang harangan ang linya at bagalan ang takbo upang ipatupad ang speed limit nang mag-isa."
+                "s17_a" to "Apakan nang mariin ang preno at biglang kabigin ang manibela pabalik sa gitna.",
+                "s17_b" to "Dahan-dahang iangat nang buo ang paa sa silinyador nang hindi nagpepreno, hawakan nang tuwid at matatag ang manibela sa direksyong nais puntahan, at hintaying bumalik ang kapit ng gulong.",
+                "s17_c" to "Dagdagan nang bahagya ang gas upang makalusot ang unahang gulong sa tubig.",
+                "s17_d" to "Hilahin ang emergency parking brake upang mapigilan ang pagdulas ng likurang gulong."
             ),
             optionExplanationsFil = mapOf(
-                "s17_a" to "Ang brake checking ay labag sa batas, nagdudulot ng maramihang banggaan, at nagsisimula ng marahas na away sa kalsada.",
-                "s17_b" to "Ang pagpaparaya ay nag-aalis sa panganib sa iyong likuran at pumipigil sa mapanganib na road rage.",
-                "s17_c" to "Ang pakikipagtalo sa kalsada ay nagpapataas ng tensyon at nagiging sanhi ng aksidente dulot ng kawalan ng pokus.",
-                "s17_d" to "Ang sadyang pagharang sa kalsada ay nag-uudyok sa agresibong driver na gumawa ng mas mapanganib na maniobra."
+                "s17_a" to "Ang biglaang pagpreno at malakas na pagkabig habang lumulutang ang gulong ay magpapaikot nang marahas sa sasakyan pagbalik ng kapit sa aspalto.",
+                "s17_b" to "Ang marahang pagbitaw sa gas nang walang preno habang tuwid ang manibela ay nagpapababa ng bilis upang muling lumapat nang ligtas ang gulong sa kalsada.",
+                "s17_c" to "Ang pagdagdag ng bilis ay lalong nagpapalutang sa gulong sa ibabaw ng tubig (aquaplaning).",
+                "s17_d" to "Ang paghila ng handbrake sa gitna ng hydroplaning ay agad na magpapa-fishtail at magpapaikot sa likuran ng kotse."
             ),
-            hazardIdentifiedFil = "Agresibong tailgater at banta ng road rage sa kalsada.",
-            safetyPrincipleFil = "Road Rage De-escalation — Huwag patulan; maayos na magbigay-daan upang lumayo sa panganib.",
-            recommendedActionFil = "Manatiling kalmado, iwasan ang eye contact, mag-signal pakanan, lumipat nang maingat sa kanang linya, at padaanin ang nagmamadali.",
-            legalReferenceFil = "R.A. 4136 Seksyon 40 at Alituntunin Laban sa Road Rage"
+            hazardIdentifiedFil = "Paglutang ng unahang gulong (hydroplaning) sa nakaimbak na tubig-ulan sa bilis na 65 km/h.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 35(a) at Wet-Weather Skid Recovery Dynamics — Ang pagpreno o biglang pagkabig habang lumulutang sa tubig ang gulong ay sanhi ng pag-ikot ng sasakyan.",
+            recommendedActionFil = "Nangyayari ang hydroplaning kapag hindi na kayang itapon ng gulong ang dami ng tubig. Ang marahang pagbitaw sa gas ang nagpapabalik ng kapit ng gulong sa semento.",
+            legalReferenceFil = "R.A. 4136, Sec. 35(a) & Wet-Weather Skid Recovery Dynamics — Tamang Pagbawi ng Traksyon sa Hydroplaning."
         ),
         18 to LocalizedScenarioData(
-            titleFil = "18 — Taong Biglang Lumabas sa Harap ng Jeepney",
-            descriptionFil = "Dumadaan ka sa tabi ng nakatigil na pampasaherong jeepney sa kanang linya. Biglang may lumabas na pedestrian mula sa bulag na sulok sa harap ng jeepney patungo sa iyong daraanan.",
-            promptFil = "Ano ang iyong kagyat at maingat na aksyon sa loob ng isang iglap?",
+            titleFil = "18 — Pagbibigay-Daan sa Code-3 Ambulance Bago ang Makipot na Tulay",
+            descriptionFil = "20 metro ka na lang bago pumasok sa makipot na tulay sa gitna ng malakas na ulan nang may municipal ambulance na may sirena at kumikislap na ilaw ang mabilis na paparating sa iyong likuran.",
+            promptFil = "Saan at paano ka dapat tumabi upang mabigyan ng pinakamabilis at ligtas na daan ang ambulansya?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Nakakubling taong tumatawid mula sa bulag na sulok ng jeepney",
-                "⚠️ Panganib 2: Napakaikling distansya at oras bago makapagpreno"
+                "⚠️ Panganib 1: Mabilis na ambulansyang may sirena 20 metro bago ang makipot na tulay",
+                "⚠️ Panganib 2: Malakas na ulan at basang aspalto na may 25% bawas sa traksyon"
             ),
             optionDescriptionsFil = mapOf(
-                "s18_a" to "Madiing apakan ang emergency threshold brake nang deretso sa iyong linya habang mahigpit na nakahawak sa manibela.",
-                "s18_b" to "Biglang kumabig sa kasalubong na linya nang hindi nagpepreno upang makaiwas.",
-                "s18_c" to "Bumusina at panatilihin ang bilis sa pag-asang babalik ang tao sa bangketa.",
-                "s18_d" to "Bilisan ang takbo upang makalusot bago pa man makahakbang muli ang tao."
+                "s18_a" to "Huminto agad sa gitna mismo ng makipot na tulay.",
+                "s18_b" to "Mag-signal pakanan, tumabi nang sagad sa malapad na shoulder BAGO ang bukana ng tulay, at ganap na huminto hanggang makalagpas ang ambulansya.",
+                "s18_c" to "Bilisan sa 75 km/h patawid ng tulay sa unahan ng ambulansya, saka tumabi sa kabilang dulo.",
+                "s18_d" to "Magpatuloy sa normal na takbo hanggang magsalita sa PA speaker ang ambulansya."
             ),
             optionExplanationsFil = mapOf(
-                "s18_a" to "Ang madiing pagpreno nang deretso gamit ang ABS ang pinakamabilis na nagpapahinto sa sasakyan nang hindi nawawalan ng kontrol.",
-                "s18_b" to "Ang biglaang pagkabig sa kabilang linya ay lumilikha ng nakamamatay na salpukang head-on sa ibang sasakyan.",
-                "s18_c" to "Kadalasan ay natutulala o naninigas sa takot ang mga tao kapag binusinahan sa malapit na distansya.",
-                "s18_d" to "Ang pagharurot patungo sa tumatawid na tao ay tiyak na magreresulta sa direktang pagkasagasa."
+                "s18_a" to "Ang paghinto sa loob ng makipot na tulay ay magsasara sa daraanan at magbibitag sa ambulansya.",
+                "s18_b" to "Ang pagtabi at paghinto sa malapad na shoulder BAGO pumasok sa tulay ay nagbibigay ng maluwag at tuloy-tuloy na daan sa ambulansya ayon sa R.A. 4136, Sec. 49.",
+                "s18_c" to "Mapanganib ang pagharurot nang 75 km/h sa gitna ng malakas na ulan gayong may 20 metro ka pa upang ligtas na tumabi bago ang tulay.",
+                "s18_d" to "Labag sa R.A. 4136, Sec. 49 ang hindi agad pagbibigay-daan pagkarinig ng sirena at pagkakita sa umiilaw na beacon."
             ),
-            hazardIdentifiedFil = "Taong nakatago sa likod ng pampublikong sasakyan na biglang tumawid sa kalsada.",
-            safetyPrincipleFil = "Public Transport Blind Zone Protocol — Palaging asahan na may taong tatawid sa tapat o likod ng nakatigil na jeepney/bus.",
-            recommendedActionFil = "Mariing apakan ang preno nang deretso habang gumagana ang ABS, hawakan nang mahigpit ang manibela, at bumusina lamang bilang babala.",
-            legalReferenceFil = "LTO Alituntunin sa PUV at R.A. 4136"
+            hazardIdentifiedFil = "Code-3 municipal ambulance na paparating mula sa likuran 20 metro bago ang makipot na tulay sa gitna ng ulan.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 49 — Right-of-Way para sa Police, Fire, at Ambulance Vehicles: Dapat agad na tumabi sa pinakakanang gilid ng kalsada at huminto.",
+            recommendedActionFil = "Huwag kailanman huminto sa loob ng tulay o intersection kung saan hindi makakalusot ang emergency vehicle—tumabi bago pumasok sa makipot na bahagi.",
+            legalReferenceFil = "R.A. 4136, Sec. 49 — Agarang Pagtabi sa Kanan at Paghinto para sa mga Emergency Vehicles."
         ),
         19 to LocalizedScenarioData(
-            titleFil = "19 — Pumutok na Gulong sa Highway",
-            descriptionFil = "Bumibiyahe ka nang 80 km/h sa expressway nang marinig mo ang malakas na pagsabog ('BANG'), nahatak nang madiin ang manibela pakaliwa, at pumutok ang kaliwang gulong sa unahan.",
-            promptFil = "Ano ang tamang pamamaraan sa emergency upang mapanatili ang katatagan ng kotse?",
+            titleFil = "19 — Kasalubong na Overloaded Truck na Sumakop sa Linya sa Blind Curve at Hamog",
+            descriptionFil = "Sa pagliko sa matalim na blind curve sa makapal na hamog sa gabi, biglang lumitaw ang headlights ng isang overloaded na cargo truck na sumakop sa kalahati ng iyong linya.",
+            promptFil = "Anong mabilis na pag-iwas ang pipigil sa head-on collision?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Biglaang pagkawala ng direksyon at matinding hatak sa manibela",
-                "⚠️ Panganib 2: Mataas na banta ng pagbaliktad kapag biglang nagpreno"
+                "⚠️ Panganib 1: Overloaded cargo truck na sumakop sa kalahati ng iyong linya sa blind curve",
+                "⚠️ Panganib 2: Makapal na hamog sa gabi at madulas na aspalto (30% bawas sa kapit)"
             ),
             optionDescriptionsFil = mapOf(
-                "s19_a" to "Mariing apakan ang preno sagad sa sahig at biglang kabigin ang manibela pakanan sa shoulder.",
-                "s19_b" to "Mahigpit na hawakan ang manibela gamit ang dalawang kamay sa 9 at 3, dahan-dahang bitiwan ang gas, huwag magpreno nang bigla, at gumawi sa tabi habang bumabagal.",
-                "s19_c" to "Agad na ilipat ang kambiyo sa Reverse o Park upang huminto agad ang sasakyan.",
-                "s19_d" to "Madiing apakan ang silinyador upang mapanatiling umiikot ang pumutok na gulong sa rim."
+                "s19_a" to "Kumabig pakaliwa sa kabilang linya upang dumaan sa kabila ng cab ng truck.",
+                "s19_b" to "Magpreno nang matatag sa tuwid na linya habang iginigiya ang sasakyan patungo sa kanang shoulder/escape space, at bumusina/mag-flash ng ilaw.",
+                "s19_c" to "Manigas at manatili sa eksaktong gitna ng iyong linya sa pag-asang makakabalik agad ang mabigat na truck.",
+                "s19_d" to "Bilisan upang makasingit bago pa lalong sumakop ang trailer ng truck."
             ),
             optionExplanationsFil = mapOf(
-                "s19_a" to "Ang biglaang pagpreno sa pumutok na gulong ay nagiging sanhi ng pagbaon ng rim sa aspalto na nagpapataob sa kotse.",
-                "s19_b" to "Ang matatag na paghawak at natural na pagbagal ng makina ay pumipigil sa pagbaliktad at nagbibigay ng kontrol sa pagtabi.",
-                "s19_c" to "Ang paglipat sa Park o Reverse sa 80 km/h ay sisira sa transmisyon at magla-lock sa gulong sa gitna ng expressway.",
-                "s19_d" to "Ang pagharurot sa pumutok na gulong ay wawasak sa pang-ilalim ng kotse at magdudulot ng agarang pagbalentong."
+                "s19_a" to "Huwag kailanman kumabig pakaliwa sa kasalubong na linya dahil likas na babalik pakanan sa sarili niyang linya ang truck driver—tiyak ang head-on crash.",
+                "s19_b" to "Ang matatag na pagpreno habang umiiwas patungo sa kanang escape shoulder at pagbibigay-babala sa busina/ilaw ang pinakaligtas na paraan upang maiwasan ang salpukan.",
+                "s19_c" to "Ang mabigat at overloaded na truck sa madulas na kurbada ay hindi kayang bumalik agad sa linya sa isang iglap.",
+                "s19_d" to "Ang pagbilis pasalubong sa sumasakop na trailer sa makapal na hamog ay magpapalala sa salpukan."
             ),
-            hazardIdentifiedFil = "Pumutok na gulong sa mataas na bilis na humahatak sa direksyon ng sasakyan.",
-            safetyPrincipleFil = "Tire Blowout Protocol — Kontrahin ang hatak sa manibela, huwag biglang magpreno, at hayaang magbawas ng bilis ang kotse nang kusa.",
-            recommendedActionFil = "Hawakan nang mahigpit ang manibela sa posisyong 9 at 3, dahan-dahang bitiwan ang silinyador, magpreno lamang kapag mabagal na, at tumabi sa shoulder.",
-            legalReferenceFil = "LTO Motor Vehicle Inspection at R.A. 4136"
+            hazardIdentifiedFil = "Overloaded na kasalubong na cargo truck na sumakop sa kalahati ng iyong linya sa blind curve sa makapal na hamog sa gabi.",
+            safetyPrincipleFil = "R.A. 4136, Sec. 37 at Sec. 41(b) — Pananatili sa Kanang Bahagi at Kaligtasan sa Blind Curve: Huwag umiwas pakaliwa sa kasalubong na linya.",
+            recommendedActionFil = "Gintong tuntunin sa pag-iwas sa head-on crash: 'Piliin ang kanang gilid, huwag kailanman ang kaliwang linya.' Mabagal makabawi ng direksyon ang mabibigat na truck.",
+            legalReferenceFil = "R.A. 4136, Sec. 37 & Sec. 41(b) — Kaligtasan sa Blind Curve at Tamang Pag-iwas sa Kanan."
         ),
         20 to LocalizedScenarioData(
-            titleFil = "20 — Maramihang Panganib (Compound Risk)",
-            descriptionFil = "Papalapit ka sa abalang interseksyong walang ilaw sa gitna ng malakas na ulan at takip-silim. May jeepney na nagbababa sa kanan, dalawang motor na sumisingit sa kaliwa, at taong may payong na tumatawid sa unahan.",
-            promptFil = "Paano mo aayusin ang pagkakasunod-sunod ng mga panganib at isasagawa ang pinakaligtas na hakbang?",
+            titleFil = "20 — Pagsabog ng Unahang Gulong (Tire Blowout) sa Leyte Provincial Highway",
+            descriptionFil = "Habang tumatakbo nang 70 km/h sa maluwag na highway, isang malakas na putok ang narinig mula sa unahang kaliwang gulong at biglang humila nang malakas pakaliwa ang manibela.",
+            promptFil = "Ano ang tamang pagkontrol sa sasakyan kapag pumutok ang unahang gulong?",
             hazardsFil = listOf(
-                "⚠️ Panganib 1: Madulas na kalsada at madilim na kapaligiran sa takip-silim",
-                "⚠️ Panganib 2: Tumatawid na taong nakakubli ang paningin dahil sa payong",
-                "⚠️ Panganib 3: Sumisingit na mga motorsiklo sa kaliwa at nakatigil na jeep sa kanan"
+                "⚠️ Panganib 1: Malakas na paghila ng sasakyan pakaliwa patungo sa kasalubong dahil sa sumabog na unahang kaliwang gulong",
+                "⚠️ Panganib 2: Panganib na bumaliktad (rollover) ang sasakyan kung biglang tatapakan ang preno sa 70 km/h"
             ),
             optionDescriptionsFil = mapOf(
-                "s20_a" to "Bilisan ang pagtakbo sa interseksyon upang makalabas agad sa mapanganib na lugar.",
-                "s20_b" to "Dahan-dahang magbagal tungo sa napakababang bilis, palawakin ang espasyo, unang magbigay-daan sa tumatawid, at bantayan ang mga motor sa salamin.",
-                "s20_c" to "Bumusina nang tuloy-tuloy, mag-high beam, at piliting tumigil ang lahat para sa iyo.",
-                "s20_d" to "Biglang kumabig pakaliwa sa paligid ng jeepney nang hindi tinitingnan ang kaliwang salamin para sa mga motor."
+                "s20_a" to "Apakan nang sagad ang preno agad-agad upang mapahinto ang kotse sa lalong madaling panahon.",
+                "s20_b" to "Hawakan nang mahigpit ang manibela sa 9-at-3 gamit ang dalawang kamay, banayad na mag-counter-steer upang manatiling tuwid, dahan-dahang iangat ang paa sa silinyador (HUWAG magpreno nang malakas), at gumawi sa kanang shoulder kapag bumaba na sa 30 km/h ang bilis.",
+                "s20_c" to "Kabigin nang bigla at matalim pakanan ang manibela upang labanan ang hatak.",
+                "s20_d" to "Hilahin ang handbrake habang tumatakbo pa nang 70 km/h."
             ),
             optionExplanationsFil = mapOf(
-                "s20_a" to "Ang pagmamadali sa gitna ng maraming panganib ay nagpapasimula ng maramihang salpukan at tiyak na pagkasagasa.",
-                "s20_b" to "Ang pagbibigay-prayoridad sa pinakamahinang road user (pedestrian) habang nagbabagal ay nagbibigay ng sapat na oras upang maiwasan ang lahat ng panganib.",
-                "s20_c" to "Ang nakasisilaw na high beam at malakas na busina ay nagdudulot ng taranta at maling galaw sa mga tao at motorista.",
-                "s20_d" to "Ang biglang pagkabig nang walang pagsusuri sa salamin ay direktang magbubunga ng pagbangga sa sumisingit na motorsiklo."
+                "s20_a" to "Ang biglaang pagpreno kapag sumabog ang unahang gulong ay naglilipat ng bigat sa bagsak na rim, na nagiging sanhi ng pagbaliktad o pag-ikot.",
+                "s20_b" to "Ang matatag na hawak sa 9-at-3, banayad na pagtuwid, at dahan-dahang pagbitaw sa gas nang walang biglang preno ay nagpapanatili ng balanse hanggang ligtas na makatabi sa kanan.",
+                "s20_c" to "Ang marahas na pagkabig pakanan ay magpapawala ng balanse sa sasakyan at magtatapon dito palabas ng highway.",
+                "s20_d" to "Ang paghila ng handbrake sa 70 km/h habang sira ang unahang gulong ay magpapaikot nang marahas sa sasakyan."
             ),
-            hazardIdentifiedFil = "Pinagsama-samang panganib ng ulan, dilim, tumatawid na tao, nakahimpil na jeep, at mga motorsiklo.",
-            safetyPrincipleFil = "Hierarchical Risk Prioritization — Unahin ang pinakamahinang road user at magpanatili ng mabagal na takbo sa masalimuot na sitwasyon.",
-            recommendedActionFil = "1. Bawasan ang bilis sa banayad na takbo. 2. Unang pagbigyan ang tumatawid. 3. Huwag kumabig sa linya ng motor. 4. Maayos na tawirin ang interseksyon.",
-            legalReferenceFil = "Pambansang Pamantayan sa Maingat na Pagmamaneho at R.A. 4136"
+            hazardIdentifiedFil = "Pagsabog ng unahang kaliwang gulong sa bilis na 70 km/h na humahatak nang malakas sa manibela pakaliwa.",
+            safetyPrincipleFil = "LTO Emergency Vehicle Handling Standards — Ang biglang pagpreno sa front-tire blowout ay naglilipat ng bigat sa sira nang rim at nagdudulot ng pagbaliktad.",
+            recommendedActionFil = "Kapag pumutok ang gulong, pigilan ang reflex na magpreno agad! Hayaang bumagal nang kusa ang sasakyan habang matatag na nakahawak sa manibela bago tumabi.",
+            legalReferenceFil = "LTO Emergency Vehicle Handling Standards — Tamang Pagkontrol sa Sasakyan sa High-Speed Tire Blowout."
         )
     )
 

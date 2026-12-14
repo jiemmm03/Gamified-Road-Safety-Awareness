@@ -792,7 +792,6 @@ private fun AdminAttemptSummaryHeader(attempt: QuizAttemptEntity) {
             }
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("✅ ${attempt.correctCount}  ❌ ${attempt.incorrectCount}  ⚪ ${attempt.unansweredCount}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurface)
-                Text("+${attempt.xpEarned} XP", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -901,16 +900,6 @@ private fun AdminAnswerRow(answer: QuizAttemptAnswerEntity, quizId: String) {
                             text = "Correct Answer: $correctText",
                             style = MaterialTheme.typography.bodySmall,
                             color = EmeraldGreen
-                        )
-                    }
-
-                    if (answer.xpEarned > 0) {
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "+${answer.xpEarned} XP",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
                         )
                     }
 

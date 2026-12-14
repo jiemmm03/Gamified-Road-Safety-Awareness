@@ -99,9 +99,8 @@ fun SimulationScreen(
     var showExitConfirm by remember { mutableStateOf(false) }
     var isSimulationFinished by remember { mutableStateOf(false) }
 
-    // Gamification state across all 20 scenarios
+    // Session scoring state across all 20 scenarios
     var correctCount by remember { mutableIntStateOf(0) }
-    var totalXpEarned by remember { mutableIntStateOf(0) }
     val incorrectScenarios = remember { mutableStateListOf<SimulationScenario>() }
     val simulationAnswerRecords = remember { mutableStateListOf<QuestionAnswerRecord>() }
     val simulationStartedAt = remember { System.currentTimeMillis() }
@@ -149,7 +148,6 @@ fun SimulationScreen(
                     isDecisionSubmitted = false
                     isSimulationFinished = false
                     correctCount = 0
-                    totalXpEarned = 0
                     incorrectScenarios.clear()
                     simulationAnswerRecords.clear()
                 },
@@ -162,7 +160,20 @@ fun SimulationScreen(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
-                // Header Bar: Language Switcher Pill + Progress, Score & XP
+                // Header Bar: Language Switcher Pill + Progress & Score
+                var decisionTimerLeft by remember(currentScenarioIndex, sessionSeed) {
+                    mutableIntStateOf(currentScenario.timeLimitSeconds)
+                }
+                LaunchedEffect(currentScenarioIndex, sessionSeed, isDecisionSubmitted) {
+                    if (!isDecisionSubmitted) {
+                        while (decisionTimerLeft > 0 && !isDecisionSubmitted) {
+                            delay(1000L)
+                            if (!isDecisionSubmitted && decisionTimerLeft > 0) {
+                                decisionTimerLeft--
+                            }
+                        }
+                    }
+                }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -231,7 +242,18 @@ fun SimulationScreen(
                     DifficultyPill(difficulty = currentScenario.difficulty)
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Environmental Telemetry Strip (Weather • Road Grip • Decision Timer)
+                SimulationTelemetryStrip(
+                    weather = currentScenario.weather,
+                    roadGrip = currentScenario.roadGripReduction,
+                    secondsLeft = decisionTimerLeft,
+                    totalSeconds = currentScenario.timeLimitSeconds,
+                    isSubmitted = isDecisionSubmitted
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // 2. LARGE VISUAL SIMULATION IMAGE (Realistic Educational Driver POV Scene)
                 VisualSimulationScene(
@@ -338,8 +360,8 @@ fun SimulationScreen(
                                     selectedAnswerText = option.description,
                                     correctAnswerText = correctOpt?.description ?: "",
                                     isCorrect = option.isCorrect,
-                                    pointsEarned = if (option.isCorrect) 100 else 0,
-                                    xpEarned = if (option.isCorrect) currentScenario.xpReward else 0,
+                                    pointsEarned = if (option.isCorrect) 1 else 0,
+                                    xpEarned = 0,
                                     explanation = "${option.explanation}${if (currentScenario.safetyPrinciple.isNotBlank()) " | Safety Principle: ${currentScenario.safetyPrinciple}" else ""}",
                                     safetyTip = currentScenario.recommendedAction,
                                     difficulty = currentScenario.difficulty.label,
@@ -349,7 +371,6 @@ fun SimulationScreen(
 
                             if (option.isCorrect) {
                                 correctCount++
-                                totalXpEarned += currentScenario.xpReward
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             } else {
                                 incorrectScenarios.add(currentScenario)
@@ -384,7 +405,7 @@ fun SimulationScreen(
                                                 username = username,
                                                 correctAnswers = correctCount,
                                                 totalQuestions = totalScenarios,
-                                                comboXpEarned = totalXpEarned,
+                                                comboXpEarned = 0,
                                                 bestComboStreak = correctCount,
                                                 timeChallengeCompleted = true,
                                                 quizId = "simulation_20_scenarios",
@@ -595,7 +616,6 @@ private fun AiFeedbackSection(
     val correctOption = remember(scenario) {
         scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
     }
-    var showDemoForCorrect by remember { mutableStateOf(false) }
     var showFullDemoDialog by remember { mutableStateOf(false) }
 
     AppCard(
@@ -787,28 +807,6 @@ private fun AiFeedbackSection(
                     correctOption = correctOption,
                     isFilipino = isFilipino
                 )
-                Spacer(modifier = Modifier.height(14.dp))
-            } else {
-                // OPTIONAL 3D DEMONSTRATION BUTTON ON CORRECT ANSWER
-                AppOutlinedButton(
-                    text = if (showDemoForCorrect) {
-                        if (isFilipino) "Itago ang 3D Video Demonstration ✕" else "Hide 3D Video Demonstration ✕"
-                    } else {
-                        if (isFilipino) "🎬 Panoorin ang 3D Demonstration" else "🎬 Watch 3D Demonstration"
-                    },
-                    onClick = { showDemoForCorrect = !showDemoForCorrect },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                if (showDemoForCorrect) {
-                    Spacer(modifier = Modifier.height(12.dp))
-                    ProperManeuverDemoCard(
-                        scenario = scenario,
-                        chosenOption = chosenOption,
-                        correctOption = correctOption,
-                        isFilipino = isFilipino
-                    )
-                }
                 Spacer(modifier = Modifier.height(14.dp))
             }
 
@@ -1302,11 +1300,86 @@ private fun MetricItem(label: String, value: String, color: Color) {
     }
 }
 
+@Composable
+private fun SimulationTelemetryStrip(
+    weather: String,
+    roadGrip: String,
+    secondsLeft: Int,
+    totalSeconds: Int,
+    isSubmitted: Boolean
+) {
+    val timerColor = when {
+        isSubmitted -> MaterialTheme.colorScheme.onSurfaceVariant
+        secondsLeft <= 5 -> TrafficRed
+        secondsLeft <= 10 -> AmberYellow
+        else -> EmeraldGreen
+    }
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.WbCloudy,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Text(
+                        text = weather,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Timer,
+                        contentDescription = null,
+                        tint = timerColor,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Text(
+                        text = if (isSubmitted) "${totalSeconds}s Window" else "${secondsLeft}s",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = timerColor
+                    )
+                }
+            }
+            Text(
+                text = "Road Grip: $roadGrip",
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
 /**
- * VisualSimulationScene renders high-resolution photorealistic 3D driving scenarios.
- * Loads AAA 3D simulator renders from assets/scenarios/scenario_XX.jpg.
- * Features an interactive HUD overlay and full-resolution 1080p expand dialog.
- * Absolutely NO 2D flat cartoon/vector drawings.
+ * VisualSimulationScene renders the photorealistic driving scenario image
+ * from assets/scenarios/scenario_XX.jpg during question evaluation.
+ * 3D video demonstrations are displayed after submission when an incorrect answer is selected.
  */
 @Composable
 fun VisualSimulationScene(
@@ -1320,32 +1393,19 @@ fun VisualSimulationScene(
     val scenarioBitmap = remember(scenarioNumber) {
         ScenarioAssetLoader.loadScenarioImage(context, scenarioNumber)
     }
-    val hasVideo = remember(scenarioNumber) {
-        ScenarioAssetLoader.hasVideoAsset(context, scenarioNumber)
-    }
-    var isLiveMotionMode by remember(scenarioNumber) { mutableStateOf(hasVideo) }
     var isExpandedView by remember { mutableStateOf(false) }
 
     Box(modifier = modifier) {
-        if (isLiveMotionMode && hasVideo) {
-            // Live, Continuous 3D Moving Simulation Video with Vehicles Driving and Pedestrians Moving
-            Media3SimulationVideoPlayer(
-                scenarioNumber = scenarioNumber,
-                isProperManeuver = true,
-                isFilipino = false,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else if (scenarioBitmap != null) {
+        if (scenarioBitmap != null) {
             Image(
                 bitmap = scenarioBitmap,
-                contentDescription = "Realistic Scenario $scenarioNumber 3D Render",
+                contentDescription = "Scenario $scenarioNumber Visual Scene",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
                     .clickable { isExpandedView = true }
             )
         } else {
-            // Elegant 3D Driving Simulator Telemetry Placeholder (Zero 2D cartoon graphics)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -1369,7 +1429,7 @@ fun VisualSimulationScene(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "3D DRIVER SCENARIO SIMULATION",
+                        text = "DRIVER HAZARD SCENARIO",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp,
@@ -1387,17 +1447,17 @@ fun VisualSimulationScene(
             }
         }
 
-        // Educational Overlay Badge: Perspective & Mode Toggle
+        // Top Overlay: Perspective Badge & Expand Fullscreen Button
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(6.dp),
+                .padding(8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.Top
         ) {
             Surface(
                 shape = RoundedCornerShape(10.dp),
-                color = Color.Black.copy(alpha = 0.80f)
+                color = Color.Black.copy(alpha = 0.78f)
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -1411,11 +1471,7 @@ fun VisualSimulationScene(
                         modifier = Modifier.size(12.dp)
                     )
                     Text(
-                        text = if (isLiveMotionMode && hasVideo) {
-                            "3D LIVE SIMULATION • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}"
-                        } else {
-                            "${metadata.visualPerspective.uppercase(Locale.US)} • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}"
-                        },
+                        text = "${metadata.visualPerspective.uppercase(Locale.US)} • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 9.sp,
@@ -1426,52 +1482,18 @@ fun VisualSimulationScene(
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (hasVideo) {
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = Color.Black.copy(alpha = 0.75f),
-                        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.6f)),
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable { isLiveMotionMode = !isLiveMotionMode }
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = if (isLiveMotionMode) Icons.Rounded.PhotoCamera else Icons.Rounded.PlayCircle,
-                                contentDescription = null,
-                                tint = BadgeGold,
-                                modifier = Modifier.size(13.dp)
-                            )
-                            Text(
-                                text = if (isLiveMotionMode) "PHOTO" else "3D MOTION",
-                                style = MaterialTheme.typography.labelSmall.copy(
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 9.sp
-                                ),
-                                color = BadgeGold
-                            )
-                        }
-                    }
-                }
-
-                IconButton(
-                    onClick = { isExpandedView = true },
-                    modifier = Modifier
-                        .size(28.dp)
-                        .background(Color.Black.copy(alpha = 0.65f), CircleShape)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Fullscreen,
-                        contentDescription = "Expand 1080p View",
-                        tint = PureWhite,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
+            IconButton(
+                onClick = { isExpandedView = true },
+                modifier = Modifier
+                    .size(28.dp)
+                    .background(Color.Black.copy(alpha = 0.65f), CircleShape)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Fullscreen,
+                    contentDescription = "Expand Scenario Image",
+                    tint = PureWhite,
+                    modifier = Modifier.size(16.dp)
+                )
             }
         }
     }

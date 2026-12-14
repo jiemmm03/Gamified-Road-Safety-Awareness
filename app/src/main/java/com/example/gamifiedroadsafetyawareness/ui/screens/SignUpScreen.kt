@@ -355,7 +355,7 @@ fun SignUpScreen(
                     modifier = Modifier.padding(bottom = 2.dp)
                 )
                 Text(
-                    text = "Create an account to start earning road safety badges & XP",
+                    text = "Create an account to start your road safety training & earn badges",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,

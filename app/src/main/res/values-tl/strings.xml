@@ -104,7 +104,7 @@
     <string name="dashboard_start_simulation">Simulan ang Simulation</string>
     <string name="dashboard_safety_score">Safety Score</string>
     <string name="dashboard_training_level">Training Level</string>
-    <string name="dashboard_level_progress_summary">Level %1$d · %2$d / %3$d XP · %4$d%% tapos na</string>
+    <string name="dashboard_level_progress_summary">Level %1$d · %4$d%% tapos na</string>
     <string name="dashboard_infraction_title">May Nadetect na Paglabag</string>
     <string name="dashboard_infraction_detail">Overspeeding (65 sa 50 zone) - 2 araw na ang nakalipas</string>
     <string name="dashboard_alert">Alerto</string>
@@ -112,7 +112,7 @@
     <string name="dashboard_learning_progress">Iyong Progreso sa Pag-aaral</string>
     <string name="dashboard_modules_section">Mga Training Module</string>
     <string name="dashboard_quiz_title">Pang-araw-araw na Training Quiz</string>
-    <string name="dashboard_quiz_description">Subukan ang iyong kaalaman at kumita ng XP.</string>
+    <string name="dashboard_quiz_description">Subukan ang iyong kaalaman sa kaligtasan sa kalsada.</string>
     <string name="dashboard_start_quiz">Simulan ang Quiz</string>
     <string name="dashboard_safety_tip_title">Tip sa Kaligtasan Ngayong Araw</string>
     <string name="dashboard_safety_tip">Palaging panatilihin ang ligtas na distansya sa pagitan ng mga sasakyan at iakma ito ayon sa kalagayan ng kalsada at panahon.</string>

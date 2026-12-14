@@ -587,19 +587,16 @@ fun QuizScreen(
                                     val selectedAnswerText = currentOptionsList.getOrElse(question.answerIds.indexOf(selectedOptionId)) { "" }
                                     val correctAnswerText = currentOptionsList.getOrElse(question.correctAnswerIndex) { "" }
 
-                                    var questionXp = 0
                                     if (isCorrect) {
                                         score++
                                         comboStreak++
                                         bestComboStreak = maxOf(bestComboStreak, comboStreak)
                                         val milestoneBonus = GamificationConstants.STREAK_BONUS_TABLE[comboStreak] ?: 0
                                         currentMultiplier = GamificationConstants.multiplierForStreak(comboStreak)
-                                        questionXp = ((GamificationConstants.QuizXp.CORRECT_ANSWER + milestoneBonus) * currentMultiplier).toInt()
-                                        comboXpEarned += questionXp
                                         rewardText = when {
-                                            milestoneBonus > 0 -> if (isFilipino) "🔥 $comboStreak Sunod-sunod na Tama! +$questionXp XP" else "🔥 $comboStreak Answer Streak! +$questionXp XP"
-                                            currentMultiplier > 1f -> if (isFilipino) "✅ Tama! +$questionXp XP (${currentMultiplier}×)" else "✅ Correct! +$questionXp XP (${currentMultiplier}×)"
-                                            else -> if (isFilipino) "✅ Tama! +$questionXp XP" else "✅ Correct! +$questionXp XP"
+                                            milestoneBonus > 0 -> if (isFilipino) "🔥 $comboStreak Sunod-sunod na Tama!" else "🔥 $comboStreak Answer Streak!"
+                                            comboStreak > 1 -> if (isFilipino) "✅ Tama! ($comboStreak× Streak)" else "✅ Correct! ($comboStreak× Streak)"
+                                            else -> if (isFilipino) "✅ Tama!" else "✅ Correct!"
                                         }
                                         rewardKey++
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -624,8 +621,8 @@ fun QuizScreen(
                                             selectedAnswerText = selectedAnswerText,
                                             correctAnswerText = correctAnswerText,
                                             isCorrect = isCorrect,
-                                            pointsEarned = if (isCorrect) GamificationConstants.QuizXp.CORRECT_ANSWER else 0,
-                                            xpEarned = questionXp,
+                                            pointsEarned = if (isCorrect) 1 else 0,
+                                            xpEarned = 0,
                                             explanation = explanationText,
                                             safetyTip = safetyTipText,
                                             difficulty = quiz.moduleType.name,

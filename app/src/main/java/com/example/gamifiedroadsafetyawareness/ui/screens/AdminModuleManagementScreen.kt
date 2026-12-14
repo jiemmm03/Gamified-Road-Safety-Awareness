@@ -196,7 +196,6 @@ fun AdminModuleManagementScreen(
 
                     OutlinedTextField(value = modTitle, onValueChange = { modTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                     OutlinedTextField(value = modDesc, onValueChange = { modDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-                    OutlinedTextField(value = modXp, onValueChange = { modXp = it }, label = { Text("XP Reward") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
 
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(ModuleType.EASY, ModuleType.MEDIUM, ModuleType.HARD).forEach { t ->
@@ -219,7 +218,7 @@ fun AdminModuleManagementScreen(
                                     progressPercentage = 0f,
                                     status = "Up Next",
                                     moduleType = modType,
-                                    xpReward = modXp.toIntOrNull() ?: 100
+                                    xpReward = 0
                                 )
                                 modulesList.add(newMod)
                                 GamificationConstants.ContentSettings.setModuleEnabled(newId, true)
@@ -267,7 +266,6 @@ fun AdminModuleManagementScreen(
 
                     OutlinedTextField(value = editTitle, onValueChange = { editTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                     OutlinedTextField(value = editDesc, onValueChange = { editDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-                    OutlinedTextField(value = editXp, onValueChange = { editXp = it }, label = { Text("XP Reward") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
 
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(onClick = { moduleToEdit = null }, modifier = Modifier.weight(1f)) {
@@ -413,19 +411,6 @@ private fun ModuleManagementCard(
                             text = module.moduleType.label.uppercase(),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.secondary,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
-                    ) {
-                        Text(
-                            text = "+$xpReward XP".uppercase(),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Bold
                         )
                     }

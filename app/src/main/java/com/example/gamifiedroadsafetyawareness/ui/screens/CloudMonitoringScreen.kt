@@ -607,14 +607,6 @@ fun CloudMonitoringScreen(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             CloudMetricBox(
-                                label = "TOTAL XP",
-                                value = "${progress.totalXp} XP",
-                                valueColor = EmeraldGreen,
-                                icon = Icons.Rounded.Bolt,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
                                 label = "STREAK",
                                 value = "${progress.currentStreak}d",
                                 valueColor = AmberYellow,

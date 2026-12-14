@@ -111,7 +111,6 @@ fun AdminModuleAnalyticsScreen(
                         StatLine("Failed", "${agg.attemptCount - agg.passedCount}")
                         StatLine("Average score", "${agg.avgScore.toInt()}%")
                         StatLine("Average time", "${agg.avgTimeSeconds.toInt()}s")
-                        StatLine("Average XP earned", "${agg.avgXp.toInt()}")
                     }
                 }
             }

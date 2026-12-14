@@ -52,7 +52,7 @@ object DrivingDemoRepository {
                     captionEn = meta.step1CaptionEn,
                     captionFil = meta.step1CaptionFil,
                     startMs = 0L,
-                    endMs = 3500L
+                    endMs = 3300L
                 ),
                 DemoStage(
                     stageNumber = 2,
@@ -60,8 +60,8 @@ object DrivingDemoRepository {
                     titleFil = "Tamang Kilos sa Pagmamaneho (3D)",
                     captionEn = meta.step2CaptionEn,
                     captionFil = meta.step2CaptionFil,
-                    startMs = 3500L,
-                    endMs = 8500L
+                    startMs = 3300L,
+                    endMs = 7000L
                 ),
                 DemoStage(
                     stageNumber = 3,
@@ -69,8 +69,8 @@ object DrivingDemoRepository {
                     titleFil = "Alituntunin sa Kaligtasan at Pagsunod sa Batas",
                     captionEn = meta.step3CaptionEn,
                     captionFil = meta.step3CaptionFil,
-                    startMs = 8500L,
-                    endMs = 12000L
+                    startMs = 7000L,
+                    endMs = 10000L
                 )
             )
 
@@ -111,7 +111,7 @@ object DrivingDemoRepository {
                 safetyPrinciple = sc?.safetyPrinciple ?: meta.legalReference,
                 weatherCondition = sc?.weather ?: "Clear Daylight",
                 roadCondition = sc?.roadGripReduction ?: "0% Grip Loss",
-                videoDurationSec = 12,
+                videoDurationSec = 10,
                 videoStatus = "VERIFIED_3D_MOTION"
             )
 
@@ -122,26 +122,26 @@ object DrivingDemoRepository {
 
     private fun extractTopicsForScenario(scenarioNumber: Int): List<String> {
         return when (scenarioNumber) {
-            1 -> listOf("pedestrian", "crosswalk", "zebra", "right of way", "walking")
-            2 -> listOf("traffic light", "amber", "yellow", "signal", "intersection", "dilemma")
-            3 -> listOf("motorcycle", "blind spot", "mirror", "lane filtering", "shoulder check")
-            4 -> listOf("tailgating", "sudden brake", "following distance", "lead vehicle", "buffer")
-            5 -> listOf("rain", "monsoon", "wet road", "hydroplaning", "skid", "puddle")
-            6 -> listOf("construction", "road work", "obstruction", "barricade", "cones", "lane merge")
-            7 -> listOf("emergency", "ambulance", "siren", "yield", "right shoulder", "fire truck")
-            8 -> listOf("overtaking", "curve", "blind curve", "solid yellow", "passing")
-            9 -> listOf("school zone", "speed limit", "20 km/h", "children", "students")
-            10 -> listOf("motorcycle traffic", "filtering", "dense traffic", "urban", "lane position")
-            11 -> listOf("uncontrolled intersection", "four way", "right of way", "rule of the right")
-            12 -> listOf("night driving", "high beam", "glare", "headlights", "fog")
-            13 -> listOf("distracted driving", "phone", "texting", "monsoon", "expressway")
-            14 -> listOf("fatigue", "drowsy", "rest area", "microsleep", "lay-by")
-            15 -> listOf("stop sign", "full stop", "regulatory sign", "octagonal", "limit line")
-            16 -> listOf("mountain", "downhill", "steep descent", "engine braking", "low gear")
-            17 -> listOf("aggressive driver", "road rage", "tailgater", "de-escalate", "give way")
-            18 -> listOf("jeepney", "bus stop", "pedestrian blindspot", "sudden crossing")
-            19 -> listOf("tire blowout", "flat tire", "early warning device", "ewd", "shoulder")
-            20 -> listOf("complex junction", "roundabout", "multi hazard", "tricycle", "defensive")
+            1 -> listOf("pedestrian", "crosswalk", "public market", "vendor", "tricycle")
+            2 -> listOf("traffic light", "amber", "yellow", "poblacion", "intersection", "stop line")
+            3 -> listOf("school zone", "20 km/h", "children", "dismissal", "dagami central school")
+            4 -> listOf("stop sign", "four-way", "multicab", "right of way", "barangay junction")
+            5 -> listOf("right turn", "cyclist", "bicycle", "underbone motorcycle", "30 meters", "right-hook")
+            6 -> listOf("tailgating", "delivery van", "flashing headlights", "provincial road", "give way")
+            7 -> listOf("monsoon", "heavy rain", "oily asphalt", "low-beam", "wipers", "following distance")
+            8 -> listOf("jeepney", "emergency braking", "threshold braking", "no brake lights", "abs")
+            9 -> listOf("overtaking", "cargo truck", "palay", "solid yellow line", "hill crest")
+            10 -> listOf("jaywalker", "parked bus", "occluded pedestrian", "bumper", "horn warning")
+            11 -> listOf("night driving", "high-beam", "glare", "unlit road", "white edge line")
+            12 -> listOf("carabao", "livestock", "farmer", "rural road", "rice paddies")
+            13 -> listOf("roundabout", "rotonda", "circulating", "third exit", "yield")
+            14 -> listOf("lane-splitting", "10-wheeler", "blind spot", "no-zone", "narrow bridge")
+            15 -> listOf("distracted driving", "smartphone", "phone call", "text message", "ra 10913")
+            16 -> listOf("brake fade", "hydraulic failure", "steep descent", "downshift", "engine braking")
+            17 -> listOf("hydroplaning", "aquaplaning", "standing water", "typhoon", "ease off accelerator")
+            18 -> listOf("ambulance", "code-3", "emergency vehicle", "narrow bridge", "shoulder")
+            19 -> listOf("blind curve", "night fog", "overloaded truck", "encroachment", "right shoulder")
+            20 -> listOf("tire blowout", "front-left wheel", "70 km/h", "counter-steer", "no hard brake")
             else -> listOf("defensive driving", "safety")
         }
     }
@@ -175,29 +175,29 @@ object DrivingDemoRepository {
     fun getDemoForQuestion(questionId: Int, questionText: String): DrivingDemoMetadata {
         val qLower = questionText.lowercase(Locale.ROOT)
 
-        // 1. Check keyword topic matching
+        // 1. Check keyword topic matching against Dagami 20-scenario catalog
         val matchedScenario = when {
-            qLower.contains("pedestrian") || qLower.contains("tawid") || qLower.contains("crosswalk") || qLower.contains("zebra") -> 1
-            qLower.contains("amber") || qLower.contains("traffic light") || qLower.contains("dilaw") || qLower.contains("ilaw-trapiko") -> 2
-            qLower.contains("blind spot") || (qLower.contains("motorcycle") && qLower.contains("mirror")) -> 3
-            qLower.contains("tailgating") || qLower.contains("following distance") || qLower.contains("sudden brake") || qLower.contains("unahan") -> 4
-            qLower.contains("rain") || qLower.contains("ulan") || qLower.contains("hydroplaning") || qLower.contains("madulas") -> 5
-            qLower.contains("construction") || qLower.contains("road work") || qLower.contains("obstruction") || qLower.contains("cone") -> 6
-            qLower.contains("emergency") || qLower.contains("ambulance") || qLower.contains("siren") || qLower.contains("bumbero") -> 7
-            qLower.contains("overtaking") || qLower.contains("lumusot") || qLower.contains("curve") || qLower.contains("kurbada") || qLower.contains("yellow line") -> 8
-            qLower.contains("school") || qLower.contains("paaralan") || qLower.contains("20 km/h") -> 9
-            qLower.contains("motorcycle") || qLower.contains("motorsiklo") || qLower.contains("lane filtering") -> 10
-            qLower.contains("intersection") || qLower.contains("interseksyon") || qLower.contains("right-of-way") || qLower.contains("karapatan") -> 11
-            qLower.contains("night") || qLower.contains("gabi") || qLower.contains("high beam") || qLower.contains("glare") || qLower.contains("silaw") -> 12
-            qLower.contains("phone") || qLower.contains("cellphone") || qLower.contains("distract") || qLower.contains("texting") -> 13
-            qLower.contains("fatigue") || qLower.contains("antok") || qLower.contains("drowsy") || qLower.contains("pagod") || qLower.contains("rest") -> 14
-            qLower.contains("stop sign") || qLower.contains("huminto") || qLower.contains("octagonal") -> 15
-            qLower.contains("mountain") || qLower.contains("descending") || qLower.contains("lusong") || qLower.contains("engine brake") -> 16
-            qLower.contains("road rage") || qLower.contains("aggressive") || qLower.contains("galit") || qLower.contains("tutok") -> 17
-            qLower.contains("jeepney") || qLower.contains("bus") || qLower.contains("bumababa") -> 18
-            qLower.contains("tire") || qLower.contains("gulong") || qLower.contains("blowout") || qLower.contains("ewd") -> 19
+            qLower.contains("market") || qLower.contains("crosswalk") || qLower.contains("vendor") -> 1
+            qLower.contains("amber") || qLower.contains("traffic light") || qLower.contains("dilaw") -> 2
+            qLower.contains("school") || qLower.contains("paaralan") || qLower.contains("20 km/h") -> 3
+            qLower.contains("stop sign") || qLower.contains("multicab") || qLower.contains("octagonal") -> 4
+            qLower.contains("cyclist") || qLower.contains("bicycle") || qLower.contains("right turn") -> 5
+            qLower.contains("tailgat") || qLower.contains("brake-check") || qLower.contains("delivery van") -> 6
+            qLower.contains("monsoon") || qLower.contains("oily") || (qLower.contains("rain") && qLower.contains("low-beam")) -> 7
+            qLower.contains("jeepney") || qLower.contains("threshold braking") -> 8
+            qLower.contains("palay") || qLower.contains("solid yellow") || qLower.contains("overtaking") -> 9
+            qLower.contains("jaywalker") || qLower.contains("parked bus") || qLower.contains("bumper") -> 10
+            qLower.contains("high-beam") || qLower.contains("high beam") || qLower.contains("glare") || qLower.contains("silaw") -> 11
+            qLower.contains("carabao") || qLower.contains("kalabaw") || qLower.contains("livestock") -> 12
+            qLower.contains("rotonda") || qLower.contains("roundabout") -> 13
+            qLower.contains("10-wheeler") || qLower.contains("no-zone") || qLower.contains("lane-splitting") -> 14
+            qLower.contains("phone") || qLower.contains("smartphone") || qLower.contains("10913") || qLower.contains("distract") -> 15
+            qLower.contains("brake fade") || qLower.contains("hydraulic") || qLower.contains("downshift") -> 16
+            qLower.contains("hydroplan") || qLower.contains("aquaplan") || qLower.contains("standing water") -> 17
+            qLower.contains("ambulance") || qLower.contains("emergency") || qLower.contains("siren") -> 18
+            qLower.contains("fog") || qLower.contains("hamog") || qLower.contains("blind curve") -> 19
+            qLower.contains("tire") || qLower.contains("gulong") || qLower.contains("blowout") -> 20
             else -> {
-                // Modulo fallback ensuring diverse, relevant scenario mapping for IDs 1..60
                 ((questionId - 1).coerceAtLeast(0) % 20) + 1
             }
         }
@@ -225,15 +225,15 @@ object DrivingDemoRepository {
             val cacheDir = File(context.cacheDir, "demonstrations")
             if (!cacheDir.exists()) cacheDir.mkdirs()
 
-            // Version 5 guarantees that all previous static or 2D cached videos are invalidated and superseded
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v5.mp4")
+            // Version 6 guarantees that all previous cached videos are invalidated and superseded by Dagami v6
+            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v6.mp4")
             if (targetFile.exists() && targetFile.length() > 50000L) {
                 return@withContext Uri.fromFile(targetFile)
             }
 
             // Cleanup obsolete legacy versions to prevent storage bloat
             try {
-                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4").forEach { oldVer ->
+                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4").forEach { oldVer ->
                     val oldFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}$oldVer")
                     if (oldFile.exists()) oldFile.delete()
                 }
@@ -249,7 +249,7 @@ object DrivingDemoRepository {
             for (path in candidatePaths) {
                 try {
                     context.assets.open(path).use { input ->
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v5.tmp")
+                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v6.tmp")
                         FileOutputStream(tempFile).use { output ->
                             input.copyTo(output)
                         }

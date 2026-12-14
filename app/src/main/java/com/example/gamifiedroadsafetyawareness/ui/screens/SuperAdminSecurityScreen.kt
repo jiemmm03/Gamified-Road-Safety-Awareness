@@ -454,7 +454,7 @@ fun SuperAdminSecurityScreen(
             icon = { Icon(Icons.Rounded.Warning, contentDescription = null, tint = TrafficRed) },
             title = { Text("Archive & Reset Leaderboard?") },
             text = {
-                Text("This will archive current rankings to the Cloud Firestore 'ranking_history' collection, set all active driver XP and levels to baseline 0, and record a critical audit event.")
+                Text("This will archive current rankings to the Cloud Firestore 'ranking_history' collection, reset all active driver levels and streaks to baseline, and record a critical audit event.")
             },
             confirmButton = {
                 Button(

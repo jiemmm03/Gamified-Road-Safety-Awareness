@@ -755,11 +755,10 @@ private fun RoadSafetyAuthenticatedHost(
                         onBackClick = { goBack() },
                         onSubmitDecision = { option ->
                             coroutineScope.launch {
-                                val xpEarned = if (option.isCorrect) 100 else 0
                                 logUserAction(
                                     actionType = ActionType.SIMULATION_DECISION,
                                     module = Module.CONTENT_DATA,
-                                    description = "Simulation decision: chosen '${option.label}' (${if (option.isCorrect) "Correct" else "Incorrect"}) — earned $xpEarned XP",
+                                    description = "Simulation decision: chosen '${option.label}' (${if (option.isCorrect) "Correct" else "Incorrect"})",
                                     riskLevel = if (option.isCorrect) RiskLevel.LOW else RiskLevel.MEDIUM
                                 )
                             }
@@ -819,11 +818,11 @@ private fun RoadSafetyAuthenticatedHost(
                                 if (result == null) {
                                     Toast.makeText(context, "Module already completed.", Toast.LENGTH_SHORT).show()
                                 } else {
-                                    Toast.makeText(context, "+${result.totalAwarded} XP earned!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "Module completed!", Toast.LENGTH_SHORT).show()
                                     logUserAction(
                                         actionType = ActionType.QUIZ_COMPLETED,
                                         module = Module.CONTENT_DATA,
-                                        description = "Completed ${module.moduleType.label.lowercase()} '${module.title}' — earned ${result.totalAwarded} XP"
+                                        description = "Completed ${module.moduleType.label.lowercase()} '${module.title}'"
                                     )
                                 }
                             }
@@ -840,11 +839,11 @@ private fun RoadSafetyAuthenticatedHost(
                         username = loggedInUsername,
                         xpManager = xpManager,
                         onNavigateBack = { goBack() },
-                        onQuizFinished = { score, total, result ->
+                        onQuizFinished = { score, total, _ ->
                             logUserAction(
                                 actionType = ActionType.QUIZ_COMPLETED,
                                 module = Module.CONTENT_DATA,
-                                description = "Completed quiz '$activeQuizModuleId' scoring $score/$total — earned ${result.totalAwarded} XP"
+                                description = "Completed quiz '$activeQuizModuleId' scoring $score/$total"
                             )
                         },
                         onReviewAnswers = { attemptId ->

@@ -67,7 +67,7 @@ fun QuizGamificationHud(
                     ) {
                         Text(text = "⭐ ", style = MaterialTheme.typography.labelMedium)
                         Text(
-                            text = "${multiplier}× XP",
+                            text = "${multiplier}× Streak",
                             style = MaterialTheme.typography.labelMedium,
                             color = BadgeGold
                         )
@@ -89,11 +89,6 @@ fun QuizGamificationHud(
             ) {
                 Text(
                     text = "Best streak: $bestComboStreak",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "$totalXp XP",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
