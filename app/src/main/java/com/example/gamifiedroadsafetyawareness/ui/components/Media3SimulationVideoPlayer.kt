@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.annotation.OptIn
@@ -47,6 +48,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
+import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.SimulationAssetRegistry
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -176,14 +178,16 @@ fun Media3SimulationVideoPlayer(
     var playbackSpeed by remember { mutableFloatStateOf(1.0f) }
     var isPlaying by remember { mutableStateOf(true) }
     var currentPositionMs by remember { mutableLongStateOf(0L) }
-    var totalDurationMs by remember { mutableLongStateOf(18000L) }
+    var totalDurationMs by remember { mutableLongStateOf(14000L) }
     var videoError by remember { mutableStateOf(false) }
+    var retryCounter by remember { mutableIntStateOf(0) }
     var isVideoReady by remember { mutableStateOf(false) }
     var showControls by remember { mutableStateOf(true) }
     var resolvedUri by remember { mutableStateOf<Uri?>(null) }
 
-    LaunchedEffect(scenarioNumber, isProperManeuver) {
+    LaunchedEffect(scenarioNumber, isProperManeuver, retryCounter) {
         isVideoReady = false
+        videoError = false
         val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
         resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver)
     }
@@ -341,12 +345,12 @@ fun Media3SimulationVideoPlayer(
                     showControls = !showControls
                 }
         ) {
-            // LAYER 1: Hardware-accelerated ExoPlayer PlayerView (attached immediately to provide Surface)
-            if (exoPlayer != null && !videoError) {
-                key(resolvedUri) {
+            // LAYER 1: Hardware-accelerated ExoPlayer TextureView PlayerView (single active surface prevents black screen)
+            if (exoPlayer != null && !videoError && (isFull == isFullscreen)) {
+                key(resolvedUri, isFull) {
                     AndroidView(
                         factory = { ctx ->
-                            PlayerView(ctx).apply {
+                            (LayoutInflater.from(ctx).inflate(R.layout.view_exo_texture_player, null) as PlayerView).apply {
                                 player = exoPlayer
                                 useController = false
                                 setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
@@ -361,10 +365,15 @@ fun Media3SimulationVideoPlayer(
                                 playerView.player = exoPlayer
                             }
                         },
+                        onRelease = { playerView ->
+                            if (playerView.player == exoPlayer) {
+                                playerView.player = null
+                            }
+                        },
                         modifier = Modifier.fillMaxSize()
                     )
                 }
-            } else if (fallbackContent != null) {
+            } else if (fallbackContent != null && videoError) {
                 fallbackContent()
             }
 
@@ -431,6 +440,30 @@ fun Media3SimulationVideoPlayer(
                                     color = RoadSafeGoldLight
                                 )
                             )
+                        }
+                    } else {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ErrorOutline,
+                                contentDescription = null,
+                                tint = RoadSafeGoldLight,
+                                modifier = Modifier.size(36.dp)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = if (isFilipino) "Hindi ma-load ang 3D video. Subukang muli." else "Unable to play 3D video. Tap below to retry.",
+                                style = MaterialTheme.typography.bodySmall.copy(color = PureWhite, fontWeight = FontWeight.SemiBold)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Button(
+                                onClick = { retryCounter++ },
+                                colors = ButtonDefaults.buttonColors(containerColor = RoadSafeGold, contentColor = RoadSafeNavyDark)
+                            ) {
+                                Text(text = if (isFilipino) "Subukang Muli" else "Retry Playback", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            }
                         }
                     }
                 }
@@ -575,15 +608,23 @@ fun Media3SimulationVideoPlayer(
                     exit = fadeOut()
                 ) {
                     Column {
-                        // Interactive Scrubber Bar
-                        LinearProgressIndicator(
-                            progress = { progressRatio },
+                        // Interactive Scrubber Slider
+                        Slider(
+                            value = currentPositionMs.toFloat().coerceIn(0f, totalDurationMs.toFloat().coerceAtLeast(1000f)),
+                            onValueChange = { targetMs ->
+                                val seekPos = targetMs.toLong()
+                                currentPositionMs = seekPos
+                                exoPlayer?.seekTo(seekPos)
+                            },
+                            valueRange = 0f..totalDurationMs.toFloat().coerceAtLeast(1000f),
+                            colors = SliderDefaults.colors(
+                                thumbColor = RoadSafeGold,
+                                activeTrackColor = RoadSafeGold,
+                                inactiveTrackColor = Color.White.copy(alpha = 0.25f)
+                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(2.dp)),
-                            color = RoadSafeGold,
-                            trackColor = Color.White.copy(alpha = 0.25f)
+                                .height(18.dp)
                         )
 
                         Spacer(modifier = Modifier.height(4.dp))

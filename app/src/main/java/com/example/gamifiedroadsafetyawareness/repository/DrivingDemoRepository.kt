@@ -52,7 +52,7 @@ object DrivingDemoRepository {
                     captionEn = meta.step1CaptionEn,
                     captionFil = meta.step1CaptionFil,
                     startMs = 0L,
-                    endMs = 3300L
+                    endMs = 4200L
                 ),
                 DemoStage(
                     stageNumber = 2,
@@ -60,8 +60,8 @@ object DrivingDemoRepository {
                     titleFil = "Tamang Kilos sa Pagmamaneho (3D)",
                     captionEn = meta.step2CaptionEn,
                     captionFil = meta.step2CaptionFil,
-                    startMs = 3300L,
-                    endMs = 7000L
+                    startMs = 4200L,
+                    endMs = 9600L
                 ),
                 DemoStage(
                     stageNumber = 3,
@@ -69,8 +69,8 @@ object DrivingDemoRepository {
                     titleFil = "Alituntunin sa Kaligtasan at Pagsunod sa Batas",
                     captionEn = meta.step3CaptionEn,
                     captionFil = meta.step3CaptionFil,
-                    startMs = 7000L,
-                    endMs = 10000L
+                    startMs = 9600L,
+                    endMs = 14000L
                 )
             )
 
@@ -82,8 +82,8 @@ object DrivingDemoRepository {
                 scenarioNumber = i,
                 title = meta.title,
                 titleFil = meta.title,
-                description = meta.hazardIdentified,
-                descriptionFil = meta.hazardIdentifiedFil,
+                description = meta.safeActionSummary,
+                descriptionFil = meta.safeActionSummaryFil,
                 hazardCategory = meta.hazardCategory,
                 hazardCategoryFil = meta.hazardCategory,
                 legalReference = meta.legalReference,
@@ -111,7 +111,7 @@ object DrivingDemoRepository {
                 safetyPrinciple = sc?.safetyPrinciple ?: meta.legalReference,
                 weatherCondition = sc?.weather ?: "Clear Daylight",
                 roadCondition = sc?.roadGripReduction ?: "0% Grip Loss",
-                videoDurationSec = 10,
+                videoDurationSec = 14,
                 videoStatus = "VERIFIED_3D_MOTION"
             )
 
@@ -225,15 +225,15 @@ object DrivingDemoRepository {
             val cacheDir = File(context.cacheDir, "demonstrations")
             if (!cacheDir.exists()) cacheDir.mkdirs()
 
-            // Version 6 guarantees that all previous cached videos are invalidated and superseded by Dagami v6
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v6.mp4")
+            // Version 7 guarantees that all previous cached videos are invalidated and superseded by 3D ModernGL v7
+            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v7.mp4")
             if (targetFile.exists() && targetFile.length() > 50000L) {
                 return@withContext Uri.fromFile(targetFile)
             }
 
             // Cleanup obsolete legacy versions to prevent storage bloat
             try {
-                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4").forEach { oldVer ->
+                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4", "_v6.mp4").forEach { oldVer ->
                     val oldFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}$oldVer")
                     if (oldFile.exists()) oldFile.delete()
                 }
@@ -249,7 +249,7 @@ object DrivingDemoRepository {
             for (path in candidatePaths) {
                 try {
                     context.assets.open(path).use { input ->
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v6.tmp")
+                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v7.tmp")
                         FileOutputStream(tempFile).use { output ->
                             input.copyTo(output)
                         }

@@ -2,6 +2,7 @@ package com.example.gamifiedroadsafetyawareness.ui.components
 
 import android.content.Context
 import android.net.Uri
+import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.annotation.OptIn
@@ -45,6 +46,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
+import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.DrivingDemoMetadata
 import com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
@@ -240,12 +242,12 @@ fun DrivingDemoPlayer(
                     showControls = !showControls
                 }
         ) {
-            // LAYER 1: ExoPlayer Hardware Surface
-            if (exoPlayer != null && !videoError) {
-                key(resolvedUri) {
+            // LAYER 1: ExoPlayer Hardware TextureView Surface (single active surface prevents black screen)
+            if (exoPlayer != null && !videoError && (isFull == isFullscreen)) {
+                key(resolvedUri, isFull) {
                     AndroidView(
                         factory = { ctx ->
-                            PlayerView(ctx).apply {
+                            (LayoutInflater.from(ctx).inflate(R.layout.view_exo_texture_player, null) as PlayerView).apply {
                                 player = exoPlayer
                                 useController = false
                                 setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
@@ -258,6 +260,11 @@ fun DrivingDemoPlayer(
                         update = { playerView ->
                             if (playerView.player != exoPlayer) {
                                 playerView.player = exoPlayer
+                            }
+                        },
+                        onRelease = { playerView ->
+                            if (playerView.player == exoPlayer) {
+                                playerView.player = null
                             }
                         },
                         modifier = Modifier.fillMaxSize()
@@ -380,7 +387,7 @@ fun DrivingDemoPlayer(
                                 modifier = Modifier.size(12.dp)
                             )
                             Text(
-                                text = if (isFilipino) "Tamang Kilos â€¢ Yugto $activeStageIndex/3" else "Proper Action â€¢ Stage $activeStageIndex/3",
+                                text = if (isFilipino) "Tamang Kilos • Yugto $activeStageIndex/3" else "Proper Action • Stage $activeStageIndex/3",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 10.sp

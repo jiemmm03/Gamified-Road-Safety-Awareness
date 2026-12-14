@@ -255,7 +255,7 @@ fun DrivingDemoDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     AppButton(
-                        text = if (isFilipino) "Naiintindihan Ko Na âœ• Magpatuloy" else "Understood â€¢ Continue",
+                        text = if (isFilipino) "Naiintindihan Ko Na • Magpatuloy" else "Understood • Continue",
                         onClick = {
                             onContinue?.invoke() ?: onDismiss()
                         },
