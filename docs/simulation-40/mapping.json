@@ -1,0 +1,1112 @@
+{
+ "targets": [
+  {
+   "simId": "SIM-001",
+   "title": "Pedestrian Crossing",
+   "decision": "reuse",
+   "existingScenarioNumber": 1,
+   "existingId": "sim_01",
+   "existingTitle": "Pedestrian Crosswalk Near Dagami Public Market",
+   "manualApprovalRequired": false,
+   "note": "Both: marked crosswalk, pedestrians, slow and stop to yield.",
+   "topMatches": [
+    {
+     "existingId": "sim_01",
+     "scenarioNumber": 1,
+     "score": 0.224
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.114
+    },
+    {
+     "existingId": "sim_12",
+     "scenarioNumber": 12,
+     "score": 0.099
+    }
+   ]
+  },
+  {
+   "simId": "SIM-002",
+   "title": "Changing Traffic Light",
+   "decision": "reuse",
+   "existingScenarioNumber": 2,
+   "existingId": "sim_02",
+   "existingTitle": "The Amber (Yellow) Traffic Light Dilemma at Poblacion Intersection",
+   "manualApprovalRequired": false,
+   "note": "Both: green-to-amber at ~40 km/h, stop smoothly if safe.",
+   "topMatches": [
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.426
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.099
+    },
+    {
+     "existingId": "sim_15",
+     "scenarioNumber": 15,
+     "score": 0.076
+    }
+   ]
+  },
+  {
+   "simId": "SIM-003",
+   "title": "Motorcycle Blind Spot",
+   "decision": "partial",
+   "existingScenarioNumber": 5,
+   "existingId": "sim_05",
+   "existingTitle": "Right Turn Across a Barangay Bicycle & Motorcycle Lane",
+   "manualApprovalRequired": true,
+   "note": "Both teach a blind-spot check before moving across a motorcycle's path; #5 is a right turn, SIM-003 a left lane change. #14 (motorcycle beside a truck) is related.",
+   "topMatches": [
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.338
+    },
+    {
+     "existingId": "sim_05",
+     "scenarioNumber": 5,
+     "score": 0.196
+    },
+    {
+     "existingId": "sim_19",
+     "scenarioNumber": 19,
+     "score": 0.155
+    }
+   ]
+  },
+  {
+   "simId": "SIM-004",
+   "title": "Sudden Braking",
+   "decision": "partial",
+   "existingScenarioNumber": 8,
+   "existingId": "sim_08",
+   "existingTitle": "Emergency Braking Behind a Jeepney Stopping Without Signals",
+   "manualApprovalRequired": true,
+   "note": "Existing #8 is a jeepney stopping abruptly ahead; SIM-004 is generic sudden braking by the lead vehicle. Overlaps with SIM-025.",
+   "topMatches": [
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.121
+    },
+    {
+     "existingId": "sim_17",
+     "scenarioNumber": 17,
+     "score": 0.08
+    },
+    {
+     "existingId": "sim_16",
+     "scenarioNumber": 16,
+     "score": 0.078
+    }
+   ]
+  },
+  {
+   "simId": "SIM-005",
+   "title": "Heavy Rain",
+   "decision": "reuse",
+   "existingScenarioNumber": 7,
+   "existingId": "sim_07",
+   "existingTitle": "Sudden Tropical Monsoon Downpour on Worn Asphalt",
+   "manualApprovalRequired": false,
+   "note": "Both: heavy rain, reduced visibility; slow down, increase following distance, lights on.",
+   "topMatches": [
+    {
+     "existingId": "sim_07",
+     "scenarioNumber": 7,
+     "score": 0.327
+    },
+    {
+     "existingId": "sim_11",
+     "scenarioNumber": 11,
+     "score": 0.128
+    },
+    {
+     "existingId": "sim_20",
+     "scenarioNumber": 20,
+     "score": 0.091
+    }
+   ]
+  },
+  {
+   "simId": "SIM-006",
+   "title": "Road Obstruction",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.08
+    },
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.079
+    },
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.063
+    }
+   ]
+  },
+  {
+   "simId": "SIM-007",
+   "title": "Emergency Vehicle",
+   "decision": "reuse",
+   "existingScenarioNumber": 18,
+   "existingId": "sim_18",
+   "existingTitle": "Yielding to a Code-3 Ambulance on a Narrow Two-Lane Bridge Approach",
+   "manualApprovalRequired": false,
+   "note": "Both: emergency vehicle with siren approaching; move aside safely and let it pass.",
+   "topMatches": [
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.18
+    },
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.178
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.092
+    }
+   ]
+  },
+  {
+   "simId": "SIM-008",
+   "title": "Unsafe Overtaking",
+   "decision": "reuse",
+   "existingScenarioNumber": 9,
+   "existingId": "sim_09",
+   "existingTitle": "Overtaking a Slow-Moving Cargo Truck on a Two-Lane Highway",
+   "manualApprovalRequired": false,
+   "note": "Both: unsafe overtaking with limited sight distance/oncoming traffic; stay behind.",
+   "topMatches": [
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.218
+    },
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.08
+    },
+    {
+     "existingId": "sim_19",
+     "scenarioNumber": 19,
+     "score": 0.065
+    }
+   ]
+  },
+  {
+   "simId": "SIM-009",
+   "title": "School Zone",
+   "decision": "reuse",
+   "existingScenarioNumber": 3,
+   "existingId": "sim_03",
+   "existingTitle": "Active School Zone Dismissal at Dagami Central School",
+   "manualApprovalRequired": false,
+   "note": "Both: active school zone with children; slow down and be ready to stop. Existing record states a 20 km/h limit (see validation report).",
+   "topMatches": [
+    {
+     "existingId": "sim_03",
+     "scenarioNumber": 3,
+     "score": 0.562
+    },
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.061
+    },
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.049
+    }
+   ]
+  },
+  {
+   "simId": "SIM-010",
+   "title": "Motorcycle Traffic",
+   "decision": "partial",
+   "existingScenarioNumber": 14,
+   "existingId": "sim_14",
+   "existingTitle": "Motorcycle Lane-Splitting Inside a Truck's Blind Spot ('No-Zone')",
+   "manualApprovalRequired": true,
+   "note": "#14 has a motorcycle squeezing beside you; SIM-010 is general dense motorcycle traffic (predictable lane position).",
+   "topMatches": [
+    {
+     "existingId": "sim_05",
+     "scenarioNumber": 5,
+     "score": 0.113
+    },
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.093
+    },
+    {
+     "existingId": "sim_03",
+     "scenarioNumber": 3,
+     "score": 0.061
+    }
+   ]
+  },
+  {
+   "simId": "SIM-011",
+   "title": "Intersection Conflict",
+   "decision": "partial",
+   "existingScenarioNumber": 4,
+   "existingId": "sim_04",
+   "existingTitle": "Four-Way Uncontrolled Barangay Intersection Stop Sign",
+   "manualApprovalRequired": true,
+   "note": "Existing #4 is a STOP sign with a vehicle on the right; SIM-011 is a general intersection conflict.",
+   "topMatches": [
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.311
+    },
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.135
+    },
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.085
+    }
+   ]
+  },
+  {
+   "simId": "SIM-012",
+   "title": "Night Driving",
+   "decision": "reuse",
+   "existingScenarioNumber": 11,
+   "existingId": "sim_11",
+   "existingTitle": "Blinding High-Beam Glare on an Unlit Barangay Road at Night",
+   "manualApprovalRequired": false,
+   "note": "Both: night driving with oncoming high beams/low visibility.",
+   "topMatches": [
+    {
+     "existingId": "sim_11",
+     "scenarioNumber": 11,
+     "score": 0.43
+    },
+    {
+     "existingId": "sim_19",
+     "scenarioNumber": 19,
+     "score": 0.152
+    },
+    {
+     "existingId": "sim_12",
+     "scenarioNumber": 12,
+     "score": 0.075
+    }
+   ]
+  },
+  {
+   "simId": "SIM-013",
+   "title": "Distracted Driving",
+   "decision": "reuse",
+   "existingScenarioNumber": 15,
+   "existingId": "sim_15",
+   "existingTitle": "Incoming Phone Call & Navigation Alert While Driving in Traffic",
+   "manualApprovalRequired": false,
+   "note": "Both: mobile phone distraction; do not use the phone while driving.",
+   "topMatches": [
+    {
+     "existingId": "sim_15",
+     "scenarioNumber": 15,
+     "score": 0.229
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.032
+    },
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.03
+    }
+   ]
+  },
+  {
+   "simId": "SIM-014",
+   "title": "Fatigued Driving",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_15",
+     "scenarioNumber": 15,
+     "score": 0.024
+    },
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.023
+    },
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.019
+    }
+   ]
+  },
+  {
+   "simId": "SIM-015",
+   "title": "Traffic Sign Recognition",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.26
+    },
+    {
+     "existingId": "sim_05",
+     "scenarioNumber": 5,
+     "score": 0.181
+    },
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.092
+    }
+   ]
+  },
+  {
+   "simId": "SIM-016",
+   "title": "Slippery Road",
+   "decision": "partial",
+   "existingScenarioNumber": 17,
+   "existingId": "sim_17",
+   "existingTitle": "Severe Hydroplaning on Flooded Highway Ruts",
+   "manualApprovalRequired": true,
+   "note": "Both are traction loss (ease off, no harsh braking); #17 is front-wheel hydroplaning in standing water, SIM-016 a rear-wheel slide in a curve.",
+   "topMatches": [
+    {
+     "existingId": "sim_17",
+     "scenarioNumber": 17,
+     "score": 0.116
+    },
+    {
+     "existingId": "sim_07",
+     "scenarioNumber": 7,
+     "score": 0.072
+    },
+    {
+     "existingId": "sim_16",
+     "scenarioNumber": 16,
+     "score": 0.056
+    }
+   ]
+  },
+  {
+   "simId": "SIM-017",
+   "title": "Aggressive Driver",
+   "decision": "reuse",
+   "existingScenarioNumber": 6,
+   "existingId": "sim_06",
+   "existingTitle": "Aggressive Tailgating on the Dagami–Tanauan Provincial Road",
+   "manualApprovalRequired": false,
+   "note": "Both: aggressive/tailgating driver; do not retaliate, give way.",
+   "topMatches": [
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.219
+    },
+    {
+     "existingId": "sim_11",
+     "scenarioNumber": 11,
+     "score": 0.07
+    },
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.026
+    }
+   ]
+  },
+  {
+   "simId": "SIM-018",
+   "title": "Sudden Pedestrian Hazard",
+   "decision": "reuse",
+   "existingScenarioNumber": 10,
+   "existingId": "sim_10",
+   "existingTitle": "Sudden Jaywalker Emerging Behind a Parked Bus",
+   "manualApprovalRequired": false,
+   "note": "Both: pedestrian/child suddenly emerging; controlled emergency braking.",
+   "topMatches": [
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.133
+    },
+    {
+     "existingId": "sim_10",
+     "scenarioNumber": 10,
+     "score": 0.123
+    },
+    {
+     "existingId": "sim_01",
+     "scenarioNumber": 1,
+     "score": 0.116
+    }
+   ]
+  },
+  {
+   "simId": "SIM-019",
+   "title": "Vehicle/Tire Problem",
+   "decision": "reuse",
+   "existingScenarioNumber": 20,
+   "existingId": "sim_20",
+   "existingTitle": "High-Speed Front Tire Blowout on the Leyte Provincial Highway",
+   "manualApprovalRequired": false,
+   "note": "Both: front tire blowout at speed; grip wheel, ease off, no harsh braking. Note the number shift: SIM-019 is existing sim_20.",
+   "topMatches": [
+    {
+     "existingId": "sim_20",
+     "scenarioNumber": 20,
+     "score": 0.42
+    },
+    {
+     "existingId": "sim_17",
+     "scenarioNumber": 17,
+     "score": 0.203
+    },
+    {
+     "existingId": "sim_16",
+     "scenarioNumber": 16,
+     "score": 0.111
+    }
+   ]
+  },
+  {
+   "simId": "SIM-020",
+   "title": "Complex Road-Safety Scenario",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.093
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.08
+    },
+    {
+     "existingId": "sim_01",
+     "scenarioNumber": 1,
+     "score": 0.063
+    }
+   ]
+  },
+  {
+   "simId": "SIM-021",
+   "title": "Driving Through a Flooded Road",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_17",
+     "scenarioNumber": 17,
+     "score": 0.12
+    },
+    {
+     "existingId": "sim_07",
+     "scenarioNumber": 7,
+     "score": 0.072
+    },
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.039
+    }
+   ]
+  },
+  {
+   "simId": "SIM-022",
+   "title": "Approaching a Railway Level Crossing",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_12",
+     "scenarioNumber": 12,
+     "score": 0.064
+    },
+    {
+     "existingId": "sim_01",
+     "scenarioNumber": 1,
+     "score": 0.054
+    },
+    {
+     "existingId": "sim_03",
+     "scenarioNumber": 3,
+     "score": 0.043
+    }
+   ]
+  },
+  {
+   "simId": "SIM-023",
+   "title": "Entering a Roundabout",
+   "decision": "reuse",
+   "existingScenarioNumber": 13,
+   "existingId": "sim_13",
+   "existingTitle": "Navigating a Multi-Lane Roundabout / Rotonda Yield",
+   "manualApprovalRequired": false,
+   "note": "Both: roundabout entry; yield to traffic already circulating.",
+   "topMatches": [
+    {
+     "existingId": "sim_13",
+     "scenarioNumber": 13,
+     "score": 0.354
+    },
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.071
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.058
+    }
+   ]
+  },
+  {
+   "simId": "SIM-024",
+   "title": "Merging Into a Busy Highway",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.059
+    },
+    {
+     "existingId": "sim_20",
+     "scenarioNumber": 20,
+     "score": 0.054
+    },
+    {
+     "existingId": "sim_19",
+     "scenarioNumber": 19,
+     "score": 0.054
+    }
+   ]
+  },
+  {
+   "simId": "SIM-025",
+   "title": "Jeepney Suddenly Stops to Load Passengers",
+   "decision": "reuse",
+   "existingScenarioNumber": 8,
+   "existingId": "sim_08",
+   "existingTitle": "Emergency Braking Behind a Jeepney Stopping Without Signals",
+   "manualApprovalRequired": false,
+   "note": "Both: jeepney suddenly stops to load passengers; keep distance, brake smoothly, do not swerve blindly.",
+   "topMatches": [
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.278
+    },
+    {
+     "existingId": "sim_01",
+     "scenarioNumber": 1,
+     "score": 0.062
+    },
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.035
+    }
+   ]
+  },
+  {
+   "simId": "SIM-026",
+   "title": "Sharing a Narrow Road With a Tricycle",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.105
+    },
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.093
+    },
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.064
+    }
+   ]
+  },
+  {
+   "simId": "SIM-027",
+   "title": "Road Construction With a Flag Person",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.034
+    },
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.033
+    },
+    {
+     "existingId": "sim_15",
+     "scenarioNumber": 15,
+     "score": 0.02
+    }
+   ]
+  },
+  {
+   "simId": "SIM-028",
+   "title": "Passing Through a Narrow Bridge",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.447
+    },
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.221
+    },
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.079
+    }
+   ]
+  },
+  {
+   "simId": "SIM-029",
+   "title": "Starting on a Steep Uphill Road",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_16",
+     "scenarioNumber": 16,
+     "score": 0.132
+    },
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.05
+    },
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.045
+    }
+   ]
+  },
+  {
+   "simId": "SIM-030",
+   "title": "Descending a Steep Mountain Road",
+   "decision": "partial",
+   "existingScenarioNumber": 16,
+   "existingId": "sim_16",
+   "existingTitle": "Sudden Brake Fade / Hydraulic Failure on a Steep Upland Descent",
+   "manualApprovalRequired": true,
+   "note": "Same descent, different decision: SIM-030 is preventing brake fade (lower gear, engine braking); existing #16 is total brake failure (pump brakes, downshift, parking brake).",
+   "topMatches": [
+    {
+     "existingId": "sim_16",
+     "scenarioNumber": 16,
+     "score": 0.327
+    },
+    {
+     "existingId": "sim_19",
+     "scenarioNumber": 19,
+     "score": 0.069
+    },
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.058
+    }
+   ]
+  },
+  {
+   "simId": "SIM-031",
+   "title": "Unprotected Left Turn at an Intersection",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_05",
+     "scenarioNumber": 5,
+     "score": 0.21
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.149
+    },
+    {
+     "existingId": "sim_13",
+     "scenarioNumber": 13,
+     "score": 0.107
+    }
+   ]
+  },
+  {
+   "simId": "SIM-032",
+   "title": "Avoiding a Wrong-Way Vehicle",
+   "decision": "partial",
+   "existingScenarioNumber": 19,
+   "existingId": "sim_19",
+   "existingTitle": "Blind Mountain Curve Encroachment by an Overloaded Oncoming Truck",
+   "manualApprovalRequired": true,
+   "note": "Both: oncoming vehicle in your lane; #19 is a truck swinging wide on a blind curve at night, SIM-032 a wrong-way vehicle on a straight provincial road.",
+   "topMatches": [
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.093
+    },
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.056
+    },
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.051
+    }
+   ]
+  },
+  {
+   "simId": "SIM-033",
+   "title": "Livestock Crossing a Rural Road",
+   "decision": "reuse",
+   "existingScenarioNumber": 12,
+   "existingId": "sim_12",
+   "existingTitle": "Unsecured Carabao / Livestock Crossing on a Rural Farm-to-Market Road",
+   "manualApprovalRequired": false,
+   "note": "Both: livestock on a rural road; slow down and wait, no honking stampede.",
+   "topMatches": [
+    {
+     "existingId": "sim_12",
+     "scenarioNumber": 12,
+     "score": 0.412
+    },
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.053
+    },
+    {
+     "existingId": "sim_05",
+     "scenarioNumber": 5,
+     "score": 0.044
+    }
+   ]
+  },
+  {
+   "simId": "SIM-034",
+   "title": "Passenger Suddenly Opens a Vehicle Door",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.092
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.04
+    },
+    {
+     "existingId": "sim_10",
+     "scenarioNumber": 10,
+     "score": 0.036
+    }
+   ]
+  },
+  {
+   "simId": "SIM-035",
+   "title": "Unsecured Cargo Shifts During Driving",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.13
+    },
+    {
+     "existingId": "sim_19",
+     "scenarioNumber": 19,
+     "score": 0.105
+    },
+    {
+     "existingId": "sim_20",
+     "scenarioNumber": 20,
+     "score": 0.066
+    }
+   ]
+  },
+  {
+   "simId": "SIM-036",
+   "title": "Parking on a Sloping Roadside",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_15",
+     "scenarioNumber": 15,
+     "score": 0.144
+    },
+    {
+     "existingId": "sim_16",
+     "scenarioNumber": 16,
+     "score": 0.072
+    },
+    {
+     "existingId": "sim_10",
+     "scenarioNumber": 10,
+     "score": 0.018
+    }
+   ]
+  },
+  {
+   "simId": "SIM-037",
+   "title": "Approaching a Toll Plaza",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_09",
+     "scenarioNumber": 9,
+     "score": 0.035
+    },
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.03
+    },
+    {
+     "existingId": "sim_14",
+     "scenarioNumber": 14,
+     "score": 0.027
+    }
+   ]
+  },
+  {
+   "simId": "SIM-038",
+   "title": "Entering a Ferry Loading Ramp",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_18",
+     "scenarioNumber": 18,
+     "score": 0.055
+    },
+    {
+     "existingId": "sim_08",
+     "scenarioNumber": 8,
+     "score": 0.037
+    },
+    {
+     "existingId": "sim_03",
+     "scenarioNumber": 3,
+     "score": 0.027
+    }
+   ]
+  },
+  {
+   "simId": "SIM-039",
+   "title": "Approaching a Road With Loose Gravel",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_20",
+     "scenarioNumber": 20,
+     "score": 0.077
+    },
+    {
+     "existingId": "sim_07",
+     "scenarioNumber": 7,
+     "score": 0.054
+    },
+    {
+     "existingId": "sim_06",
+     "scenarioNumber": 6,
+     "score": 0.039
+    }
+   ]
+  },
+  {
+   "simId": "SIM-040",
+   "title": "Multiple Hazards at a Busy Barangay Intersection",
+   "decision": "new",
+   "existingScenarioNumber": null,
+   "existingId": null,
+   "existingTitle": null,
+   "manualApprovalRequired": true,
+   "note": "No existing question covers this situation.",
+   "topMatches": [
+    {
+     "existingId": "sim_04",
+     "scenarioNumber": 4,
+     "score": 0.204
+    },
+    {
+     "existingId": "sim_05",
+     "scenarioNumber": 5,
+     "score": 0.09
+    },
+    {
+     "existingId": "sim_02",
+     "scenarioNumber": 2,
+     "score": 0.067
+    }
+   ]
+  }
+ ],
+ "internalOverlap": [
+  [
+   0.371,
+   "SIM-001",
+   "SIM-022"
+  ],
+  [
+   0.365,
+   "SIM-020",
+   "SIM-040"
+  ],
+  [
+   0.294,
+   "SIM-011",
+   "SIM-031"
+  ],
+  [
+   0.287,
+   "SIM-026",
+   "SIM-028"
+  ],
+  [
+   0.269,
+   "SIM-004",
+   "SIM-018"
+  ]
+ ],
+ "unmatchedExisting": []
+}
