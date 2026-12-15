@@ -9,7 +9,7 @@ Last updated 2026-12-15. Every stage below is marked with what was actually done
 | 3 | Duplicate check | done (report) | [DUPLICATE_REPORT.md](DUPLICATE_REPORT.md), [mapping.json](mapping.json) |
 | 4 | Question validation | done (desk review); **instructor review pending** | [VALIDATION_REPORT.md](VALIDATION_REPORT.md) |
 | 5 | Video storyboard validation | done for the instructions as written; SIM-016/029/036 need a decision | VALIDATION_REPORT.md §5 |
-| 6 | Three sample videos (SIM-001, SIM-019, SIM-020) | **not produced** | See "Why the samples are not produced" |
+| 6 | Three sample videos (SIM-001, SIM-019, SIM-020) | **not produced**; prompts and checker ready | [VIDEO_SPECS_40.md](VIDEO_SPECS_40.md), `tools/simulation_40/check_samples.py` |
 | 7 | User approval | waiting | — |
 | 8–15 | Production, per-video validation, integration, DB verification, performance, security, regression, release | not started | Blocked on 6–7 |
 
@@ -37,8 +37,11 @@ The three samples must be photorealistic first-person driving footage that match
 or anything assembled from stills, as the samples would break the brief.
 
 The kit for when footage exists:
-- `docs/simulation-videos/VIDEO_SPECS.md`: shot-by-shot prompts (written for the 20 existing questions; extend for new SIM ids).
-- `tools/simulation_videos/import_clips.py`: rejects clips that are low-resolution, too short or long, frozen, static, or duplicated, then encodes and contact-sheets them.
+- [VIDEO_SPECS_40.md](VIDEO_SPECS_40.md): ready-to-paste Part A/Part B prompts and a review checklist for the three samples;
+  draft prompts for 34 others (built only from the question text); SIM-016, SIM-029 and SIM-036 blocked pending instructor input.
+- `tools/simulation_40/check_samples.py <folder>`: checks `SIM-NNN.mp4` (or `_partA`/`_partB`) clips without installing them.
+  It rejects low-resolution, wrong-length, frozen or static clips, and any clip that is the same picture as a video the app already ships.
+  Tested on 2026-12-15: the reference video passed; a copy of `scenario_20.mp4`, a 6 s clip, a lone part A and an invalid id were rejected.
 - `tools/simulation_40/build_manifest.py`: the SIM-001..SIM-040 manifest ([VIDEO_MANIFEST.md](VIDEO_MANIFEST.md)), with checksums.
 
 The tools only check form, not content. Each video still has to be watched and approved individually against its question.
@@ -58,4 +61,5 @@ The tools only check form, not content. Each video still has to be watched and a
 ```
 python -I tools/simulation_40/compare.py
 python -I tools/simulation_40/build_manifest.py
+python -I tools/simulation_40/generate_specs40.py
 ```
