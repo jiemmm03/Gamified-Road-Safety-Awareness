@@ -385,12 +385,12 @@ private fun RoadSafetyAuthenticatedHost(
 
     val userProgress by remember(loggedInUsername) {
         if (loggedInUsername.isNotBlank()) xpManager.observeProgress(loggedInUsername) else flowOf(null)
-    }.collectAsState(initial = null)
+    }.collectAsStateWithLifecycle(initialValue = null)
     var lastSimXpEarned by remember { mutableIntStateOf(0) }
     var lastSimLeveledUp by remember { mutableStateOf(false) }
     var lastSimNewLevel by remember { mutableIntStateOf(1) }
 
-    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
+    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsStateWithLifecycle()
 
     fun logUserAction(
         actionType: ActionType,

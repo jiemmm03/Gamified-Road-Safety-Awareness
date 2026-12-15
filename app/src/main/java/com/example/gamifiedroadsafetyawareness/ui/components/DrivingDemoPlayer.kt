@@ -117,6 +117,8 @@ fun DrivingDemoPlayer(
         }
     }
 
+    PausePlayerWhenBackgrounded(exoPlayer)
+
     // Attach lifecycle and first-frame listener
     DisposableEffect(exoPlayer) {
         val player = exoPlayer ?: return@DisposableEffect onDispose {}

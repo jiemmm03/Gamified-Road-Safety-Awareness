@@ -483,6 +483,18 @@ object SimulationAssetRegistry {
         )
     )
 
+    // Single source of truth for bundled simulation asset paths.
+    // The "proper maneuver" demonstration IS the main scenario video (they were byte-identical
+    // duplicates), so both resolve to scenario_NN.mp4 and only one copy ships in the APK.
+    fun properVideoAssetPath(scenarioNumber: Int): String =
+        String.format(java.util.Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber)
+
+    fun wrongVideoAssetPath(scenarioNumber: Int): String =
+        String.format(java.util.Locale.US, "demonstrations/scenario_%02d_wrong.mp4", scenarioNumber)
+
+    fun posterAssetPath(scenarioNumber: Int): String =
+        String.format(java.util.Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber)
+
     fun getMetadata(scenarioNumber: Int): SimulationAssetMetadata {
         return registry[scenarioNumber] ?: registry.values.first()
     }

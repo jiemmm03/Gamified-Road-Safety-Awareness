@@ -48,13 +48,15 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.SimulationAssetRegistry
 import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.util.Locale
-import java.io.InputStream
 
 // RoadSafe AI Navy & Gold Palette
 private val RoadSafeNavyDark = Color(0xFF0A1628)
@@ -78,12 +80,7 @@ object ScenarioAssetLoader {
             memoryCache[cacheKey]?.let { return it }
         }
 
-        val candidatePaths = listOf(
-            String.format(Locale.US, "scenarios/scenario_%02d.jpg", scenarioNumber),
-            String.format(Locale.US, "scenarios/scenario_%d.jpg", scenarioNumber),
-            String.format(Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber),
-            String.format(Locale.US, "scenarios/scenario_%02d.png", scenarioNumber)
-        )
+        val candidatePaths = listOf(SimulationAssetRegistry.posterAssetPath(scenarioNumber))
 
         for (path in candidatePaths) {
             try {
@@ -118,37 +115,33 @@ object ScenarioAssetLoader {
         }
         return null
     }
+}
 
-    fun hasVideoAsset(context: Context, scenarioNumber: Int): Boolean {
-        val candidatePaths = listOf(
-            String.format(Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber),
-            String.format(Locale.US, "demonstrations/scenario_%d.mp4", scenarioNumber)
-        )
-        for (path in candidatePaths) {
-            try {
-                context.assets.open(path).use { return true }
-            } catch (_: Throwable) {
-                // Not found
-            }
-        }
-        return false
-    }
-
-    fun getVideoAssetUri(context: Context, scenarioNumber: Int): Uri? {
-        val candidatePaths = listOf(
-            String.format(Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber),
-            String.format(Locale.US, "demonstrations/scenario_%d.mp4", scenarioNumber)
-        )
-        for (path in candidatePaths) {
-            try {
-                context.assets.open(path).use {
-                    return Uri.parse("asset:///$path")
+/**
+ * Pauses [player] while the host Activity is stopped (app in background / screen off) and resumes
+ * it on return if it was playing. Prevents video decoding from draining battery off-screen.
+ */
+@Composable
+internal fun PausePlayerWhenBackgrounded(player: Player?) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(player, lifecycleOwner) {
+        if (player == null) return@DisposableEffect onDispose {}
+        var resumeOnStart = false
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> {
+                    resumeOnStart = player.playWhenReady
+                    player.pause()
                 }
-            } catch (_: Throwable) {
-                // Next
+                Lifecycle.Event.ON_START -> if (resumeOnStart) {
+                    resumeOnStart = false
+                    player.play()
+                }
+                else -> Unit
             }
         }
-        return null
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 }
 
@@ -208,6 +201,8 @@ fun Media3SimulationVideoPlayer(
             null
         }
     }
+
+    PausePlayerWhenBackgrounded(exoPlayer)
 
     // Attach ExoPlayer listener and progress polling
     DisposableEffect(exoPlayer) {

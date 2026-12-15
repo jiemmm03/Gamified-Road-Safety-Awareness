@@ -447,23 +447,6 @@ fun DifficultyBadge(difficulty: String) {
     }
 }
 
-@Composable
-fun XpBadge(xp: Int) {
-    Box(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-            .padding(horizontal = 8.dp, vertical = 2.dp)
-    ) {
-        Text(
-            text = "+$xp XP",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
-
 private fun formatTime(seconds: Int): String {
     val min = seconds / 60
     val sec = seconds % 60

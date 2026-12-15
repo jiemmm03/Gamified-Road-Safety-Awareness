@@ -1,5 +1,6 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -58,7 +59,7 @@ fun AdminSystemSettingsScreen(
     val syncManager = remember { FirebaseSyncManager.getInstance() }
     val auditManager = remember { AuditManager(context) }
 
-    val liveConfig by syncManager.appConfigFlow.collectAsState()
+    val liveConfig by syncManager.appConfigFlow.collectAsStateWithLifecycle()
 
     // Local mutable state initialized from live config
     var quizPassScore by remember(liveConfig) { mutableIntStateOf(liveConfig.quizPassingScore) }

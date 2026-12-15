@@ -1,5 +1,6 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -63,7 +64,7 @@ fun SimulationScreen(
     onSubmitDecision: ((DecisionOption) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
+    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsStateWithLifecycle()
     var sessionSeed by rememberSaveable { mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }) }
     var attemptRandomizeQuestions by rememberSaveable { mutableStateOf(true) }
     var attemptRandomizeChoices by rememberSaveable { mutableStateOf(true) }
@@ -1378,7 +1379,7 @@ private fun SimulationTelemetryStrip(
 
 /**
  * VisualSimulationScene renders the photorealistic driving scenario image
- * from assets/scenarios/scenario_XX.jpg during question evaluation.
+ * from assets/scenarios/scenario_XX.webp during question evaluation.
  * 3D video demonstrations are displayed after submission when an incorrect answer is selected.
  */
 @Composable

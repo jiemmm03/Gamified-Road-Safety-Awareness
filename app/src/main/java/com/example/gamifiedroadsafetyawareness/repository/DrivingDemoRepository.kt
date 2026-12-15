@@ -88,9 +88,9 @@ object DrivingDemoRepository {
                 hazardCategoryFil = meta.hazardCategory,
                 legalReference = meta.legalReference,
                 legalReferenceFil = meta.legalReferenceFil,
-                videoAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}.mp4",
+                videoAssetPath = SimulationAssetRegistry.properVideoAssetPath(i),
                 remoteVideoUrl = null,
-                posterAssetPath = "scenarios/scenario_${String.format(Locale.US, "%02d", i)}.jpg",
+                posterAssetPath = SimulationAssetRegistry.posterAssetPath(i),
                 remotePosterUrl = null,
                 stages = stages,
                 isEnabled = true,
@@ -103,8 +103,8 @@ object DrivingDemoRepository {
                 scenarioTitle = sc?.title ?: meta.title,
                 properManeuverVideoUrl = null,
                 whatWentWrongVideoUrl = null,
-                properManeuverAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}_proper.mp4",
-                whatWentWrongAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}_wrong.mp4",
+                properManeuverAssetPath = SimulationAssetRegistry.properVideoAssetPath(i),
+                whatWentWrongAssetPath = SimulationAssetRegistry.wrongVideoAssetPath(i),
                 incorrectAnswerMapping = sc?.options?.filter { !it.isCorrect }?.associate { it.label to it.riskLevel } ?: emptyMap(),
                 hazardDescription = sc?.hazardIdentified ?: meta.hazardIdentified,
                 recommendedAction = sc?.recommendedAction ?: meta.safeActionSummary,
@@ -239,46 +239,27 @@ object DrivingDemoRepository {
                 }
             } catch (_: Exception) {}
 
-            // 2. Try extract candidate from assets
-            val candidatePaths = listOf(
-                "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}.mp4",
-                "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4",
-                demo.videoAssetPath
-            )
-
-            for (path in candidatePaths) {
-                try {
-                    context.assets.open(path).use { input ->
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.tmp")
-                        FileOutputStream(tempFile).use { output ->
-                            input.copyTo(output)
-                        }
-                        if (targetFile.exists()) {
-                            targetFile.delete()
-                        }
-                        if (tempFile.renameTo(targetFile)) {
-                            return@withContext Uri.fromFile(targetFile)
-                        } else if (tempFile.exists() && tempFile.length() > 50000L) {
-                            tempFile.copyTo(targetFile, overwrite = true)
-                            tempFile.delete()
-                            if (targetFile.exists() && targetFile.length() > 50000L) {
-                                return@withContext Uri.fromFile(targetFile)
-                            }
-                        }
-                    }
-                } catch (e: Exception) {
-                    Log.w(TAG, "Failed extracting candidate asset $path", e)
-                }
-            }
-
-            // 3. Fallback to direct asset Uri with proper suffix first
-            val directAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}.mp4"
+            // 2. Extract the single bundled asset for this demonstration variant
+            val assetPath = if (isProperManeuver) demo.properManeuverAssetPath else demo.whatWentWrongAssetPath
             try {
-                context.assets.open(directAssetPath).close()
-                Uri.parse("asset:///$directAssetPath")
-            } catch (_: Exception) {
-                Uri.parse("asset:///demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4")
+                val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.tmp")
+                context.assets.open(assetPath).use { input ->
+                    FileOutputStream(tempFile).use { output -> input.copyTo(output) }
+                }
+                if (targetFile.exists()) targetFile.delete()
+                if (!tempFile.renameTo(targetFile)) {
+                    tempFile.copyTo(targetFile, overwrite = true)
+                    tempFile.delete()
+                }
+                if (targetFile.length() > 50000L) {
+                    return@withContext Uri.fromFile(targetFile)
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed extracting asset $assetPath", e)
             }
+
+            // 3. Fallback: stream directly from the APK asset (stored uncompressed)
+            Uri.parse("asset:///$assetPath")
         }
     }
 

@@ -292,11 +292,9 @@ fun AdminUserManagementScreen(
             onConfirm = {
                 val ok = authManager.deleteAccount(target.username)
                 if (ok) {
-                    val scope = (context as? androidx.lifecycle.LifecycleOwner)?.let {
-                        kotlinx.coroutines.GlobalScope.launch(Dispatchers.IO) {
-                            FirebaseSyncManager.getInstance().deleteCloudUser(target.username, currentAdminUsername)
-                        }
-                    }
+                    // LocalContext is a localized ContextWrapper (never a LifecycleOwner), so the old
+                    // cast-guarded launch silently skipped the cloud delete. Run it app-scoped instead.
+                    FirebaseSyncManager.getInstance().deleteCloudUserInBackground(target.username, currentAdminUsername)
                     Toast.makeText(context, "Account @${target.username} deleted permanently.", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(context, "Unable to delete account.", Toast.LENGTH_SHORT).show()

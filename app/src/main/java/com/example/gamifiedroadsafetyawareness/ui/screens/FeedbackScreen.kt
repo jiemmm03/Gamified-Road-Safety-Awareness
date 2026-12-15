@@ -25,13 +25,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.model.DecisionOption
-import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedXpCounter
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.ui.components.CelebrationBurst
-import com.example.gamifiedroadsafetyawareness.ui.components.LevelUpModal
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
@@ -47,7 +45,6 @@ fun FeedbackScreen(
     onReturnHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showLevelUpModal by remember(leveledUp) { mutableStateOf(leveledUp) }
     val isCorrect = selectedOption?.isCorrect == true
     val themeColor = if (isCorrect) EmeraldGreen else TrafficRed
     val icon = if (isCorrect) "✅" else "❌"

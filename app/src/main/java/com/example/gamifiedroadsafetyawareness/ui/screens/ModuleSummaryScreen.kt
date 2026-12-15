@@ -35,12 +35,10 @@ import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.model.XpAwardResult
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedProgressRing
-import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedXpCounter
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.CelebrationBurst
-import com.example.gamifiedroadsafetyawareness.ui.components.LevelUpModal
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
@@ -86,7 +84,6 @@ fun ModuleSummaryScreen(
     modifier: Modifier = Modifier
 ) {
     val celebrate = remember(attempt.id) { awardResult != null && attempt.scorePercent >= 75 }
-    var showLevelUpModal by remember(attempt.id) { mutableStateOf(awardResult?.leveledUp == true) }
     val (ratingLabel, ratingColor) = performanceRating(attempt.scorePercent)
     val accuracyPercent = if (attempt.correctCount + attempt.incorrectCount > 0) {
         (attempt.correctCount * 100) / (attempt.correctCount + attempt.incorrectCount)
@@ -214,24 +211,3 @@ private fun StatRow(label: String, value: String, valueColor: Color) {
     }
 }
 
-@Composable
-private fun RewardLine(label: String, xp: Int) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 3.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = "+$xp",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}

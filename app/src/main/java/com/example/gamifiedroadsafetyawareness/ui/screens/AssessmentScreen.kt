@@ -1,5 +1,6 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -52,7 +53,7 @@ fun AssessmentScreen(
 ) {
     val modules = MockData.learningModules.sortedBy { it.moduleType.ordinal }
     var moduleUnlockStatus by remember { mutableStateOf<Map<String, Pair<Boolean, String>>>(emptyMap()) }
-    val moduleSettingsState by GamificationConstants.ContentSettings.moduleSettingsFlow.collectAsState()
+    val moduleSettingsState by GamificationConstants.ContentSettings.moduleSettingsFlow.collectAsStateWithLifecycle()
 
     LaunchedEffect(username, xpManager) {
         val manager = xpManager ?: return@LaunchedEffect

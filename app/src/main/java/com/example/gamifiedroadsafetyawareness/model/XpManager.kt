@@ -60,24 +60,8 @@ class XpManager(context: Context) {
     fun observeProgress(username: String): Flow<UserProgressEntity?> =
         db.userProgressDao().observe(key(username))
 
-    suspend fun getLeaderboardData(usernames: List<String>): List<UserProgressEntity> {
-        val userIds = usernames.map { key(it) }.filter { it != "admin" }
-        userIds.forEach { ensureMigrated(it) }
-        return db.userProgressDao().getAll(userIds)
-    }
-
     suspend fun getUnlockedAchievementIds(username: String): Set<String> =
         db.achievementUnlockDao().getUnlockedIds(key(username)).toSet()
-
-    suspend fun getWeeklyXp(usernames: List<String>): Map<String, Int> {
-        val userIds = usernames.map { key(it) }.filter { it != "admin" }
-        val weekStart = LocalDate.now().minusDays(7)
-            .atStartOfDay(java.time.ZoneId.systemDefault())
-            .toInstant()
-            .toEpochMilli()
-        val rows = db.xpHistoryDao().getWeeklyXpForUsers(weekStart, userIds)
-        return rows.associate { it.userId to it.weeklyXp }
-    }
 
     /** Hours remaining today (local time) before the daily streak lapses if no activity happens. */
     fun hoursUntilStreakExpires(): Long {
@@ -136,23 +120,6 @@ class XpManager(context: Context) {
         return db.xpHistoryDao().getRecentForUser(userId, limit)
     }
 
-    /** Get all XP history across all users (admin). */
-    suspend fun getAllXpHistory(limit: Int = 100): List<XpHistoryEntity> {
-        return db.xpHistoryDao().getRecentAll(limit)
-    }
-
-    /** Admin manual XP adjustment with audit trail. */
-    suspend fun adjustXp(
-        username: String,
-        delta: Int,
-        adminNote: String,
-        adminUsername: String
-    ): XpAwardResult {
-        val userId = key(username)
-        ensureMigrated(userId)
-        return engine.awardManualAdjustment(userId, delta, adminNote, key(adminUsername))
-    }
-
     /** Get unlock status for all modules. */
     suspend fun getModuleUnlockStatus(username: String): Map<String, Pair<Boolean, String>> {
         val userId = key(username)
@@ -187,10 +154,6 @@ class XpManager(context: Context) {
     /** Get all users' progress (admin). */
     suspend fun getAllUsersProgress(): List<UserProgressEntity> =
         db.userProgressDao().getAllSorted()
-
-    /** Get top users by XP (admin). */
-    suspend fun getTopUsersByXp(limit: Int = 20): List<UserProgressEntity> =
-        db.userProgressDao().getTopByXp(limit)
 
     /** Achievement unlock counts across all users, keyed by achievement id (admin reports). */
     suspend fun getAchievementUnlockCounts(): Map<String, Int> =

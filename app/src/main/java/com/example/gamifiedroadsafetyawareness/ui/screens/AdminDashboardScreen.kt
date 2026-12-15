@@ -1,5 +1,6 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -115,7 +116,7 @@ fun AdminDashboardScreen(
 
     // ── 3. Live Firebase AppConfig ──────────────────────────────────────────
     val syncManager = remember { FirebaseSyncManager.getInstance() }
-    val appConfig by syncManager.appConfigFlow.collectAsState(initial = AppConfig())
+    val appConfig by syncManager.appConfigFlow.collectAsStateWithLifecycle()
     val isFirebaseAuthConnected = remember {
         runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false)
     }

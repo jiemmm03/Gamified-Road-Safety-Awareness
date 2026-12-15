@@ -118,11 +118,35 @@ class SimulationAssetRegistryTest {
         assertTrue("Scenarios asset directory must exist", dir.exists())
 
         for (i in 1..20) {
-            val fileName = String.format(java.util.Locale.US, "scenario_%02d.jpg", i)
+            val fileName = String.format(java.util.Locale.US, "scenario_%02d.webp", i)
             val file = java.io.File(dir, fileName)
             assertTrue("Scenario image $fileName must exist on disk", file.exists())
-            assertTrue("Scenario image $fileName must be at least 100KB (actual: ${file.length()} bytes)", file.length() > 100_000)
+            // WebP header: "RIFF" <size> "WEBP"
+            val header = file.inputStream().use { it.readNBytes(12) }
+            assertEquals("Scenario image $fileName must be a WebP file", "RIFF", String(header, 0, 4, Charsets.US_ASCII))
+            assertEquals("Scenario image $fileName must be a WebP file", "WEBP", String(header, 8, 4, Charsets.US_ASCII))
+            // A full 1280x720 photo is well over 50KB even as WebP; anything smaller is a placeholder.
+            assertTrue("Scenario image $fileName must be at least 50KB (actual: ${file.length()} bytes)", file.length() > 50_000)
         }
+    }
+
+    @Test
+    fun testEveryDemoAssetPathResolvesToABundledFile() {
+        val assetsDir = java.io.File("src/main/assets").takeIf { it.exists() } ?: java.io.File("app/src/main/assets")
+        val demos = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getAllDemos()
+        assertEquals(20, demos.size)
+        for (demo in demos) {
+            for (path in listOf(demo.videoAssetPath, demo.properManeuverAssetPath, demo.whatWentWrongAssetPath, demo.posterAssetPath)) {
+                assertTrue("Scenario ${demo.scenarioNumber}: asset '$path' is not bundled", java.io.File(assetsDir, path).isFile)
+            }
+            assertNotEquals(
+                "Scenario ${demo.scenarioNumber}: proper and wrong demonstrations must be different videos",
+                demo.properManeuverAssetPath, demo.whatWentWrongAssetPath
+            )
+        }
+        // Duplicate "_proper" copies were removed; the proper maneuver is the main scenario video.
+        val leftovers = java.io.File(assetsDir, "demonstrations").list { _, n -> n.endsWith("_proper.mp4") }.orEmpty()
+        assertTrue("Duplicate _proper videos re-added: ${leftovers.joinToString()}", leftovers.isEmpty())
     }
 
     @Test

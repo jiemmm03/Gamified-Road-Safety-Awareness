@@ -13,7 +13,10 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -707,51 +710,6 @@ class FirebaseSyncManager {
     }
 
     /**
-     * Fetch real-time cloud leaderboard ranks across all registered devices.
-     * Administrative accounts are excluded from learner leaderboard rankings.
-     */
-    suspend fun getCloudLeaderboard(limit: Long = 25): List<CloudLeaderboardEntry> {
-        return try {
-            val snapshot = firestore.collection(COLLECTION_USER_PROGRESS)
-                .orderBy("totalXp", Query.Direction.DESCENDING)
-                .limit(limit + 10)
-                .get()
-                .await()
-
-            snapshot.documents
-                .mapNotNull { doc ->
-                    val userId = doc.safeString("userId", "Anonymous")
-                    val role = doc.safeString("role", "").lowercase()
-                    if (userId.equals("admin", ignoreCase = true) || userId.equals("superadmin", ignoreCase = true) ||
-                        role == "admin" || role == "officer" || role == "super_admin" || role == "superadmin") {
-                        null
-                    } else {
-                        doc
-                    }
-                }
-                .take(limit.toInt())
-                .mapIndexedNotNull { index, doc ->
-                    try {
-                        val userId = doc.safeString("userId", "Anonymous")
-                        CloudLeaderboardEntry(
-                            rank = index + 1,
-                            userId = userId,
-                            displayName = doc.safeString("displayName", userId),
-                            totalXp = doc.safeInt("totalXp", 0),
-                            currentLevel = doc.safeInt("currentLevel", 1),
-                            streak = doc.safeInt("currentStreak", 0)
-                        )
-                    } catch (e: Exception) {
-                        null
-                    }
-                }
-        } catch (e: Exception) {
-            Log.w(tag, "Could not fetch cloud leaderboard: ${e.message}")
-            emptyList()
-        }
-    }
-
-    /**
      * Fetch all users tracked in Cloud Firestore along with their online presence and stats.
      */
     suspend fun getCloudUsers(): List<CloudUserStatus> {
@@ -1112,9 +1070,16 @@ class FirebaseSyncManager {
     /**
      * Real-time sync listener for module & quiz availability settings published by the web admin.
      */
+    // Process-wide listener registrations: attached at most once, so repeated startup runs
+    // (activity relaunch, retry) don't stack duplicate Firestore listeners and reads.
+    @Volatile private var moduleSettingsRegistration: com.google.firebase.firestore.ListenerRegistration? = null
+    @Volatile private var appConfigRegistration: com.google.firebase.firestore.ListenerRegistration? = null
+
+    @Synchronized
     fun listenToModuleSettings() {
+        if (moduleSettingsRegistration != null) return
         try {
-            firestore.collection("system_settings").document("modules")
+            moduleSettingsRegistration = firestore.collection("system_settings").document("modules")
                 .addSnapshotListener { snapshot, error ->
                     if (error != null || snapshot == null || !snapshot.exists()) return@addSnapshotListener
                     val data = snapshot.data ?: return@addSnapshotListener
@@ -1155,9 +1120,11 @@ class FirebaseSyncManager {
     /**
      * Real-time sync listener for central App Configuration from system_settings/app_config.
      */
+    @Synchronized
     fun listenToAppConfig() {
+        if (appConfigRegistration != null) return
         try {
-            firestore.collection("system_settings").document("app_config")
+            appConfigRegistration = firestore.collection("system_settings").document("app_config")
                 .addSnapshotListener { snapshot, error ->
                     if (error != null) {
                         Log.w(tag, "App config listen error: ${error.message}")
@@ -1774,6 +1741,14 @@ class FirebaseSyncManager {
         }
     }
 
+    // Outlives any single screen so fire-and-forget cloud writes complete after navigation.
+    private val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** Deletes the cloud records for [username] without tying the work to a UI scope. */
+    fun deleteCloudUserInBackground(username: String, adminUsername: String) {
+        backgroundScope.launch { deleteCloudUser(username, adminUsername) }
+    }
+
     /**
      * Delete a user account and associated cloud records with admin audit logging.
      */
@@ -1937,18 +1912,6 @@ class FirebaseSyncManager {
             }
     }
 }
-
-/**
- * Data model for cloud-synchronized driver leaderboard ranking
- */
-data class CloudLeaderboardEntry(
-    val rank: Int,
-    val userId: String,
-    val displayName: String,
-    val totalXp: Int,
-    val currentLevel: Int,
-    val streak: Int
-)
 
 /**
  * Data model for cloud-synchronized user login monitoring

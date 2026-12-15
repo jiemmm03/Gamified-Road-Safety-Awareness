@@ -49,64 +49,6 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 
 @Composable
-fun AnimatedXpCounter(
-    targetValue: Int,
-    modifier: Modifier = Modifier,
-    style: TextStyle = MaterialTheme.typography.titleLarge,
-    color: Color = MaterialTheme.colorScheme.primary,
-    prefix: String = "",
-    suffix: String = "",
-    durationMillis: Int = 800
-) {
-    var animatedValue by remember { mutableIntStateOf(0) }
-    LaunchedEffect(targetValue) {
-        animate(
-            initialValue = 0f,
-            targetValue = targetValue.toFloat(),
-            animationSpec = tween(durationMillis = durationMillis, easing = FastOutSlowInEasing)
-        ) { value, _ -> animatedValue = value.toInt() }
-    }
-    Text(
-        text = "$prefix$animatedValue$suffix",
-        style = style,
-        color = color,
-        modifier = modifier
-    )
-}
-
-@Composable
-fun StreakIndicator(
-    streakDays: Int,
-    modifier: Modifier = Modifier
-) {
-    // Gold marks a strong streak as an achievement, not a warning — red stays reserved for
-    // danger/error states per the police-theme palette rules.
-    val streakColor = if (streakDays >= 7) BadgeGold else AmberYellow
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(Dimens.cornerRadiusLarge))
-            .background(streakColor.copy(alpha = 0.12f))
-            .border(1.dp, streakColor.copy(alpha = 0.3f), RoundedCornerShape(Dimens.cornerRadiusLarge))
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.LocalFireDepartment,
-            contentDescription = "Streak",
-            tint = streakColor,
-            modifier = Modifier.size(18.dp)
-        )
-        Spacer(modifier = Modifier.width(4.dp))
-        Text(
-            text = "$streakDays day${if (streakDays == 1) "" else "s"} streak",
-            style = MaterialTheme.typography.labelMedium,
-            color = streakColor,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
-
-@Composable
 fun AnimatedProgressRing(
     progress: Float,
     modifier: Modifier = Modifier,
