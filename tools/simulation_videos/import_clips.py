@@ -33,7 +33,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-ASSETS = os.path.join(ROOT, "app", "src", "main", "assets", "demonstrations")
+ASSETS = os.path.join(ROOT, "demo_videos", "src", "main", "assets", "demonstrations")  # asset pack
 SPECS = os.path.join(ROOT, "docs", "simulation-videos", "video_specs.json")
 WORK = os.path.join(ROOT, "build", "simulation-video-review")
 REPORT = os.path.join(ROOT, "docs", "simulation-videos", "IMPORT_REPORT.md")

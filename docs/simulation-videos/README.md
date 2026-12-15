@@ -2,7 +2,7 @@
 
 When a learner answers a simulation question incorrectly, the app opens the correct-driving
 demonstration for that exact question and plays it automatically. Each question has one video:
-`app/src/main/assets/demonstrations/scenario_NN.mp4` (NN = question number, 01-20).
+`demo_videos/src/main/assets/demonstrations/scenario_NN.mp4` (Play Asset Delivery pack) (NN = question number, 01-20).
 
 ## Producing a video
 

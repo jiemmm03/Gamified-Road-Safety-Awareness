@@ -117,13 +117,24 @@ def cos(a, b):
 def main():
     targets = parse_targets(TARGETS.read_text(encoding="utf-8"))
     existing = extract_scenarios.load(str(SCENARIOS_KT))
-    vecs = tfidf([tokens(target_text(t)) for t in targets] + [tokens(existing_text(s)) for s in existing])
+    linked_ids = {s["simId"]: s["scenarioNumber"] for s in existing if s.get("simId")}
+    for sid, (dec, num, _) in MANUAL.items():
+        if dec == "reuse" and linked_ids.get(sid, num) != num:
+            raise SystemExit(f"{sid} should link to scenario {num}, found {linked_ids[sid]}")
+    # Similarity is measured against the original 20 only; imported SIM questions would match themselves.
+    original = [s for s in existing if s["scenarioNumber"] <= 20]
+    vecs = tfidf([tokens(target_text(t)) for t in targets] + [tokens(existing_text(s)) for s in original])
     tv, ev = vecs[:40], vecs[40:]
 
     rows = []
     for i, t in enumerate(targets):
-        scores = sorted(((cos(tv[i], ev[j]), existing[j]) for j in range(len(existing))), key=lambda x: -x[0])
+        scores = sorted(((cos(tv[i], ev[j]), original[j]) for j in range(len(original))), key=lambda x: -x[0])
         decision, num, note = MANUAL.get(t["id"], ("new", None, "No existing question covers this situation."))
+        linked = next((s for s in existing if s.get("simId") == t["id"]), None)
+        if linked and decision == "new":
+            decision, num, note = "present", linked["scenarioNumber"], "Already imported (linked by simId); nothing to add."
+        elif linked and linked["scenarioNumber"] != num:
+            raise SystemExit(f"{t['id']} is linked to scenario {linked['scenarioNumber']} but mapped to {num}")
         if num is not None:
             assert any(s["scenarioNumber"] == num for s in existing), (t["id"], num)
         rows.append({
@@ -131,7 +142,7 @@ def main():
             "existingScenarioNumber": num,
             "existingId": next((s["id"] for s in existing if s["scenarioNumber"] == num), None),
             "existingTitle": next((re.sub(r"^\d+\s*—\s*", "", s["title"]) for s in existing if s["scenarioNumber"] == num), None),
-            "manualApprovalRequired": decision != "reuse",
+            "manualApprovalRequired": decision not in ("reuse", "present"),
             "note": note,
             "topMatches": [{"existingId": s["id"], "scenarioNumber": s["scenarioNumber"], "score": round(sc, 3)}
                            for sc, s in scores[:3]],
@@ -148,7 +159,7 @@ def main():
 
     # Existing questions not claimed by any target.
     claimed = {r["existingScenarioNumber"] for r in rows if r["existingScenarioNumber"]}
-    unclaimed = [s for s in existing if s["scenarioNumber"] not in claimed]
+    unclaimed = [s for s in original if s["scenarioNumber"] not in claimed]
 
     OUT_JSON.write_text(json.dumps({"targets": rows, "internalOverlap": internal,
                                     "unmatchedExisting": [s["id"] for s in unclaimed]}, indent=1, ensure_ascii=False),
@@ -161,7 +172,7 @@ def main():
          "`model/SimulationLocalization.kt`. They are **not** stored in Room or Firestore, so there are no database rows to duplicate; "
          "the duplicate risk is adding a second Kotlin record that teaches the same thing.", "",
          f"**Summary:** {c['reuse']} targets reuse an existing question, {c['partial']} partly overlap one (owner decision needed), "
-         f"{c['new']} are new.", "",
+         f"{c['new']} are new and not yet in the app, {c['present']} new ones are already imported.", "",
          "Score = TF-IDF cosine similarity of title + situation + correct answer + explanation (0 to 1). "
          "The decision column was made by reading both questions; the score is supporting evidence only.", "",
          "| SIM id | Target title | Decision | Existing question | Score (best match) | Approval needed | Note |",
@@ -183,7 +194,7 @@ def main():
           "3. `new`: add a new record only after its Filipino translation and legal basis are supplied and the answer key is reviewed.",
           "4. Never renumber or delete existing ids. Past answer records reference them.", ""]
     OUT_MD.write_text("\n".join(L), encoding="utf-8")
-    print(f"targets={len(targets)} existing={len(existing)} reuse={c['reuse']} partial={c['partial']} new={c['new']} "
+    print(f"targets={len(targets)} existing={len(existing)} reuse={c['reuse']} partial={c['partial']} new={c['new']} present={c['present']} "
           f"internal_overlaps={len(internal)} unmatched_existing={len(unclaimed)}")
 
 

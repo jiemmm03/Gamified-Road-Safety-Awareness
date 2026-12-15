@@ -15,6 +15,7 @@ object ChatScenarios {
     val scenario01 = SimulationScenario(
         id = "sim_01",
         scenarioNumber = 1,
+        simId = "SIM-001",
         title = "01 — Pedestrian Crosswalk Near Dagami Public Market",
         difficulty = SimulationDifficulty.EASY,
         weather = "Clear Daylight",
@@ -74,6 +75,7 @@ object ChatScenarios {
     val scenario02 = SimulationScenario(
         id = "sim_02",
         scenarioNumber = 2,
+        simId = "SIM-002",
         title = "02 — The Amber (Yellow) Traffic Light Dilemma at Poblacion Intersection",
         difficulty = SimulationDifficulty.EASY,
         weather = "Clear Daylight",
@@ -133,6 +135,7 @@ object ChatScenarios {
     val scenario03 = SimulationScenario(
         id = "sim_03",
         scenarioNumber = 3,
+        simId = "SIM-009",
         title = "03 — Active School Zone Dismissal at Dagami Central School",
         difficulty = SimulationDifficulty.EASY,
         weather = "Clear Daylight",
@@ -311,6 +314,7 @@ object ChatScenarios {
     val scenario06 = SimulationScenario(
         id = "sim_06",
         scenarioNumber = 6,
+        simId = "SIM-017",
         title = "06 — Aggressive Tailgating on the Dagami–Tanauan Provincial Road",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Clear Daylight",
@@ -370,6 +374,7 @@ object ChatScenarios {
     val scenario07 = SimulationScenario(
         id = "sim_07",
         scenarioNumber = 7,
+        simId = "SIM-005",
         title = "07 — Sudden Tropical Monsoon Downpour on Worn Asphalt",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Heavy Monsoon Rain",
@@ -429,6 +434,7 @@ object ChatScenarios {
     val scenario08 = SimulationScenario(
         id = "sim_08",
         scenarioNumber = 8,
+        simId = "SIM-025",
         title = "08 — Emergency Braking Behind a Jeepney Stopping Without Signals",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Wet Asphalt",
@@ -488,6 +494,7 @@ object ChatScenarios {
     val scenario09 = SimulationScenario(
         id = "sim_09",
         scenarioNumber = 9,
+        simId = "SIM-008",
         title = "09 — Overtaking a Slow-Moving Cargo Truck on a Two-Lane Highway",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Clear Daylight",
@@ -547,6 +554,7 @@ object ChatScenarios {
     val scenario10 = SimulationScenario(
         id = "sim_10",
         scenarioNumber = 10,
+        simId = "SIM-018",
         title = "10 — Sudden Jaywalker Emerging Behind a Parked Bus",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Clear Daylight",
@@ -606,6 +614,7 @@ object ChatScenarios {
     val scenario11 = SimulationScenario(
         id = "sim_11",
         scenarioNumber = 11,
+        simId = "SIM-012",
         title = "11 — Blinding High-Beam Glare on an Unlit Barangay Road at Night",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Clear Night (Unlit Road)",
@@ -665,6 +674,7 @@ object ChatScenarios {
     val scenario12 = SimulationScenario(
         id = "sim_12",
         scenarioNumber = 12,
+        simId = "SIM-033",
         title = "12 — Unsecured Carabao / Livestock Crossing on a Rural Farm-to-Market Road",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Overcast Daylight",
@@ -724,6 +734,7 @@ object ChatScenarios {
     val scenario13 = SimulationScenario(
         id = "sim_13",
         scenarioNumber = 13,
+        simId = "SIM-023",
         title = "13 — Navigating a Multi-Lane Roundabout / Rotonda Yield",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Clear Daylight",
@@ -842,6 +853,7 @@ object ChatScenarios {
     val scenario15 = SimulationScenario(
         id = "sim_15",
         scenarioNumber = 15,
+        simId = "SIM-013",
         title = "15 — Incoming Phone Call & Navigation Alert While Driving in Traffic",
         difficulty = SimulationDifficulty.MEDIUM,
         weather = "Clear Daylight",
@@ -1019,6 +1031,7 @@ object ChatScenarios {
     val scenario18 = SimulationScenario(
         id = "sim_18",
         scenarioNumber = 18,
+        simId = "SIM-007",
         title = "18 — Yielding to a Code-3 Ambulance on a Narrow Two-Lane Bridge Approach",
         difficulty = SimulationDifficulty.HARD,
         weather = "Heavy Monsoon Rain",
@@ -1138,6 +1151,7 @@ object ChatScenarios {
     val scenario20 = SimulationScenario(
         id = "sim_20",
         scenarioNumber = 20,
+        simId = "SIM-019",
         title = "20 — High-Speed Front Tire Blowout on the Leyte Provincial Highway",
         difficulty = SimulationDifficulty.HARD,
         weather = "Clear Daylight",
@@ -1199,5 +1213,5 @@ object ChatScenarios {
         scenario06, scenario07, scenario08, scenario09, scenario10,
         scenario11, scenario12, scenario13, scenario14, scenario15,
         scenario16, scenario17, scenario18, scenario19, scenario20
-    )
+    ) + Sim40Scenarios.all // new questions from the 40-question content reference (docs/simulation-40)
 }

@@ -495,8 +495,38 @@ object SimulationAssetRegistry {
     fun posterAssetPath(scenarioNumber: Int): String =
         String.format(java.util.Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber)
 
+    /** True if this scenario has its own registered poster and demonstration videos. */
+    fun hasDemonstration(scenarioNumber: Int): Boolean = registry.containsKey(scenarioNumber)
+
+    /**
+     * Registered metadata, or, for a scenario with no registered assets yet, neutral metadata built
+     * only from that scenario's own content. Never another scenario's text or legal reference.
+     */
     fun getMetadata(scenarioNumber: Int): SimulationAssetMetadata {
-        return registry[scenarioNumber] ?: registry.values.first()
+        registry[scenarioNumber]?.let { return it }
+        val s = ChatScenarios.all.firstOrNull { it.scenarioNumber == scenarioNumber }
+        return SimulationAssetMetadata(
+            scenarioId = s?.id.orEmpty(),
+            scenarioNumber = scenarioNumber,
+            title = s?.title.orEmpty(),
+            difficulty = s?.difficulty ?: SimulationDifficulty.MEDIUM,
+            visualPerspective = "Driver POV",
+            legalReference = s?.legalReference.orEmpty(),
+            legalReferenceFil = s?.legalReferenceFil.orEmpty(),
+            hazardCategory = s?.topicTag.orEmpty(),
+            hazardIdentified = s?.hazardIdentified.orEmpty(),
+            hazardIdentifiedFil = "",
+            safeActionSummary = s?.recommendedAction.orEmpty(),
+            safeActionSummaryFil = s?.recommendedActionFil.orEmpty(),
+            unsafeConsequenceSummary = "",
+            unsafeConsequenceSummaryFil = "",
+            step1CaptionEn = "",
+            step1CaptionFil = "",
+            step2CaptionEn = "",
+            step2CaptionFil = "",
+            step3CaptionEn = "",
+            step3CaptionFil = ""
+        )
     }
 
     fun getAllMetadata(): List<SimulationAssetMetadata> {

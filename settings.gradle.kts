@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Gamified Road Safety Awareness"
 include(":app")
+include(":demo_videos")
  

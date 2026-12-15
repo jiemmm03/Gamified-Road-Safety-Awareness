@@ -41,6 +41,15 @@ android {
     androidResources {
         noCompress += listOf("mp4", "webm")
     }
+    // Demonstration videos ship in the install-time asset pack (Play Asset Delivery) for app bundles.
+    assetPacks += listOf(":demo_videos")
+    // Plain debug APKs (Android Studio "Run", assembleDebug) cannot carry asset packs, so debug builds
+    // also bundle the videos directly to keep local testing working. Release builds rely on the pack.
+    sourceSets {
+        getByName("debug") {
+            assets.srcDir("../demo_videos/src/main/assets")
+        }
+    }
     packaging {
         resources {
             // License/metadata files from dependencies that are never read at runtime.

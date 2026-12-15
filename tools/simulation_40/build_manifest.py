@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "simulation_videos"))
 import import_clips  # noqa: E402  (ffmpeg-based probe shared with the import tool)
-ASSETS = ROOT / "app/src/main/assets"
+ASSETS = ROOT / "demo_videos/src/main/assets"  # Play Asset Delivery pack
 MAPPING = ROOT / "docs/simulation-40/mapping.json"
 OUT_JSON = ROOT / "docs/simulation-40/VIDEO_MANIFEST.json"
 OUT_MD = ROOT / "docs/simulation-40/VIDEO_MANIFEST.md"

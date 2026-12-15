@@ -21,7 +21,8 @@ class SimulationAssetRegistryTest {
 
     @Test
     fun testAllTwentyScenariosPresentInCatalog() {
-        val allScenarios = ChatScenarios.all
+        // The original 20 keep their ids and numbers; questions from the 40-question reference follow them.
+        val allScenarios = ChatScenarios.all.filter { it.scenarioNumber <= 20 }
         assertEquals(20, allScenarios.size)
 
         val scenarioNumbers = allScenarios.map { it.scenarioNumber }.sorted()
@@ -66,6 +67,7 @@ class SimulationAssetRegistryTest {
                 in 1..5 -> assertEquals("Scenario ${scenario.scenarioNumber} must be EASY", SimulationDifficulty.EASY, scenario.difficulty)
                 in 6..15 -> assertEquals("Scenario ${scenario.scenarioNumber} must be MEDIUM", SimulationDifficulty.MEDIUM, scenario.difficulty)
                 in 16..20 -> assertEquals("Scenario ${scenario.scenarioNumber} must be HARD", SimulationDifficulty.HARD, scenario.difficulty)
+                in 21..ChatScenarios.all.size -> assertEquals("Scenario ${scenario.scenarioNumber} must be MEDIUM (placeholder pending review)", SimulationDifficulty.MEDIUM, scenario.difficulty)
                 else -> fail("Invalid scenario number: ${scenario.scenarioNumber}")
             }
         }
@@ -91,7 +93,8 @@ class SimulationAssetRegistryTest {
 
     @Test
     fun testBilingualLocalizationParityForAllTwentyScenarios() {
-        val allScenarios = ChatScenarios.all
+        // Filipino text exists for the original 20; the new questions wait for owner-supplied translations.
+        val allScenarios = ChatScenarios.all.filter { it.scenarioNumber <= 20 }
 
         for (scenario in allScenarios) {
             val localized = SimulationLocalization.getLocalizedScenario(scenario, isFilipino = true)
@@ -107,6 +110,60 @@ class SimulationAssetRegistryTest {
             }
 
             assertTrue("Scenario ${scenario.scenarioNumber} must have non-blank Filipino legal reference", localized.legalReference.isNotBlank())
+        }
+    }
+
+    @Test
+    fun testFullCatalogHasStableUniqueIds() {
+        val all = ChatScenarios.all
+        assertEquals("20 original + 19 new questions from the 40-question reference", 39, all.size)
+        assertEquals((1..all.size).toList(), all.map { it.scenarioNumber }.sorted())
+        for (s in all) {
+            assertEquals(String.format(java.util.Locale.US, "sim_%02d", s.scenarioNumber), s.id)
+        }
+        val simIds = all.map { it.simId }.filter { it.isNotBlank() }
+        assertEquals("14 reused + 19 new questions are linked to a SIM id", 33, simIds.size)
+        assertEquals("A SIM id must be linked to only one question", simIds.size, simIds.toSet().size)
+        simIds.forEach { assertTrue("Bad SIM id $it", Regex("SIM-\\d{3}").matches(it) && it.takeLast(3).toInt() in 1..40) }
+        // Spot-check links that do not follow position (SIM-019 is the existing tire-blowout question).
+        assertEquals("SIM-019", all.single { it.id == "sim_20" }.simId)
+        assertEquals("SIM-001", all.single { it.id == "sim_01" }.simId)
+    }
+
+    @Test
+    fun testScenariosWithoutTheirOwnDemoNeverBorrowAnotherOne() {
+        val newScenarios = ChatScenarios.all.filter { it.scenarioNumber > 20 }
+        assertTrue(newScenarios.isNotEmpty())
+        for (s in newScenarios) {
+            assertFalse(SimulationAssetRegistry.hasDemonstration(s.scenarioNumber))
+            assertNull(
+                "Scenario ${s.scenarioNumber} must not fall back to another scenario's video",
+                com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(s.scenarioNumber)
+            )
+            val meta = SimulationAssetRegistry.getMetadata(s.scenarioNumber)
+            assertEquals("Metadata must come from the scenario itself", s.title, meta.title)
+            assertEquals("No borrowed legal reference", s.legalReference, meta.legalReference)
+        }
+    }
+
+    @Test
+    fun testNewQuestionsMatchTheOwnersContentReferenceVerbatim() {
+        val doc = listOf(java.io.File("../docs/simulation-40/TARGET_QUESTIONS.md"), java.io.File("docs/simulation-40/TARGET_QUESTIONS.md"))
+            .first { it.exists() }.readText().replace("\r\n", "\n")
+        fun norm(t: String) = t.trim().replace(Regex("\\s+"), " ")
+        for (s in ChatScenarios.all.filter { it.scenarioNumber > 20 }) {
+            val block = doc.substringAfter("## ${s.simId} — ").substringBefore("\n## ")
+            assertEquals(norm(block.substringBefore("\n")), s.title.substringAfter("— "))
+            assertEquals(norm(block.substringAfter("**Situation:**").substringBefore("**Question:**")), s.description)
+            assertEquals(norm(block.substringAfter("**Question:**").substringBefore("\n")), s.prompt)
+            val letter = Regex("\\*\\*Correct answer: ([A-D])\\*\\*").find(block)!!.groupValues[1]
+            for (opt in s.options) {
+                val l = opt.label.removePrefix("Option ")
+                val text = Regex("(?m)^$l\\. (.+)$").find(block)!!.groupValues[1]
+                assertEquals("${s.simId} option $l text", norm(text), opt.description)
+                assertEquals("${s.simId} option $l correctness", l == letter, opt.isCorrect)
+            }
+            assertEquals(norm(block.substringAfter("**Explanation:**").substringBefore("\n")), s.options.single { it.isCorrect }.explanation)
         }
     }
 
@@ -132,12 +189,15 @@ class SimulationAssetRegistryTest {
 
     @Test
     fun testEveryDemoAssetPathResolvesToABundledFile() {
-        val assetsDir = java.io.File("src/main/assets").takeIf { it.exists() } ?: java.io.File("app/src/main/assets")
+        // Posters are in the app's assets; videos are in the demo_videos asset pack (Play Asset Delivery).
+        val appAssets = java.io.File("src/main/assets").takeIf { it.exists() } ?: java.io.File("app/src/main/assets")
+        val packAssets = java.io.File("../demo_videos/src/main/assets").takeIf { it.exists() } ?: java.io.File("demo_videos/src/main/assets")
+        fun bundled(path: String) = java.io.File(appAssets, path).isFile || java.io.File(packAssets, path).isFile
         val demos = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getAllDemos()
         assertEquals(20, demos.size)
         for (demo in demos) {
             for (path in listOf(demo.videoAssetPath, demo.properManeuverAssetPath, demo.whatWentWrongAssetPath, demo.posterAssetPath)) {
-                assertTrue("Scenario ${demo.scenarioNumber}: asset '$path' is not bundled", java.io.File(assetsDir, path).isFile)
+                assertTrue("Scenario ${demo.scenarioNumber}: asset '$path' is not bundled", bundled(path))
             }
             assertNotEquals(
                 "Scenario ${demo.scenarioNumber}: proper and wrong demonstrations must be different videos",
@@ -145,14 +205,14 @@ class SimulationAssetRegistryTest {
             )
         }
         // Duplicate "_proper" copies were removed; the proper maneuver is the main scenario video.
-        val leftovers = java.io.File(assetsDir, "demonstrations").list { _, n -> n.endsWith("_proper.mp4") }.orEmpty()
+        val leftovers = java.io.File(packAssets, "demonstrations").list { _, n -> n.endsWith("_proper.mp4") }.orEmpty()
         assertTrue("Duplicate _proper videos re-added: ${leftovers.joinToString()}", leftovers.isEmpty())
     }
 
     @Test
     fun testAllTwentyAuthenticThreeDimensionalDemonstrationVideosExist() {
-        val assetsDir = java.io.File("src/main/assets/demonstrations")
-        val altAssetsDir = java.io.File("app/src/main/assets/demonstrations")
+        val assetsDir = java.io.File("../demo_videos/src/main/assets/demonstrations")
+        val altAssetsDir = java.io.File("demo_videos/src/main/assets/demonstrations")
         val dir = if (assetsDir.exists()) assetsDir else altAssetsDir
         assertTrue("Demonstrations asset directory must exist", dir.exists())
 

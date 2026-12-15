@@ -78,7 +78,7 @@ object DrivingDemoRepository {
             )
 
             val topics = extractTopicsForScenario(i)
-            val sc = com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.getOrNull(i - 1)
+            val sc = com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.firstOrNull { it.scenarioNumber == i }
 
             val demo = DrivingDemoMetadata(
                 demoId = demoId,
@@ -166,9 +166,10 @@ object DrivingDemoRepository {
     /**
      * Retrieve a demonstration by scenario number (1..20).
      */
-    fun getDemoByScenarioNumber(scenarioNumber: Int): DrivingDemoMetadata {
-        val demoId = scenarioIndexMap[scenarioNumber] ?: "demo_01"
-        return demoCatalog[demoId] ?: demoCatalog["demo_01"]!!
+    /** The demonstration recorded for this scenario, or null if it has none (never another scenario's video). */
+    fun getDemoByScenarioNumber(scenarioNumber: Int): DrivingDemoMetadata? {
+        val demoId = scenarioIndexMap[scenarioNumber] ?: return null
+        return demoCatalog[demoId]
     }
 
     /**
@@ -205,7 +206,8 @@ object DrivingDemoRepository {
             }
         }
 
-        return getDemoByScenarioNumber(matchedScenario)
+        // matchedScenario is always 1..20, and each of those has a catalogued demo.
+        return checkNotNull(getDemoByScenarioNumber(matchedScenario)) { "No demo catalogued for scenario $matchedScenario" }
     }
 
     /**

@@ -296,11 +296,12 @@ private fun ScenarioAdminCard(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val previewDemo = remember(scenario.scenarioNumber) {
+                        DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+                    }
                     FilledTonalButton(
-                        onClick = {
-                            val demo = DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
-                            onPreviewDemo(demo)
-                        },
+                        onClick = { previewDemo?.let(onPreviewDemo) },
+                        enabled = previewDemo != null,
                         shape = AppShapeTokens.Button,
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = EmeraldGreen.copy(alpha = 0.18f),
@@ -359,50 +360,52 @@ private fun ScenarioAdminCard(
             val demo = remember(scenario.scenarioNumber) {
                 DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
             }
-            var isDemoActive by remember(demo) { mutableStateOf(demo.isEnabled) }
+            if (demo != null) {
+                var isDemoActive by remember(demo) { mutableStateOf(demo.isEnabled) }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = if (isDemoActive) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, if (isDemoActive) EmeraldGreen.copy(alpha = 0.3f) else TrafficRed.copy(alpha = 0.3f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                Spacer(modifier = Modifier.height(8.dp))
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (isDemoActive) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
+                    border = BorderStroke(1.dp, if (isDemoActive) EmeraldGreen.copy(alpha = 0.3f) else TrafficRed.copy(alpha = 0.3f)),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Icon(
-                            imageVector = if (isDemoActive) Icons.Rounded.Videocam else Icons.Rounded.VideocamOff,
-                            contentDescription = null,
-                            tint = if (isDemoActive) EmeraldGreen else TrafficRed,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Text(
-                            text = if (isDemoActive) "3D Demo: Active" else "3D Demo: Disabled",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = if (isDemoActive) EmeraldGreen else TrafficRed
-                        )
-                        Text(
-                            text = "• ${demo.viewCount} views",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isDemoActive) Icons.Rounded.Videocam else Icons.Rounded.VideocamOff,
+                                contentDescription = null,
+                                tint = if (isDemoActive) EmeraldGreen else TrafficRed,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = if (isDemoActive) "3D Demo: Active" else "3D Demo: Disabled",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = if (isDemoActive) EmeraldGreen else TrafficRed
+                            )
+                            Text(
+                                text = "• ${demo.viewCount} views",
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Switch(
+                            checked = isDemoActive,
+                            onCheckedChange = { active ->
+                                isDemoActive = active
+                                DrivingDemoRepository.toggleDemoEnabled(demo.demoId, active)
+                            },
+                            modifier = Modifier.scale(0.7f).height(24.dp)
                         )
                     }
-
-                    Switch(
-                        checked = isDemoActive,
-                        onCheckedChange = { active ->
-                            isDemoActive = active
-                            DrivingDemoRepository.toggleDemoEnabled(demo.demoId, active)
-                        },
-                        modifier = Modifier.scale(0.7f).height(24.dp)
-                    )
                 }
             }
 

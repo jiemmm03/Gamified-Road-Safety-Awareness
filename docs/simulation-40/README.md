@@ -11,7 +11,8 @@ Last updated 2026-12-15. Every stage below is marked with what was actually done
 | 5 | Video storyboard validation | done for the instructions as written; SIM-016/029/036 need a decision | VALIDATION_REPORT.md §5 |
 | 6 | Three sample videos (SIM-001, SIM-019, SIM-020) | **not produced**; prompts and checker ready | [VIDEO_SPECS_40.md](VIDEO_SPECS_40.md), `tools/simulation_40/check_samples.py` |
 | 7 | User approval | waiting | — |
-| 8–15 | Production, per-video validation, integration, DB verification, performance, security, regression, release | not started | Blocked on 6–7 |
+| 10 | Integration (questions + delivery) | done for the 19 new questions and the asset pack; videos for new questions pending | `assembleDebug testDebugUnitTest bundleRelease` succeeded 2026-12-15: 35/35 unit tests pass (incl. verbatim match with TARGET_QUESTIONS.md, no borrowed demos, stable ids). Release AAB: base module ~9 MB, all 40 videos (183 MB) in `demo_videos`, delivery type install-time. Debug APK still contains all 40 videos. **Not yet run on a device.** |
+| 8–9, 11–15 | Remaining video production and per-video validation, DB verification, performance, security, regression, release | not started | Blocked on the samples and their approval |
 
 ## Audit findings
 
@@ -21,7 +22,7 @@ Last updated 2026-12-15. Every stage below is marked with what was actually done
   "Importing" questions therefore means adding Kotlin records, not database rows, and there is no stored question data to back up or corrupt.
 - **User history.** Simulation answers are recorded per attempt and progress is saved at the end of a run (`xpManager.awardQuizCompletion`).
   Existing ids must never be renumbered, because past records refer to them.
-- **Videos today.** 40 files in `app/src/main/assets/demonstrations/`: 20 correct demos (`scenario_NN.mp4`, 88.9 MB) and 20 wrong-choice
+- **Videos today.** 40 files, now in the install-time asset pack `demo_videos/src/main/assets/demonstrations/` (moved 2026-12-15): 20 correct demos (`scenario_NN.mp4`, 88.9 MB) and 20 wrong-choice
   demos (`scenario_NN_wrong.mp4`, 94.3 MB). All 1280x720, 30 fps, 14.5 s. They are keyed by scenario number (`SimulationAssetRegistry`),
   not by SIM id. Earlier motion checks found 3.75 s and 4.25 s frozen segments in `scenario_02.mp4` and `scenario_08.mp4`.
 - **Mapping.** 14 targets reuse an existing question, 7 partly overlap one, 19 are new. Numbers do not line up (for example SIM-019, the
@@ -46,15 +47,23 @@ The kit for when footage exists:
 
 The tools only check form, not content. Each video still has to be watched and approved individually against its question.
 
-## Decisions needed from the owner
+## Owner decisions (2026-12-15)
 
-1. **20 vs 40.** Keep all 20 existing questions, link 14 of them to SIM ids, and add the new ones? What happens to the 7 partial overlaps?
-2. **Filipino translations** for new or reworded questions: who supplies them?
-3. **Legal citations** for new questions, and the unverified citations flagged in existing #13, #16, #19/#20.
-4. **Answer-order fix** (VALIDATION_REPORT V-1): approve shuffling options per attempt?
-5. **Video source** for the photorealistic footage (e.g. an AI video service or filmed footage).
-6. **Video delivery**: Play Asset Delivery, or a remote host plus a cache. Adding a host means new dependencies, storage rules and uploads.
-7. **Release test**: install and test a signed release build on the connected phone? Doing that replaces the app installed there.
+| Question | Decision | What was done |
+|---|---|---|
+| 20 vs 40 | Keep all 20, link 14 to SIM ids, add the new ones; show the 7 partial overlaps before deciding them | `simId` added to the 14 reused records in `ChatScenarios.kt`; the 19 new questions are generated into `model/Sim40Scenarios.kt` (`sim_21`..`sim_39`) by `tools/simulation_40/emit_kotlin.py`, verbatim from TARGET_QUESTIONS.md. The 7 partial targets are **not** added yet. Re-running `compare.py` reports them as `present`, so a second import adds nothing. |
+| Filipino text | Owner supplies it | New questions show English in Filipino mode until translations are added to `SimulationLocalization.kt`. |
+| Answer order | Shuffle per attempt | Already in place: the simulation shuffles option order per attempt (`QuizRandomizationEngine`, `randomizeAnswers = true`) and shows its own A–D letters, so no change was needed. The "correct option is the longest" pattern is a wording issue and remains. |
+| Video delivery | Play Asset Delivery | The 40 demonstration videos moved to the install-time asset pack `:demo_videos`. The app reads them through AssetManager as before. Debug builds also include them directly so local runs keep working. |
+
+### Still open
+
+1. **The 7 partial overlaps** (SIM-003, 004, 010, 011, 016, 030, 032): see DUPLICATE_REPORT.md.
+2. **Legal citations** for the new questions (blank for now; the app hides a blank citation) and the unverified citations in existing #13, #16, #20.
+3. **Instructor review** of all answer keys, and the inputs for SIM-016, SIM-029, SIM-036.
+4. **Video source** for the photorealistic footage; then the three samples and their approval.
+5. **New questions have no demo video or scene image yet.** For them the app shows no demonstration (it never substitutes another question's video) and a plain placeholder instead of the scene image.
+6. **Release test on a device**: installing replaces the app on the phone, and an asset-pack build must be installed from the AAB with bundletool.
 
 ## Regenerating the reports
 
@@ -62,4 +71,5 @@ The tools only check form, not content. Each video still has to be watched and a
 python -I tools/simulation_40/compare.py
 python -I tools/simulation_40/build_manifest.py
 python -I tools/simulation_40/generate_specs40.py
+python -I tools/simulation_40/emit_kotlin.py      # regenerates model/Sim40Scenarios.kt (numbers stay stable)
 ```

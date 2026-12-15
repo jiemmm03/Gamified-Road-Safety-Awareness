@@ -185,7 +185,12 @@ fun Media3SimulationVideoPlayer(
         isVideoReady = false
         videoError = false
         val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
-        resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver)
+        if (demo == null) {
+            resolvedUri = null
+            videoError = true
+        } else {
+            resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver)
+        }
     }
 
     // Prepare ExoPlayer instance if video asset is present

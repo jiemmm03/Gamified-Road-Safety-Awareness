@@ -15,7 +15,7 @@ Each question gets ONE correct-driving video (`scenario_NN.mp4`), shown automati
 
 ## Question 01 (sim_01): Pedestrian Crosswalk Near Dagami Public Market
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_01.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_01.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You are driving along the main thoroughfare approaching the Dagami Public Market at 30 km/h. An elderly vendor carrying baskets steps onto a marked pedestrian crosswalk ahead while tricycles are parked near the curb.
 - **Hazard:** Hazard 1: Elderly vendor carrying baskets stepping onto marked crosswalk
@@ -52,7 +52,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 02 (sim_02): The Amber (Yellow) Traffic Light Dilemma at Poblacion Intersection
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_02.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_02.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** Approaching a signalized intersection in Poblacion at 40 km/h, the traffic light turns from green to steady amber (yellow) when you are 35 meters away from the stop line, with no vehicles closely tailgating behind you.
 - **Hazard:** Hazard 1: Steady amber signal warning of imminent red phase
@@ -89,7 +89,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 03 (sim_03): Active School Zone Dismissal at Dagami Central School
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_03.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_03.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** At 11:45 AM, you pass a blue regulatory 'School Zone / Children Crossing' sign near Dagami Central School. Students are exiting the gate and parents are loading children onto motorcycles along the shoulder.
 - **Hazard:** Hazard 1: Elementary students exiting Dagami Central School gate at dismissal
@@ -126,7 +126,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 04 (sim_04): Four-Way Uncontrolled Barangay Intersection Stop Sign
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_04.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_04.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You reach an octagonal red 'STOP' sign at a barangay road junction at the exact same moment a passenger multicab approaches from the cross street to your right.
 - **Hazard:** Hazard 1: Simultaneous arrival with passenger multicab on the right
@@ -163,7 +163,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 05 (sim_05): Right Turn Across a Barangay Bicycle & Motorcycle Lane
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_05.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_05.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You intend to turn right onto a municipal side street. Looking in your side mirror, you notice a cyclist and an underbone motorcycle riding straight along the rightmost edge of the road.
 - **Hazard:** Hazard 1: Cyclist and underbone motorcycle traveling straight on the right edge
@@ -200,7 +200,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 06 (sim_06): Aggressive Tailgating on the Dagami–Tanauan Provincial Road
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_06.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_06.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You are driving at the legal 60 km/h limit on a two-lane provincial road. A delivery van closes to less than one car-length behind your rear bumper, flashing its headlights repeatedly.
 - **Hazard:** Hazard 1: Delivery van tailgating less than one car-length behind at 60 km/h
@@ -237,7 +237,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 07 (sim_07): Sudden Tropical Monsoon Downpour on Worn Asphalt
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_07.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_07.mp4`
 - **Weather:** Heavy Monsoon Rain
 - **Situation:** After weeks of dry weather, a sudden heavy monsoon rain begins falling in Dagami. Oil residue mixes with water on the asphalt, creating a slick surface while visibility drops.
 - **Correct answer:** Switch on low-beam headlights and wipers, reduce speed by at least 20–30%, and double your following distance to 4+ seconds.
@@ -272,7 +272,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 08 (sim_08): Emergency Braking Behind a Jeepney Stopping Without Signals
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_08.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_08.mp4`
 - **Weather:** Wet Asphalt
 - **Situation:** A passenger jeepney 25 meters ahead of you suddenly swerves toward the curb and slams its brakes to pick up a passenger without working brake lights or turn signals.
 - **Hazard:** Hazard 1: Unsignaled abrupt stop by passenger jeepney 25 meters ahead
@@ -309,7 +309,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 09 (sim_09): Overtaking a Slow-Moving Cargo Truck on a Two-Lane Highway
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_09.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_09.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You are trailing a loaded palay (rice) truck moving at 30 km/h on a straight stretch with a broken white center line. Ahead, a solid yellow line begins 120 meters away before a slight rise.
 - **Hazard:** Hazard 1: Solid yellow no-passing zone starting just 120 meters ahead
@@ -346,7 +346,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 10 (sim_10): Sudden Jaywalker Emerging Behind a Parked Bus
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_10.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_10.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** Passing a stopped provincial bus loading cargo on the roadside, you spot feet visible beneath the front bumper of the bus—a pedestrian is about to step out blindly into your lane.
 - **Hazard:** Hazard 1: Pedestrian feet spotted beneath front bumper of stopped provincial bus
@@ -383,7 +383,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 11 (sim_11): Blinding High-Beam Glare on an Unlit Barangay Road at Night
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_11.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_11.mp4`
 - **Weather:** Clear Night (Unlit Road)
 - **Situation:** Driving at night along an unlit stretch connecting barangays in Dagami, an oncoming SUV approaches with blinding high-beam headlights and refuses to dim them despite your brief flash.
 - **Hazard:** Hazard 1: Blinding oncoming SUV high-beam glare causing temporary night blindness
@@ -420,7 +420,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 12 (sim_12): Unsecured Carabao / Livestock Crossing on a Rural Farm-to-Market Road
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_12.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_12.mp4`
 - **Weather:** Overcast Daylight
 - **Situation:** Rounding a gentle bend on a rural Dagami road bordered by rice paddies, you see a farmer leading two carabaos along the narrow shoulder, with one animal stepping onto the concrete pavement.
 - **Hazard:** Hazard 1: Heavy carabao stepping onto concrete farm-to-market lane
@@ -457,7 +457,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 13 (sim_13): Navigating a Multi-Lane Roundabout / Rotonda Yield
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_13.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_13.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You are entering a circular rotonda intending to take the third exit (turning left). Inside the circle, a sedan is already circulating from your left toward your path.
 - **Hazard:** Hazard 1: Sedan already circulating inside the rotonda approaching from your left
@@ -494,7 +494,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 14 (sim_14): Motorcycle Lane-Splitting Inside a Truck's Blind Spot ('No-Zone')
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_14.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_14.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** You are driving beside a 10-wheeler wing van approaching a narrow bridge in Dagami. A motorcycle rider begins squeezing between your car and the truck's right side blind spot.
 - **Hazard:** Hazard 1: Motorcycle squeezing into the 10-wheeler truck's right-side 'No-Zone' blind spot
@@ -531,7 +531,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 15 (sim_15): Incoming Phone Call & Navigation Alert While Driving in Traffic
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_15.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_15.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** While driving through busy municipal traffic at 35 km/h, your smartphone placed on the passenger seat rings repeatedly and displays an urgent text message.
 - **Hazard:** Hazard 1: Cognitive and visual distraction from ringing smartphone on passenger seat
@@ -568,7 +568,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 16 (sim_16): Sudden Brake Fade / Hydraulic Failure on a Steep Upland Descent
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_16.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_16.mp4`
 - **Weather:** Light Rain
 - **Situation:** Descending a steep upland barangay road in Dagami, you press the brake pedal and it sinks straight to the floor with zero stopping resistance as speed builds rapidly toward a sharp curve.
 - **Hazard:** Hazard 1: Total hydraulic brake pedal loss on a steep downhill grade
@@ -605,7 +605,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 17 (sim_17): Severe Hydroplaning on Flooded Highway Ruts
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_17.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_17.mp4`
 - **Weather:** Heavy Monsoon Rain
 - **Situation:** Driving at 65 km/h during a typhoon squall, your front tires hit a sheet of standing rainwater. The steering wheel suddenly feels weightless and the front end begins drifting toward the shoulder.
 - **Correct answer:** Ease your foot completely off the accelerator without braking, hold the steering wheel steady in the direction you want to go, and wait for tire tread contact to return.
@@ -640,7 +640,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 18 (sim_18): Yielding to a Code-3 Ambulance on a Narrow Two-Lane Bridge Approach
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_18.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_18.mp4`
 - **Weather:** Heavy Monsoon Rain
 - **Situation:** You are 20 meters from entering a narrow single-lane-each-way bridge during heavy rain when a municipal ambulance with sirens and flashing red/blue beacons approaches rapidly from behind.
 - **Hazard:** Hazard 1: Rapidly approaching Code-3 ambulance 20 meters before a narrow bridge bottleneck
@@ -677,7 +677,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 19 (sim_19): Blind Mountain Curve Encroachment by an Overloaded Oncoming Truck
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_19.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_19.mp4`
 - **Weather:** Dense Night Fog
 - **Situation:** Navigating a sharp blind curve in dense fog at night, headlights suddenly appear encroaching halfway across your lane as an overloaded cargo truck swings wide around the bend.
 - **Hazard:** Hazard 1: Overloaded cargo truck encroaching halfway into your lane around a blind curve
@@ -713,7 +713,7 @@ Photorealistic first-person footage filmed from the driver's seat of a left-hand
 
 ## Question 20 (sim_20): High-Speed Front Tire Blowout on the Leyte Provincial Highway
 
-- **Video asset:** `app/src/main/assets/demonstrations/scenario_20.mp4`
+- **Video asset:** `demo_videos/src/main/assets/demonstrations/scenario_20.mp4`
 - **Weather:** Clear Daylight
 - **Situation:** Cruising at 70 km/h on an open highway stretch, a loud bang erupts from your front-left wheel and the steering wheel yanks violently to the left as the tire shreds.
 - **Hazard:** Hazard 1: Violent leftward yaw drag toward oncoming traffic from shredded front-left tire

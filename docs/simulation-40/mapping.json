@@ -138,12 +138,12 @@
   {
    "simId": "SIM-006",
    "title": "Road Obstruction",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 21,
+   "existingId": "sim_21",
+   "existingTitle": "Road Obstruction",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_09",
@@ -354,12 +354,12 @@
   {
    "simId": "SIM-014",
    "title": "Fatigued Driving",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 22,
+   "existingId": "sim_22",
+   "existingTitle": "Fatigued Driving",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_15",
@@ -381,12 +381,12 @@
   {
    "simId": "SIM-015",
    "title": "Traffic Sign Recognition",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 23,
+   "existingId": "sim_23",
+   "existingTitle": "Traffic Sign Recognition",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_04",
@@ -516,12 +516,12 @@
   {
    "simId": "SIM-020",
    "title": "Complex Road-Safety Scenario",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 24,
+   "existingId": "sim_24",
+   "existingTitle": "Complex Road-Safety Scenario",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_08",
@@ -543,12 +543,12 @@
   {
    "simId": "SIM-021",
    "title": "Driving Through a Flooded Road",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 25,
+   "existingId": "sim_25",
+   "existingTitle": "Driving Through a Flooded Road",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_17",
@@ -570,12 +570,12 @@
   {
    "simId": "SIM-022",
    "title": "Approaching a Railway Level Crossing",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 26,
+   "existingId": "sim_26",
+   "existingTitle": "Approaching a Railway Level Crossing",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_12",
@@ -624,12 +624,12 @@
   {
    "simId": "SIM-024",
    "title": "Merging Into a Busy Highway",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 27,
+   "existingId": "sim_27",
+   "existingTitle": "Merging Into a Busy Highway",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_14",
@@ -678,12 +678,12 @@
   {
    "simId": "SIM-026",
    "title": "Sharing a Narrow Road With a Tricycle",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 28,
+   "existingId": "sim_28",
+   "existingTitle": "Sharing a Narrow Road With a Tricycle",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -705,12 +705,12 @@
   {
    "simId": "SIM-027",
    "title": "Road Construction With a Flag Person",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 29,
+   "existingId": "sim_29",
+   "existingTitle": "Road Construction With a Flag Person",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -732,12 +732,12 @@
   {
    "simId": "SIM-028",
    "title": "Passing Through a Narrow Bridge",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 30,
+   "existingId": "sim_30",
+   "existingTitle": "Passing Through a Narrow Bridge",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -759,12 +759,12 @@
   {
    "simId": "SIM-029",
    "title": "Starting on a Steep Uphill Road",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 31,
+   "existingId": "sim_31",
+   "existingTitle": "Starting on a Steep Uphill Road",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_16",
@@ -813,12 +813,12 @@
   {
    "simId": "SIM-031",
    "title": "Unprotected Left Turn at an Intersection",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 32,
+   "existingId": "sim_32",
+   "existingTitle": "Unprotected Left Turn at an Intersection",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_05",
@@ -894,12 +894,12 @@
   {
    "simId": "SIM-034",
    "title": "Passenger Suddenly Opens a Vehicle Door",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 33,
+   "existingId": "sim_33",
+   "existingTitle": "Passenger Suddenly Opens a Vehicle Door",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_08",
@@ -921,12 +921,12 @@
   {
    "simId": "SIM-035",
    "title": "Unsecured Cargo Shifts During Driving",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 34,
+   "existingId": "sim_34",
+   "existingTitle": "Unsecured Cargo Shifts During Driving",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_09",
@@ -948,12 +948,12 @@
   {
    "simId": "SIM-036",
    "title": "Parking on a Sloping Roadside",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 35,
+   "existingId": "sim_35",
+   "existingTitle": "Parking on a Sloping Roadside",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_15",
@@ -975,12 +975,12 @@
   {
    "simId": "SIM-037",
    "title": "Approaching a Toll Plaza",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 36,
+   "existingId": "sim_36",
+   "existingTitle": "Approaching a Toll Plaza",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_09",
@@ -1002,12 +1002,12 @@
   {
    "simId": "SIM-038",
    "title": "Entering a Ferry Loading Ramp",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 37,
+   "existingId": "sim_37",
+   "existingTitle": "Entering a Ferry Loading Ramp",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -1029,12 +1029,12 @@
   {
    "simId": "SIM-039",
    "title": "Approaching a Road With Loose Gravel",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 38,
+   "existingId": "sim_38",
+   "existingTitle": "Approaching a Road With Loose Gravel",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_20",
@@ -1056,12 +1056,12 @@
   {
    "simId": "SIM-040",
    "title": "Multiple Hazards at a Busy Barangay Intersection",
-   "decision": "new",
-   "existingScenarioNumber": null,
-   "existingId": null,
-   "existingTitle": null,
-   "manualApprovalRequired": true,
-   "note": "No existing question covers this situation.",
+   "decision": "present",
+   "existingScenarioNumber": 39,
+   "existingId": "sim_39",
+   "existingTitle": "Multiple Hazards at a Busy Barangay Intersection",
+   "manualApprovalRequired": false,
+   "note": "Already imported (linked by simId); nothing to add.",
    "topMatches": [
     {
      "existingId": "sim_04",

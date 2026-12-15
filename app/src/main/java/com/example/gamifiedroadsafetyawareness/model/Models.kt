@@ -87,6 +87,8 @@ enum class SimulationDifficulty(val label: String) {
 data class SimulationScenario(
     val id: String,
     val scenarioNumber: Int,
+    /** Stable id from the 40-question content reference (docs/simulation-40), e.g. "SIM-001"; blank if not linked. */
+    val simId: String = "",
     val title: String,
     val weather: String = "Clear",
     val roadGripReduction: String = "0% Grip Loss",

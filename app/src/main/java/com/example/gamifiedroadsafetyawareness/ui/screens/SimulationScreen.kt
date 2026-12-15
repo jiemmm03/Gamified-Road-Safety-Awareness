@@ -100,7 +100,7 @@ fun SimulationScreen(
     var showExitConfirm by remember { mutableStateOf(false) }
     var isSimulationFinished by remember { mutableStateOf(false) }
 
-    // Session scoring state across all 20 scenarios
+    // Session scoring state across all scenarios
     var correctCount by remember { mutableIntStateOf(0) }
     val incorrectScenarios = remember { mutableStateListOf<SimulationScenario>() }
     val simulationAnswerRecords = remember { mutableStateListOf<QuestionAnswerRecord>() }
@@ -397,7 +397,7 @@ fun SimulationScreen(
                                     selectedOption = null
                                     isDecisionSubmitted = false
                                 } else {
-                                    // Finished all 20 scenarios!
+                                    // Finished all scenarios!
                                     isSimulationFinished = true
                                     // Persist attempt record for Admin & Super Admin Monitoring
                                     if (username.isNotBlank() && xpManager != null) {
@@ -617,9 +617,14 @@ private fun AiFeedbackSection(
     val correctOption = remember(scenario) {
         scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
     }
+    // Only scenarios with their own recorded demonstration show one; never substitute another scenario's video.
+    val demo = remember(scenario.scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+            ?.takeIf { SimulationAssetRegistry.hasDemonstration(scenario.scenarioNumber) }
+    }
     // Wrong answer: open the correct-driving demonstration automatically, once per question.
     // Saveable so closing it isn't undone by recomposition or rotation; the button below reopens it.
-    var showFullDemoDialog by rememberSaveable(scenario.id) { mutableStateOf(!isCorrect) }
+    var showFullDemoDialog by rememberSaveable(scenario.id) { mutableStateOf(!isCorrect && demo != null) }
 
     AppCard(
         modifier = Modifier.fillMaxWidth(),
@@ -776,7 +781,7 @@ private fun AiFeedbackSection(
             }
 
             // Reopen the correct-driving demonstration (it opens automatically on an incorrect answer)
-            if (!isCorrect) {
+            if (!isCorrect && demo != null) {
                 Button(
                     onClick = { showFullDemoDialog = true },
                     colors = ButtonDefaults.buttonColors(
@@ -827,8 +832,7 @@ private fun AiFeedbackSection(
         }
     }
 
-    if (showFullDemoDialog) {
-        val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+    if (showFullDemoDialog && demo != null) {
         com.example.gamifiedroadsafetyawareness.ui.components.DrivingDemoDialog(
             demo = demo,
             triggerContext = com.example.gamifiedroadsafetyawareness.model.DemoTriggerContext(
@@ -1172,9 +1176,9 @@ private fun SimulationCompleteView(
                 if (incorrectScenarios.isEmpty()) {
                     Text(
                         text = if (isFilipino) {
-                            "Napakahusay na pagganap! Naipamalas mo ang kahusayan sa mga batas trapiko ng Pilipinas, pag-iwas sa panganib, at ligtas na pagmamaneho sa lahat ng 20 senaryo."
+                            "Napakahusay na pagganap! Naipamalas mo ang kahusayan sa mga batas trapiko ng Pilipinas, pag-iwas sa panganib, at ligtas na pagmamaneho sa lahat ng senaryo."
                         } else {
-                            "Outstanding performance! You demonstrated mastery of Philippine road safety laws, hazard anticipation, and defensive decision-making in all 20 scenarios."
+                            "Outstanding performance! You demonstrated mastery of Philippine road safety laws, hazard anticipation, and defensive decision-making in every scenario."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
@@ -1347,7 +1351,7 @@ private fun SimulationTelemetryStrip(
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
-                        text = weather,
+                        text = weather.ifBlank { "—" },
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -1372,13 +1376,15 @@ private fun SimulationTelemetryStrip(
                     )
                 }
             }
-            Text(
-                text = "Road Grip: $roadGrip",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (roadGrip.isNotBlank()) {
+                Text(
+                    text = "Road Grip: $roadGrip",
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

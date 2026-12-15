@@ -273,7 +273,7 @@ SHOTS = {
 
 
 def build():
-    scenarios = load(SCENARIOS_KT)
+    scenarios = [s for s in load(SCENARIOS_KT) if s["scenarioNumber"] in SHOTS]  # the original 20 only
     specs = []
     for s in scenarios:
         n = s["scenarioNumber"]
@@ -293,7 +293,7 @@ def build():
             "whyCorrect": correct["explanation"],
             "safetyReminder": s["recommendedAction"],
             "legalReference": s["legalReference"],
-            "videoAsset": f"app/src/main/assets/demonstrations/scenario_{n:02d}.mp4",
+            "videoAsset": f"demo_videos/src/main/assets/demonstrations/scenario_{n:02d}.mp4",
             "speedProfile": shot["speed"],
             "partA": {"scenes": "1 Situation + 2 Hazard recognition", "seconds": 8, "prompt": prompt_a},
             "partB": {"scenes": "3 Correct driving action + 4 Safe outcome", "seconds": 8, "prompt": prompt_b},

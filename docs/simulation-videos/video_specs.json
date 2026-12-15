@@ -13,7 +13,7 @@
   "whyCorrect": "Under R.A. 4136, Sec. 42(c), drivers must yield the right-of-way to pedestrians crossing within a marked crosswalk by stopping completely behind the crosswalk line.",
   "safetyReminder": "High-foot-traffic municipal markets have obstructed sightlines due to parked tricycles. Always cover the brake pedal and expect sudden pedestrian emergence.",
   "legalReference": "R.A. 4136, Sec. 42(c) — Right-of-Way of Pedestrians: Drivers must yield the right-of-way to pedestrians crossing within any marked crosswalk or unmarked intersection.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_01.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_01.mp4",
   "speedProfile": "30 -> 0 (full stop, held while she crosses) -> 15 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -46,7 +46,7 @@
   "whyCorrect": "At 40 km/h with 35 meters of clear dry asphalt and no tailgater behind you, gradual controlled braking brings you safely to a full stop behind the stop line.",
   "safetyReminder": "Establish a 'point of no return' based on your speed. At 40 km/h with 35 meters of clearance, stopping safely is mandatory and prevents T-bone collisions.",
   "legalReference": "R.A. 4136 & LTO Traffic Signal Standards — A steady yellow light warns that the red signal is about to appear; drivers must stop safely if they can do so before entering the crosswalk.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_02.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_02.mp4",
   "speedProfile": "40 -> 0 km/h (gradual, no hard stop)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -79,7 +79,7 @@
   "whyCorrect": "R.A. 4136, Sec. 35(b) mandates a strict 20 km/h maximum speed in school zones so you can stop instantaneously if a child steps out.",
   "safetyReminder": "Children often dart between parked vehicles without checking for traffic. Keep your foot hovering over the brake throughout the entire school zone.",
   "legalReference": "R.A. 4136, Sec. 35(b) — Maximum Allowable Speeds: Crowded streets, intersections, and school zones require a strict maximum speed limit of 20 km/h.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_03.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_03.mp4",
   "speedProfile": "40 -> 20 -> ~10 -> 20 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -112,7 +112,7 @@
   "whyCorrect": "Making a complete stop and yielding to the vehicle on your right fulfills both the regulatory STOP sign mandate and R.A. 4136, Sec. 42(a).",
   "safetyReminder": "Always make a complete wheel stop at octagonal STOP signs, look left-right-left, and establish eye contact with the other driver before moving.",
   "legalReference": "R.A. 4136, Sec. 42(a) — Right-of-Way Rule: When two vehicles approach or enter an intersection at approximately the same time, the driver on the left shall yield the right-of-way to the vehicle on the right.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_04.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_04.mp4",
   "speedProfile": "25 -> 0 (full stop) -> 15 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -145,7 +145,7 @@
   "whyCorrect": "Signaling at least 30 meters ahead and letting straight-going two-wheeled riders clear your right flank prevents right-hook collisions under R.A. 4136, Sec. 44 & 45.",
   "safetyReminder": "Avoid the 'right-hook' collision: never overtake a two-wheeled rider just to turn immediately across their front wheel.",
   "legalReference": "R.A. 4136, Sec. 44 & Sec. 45 — Signals on Starting, Stopping, or Turning: Drivers must ascertain that a turn can be made safely and give an appropriate signal at least 30 meters before turning.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_05.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_05.mp4",
   "speedProfile": "30 -> 10 km/h, turn at ~10 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -178,7 +178,7 @@
   "whyCorrect": "Expanding your forward cushion and courteously giving way to the right when clear removes the threat behind you safely under R.A. 4136, Sec. 41(a).",
   "safetyReminder": "Increasing your forward gap gives you extra time to brake gently if traffic ahead stops, protecting you from being rear-ended by the tailgater.",
   "legalReference": "R.A. 4136, Sec. 41(a) — Restrictions on Overtaking & Defensive Courtesy: Slower or harassed vehicles should give way safely to the right when overtaken by faster traffic.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_06.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_06.mp4",
   "speedProfile": "Steady 60 km/h (no brake-checking)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -208,7 +208,7 @@
   "whyCorrect": "Low-beam headlights improve visibility without rain backscatter, while a 20–30% speed drop and 4+ second buffer compensate for the slick oil-water film under R.A. 4136, Sec. 35(a).",
   "safetyReminder": "The first 15 minutes of rain after a dry spell are the most slippery due to lifted road oils. Never use hazard lights while moving, as it disables turn signals.",
   "legalReference": "R.A. 4136, Sec. 35(a) — Restriction as to Speed: Every driver must drive at a careful and prudent speed not greater than is reasonable and proper with due regard to weather and road surface.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_07.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_07.mp4",
   "speedProfile": "50 -> 35 km/h (at least 20-30% reduction)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -241,7 +241,7 @@
   "whyCorrect": "Straight-line progressive threshold braking (or firm ABS braking) maximizes stopping power on damp concrete without skidding or swerving into oncoming lanes.",
   "safetyReminder": "Always maintain a minimum 3-second following rule behind public utility vehicles (PUVs), as they frequently stop on impulse for passengers.",
   "legalReference": "R.A. 4136, Sec. 46 — Loading and Unloading Passengers & Defensive Space Cushion: Drivers must maintain assured clear distance ahead to stop safely within visible range.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_08.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_08.mp4",
   "speedProfile": "40 -> 0 km/h (firm, controlled)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -274,7 +274,7 @@
   "whyCorrect": "120 meters is far too short to safely pass a long cargo truck before the hill crest; staying in your lane until a full legal passing zone opens prevents head-on crashes.",
   "safetyReminder": "120 meters is insufficient distance to safely overtake a long truck and return to your lane before a no-passing zone begins. Patience prevents head-on crashes.",
   "legalReference": "R.A. 4136, Sec. 41(b) & DPWH Pavement Markings — Overtaking is strictly prohibited where a solid yellow line is marked or when approaching the crest of a grade with obstructed view.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_09.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_09.mp4",
   "speedProfile": "Steady 30 km/h behind the truck",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -307,7 +307,7 @@
   "whyCorrect": "Immediate braking combined with a brief warning horn tap alerts the hidden pedestrian and stops your vehicle safely before the conflict point.",
   "safetyReminder": "Scanning beneath parked vehicles for shadows or feet gives you a critical 1-second head start before a jaywalker enters your path.",
   "legalReference": "R.A. 4136, Sec. 48 — Reckless Driving & Duty of Care: Drivers must exercise due diligence to avoid colliding with any pedestrian upon any roadway regardless of crosswalk markings.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_10.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_10.mp4",
   "speedProfile": "30 -> 0 -> 10 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -340,7 +340,7 @@
   "whyCorrect": "Keeping low beams on, slowing down, and tracking the right white edge line preserves retinal night adaptation and keeps your car safely positioned.",
   "safetyReminder": "Looking at the right roadside edge line preserves your night vision while keeping your vehicle safely centered in your lane.",
   "legalReference": "R.A. 4136, Sec. 34(c) — Headlights & Dimming Requirement: Drivers must dim headlights within 200 meters of an oncoming vehicle; retaliatory high beams blind both drivers.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_11.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_11.mp4",
   "speedProfile": "50 -> 35 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -373,7 +373,7 @@
   "whyCorrect": "Slowing to 10–15 km/h without startling the animals allows the farmer to keep full control of the carabaos and ensures safe clearance.",
   "safetyReminder": "Loud horns startle carabaos and cattle, causing them to bolt unpredictably directly into the path of your vehicle.",
   "legalReference": "R.A. 4136, Sec. 35(a) & Rural Road Right-of-Way Courtesy — Drivers must exercise extreme caution around draft animals and livestock on rural highways.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_12.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_12.mp4",
   "speedProfile": "40 -> 10 -> 0 -> 10 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -406,7 +406,7 @@
   "whyCorrect": "Yielding at the entry line to circulating traffic, using the inner lane for a third-exit turn, and signaling right before exiting follows LTO rotonda standards.",
   "safetyReminder": "Always yield to traffic on your left before entering a rotonda, and use your right turn signal just after passing the exit prior to yours.",
   "legalReference": "LTO Rotonda Traffic Rules — Vehicles already circulating inside a roundabout always hold the right-of-way over vehicles entering the circle.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_13.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_13.mp4",
   "speedProfile": "20 -> 0 (yield) -> 20 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -439,7 +439,7 @@
   "whyCorrect": "Easing off the gas and dropping behind the 10-wheeler immediately dissolves the three-wide pinch point before the narrow bridge.",
   "safetyReminder": "Heavy trucks have massive blind spots along their right flank. Dropping back 2 seconds eliminates the pinch point entirely.",
   "legalReference": "R.A. 4136, Sec. 41 & Defensive Space Management — Never linger alongside heavy commercial vehicles where their side mirrors cannot detect smaller vehicles.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_14.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_14.mp4",
   "speedProfile": "40 -> 25 km/h, then follow",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -472,7 +472,7 @@
   "whyCorrect": "Ignoring the ringing device until legally parked off the roadway with the parking brake set fully complies with R.A. 10913 and protects surrounding road users.",
   "safetyReminder": "At 35 km/h, looking at a text for just 3 seconds means driving nearly 30 meters completely blind. Pull over and park safely first.",
   "legalReference": "R.A. 10913 (Anti-Distracted Driving Act) — Strictly prohibits holding or using mobile communication devices while driving or even while temporarily stopped at a red light.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_15.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_15.mp4",
   "speedProfile": "35 -> 0 km/h (parked)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -505,7 +505,7 @@
   "whyCorrect": "Rapid pedal pumping can restore residual hydraulic pressure, progressive downshifting uses engine compression to slow the car, and gradual handbrake application avoids rear-wheel lockup.",
   "safetyReminder": "Never turn off the ignition while moving! Downshifting uses engine compression to slow the vehicle safely while keeping steering control intact.",
   "legalReference": "LTO Defensive Driving & Emergency Vehicle Control Protocol — Turning off the ignition locks the steering wheel and disables power steering; shifting to Neutral removes vital engine braking.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_16.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_16.mp4",
   "speedProfile": "40 -> 55 (fade) -> 20 -> 0 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -535,7 +535,7 @@
   "whyCorrect": "Smoothly lifting off the throttle shifts gentle weight onto the front tires so they slice back through the water layer while pointed safely down your lane.",
   "safetyReminder": "Hydroplaning happens when water builds up faster than tire treads can channel it away. Gentle deceleration lets gravity settle the tires back onto the pavement.",
   "legalReference": "R.A. 4136, Sec. 35(a) & Wet-Weather Skid Recovery Dynamics — Braking or sharp steering while tires are floating on a water wedge induces an uncontrollable spin.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_17.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_17.mp4",
   "speedProfile": "65 -> 45 km/h (no braking)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -568,7 +568,7 @@
   "whyCorrect": "Pulling onto the wide approach shoulder and stopping BEFORE the 20-meter bridge entrance gives the ambulance an unobstructed straight path across the bridge under R.A. 4136, Sec. 49.",
   "safetyReminder": "Never stop inside a bridge or intersection where an emergency vehicle cannot pass around you—yield before entering the bottleneck.",
   "legalReference": "R.A. 4136, Sec. 49 — Right-of-Way for Police, Fire, and Ambulance Vehicles: Drivers must immediately drive to a position parallel to and as close as possible to the right-hand edge of the highway and stop.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_18.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_18.mp4",
   "speedProfile": "35 -> 0 km/h (stopped until the ambulance passes)",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -600,7 +600,7 @@
   "whyCorrect": "Braking firmly before turning smoothly toward the right escape shoulder while alerting the truck driver maximizes clearance away from the encroaching trailer.",
   "safetyReminder": "The golden rule of head-on avoidance: 'Aim for the right ditch, never the left lane.' Heavy trucks cannot reverse momentum quickly on foggy curves.",
   "legalReference": "R.A. 4136, Sec. 37 & Sec. 41(b) — Driving on Right Side of Highway & Blind Curve Safety: Never swerve left into oncoming lanes, as the encroaching driver will instinctively try to return right.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_19.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_19.mp4",
   "speedProfile": "35 -> 0 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
@@ -633,7 +633,7 @@
   "whyCorrect": "A firm two-handed 9-and-3 grip with smooth counter-steering and gradual throttle release keeps the vehicle balanced upright until safe to steer onto the right shoulder.",
   "safetyReminder": "In a tire blowout, resist the instinct to brake! Keep your foot off the brake until the vehicle slows naturally and you have full directional control.",
   "legalReference": "LTO Emergency Vehicle Handling Standards — Hard braking during a front-tire blowout shifts weight forward onto the collapsed rim, causing immediate rollover or spin.",
-  "videoAsset": "app/src/main/assets/demonstrations/scenario_20.mp4",
+  "videoAsset": "demo_videos/src/main/assets/demonstrations/scenario_20.mp4",
   "speedProfile": "70 -> 30 (coasting, no hard brake) -> 0 km/h",
   "partA": {
    "scenes": "1 Situation + 2 Hazard recognition",
