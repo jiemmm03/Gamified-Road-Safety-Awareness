@@ -617,7 +617,9 @@ private fun AiFeedbackSection(
     val correctOption = remember(scenario) {
         scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
     }
-    var showFullDemoDialog by remember { mutableStateOf(false) }
+    // Wrong answer: open the correct-driving demonstration automatically, once per question.
+    // Saveable so closing it isn't undone by recomposition or rotation; the button below reopens it.
+    var showFullDemoDialog by rememberSaveable(scenario.id) { mutableStateOf(!isCorrect) }
 
     AppCard(
         modifier = Modifier.fillMaxWidth(),
@@ -773,7 +775,7 @@ private fun AiFeedbackSection(
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
-            // AUTOMATIC 3D DEMONSTRATION ON INCORRECT ANSWER
+            // Reopen the correct-driving demonstration (it opens automatically on an incorrect answer)
             if (!isCorrect) {
                 Button(
                     onClick = { showFullDemoDialog = true },
@@ -806,7 +808,8 @@ private fun AiFeedbackSection(
                     scenario = scenario,
                     chosenOption = chosenOption,
                     correctOption = correctOption,
-                    isFilipino = isFilipino
+                    isFilipino = isFilipino,
+                    playbackSuspended = showFullDemoDialog
                 )
                 Spacer(modifier = Modifier.height(14.dp))
             }
@@ -844,6 +847,7 @@ private fun AiFeedbackSection(
             onDismiss = { showFullDemoDialog = false },
             onContinue = {
                 showFullDemoDialog = false
+                onNext()
             }
         )
     }
@@ -859,7 +863,8 @@ private fun ProperManeuverDemoCard(
     chosenOption: DecisionOption,
     correctOption: DecisionOption,
     isFilipino: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    playbackSuspended: Boolean = false
 ) {
     var isHazardReviewMode by remember { mutableStateOf(false) }
     val metadata = remember(scenario.scenarioNumber) {
@@ -989,7 +994,8 @@ private fun ProperManeuverDemoCard(
                 isFilipino = isFilipino,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(14.dp)),
+                playbackSuspended = playbackSuspended
             )
 
             Spacer(modifier = Modifier.height(12.dp))

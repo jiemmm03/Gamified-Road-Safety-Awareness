@@ -1,0 +1,655 @@
+[
+ {
+  "scenarioNumber": 1,
+  "questionId": "sim_01",
+  "title": "01 — Pedestrian Crosswalk Near Dagami Public Market",
+  "weather": "Clear Daylight",
+  "situation": "You are driving along the main thoroughfare approaching the Dagami Public Market at 30 km/h. An elderly vendor carrying baskets steps onto a marked pedestrian crosswalk ahead while tricycles are parked near the curb.",
+  "hazards": [
+   "⚠️ Hazard 1: Elderly vendor carrying baskets stepping onto marked crosswalk",
+   "⚠️ Hazard 2: Parked tricycles near the curb obstructing lateral sightlines"
+  ],
+  "correctAnswer": "Decelerate smoothly, come to a complete stop before the crosswalk line, and wait until the pedestrian fully crosses.",
+  "whyCorrect": "Under R.A. 4136, Sec. 42(c), drivers must yield the right-of-way to pedestrians crossing within a marked crosswalk by stopping completely behind the crosswalk line.",
+  "safetyReminder": "High-foot-traffic municipal markets have obstructed sightlines due to parked tricycles. Always cover the brake pedal and expect sudden pedestrian emergence.",
+  "legalReference": "R.A. 4136, Sec. 42(c) — Right-of-Way of Pedestrians: Drivers must yield the right-of-way to pedestrians crossing within any marked crosswalk or unmarked intersection.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_01.mp4",
+  "speedProfile": "30 -> 0 (full stop, held while she crosses) -> 15 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear late-morning daylight, dry concrete road. The car drives at 30 km/h along the main street toward the Dagami public market. Market stalls and vendors line both sides; tricycles are parked along the right curb. A white zebra crosswalk with a stop line is ahead. An elderly vendor carrying two woven baskets steps off the right curb onto the crosswalk."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear late-morning daylight, dry concrete road. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver eases off the accelerator and brakes smoothly; the car comes to a complete stop behind the crosswalk stop line. The vendor walks across in front of the car from right to left at an unhurried pace. Only after she reaches the far curb does the car move off slowly."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Car stops fully BEHIND the crosswalk line (not on it)",
+   "Car stays stopped until the pedestrian has completely crossed",
+   "No horn, no headlight flashing, no swerving around her"
+  ]
+ },
+ {
+  "scenarioNumber": 2,
+  "questionId": "sim_02",
+  "title": "02 — The Amber (Yellow) Traffic Light Dilemma at Poblacion Intersection",
+  "weather": "Clear Daylight",
+  "situation": "Approaching a signalized intersection in Poblacion at 40 km/h, the traffic light turns from green to steady amber (yellow) when you are 35 meters away from the stop line, with no vehicles closely tailgating behind you.",
+  "hazards": [
+   "⚠️ Hazard 1: Steady amber signal warning of imminent red phase",
+   "⚠️ Hazard 2: Cross-traffic preparing to enter Poblacion intersection"
+  ],
+  "correctAnswer": "Apply gradual, controlled braking to come to a complete stop behind the white stop line.",
+  "whyCorrect": "At 40 km/h with 35 meters of clear dry asphalt and no tailgater behind you, gradual controlled braking brings you safely to a full stop behind the stop line.",
+  "safetyReminder": "Establish a 'point of no return' based on your speed. At 40 km/h with 35 meters of clearance, stopping safely is mandatory and prevents T-bone collisions.",
+  "legalReference": "R.A. 4136 & LTO Traffic Signal Standards — A steady yellow light warns that the red signal is about to appear; drivers must stop safely if they can do so before entering the crosswalk.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_02.mp4",
+  "speedProfile": "40 -> 0 km/h (gradual, no hard stop)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, dry asphalt. The car approaches a signalized intersection in the town centre (poblacion) at 40 km/h with no vehicle close behind (visible in the side mirror). About 35 metres before the white stop line the traffic light changes from green to steady amber."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, dry asphalt. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver brakes gradually and steadily; the car stops smoothly behind the white stop line. The light turns red and cross traffic begins moving through the intersection in front of the car."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Light visibly changes green -> amber while the car is still well back from the line",
+   "Gradual, controlled braking (no sudden jolt)",
+   "Car stops behind the white stop line, not in the intersection"
+  ]
+ },
+ {
+  "scenarioNumber": 3,
+  "questionId": "sim_03",
+  "title": "03 — Active School Zone Dismissal at Dagami Central School",
+  "weather": "Clear Daylight",
+  "situation": "At 11:45 AM, you pass a blue regulatory 'School Zone / Children Crossing' sign near Dagami Central School. Students are exiting the gate and parents are loading children onto motorcycles along the shoulder.",
+  "hazards": [
+   "⚠️ Hazard 1: Elementary students exiting Dagami Central School gate at dismissal",
+   "⚠️ Hazard 2: Parents loading children onto motorcycles along both shoulders"
+  ],
+  "correctAnswer": "Reduce speed to 20 km/h or below, scan both shoulders continuously, and prepare for sudden stops.",
+  "whyCorrect": "R.A. 4136, Sec. 35(b) mandates a strict 20 km/h maximum speed in school zones so you can stop instantaneously if a child steps out.",
+  "safetyReminder": "Children often dart between parked vehicles without checking for traffic. Keep your foot hovering over the brake throughout the entire school zone.",
+  "legalReference": "R.A. 4136, Sec. 35(b) — Maximum Allowable Speeds: Crowded streets, intersections, and school zones require a strict maximum speed limit of 20 km/h.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_03.mp4",
+  "speedProfile": "40 -> 20 -> ~10 -> 20 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear midday daylight (about 11:45 AM). The car drives at 40 km/h and passes a blue 'School Zone / Children Crossing' sign near Dagami Central School. Students in uniforms stream out of the school gate on the right; parents on the shoulder are lifting children onto parked motorcycles."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear midday daylight (about 11:45 AM). Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver slows to 20 km/h or less and keeps a hand-ready, scanning posture: the view shifts gently left and right as the driver checks both shoulders. A child steps toward the road edge; the car slows to walking pace until the child is safely back, then continues through the school zone at 20 km/h or less."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "School zone sign is clearly visible",
+   "Speedometer at 20 km/h or below through the whole zone",
+   "Driver scans both shoulders and slows further for the child"
+  ]
+ },
+ {
+  "scenarioNumber": 4,
+  "questionId": "sim_04",
+  "title": "04 — Four-Way Uncontrolled Barangay Intersection Stop Sign",
+  "weather": "Clear Daylight",
+  "situation": "You reach an octagonal red 'STOP' sign at a barangay road junction at the exact same moment a passenger multicab approaches from the cross street to your right.",
+  "hazards": [
+   "⚠️ Hazard 1: Simultaneous arrival with passenger multicab on the right",
+   "⚠️ Hazard 2: Octagonal STOP sign requiring a mandatory full wheel stop"
+  ],
+  "correctAnswer": "Come to a full stop, yield the right-of-way to the multicab on your right, and proceed only when clear.",
+  "whyCorrect": "Making a complete stop and yielding to the vehicle on your right fulfills both the regulatory STOP sign mandate and R.A. 4136, Sec. 42(a).",
+  "safetyReminder": "Always make a complete wheel stop at octagonal STOP signs, look left-right-left, and establish eye contact with the other driver before moving.",
+  "legalReference": "R.A. 4136, Sec. 42(a) — Right-of-Way Rule: When two vehicles approach or enter an intersection at approximately the same time, the driver on the left shall yield the right-of-way to the vehicle on the right.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_04.mp4",
+  "speedProfile": "25 -> 0 (full stop) -> 15 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, rural barangay junction. The car approaches a four-way barangay road junction at 25 km/h. A red octagonal STOP sign stands on the right corner. At the same moment a passenger multicab approaches the junction on the cross street from the right."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, rural barangay junction. Continue seamlessly from the previous shot (same car, same place, same time and weather). The car comes to a full stop at the stop line. The multicab, which is on the right, proceeds through the junction from right to left in front of the car. When the junction is clear the car proceeds straight through."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Complete stop at the STOP sign line (no rolling stop)",
+   "Multicab from the right goes first",
+   "Car proceeds only after the junction is clear"
+  ]
+ },
+ {
+  "scenarioNumber": 5,
+  "questionId": "sim_05",
+  "title": "05 — Right Turn Across a Barangay Bicycle & Motorcycle Lane",
+  "weather": "Clear Daylight",
+  "situation": "You intend to turn right onto a municipal side street. Looking in your side mirror, you notice a cyclist and an underbone motorcycle riding straight along the rightmost edge of the road.",
+  "hazards": [
+   "⚠️ Hazard 1: Cyclist and underbone motorcycle traveling straight on the right edge",
+   "⚠️ Hazard 2: High danger of a 'right-hook' side-impact collision across their path"
+  ],
+  "correctAnswer": "Signal 30 meters early, check mirrors and blind spot, yield to the straight-going cyclist and motorcycle, then execute the right turn.",
+  "whyCorrect": "Signaling at least 30 meters ahead and letting straight-going two-wheeled riders clear your right flank prevents right-hook collisions under R.A. 4136, Sec. 44 & 45.",
+  "safetyReminder": "Avoid the 'right-hook' collision: never overtake a two-wheeled rider just to turn immediately across their front wheel.",
+  "legalReference": "R.A. 4136, Sec. 44 & Sec. 45 — Signals on Starting, Stopping, or Turning: Drivers must ascertain that a turn can be made safely and give an appropriate signal at least 30 meters before turning.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_05.mp4",
+  "speedProfile": "30 -> 10 km/h, turn at ~10 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, municipal street with a side street on the right. The car drives at 30 km/h intending to turn right into a side street. The left side mirror and a glance toward the right side show a cyclist and an underbone motorcycle riding straight along the right edge of the road."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, municipal street with a side street on the right. Continue seamlessly from the previous shot (same car, same place, same time and weather). About 30 metres before the corner the right-turn indicator flashes on the instrument cluster. The driver checks the mirror and looks over the right shoulder, slows, and lets the cyclist and the motorcycle continue straight past on the right. Then the car turns right into the side street, the steering wheel turning right."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Right indicator on well before the corner",
+   "Cyclist and motorcycle pass first; car never cuts across them",
+   "Steering wheel turns right as the car turns right"
+  ]
+ },
+ {
+  "scenarioNumber": 6,
+  "questionId": "sim_06",
+  "title": "06 — Aggressive Tailgating on the Dagami–Tanauan Provincial Road",
+  "weather": "Clear Daylight",
+  "situation": "You are driving at the legal 60 km/h limit on a two-lane provincial road. A delivery van closes to less than one car-length behind your rear bumper, flashing its headlights repeatedly.",
+  "hazards": [
+   "⚠️ Hazard 1: Delivery van tailgating less than one car-length behind at 60 km/h",
+   "⚠️ Hazard 2: Zero rear stopping buffer if forward traffic slows unexpectedly"
+  ],
+  "correctAnswer": "Maintain steady speed, increase your following distance ahead, signal right, and safely pull slightly to the shoulder when clear so the van can pass.",
+  "whyCorrect": "Expanding your forward cushion and courteously giving way to the right when clear removes the threat behind you safely under R.A. 4136, Sec. 41(a).",
+  "safetyReminder": "Increasing your forward gap gives you extra time to brake gently if traffic ahead stops, protecting you from being rear-ended by the tailgater.",
+  "legalReference": "R.A. 4136, Sec. 41(a) — Restrictions on Overtaking & Defensive Courtesy: Slower or harassed vehicles should give way safely to the right when overtaken by faster traffic.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_06.mp4",
+  "speedProfile": "Steady 60 km/h (no brake-checking)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, two-lane provincial road between Dagami and Tanauan. The car cruises at 60 km/h. In the rear-view mirror a white delivery van is less than one car length behind the rear bumper, flashing its headlights repeatedly."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, two-lane provincial road between Dagami and Tanauan. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver keeps a steady 60 km/h without braking, lets the gap to the vehicle ahead grow, switches on the right indicator and, where the shoulder is clear, eases slightly toward the right shoulder. The van overtakes on the left and pulls away; the car rejoins its lane normally."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "No sudden braking (no brake-checking the van)",
+   "Right indicator before moving toward the shoulder",
+   "Van overtakes on the LEFT (right-hand traffic)"
+  ]
+ },
+ {
+  "scenarioNumber": 7,
+  "questionId": "sim_07",
+  "title": "07 — Sudden Tropical Monsoon Downpour on Worn Asphalt",
+  "weather": "Heavy Monsoon Rain",
+  "situation": "After weeks of dry weather, a sudden heavy monsoon rain begins falling in Dagami. Oil residue mixes with water on the asphalt, creating a slick surface while visibility drops.",
+  "hazards": [],
+  "correctAnswer": "Switch on low-beam headlights and wipers, reduce speed by at least 20–30%, and double your following distance to 4+ seconds.",
+  "whyCorrect": "Low-beam headlights improve visibility without rain backscatter, while a 20–30% speed drop and 4+ second buffer compensate for the slick oil-water film under R.A. 4136, Sec. 35(a).",
+  "safetyReminder": "The first 15 minutes of rain after a dry spell are the most slippery due to lifted road oils. Never use hazard lights while moving, as it disables turn signals.",
+  "legalReference": "R.A. 4136, Sec. 35(a) — Restriction as to Speed: Every driver must drive at a careful and prudent speed not greater than is reasonable and proper with due regard to weather and road surface.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_07.mp4",
+  "speedProfile": "50 -> 35 km/h (at least 20-30% reduction)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime, dark monsoon clouds; heavy rain starts during the clip. Wet, oily asphalt with reflections. The car drives at 50 km/h behind another car on a town road. A sudden heavy monsoon downpour begins: rain hits the windshield, visibility drops, the road surface turns glossy with oily rainbow sheen."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime, dark monsoon clouds; heavy rain starts during the clip. Wet, oily asphalt with reflections. Continue seamlessly from the previous shot (same car, same place, same time and weather). The windshield wipers start and keep sweeping; the low-beam headlight indicator lights on the cluster. The driver eases off and slows to about 35 km/h, letting the gap to the car ahead grow to at least four seconds. Smooth steering, no sudden braking."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Wipers and low-beam headlights switched on",
+   "Speed reduced by at least 20-30%",
+   "Following distance visibly increases"
+  ]
+ },
+ {
+  "scenarioNumber": 8,
+  "questionId": "sim_08",
+  "title": "08 — Emergency Braking Behind a Jeepney Stopping Without Signals",
+  "weather": "Wet Asphalt",
+  "situation": "A passenger jeepney 25 meters ahead of you suddenly swerves toward the curb and slams its brakes to pick up a passenger without working brake lights or turn signals.",
+  "hazards": [
+   "⚠️ Hazard 1: Unsignaled abrupt stop by passenger jeepney 25 meters ahead",
+   "⚠️ Hazard 2: Damp concrete pavement reducing braking traction by 15%"
+  ],
+  "correctAnswer": "Apply firm, progressive threshold braking (or steady ABS pressure), check mirrors, and come to a controlled stop behind the jeepney.",
+  "whyCorrect": "Straight-line progressive threshold braking (or firm ABS braking) maximizes stopping power on damp concrete without skidding or swerving into oncoming lanes.",
+  "safetyReminder": "Always maintain a minimum 3-second following rule behind public utility vehicles (PUVs), as they frequently stop on impulse for passengers.",
+  "legalReference": "R.A. 4136, Sec. 46 — Loading and Unloading Passengers & Defensive Space Cushion: Drivers must maintain assured clear distance ahead to stop safely within visible range.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_08.mp4",
+  "speedProfile": "40 -> 0 km/h (firm, controlled)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime after rain, wet asphalt. The car follows a passenger jeepney about 25 metres ahead at 40 km/h. Suddenly the jeepney swerves toward the right curb and stops abruptly to pick up a passenger; its brake lights and turn signals do not light up."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime after rain, wet asphalt. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver brakes firmly and progressively (steady ABS pressure, no skid), glances at the side mirror, and the car comes to a controlled stop a safe distance behind the jeepney. The passenger climbs aboard the jeepney."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Jeepney stops without brake lights or signals",
+   "Firm but controlled braking, car stays straight",
+   "Car stops with a safe gap behind the jeepney"
+  ]
+ },
+ {
+  "scenarioNumber": 9,
+  "questionId": "sim_09",
+  "title": "09 — Overtaking a Slow-Moving Cargo Truck on a Two-Lane Highway",
+  "weather": "Clear Daylight",
+  "situation": "You are trailing a loaded palay (rice) truck moving at 30 km/h on a straight stretch with a broken white center line. Ahead, a solid yellow line begins 120 meters away before a slight rise.",
+  "hazards": [
+   "⚠️ Hazard 1: Solid yellow no-passing zone starting just 120 meters ahead",
+   "⚠️ Hazard 2: Hill crest obscuring fast oncoming vehicles in the opposing lane"
+  ],
+  "correctAnswer": "Hold your position behind the truck, remain in your lane, and wait until the road clears past the solid yellow zone.",
+  "whyCorrect": "120 meters is far too short to safely pass a long cargo truck before the hill crest; staying in your lane until a full legal passing zone opens prevents head-on crashes.",
+  "safetyReminder": "120 meters is insufficient distance to safely overtake a long truck and return to your lane before a no-passing zone begins. Patience prevents head-on crashes.",
+  "legalReference": "R.A. 4136, Sec. 41(b) & DPWH Pavement Markings — Overtaking is strictly prohibited where a solid yellow line is marked or when approaching the crest of a grade with obstructed view.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_09.mp4",
+  "speedProfile": "Steady 30 km/h behind the truck",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, straight two-lane highway that rises to a slight crest. The car follows a slow, heavily loaded palay (rice) truck at 30 km/h. The centre line is broken white, but about 120 metres ahead it becomes a solid yellow line before a slight rise in the road."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, straight two-lane highway that rises to a slight crest. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver holds position behind the truck at a safe following distance and stays in the lane; no attempt to overtake. The car follows the truck through the solid-yellow zone and over the crest, where an oncoming car appears in the opposite lane, showing why overtaking would have been dangerous."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Solid yellow line before the rise is clearly visible",
+   "Car never crosses the centre line",
+   "Safe following distance kept behind the truck"
+  ]
+ },
+ {
+  "scenarioNumber": 10,
+  "questionId": "sim_10",
+  "title": "10 — Sudden Jaywalker Emerging Behind a Parked Bus",
+  "weather": "Clear Daylight",
+  "situation": "Passing a stopped provincial bus loading cargo on the roadside, you spot feet visible beneath the front bumper of the bus—a pedestrian is about to step out blindly into your lane.",
+  "hazards": [
+   "⚠️ Hazard 1: Pedestrian feet spotted beneath front bumper of stopped provincial bus",
+   "⚠️ Hazard 2: Zero line-of-sight between the pedestrian and your approaching car"
+  ],
+  "correctAnswer": "Brake immediately, sound a brief warning tap on the horn, and prepare to stop completely before reaching the bus front.",
+  "whyCorrect": "Immediate braking combined with a brief warning horn tap alerts the hidden pedestrian and stops your vehicle safely before the conflict point.",
+  "safetyReminder": "Scanning beneath parked vehicles for shadows or feet gives you a critical 1-second head start before a jaywalker enters your path.",
+  "legalReference": "R.A. 4136, Sec. 48 — Reckless Driving & Duty of Care: Drivers must exercise due diligence to avoid colliding with any pedestrian upon any roadway regardless of crosswalk markings.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_10.mp4",
+  "speedProfile": "30 -> 0 -> 10 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, provincial road. The car passes a provincial bus stopped on the right shoulder, loading cargo. Beneath the front bumper of the bus a pair of feet is visible: someone is about to step out from in front of the bus."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, provincial road. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver brakes immediately and gives one short tap of the horn; the car slows and stops before reaching the front of the bus. A pedestrian steps out from in front of the bus and walks across the lane. When the lane is clear the car proceeds slowly."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Feet under the bus bumper are visible before braking",
+   "Immediate braking plus one brief horn tap",
+   "Car is stopped before the bus front when the pedestrian steps out"
+  ]
+ },
+ {
+  "scenarioNumber": 11,
+  "questionId": "sim_11",
+  "title": "11 — Blinding High-Beam Glare on an Unlit Barangay Road at Night",
+  "weather": "Clear Night (Unlit Road)",
+  "situation": "Driving at night along an unlit stretch connecting barangays in Dagami, an oncoming SUV approaches with blinding high-beam headlights and refuses to dim them despite your brief flash.",
+  "hazards": [
+   "⚠️ Hazard 1: Blinding oncoming SUV high-beam glare causing temporary night blindness",
+   "⚠️ Hazard 2: Unlit rural road shoulders where pedestrians or cyclists may be present"
+  ],
+  "correctAnswer": "Keep your headlights on low beam, reduce speed, and avert your gaze toward the white edge line on the right side of the road.",
+  "whyCorrect": "Keeping low beams on, slowing down, and tracking the right white edge line preserves retinal night adaptation and keeps your car safely positioned.",
+  "safetyReminder": "Looking at the right roadside edge line preserves your night vision while keeping your vehicle safely centered in your lane.",
+  "legalReference": "R.A. 4136, Sec. 34(c) — Headlights & Dimming Requirement: Drivers must dim headlights within 200 meters of an oncoming vehicle; retaliatory high beams blind both drivers.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_11.mp4",
+  "speedProfile": "50 -> 35 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Night, unlit barangay road, no street lights; only headlights. The car drives at 50 km/h on low beams along a dark road between barangays. An oncoming SUV approaches with blinding high beams; the driver gives one brief flash and the SUV does not dim."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Night, unlit barangay road, no street lights; only headlights. Continue seamlessly from the previous shot (same car, same place, same time and weather). The car's own headlights stay on low beam. The driver slows to about 35 km/h and the view shifts slightly down and to the right, toward the white edge line, avoiding the glare. The SUV passes on the left and normal night vision returns."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Own headlights stay on LOW beam (no retaliating with high beams)",
+   "Speed reduced during the glare",
+   "Gaze moves to the right edge line while the SUV passes"
+  ]
+ },
+ {
+  "scenarioNumber": 12,
+  "questionId": "sim_12",
+  "title": "12 — Unsecured Carabao / Livestock Crossing on a Rural Farm-to-Market Road",
+  "weather": "Overcast Daylight",
+  "situation": "Rounding a gentle bend on a rural Dagami road bordered by rice paddies, you see a farmer leading two carabaos along the narrow shoulder, with one animal stepping onto the concrete pavement.",
+  "hazards": [
+   "⚠️ Hazard 1: Heavy carabao stepping onto concrete farm-to-market lane",
+   "⚠️ Hazard 2: Unpredictable animal startle reflex if exposed to loud horns or speeding cars"
+  ],
+  "correctAnswer": "Slow down to a crawl (10–15 km/h), give a wide berth without loud honking, and wait for the farmer to guide the animals clear.",
+  "whyCorrect": "Slowing to 10–15 km/h without startling the animals allows the farmer to keep full control of the carabaos and ensures safe clearance.",
+  "safetyReminder": "Loud horns startle carabaos and cattle, causing them to bolt unpredictably directly into the path of your vehicle.",
+  "legalReference": "R.A. 4136, Sec. 35(a) & Rural Road Right-of-Way Courtesy — Drivers must exercise extreme caution around draft animals and livestock on rural highways.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_12.mp4",
+  "speedProfile": "40 -> 10 -> 0 -> 10 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Overcast daylight, narrow concrete farm-to-market road through rice paddies. The car rounds a gentle bend at 40 km/h. A farmer is leading two carabaos along the narrow right shoulder; one carabao steps onto the concrete pavement."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Overcast daylight, narrow concrete farm-to-market road through rice paddies. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver slows to a crawl (10-15 km/h) and then stops well back without honking. The farmer guides the carabao back onto the shoulder. With the opposite lane clear, the car passes slowly, giving the farmer and animals a wide berth."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "No loud honking at the animals",
+   "Car waits until the farmer has the animals clear",
+   "Wide berth when passing, only with the opposite lane clear"
+  ]
+ },
+ {
+  "scenarioNumber": 13,
+  "questionId": "sim_13",
+  "title": "13 — Navigating a Multi-Lane Roundabout / Rotonda Yield",
+  "weather": "Clear Daylight",
+  "situation": "You are entering a circular rotonda intending to take the third exit (turning left). Inside the circle, a sedan is already circulating from your left toward your path.",
+  "hazards": [
+   "⚠️ Hazard 1: Sedan already circulating inside the rotonda approaching from your left",
+   "⚠️ Hazard 2: Multi-lane exit conflict if entering or exiting from the wrong lane"
+  ],
+  "correctAnswer": "Yield at the entry line until the circulating sedan passes, enter the inner lane, and signal right before exiting.",
+  "whyCorrect": "Yielding at the entry line to circulating traffic, using the inner lane for a third-exit turn, and signaling right before exiting follows LTO rotonda standards.",
+  "safetyReminder": "Always yield to traffic on your left before entering a rotonda, and use your right turn signal just after passing the exit prior to yours.",
+  "legalReference": "LTO Rotonda Traffic Rules — Vehicles already circulating inside a roundabout always hold the right-of-way over vehicles entering the circle.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_13.mp4",
+  "speedProfile": "20 -> 0 (yield) -> 20 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, multi-lane roundabout (rotonda) with a central island. The car approaches the rotonda entry intending to take the third exit. A sedan is already circulating counter-clockwise inside the roundabout, coming from the left toward the car's entry point."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, multi-lane roundabout (rotonda) with a central island. Continue seamlessly from the previous shot (same car, same place, same time and weather). The car stops at the yield line and lets the circulating sedan pass from left to right in front of it. Then it enters the inner lane, travels counter-clockwise around the central island past two exits, switches on the right indicator, moves out and leaves at the third exit."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Car yields at the entry line to the circulating sedan from the left",
+   "Counter-clockwise circulation (right-hand traffic)",
+   "Right indicator before leaving at the third exit"
+  ]
+ },
+ {
+  "scenarioNumber": 14,
+  "questionId": "sim_14",
+  "title": "14 — Motorcycle Lane-Splitting Inside a Truck's Blind Spot ('No-Zone')",
+  "weather": "Clear Daylight",
+  "situation": "You are driving beside a 10-wheeler wing van approaching a narrow bridge in Dagami. A motorcycle rider begins squeezing between your car and the truck's right side blind spot.",
+  "hazards": [
+   "⚠️ Hazard 1: Motorcycle squeezing into the 10-wheeler truck's right-side 'No-Zone' blind spot",
+   "⚠️ Hazard 2: Narrow Dagami bridge deck eliminating lateral escape room ahead"
+  ],
+  "correctAnswer": "Ease off the accelerator smoothly, drop back behind the truck's rear axle, and create space for both the truck and motorcycle to clear the bridge.",
+  "whyCorrect": "Easing off the gas and dropping behind the 10-wheeler immediately dissolves the three-wide pinch point before the narrow bridge.",
+  "safetyReminder": "Heavy trucks have massive blind spots along their right flank. Dropping back 2 seconds eliminates the pinch point entirely.",
+  "legalReference": "R.A. 4136, Sec. 41 & Defensive Space Management — Never linger alongside heavy commercial vehicles where their side mirrors cannot detect smaller vehicles.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_14.mp4",
+  "speedProfile": "40 -> 25 km/h, then follow",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, road narrowing to a short bridge. The car travels alongside a 10-wheeler wing van truck on its left, approaching a narrow bridge. A motorcycle rider squeezes into the gap between the car and the truck's right side, inside the truck's blind spot."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, road narrowing to a short bridge. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver eases off the accelerator smoothly (no hard braking) and drops back until the car is behind the truck's rear axle, opening space. The motorcycle and the truck cross the bridge ahead; the car follows at a safe distance."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Motorcycle visibly enters the truck's blind spot",
+   "Car drops back smoothly behind the truck's rear axle",
+   "Car crosses the bridge only after them, at a safe distance"
+  ]
+ },
+ {
+  "scenarioNumber": 15,
+  "questionId": "sim_15",
+  "title": "15 — Incoming Phone Call & Navigation Alert While Driving in Traffic",
+  "weather": "Clear Daylight",
+  "situation": "While driving through busy municipal traffic at 35 km/h, your smartphone placed on the passenger seat rings repeatedly and displays an urgent text message.",
+  "hazards": [
+   "⚠️ Hazard 1: Cognitive and visual distraction from ringing smartphone on passenger seat",
+   "⚠️ Hazard 2: Dense municipal traffic at 35 km/h where 3 seconds blind equals ~30 meters"
+  ],
+  "correctAnswer": "Ignore the phone while moving, pull safely off the roadway into a legal parking area, and engage the parking brake before checking it.",
+  "whyCorrect": "Ignoring the ringing device until legally parked off the roadway with the parking brake set fully complies with R.A. 10913 and protects surrounding road users.",
+  "safetyReminder": "At 35 km/h, looking at a text for just 3 seconds means driving nearly 30 meters completely blind. Pull over and park safely first.",
+  "legalReference": "R.A. 10913 (Anti-Distracted Driving Act) — Strictly prohibits holding or using mobile communication devices while driving or even while temporarily stopped at a red light.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_15.mp4",
+  "speedProfile": "35 -> 0 km/h (parked)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, busy municipal traffic. The car moves at 35 km/h in town traffic. On the passenger seat, at the right edge of the view, a smartphone lights up and keeps ringing with an urgent message notification."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, busy municipal traffic. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver keeps both hands on the wheel and eyes on the road, ignoring the phone. The right indicator comes on, the car pulls into a legal roadside parking area and stops; the gear shows P and the parking brake is engaged. Only then does the driver's hand pick up the phone."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Phone is NOT touched while the car is moving",
+   "Indicator, then pulls into a legal parking area",
+   "Phone picked up only after P / parking brake"
+  ]
+ },
+ {
+  "scenarioNumber": 16,
+  "questionId": "sim_16",
+  "title": "16 — Sudden Brake Fade / Hydraulic Failure on a Steep Upland Descent",
+  "weather": "Light Rain",
+  "situation": "Descending a steep upland barangay road in Dagami, you press the brake pedal and it sinks straight to the floor with zero stopping resistance as speed builds rapidly toward a sharp curve.",
+  "hazards": [
+   "⚠️ Hazard 1: Total hydraulic brake pedal loss on a steep downhill grade",
+   "⚠️ Hazard 2: Wet mountain curve ahead with 20% reduced surface friction"
+  ],
+  "correctAnswer": "Pump the brake pedal rapidly to rebuild hydraulic pressure, downshift progressively to lower gears (L/2/1) for engine braking, activate hazard lights, and apply the parking brake gradually.",
+  "whyCorrect": "Rapid pedal pumping can restore residual hydraulic pressure, progressive downshifting uses engine compression to slow the car, and gradual handbrake application avoids rear-wheel lockup.",
+  "safetyReminder": "Never turn off the ignition while moving! Downshifting uses engine compression to slow the vehicle safely while keeping steering control intact.",
+  "legalReference": "LTO Defensive Driving & Emergency Vehicle Control Protocol — Turning off the ignition locks the steering wheel and disables power steering; shifting to Neutral removes vital engine braking.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_16.mp4",
+  "speedProfile": "40 -> 55 (fade) -> 20 -> 0 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime, light rain, steep upland road descending toward a sharp curve. The car descends a steep barangay road. The brake warning light comes on the cluster; the speedometer climbs from 40 toward 55 km/h as the sharp curve ahead approaches."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime, light rain, steep upland road descending toward a sharp curve. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver pumps the brake pedal rapidly, shifts down to a low gear (the gear indicator shows 2, then L), switches on the hazard lights (both arrows flash on the cluster) and applies the parking brake gradually. Speed falls steadily; the car takes the curve slowly and stops on a safe, wide shoulder."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Brake warning visible as speed rises",
+   "Downshift, hazard lights and gradual parking brake all shown",
+   "Speed drops before the curve; car stops on a safe shoulder"
+  ]
+ },
+ {
+  "scenarioNumber": 17,
+  "questionId": "sim_17",
+  "title": "17 — Severe Hydroplaning on Flooded Highway Ruts",
+  "weather": "Heavy Monsoon Rain",
+  "situation": "Driving at 65 km/h during a typhoon squall, your front tires hit a sheet of standing rainwater. The steering wheel suddenly feels weightless and the front end begins drifting toward the shoulder.",
+  "hazards": [],
+  "correctAnswer": "Ease your foot completely off the accelerator without braking, hold the steering wheel steady in the direction you want to go, and wait for tire tread contact to return.",
+  "whyCorrect": "Smoothly lifting off the throttle shifts gentle weight onto the front tires so they slice back through the water layer while pointed safely down your lane.",
+  "safetyReminder": "Hydroplaning happens when water builds up faster than tire treads can channel it away. Gentle deceleration lets gravity settle the tires back onto the pavement.",
+  "legalReference": "R.A. 4136, Sec. 35(a) & Wet-Weather Skid Recovery Dynamics — Braking or sharp steering while tires are floating on a water wedge induces an uncontrollable spin.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_17.mp4",
+  "speedProfile": "65 -> 45 km/h (no braking)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime typhoon squall, very heavy rain, standing water in the highway wheel ruts. The car drives at 65 km/h on a wet highway, wipers at full speed. The front tyres hit a sheet of standing water: spray rises and the front of the car begins drifting slightly toward the right shoulder."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime typhoon squall, very heavy rain, standing water in the highway wheel ruts. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver lifts completely off the accelerator without braking and holds the steering wheel steady, pointing straight down the lane (no jerking). Grip returns, the drift stops, and the car continues straight as speed falls to about 45 km/h."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "No braking during the skid",
+   "Steering held steady toward the intended path (no sharp correction)",
+   "Car regains grip and continues straight"
+  ]
+ },
+ {
+  "scenarioNumber": 18,
+  "questionId": "sim_18",
+  "title": "18 — Yielding to a Code-3 Ambulance on a Narrow Two-Lane Bridge Approach",
+  "weather": "Heavy Monsoon Rain",
+  "situation": "You are 20 meters from entering a narrow single-lane-each-way bridge during heavy rain when a municipal ambulance with sirens and flashing red/blue beacons approaches rapidly from behind.",
+  "hazards": [
+   "⚠️ Hazard 1: Rapidly approaching Code-3 ambulance 20 meters before a narrow bridge bottleneck",
+   "⚠️ Hazard 2: Heavy monsoon rain with 25% wet-asphalt friction loss"
+  ],
+  "correctAnswer": "Signal right, pull over as far right onto the wide approach shoulder BEFORE the bridge entrance, and come to a complete stop until the ambulance passes.",
+  "whyCorrect": "Pulling onto the wide approach shoulder and stopping BEFORE the 20-meter bridge entrance gives the ambulance an unobstructed straight path across the bridge under R.A. 4136, Sec. 49.",
+  "safetyReminder": "Never stop inside a bridge or intersection where an emergency vehicle cannot pass around you—yield before entering the bottleneck.",
+  "legalReference": "R.A. 4136, Sec. 49 — Right-of-Way for Police, Fire, and Ambulance Vehicles: Drivers must immediately drive to a position parallel to and as close as possible to the right-hand edge of the highway and stop.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_18.mp4",
+  "speedProfile": "35 -> 0 km/h (stopped until the ambulance passes)",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime heavy rain, wipers running; two-lane road leading to a narrow bridge. The car is about 20 metres from a narrow bridge. In the rear-view and side mirrors a municipal ambulance with flashing red and blue beacons and siren approaches quickly from behind."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Daytime heavy rain, wipers running; two-lane road leading to a narrow bridge. Continue seamlessly from the previous shot (same car, same place, same time and weather). The right indicator comes on and the car pulls over onto the wide shoulder BEFORE the bridge entrance and stops completely. The ambulance passes on the left and crosses the bridge. Then the car signals left and carefully rejoins the road."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Car pulls over BEFORE the bridge, not on it",
+   "Complete stop until the ambulance has passed",
+   "Ambulance passes on the left"
+  ]
+ },
+ {
+  "scenarioNumber": 19,
+  "questionId": "sim_19",
+  "title": "19 — Blind Mountain Curve Encroachment by an Overloaded Oncoming Truck",
+  "weather": "Dense Night Fog",
+  "situation": "Navigating a sharp blind curve in dense fog at night, headlights suddenly appear encroaching halfway across your lane as an overloaded cargo truck swings wide around the bend.",
+  "hazards": [
+   "⚠️ Hazard 1: Overloaded cargo truck encroaching halfway into your lane around a blind curve"
+  ],
+  "correctAnswer": "Brake firmly in a straight line while steering toward the right shoulder/escape space, and sound your horn/flash lights.",
+  "whyCorrect": "Braking firmly before turning smoothly toward the right escape shoulder while alerting the truck driver maximizes clearance away from the encroaching trailer.",
+  "safetyReminder": "The golden rule of head-on avoidance: 'Aim for the right ditch, never the left lane.' Heavy trucks cannot reverse momentum quickly on foggy curves.",
+  "legalReference": "R.A. 4136, Sec. 37 & Sec. 41(b) — Driving on Right Side of Highway & Blind Curve Safety: Never swerve left into oncoming lanes, as the encroaching driver will instinctively try to return right.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_19.mp4",
+  "speedProfile": "35 -> 0 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Night, dense fog, sharp blind mountain curve, only headlights. The car rounds a sharp blind curve slowly in dense fog. Bright headlights suddenly appear: an overloaded cargo truck is swinging wide, halfway into the car's lane."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Night, dense fog, sharp blind mountain curve, only headlights. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver brakes firmly in a straight line while steering toward the right shoulder escape space, sounds the horn and flashes the headlights. The truck passes on the left with clearance; the car comes to a stop on the right shoulder."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Truck visibly encroaching into the car's lane",
+   "Firm braking plus steering to the RIGHT shoulder",
+   "Horn / light flash shown"
+  ]
+ },
+ {
+  "scenarioNumber": 20,
+  "questionId": "sim_20",
+  "title": "20 — High-Speed Front Tire Blowout on the Leyte Provincial Highway",
+  "weather": "Clear Daylight",
+  "situation": "Cruising at 70 km/h on an open highway stretch, a loud bang erupts from your front-left wheel and the steering wheel yanks violently to the left as the tire shreds.",
+  "hazards": [
+   "⚠️ Hazard 1: Violent leftward yaw drag toward oncoming traffic from shredded front-left tire",
+   "⚠️ Hazard 2: Immediate rollover or spin-out danger if hard brakes are applied at 70 km/h"
+  ],
+  "correctAnswer": "Grip the steering wheel firmly at 9-and-3 with both hands, counter-steer gently to keep straight, gradually lift off the accelerator (do NOT brake hard), and coast onto the right shoulder once speed drops below 30 km/h.",
+  "whyCorrect": "A firm two-handed 9-and-3 grip with smooth counter-steering and gradual throttle release keeps the vehicle balanced upright until safe to steer onto the right shoulder.",
+  "safetyReminder": "In a tire blowout, resist the instinct to brake! Keep your foot off the brake until the vehicle slows naturally and you have full directional control.",
+  "legalReference": "LTO Emergency Vehicle Handling Standards — Hard braking during a front-tire blowout shifts weight forward onto the collapsed rim, causing immediate rollover or spin.",
+  "videoAsset": "app/src/main/assets/demonstrations/scenario_20.mp4",
+  "speedProfile": "70 -> 30 (coasting, no hard brake) -> 0 km/h",
+  "partA": {
+   "scenes": "1 Situation + 2 Hazard recognition",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, open provincial highway. The car cruises at 70 km/h. A loud bang comes from the front-left wheel and the car pulls sharply to the left; the steering wheel jerks left in the driver's hands."
+  },
+  "partB": {
+   "scenes": "3 Correct driving action + 4 Safe outcome",
+   "seconds": 8,
+   "prompt": "Photorealistic first-person footage filmed from the driver's seat of a left-hand-drive compact sedan in the Philippines, where traffic drives on the RIGHT side of the road. Camera fixed at the driver's eye height looking through the windshield. Always visible: the driver's two hands on an unbranded steering wheel, a digital instrument cluster with a speedometer, the dashboard top, both A-pillars and the left side mirror. Real-world lighting, natural colour, natural motion blur, physically believable car motion: the road and surroundings move past consistently with the car's speed and steering, braking pitches the car forward slightly, the steering wheel turns in the same direction the car turns. Setting: provincial town of Dagami, Leyte - concrete and asphalt roads, utility poles with dense overhead wires, sari-sari stores, tricycles, jeepneys, motorcycles, pedestrians; all other road users move naturally. Clear daylight, open provincial highway. Continue seamlessly from the previous shot (same car, same place, same time and weather). The driver grips the wheel firmly with both hands at 9 and 3 and counter-steers gently to the right to keep the car straight, lifting off the accelerator gradually with no hard braking. Speed coasts down; below 30 km/h the right indicator and hazard lights come on and the car rolls onto the right shoulder and stops."
+  },
+  "negativePrompt": "No cartoon, CGI or video-game look. No on-screen text, captions, subtitles, watermarks or brand logos. No frozen or static background, no repeated frames, no floating or sliding car. Never drive on the left side of the road. Do not show any unsafe or illegal manoeuvre by the camera car.",
+  "reviewChecks": [
+   "Steering wheel jerks left at the blowout",
+   "Hands at 9 and 3, gentle counter-steer, NO hard braking",
+   "Moves to the right shoulder only below 30 km/h"
+  ]
+ }
+]

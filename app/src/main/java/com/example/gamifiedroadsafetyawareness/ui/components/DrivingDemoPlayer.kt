@@ -78,7 +78,9 @@ fun DrivingDemoPlayer(
     demo: DrivingDemoMetadata,
     initialLanguageIsFilipino: Boolean = false,
     modifier: Modifier = Modifier,
-    onDemoCompleted: (() -> Unit)? = null
+    onDemoCompleted: (() -> Unit)? = null,
+    /** Increment to restart the demonstration from the beginning (e.g. a "Replay Video" button). */
+    replayRequest: Int = 0
 ) {
     val context = LocalContext.current
 
@@ -118,6 +120,14 @@ fun DrivingDemoPlayer(
     }
 
     PausePlayerWhenBackgrounded(exoPlayer)
+
+    LaunchedEffect(replayRequest, exoPlayer) {
+        val player = exoPlayer ?: return@LaunchedEffect
+        if (replayRequest > 0) {
+            player.seekTo(0L)
+            player.play()
+        }
+    }
 
     // Attach lifecycle and first-frame listener
     DisposableEffect(exoPlayer) {
@@ -346,9 +356,27 @@ fun DrivingDemoPlayer(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "3D Demonstration Loading",
+                                text = if (isFilipino) "Hindi ma-play ang video" else "The video could not be played",
                                 style = MaterialTheme.typography.titleMedium.copy(color = PureWhite, fontWeight = FontWeight.Bold)
                             )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            OutlinedButton(
+                                onClick = {
+                                    videoError = false
+                                    exoPlayer?.apply {
+                                        seekTo(0L)
+                                        prepare()
+                                        play()
+                                    }
+                                },
+                                border = BorderStroke(1.dp, DemoGold)
+                            ) {
+                                Text(
+                                    text = if (isFilipino) "Subukan Muli" else "Try Again",
+                                    color = DemoGold,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }

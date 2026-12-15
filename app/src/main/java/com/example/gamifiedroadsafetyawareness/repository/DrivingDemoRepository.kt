@@ -10,6 +10,8 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
@@ -34,6 +36,7 @@ object DrivingDemoRepository {
     // In-memory catalog initialized from authoritative SimulationAssetRegistry
     private val demoCatalog = ConcurrentHashMap<String, DrivingDemoMetadata>()
     private val scenarioIndexMap = ConcurrentHashMap<Int, String>()
+    private val extractMutex = Mutex()
 
     init {
         initializeCatalog()
@@ -221,46 +224,59 @@ object DrivingDemoRepository {
                 return@withContext Uri.parse(demo.remoteVideoUrl)
             }
 
-            val suffix = if (isProperManeuver) "proper" else "wrong"
-            val cacheDir = File(context.cacheDir, "demonstrations")
-            if (!cacheDir.exists()) cacheDir.mkdirs()
-
-            // Version 8 guarantees that all previous cached videos are invalidated and superseded by First-Person Photoreal v8
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.mp4")
-            if (targetFile.exists() && targetFile.length() > 50000L) {
-                return@withContext Uri.fromFile(targetFile)
-            }
-
-            // Cleanup obsolete legacy versions to prevent storage bloat
-            try {
-                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4", "_v6.mp4", "_v7.mp4").forEach { oldVer ->
-                    val oldFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}$oldVer")
-                    if (oldFile.exists()) oldFile.delete()
-                }
-            } catch (_: Exception) {}
-
-            // 2. Extract the single bundled asset for this demonstration variant
             val assetPath = if (isProperManeuver) demo.properManeuverAssetPath else demo.whatWentWrongAssetPath
-            try {
-                val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.tmp")
-                context.assets.open(assetPath).use { input ->
-                    FileOutputStream(tempFile).use { output -> input.copyTo(output) }
-                }
-                if (targetFile.exists()) targetFile.delete()
-                if (!tempFile.renameTo(targetFile)) {
-                    tempFile.copyTo(targetFile, overwrite = true)
-                    tempFile.delete()
-                }
-                if (targetFile.length() > 50000L) {
+            // Serialized: two players (dialog + inline card) may request the same video at once.
+            extractMutex.withLock {
+                val suffix = if (isProperManeuver) "proper" else "wrong"
+                val cacheDir = demoCacheDir(context)
+
+                val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.mp4")
+                if (targetFile.exists() && targetFile.length() > 50000L) {
                     return@withContext Uri.fromFile(targetFile)
                 }
-            } catch (e: Exception) {
-                Log.w(TAG, "Failed extracting asset $assetPath", e)
+
+                // 2. Extract the single bundled asset for this demonstration variant
+                try {
+                    val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.tmp")
+                    context.assets.open(assetPath).use { input ->
+                        FileOutputStream(tempFile).use { output -> input.copyTo(output) }
+                    }
+                    if (targetFile.exists()) targetFile.delete()
+                    if (!tempFile.renameTo(targetFile)) {
+                        tempFile.copyTo(targetFile, overwrite = true)
+                        tempFile.delete()
+                    }
+                    if (targetFile.length() > 50000L) {
+                        return@withContext Uri.fromFile(targetFile)
+                    }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed extracting asset $assetPath", e)
+                }
             }
 
             // 3. Fallback: stream directly from the APK asset (stored uncompressed)
             Uri.parse("asset:///$assetPath")
         }
+    }
+
+    /**
+     * Cache folder for extracted demonstration videos, keyed to this installation's last update.
+     * Installing a build with replaced videos therefore never plays a stale cached copy, and
+     * copies left by older builds (including the legacy *_vN.mp4 files) are deleted.
+     */
+    private fun demoCacheDir(context: Context): File {
+        val root = File(context.cacheDir, "demonstrations")
+        val installStamp = try {
+            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        } catch (_: Exception) {
+            0L
+        }
+        val current = File(root, "build_$installStamp")
+        if (!current.exists()) {
+            root.listFiles()?.forEach { stale -> if (stale != current) stale.deleteRecursively() }
+            current.mkdirs()
+        }
+        return current
     }
 
     /**

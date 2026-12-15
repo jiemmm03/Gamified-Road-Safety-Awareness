@@ -23,6 +23,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.gamifiedroadsafetyawareness.model.DemoTriggerContext
 import com.example.gamifiedroadsafetyawareness.model.DrivingDemoMetadata
 import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
+import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
@@ -44,6 +45,7 @@ fun DrivingDemoDialog(
     onDismiss: () -> Unit,
     onContinue: (() -> Unit)? = null
 ) {
+    var replayRequest by remember(demo.demoId) { mutableIntStateOf(0) }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
@@ -89,8 +91,15 @@ fun DrivingDemoDialog(
                         }
 
                         Column {
+                            if (triggerContext != null) {
+                                Text(
+                                    text = if (isFilipino) "MALING SAGOT" else "INCORRECT ANSWER",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp),
+                                    color = TrafficRed
+                                )
+                            }
                             Text(
-                                text = if (isFilipino) "Tamang Kilos sa Pagmamaneho (3D)" else "Correct Driving Procedure (3D)",
+                                text = if (isFilipino) "Panoorin ang Tamang Pagmamaneho" else "Watch the Correct Driving Demonstration",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -124,6 +133,37 @@ fun DrivingDemoDialog(
                         .weight(1f)
                         .verticalScroll(rememberScrollState())
                 ) {
+                    // Authentic 3D Video Demonstration Player
+                    DrivingDemoPlayer(
+                        demo = demo,
+                        initialLanguageIsFilipino = isFilipino,
+                        modifier = Modifier.fillMaxWidth(),
+                        replayRequest = replayRequest
+                    )
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    // Correct Driving Action: the exact correct answer for this question
+                    FeedbackSection(
+                        icon = Icons.Rounded.CheckCircle,
+                        title = if (isFilipino) "Tamang Kilos sa Pagmamaneho:" else "Correct Driving Action:",
+                        body = triggerContext?.correctAnswerText?.takeIf { it.isNotBlank() }
+                            ?: if (isFilipino) demo.descriptionFil else demo.description,
+                        accent = EmeraldGreen
+                    )
+
+                    // Why This Is Correct: the correct option's own explanation
+                    triggerContext?.whyCorrectExplanation?.takeIf { it.isNotBlank() }?.let { why ->
+                        Spacer(modifier = Modifier.height(10.dp))
+                        FeedbackSection(
+                            icon = Icons.Rounded.Lightbulb,
+                            title = if (isFilipino) "Bakit Ito ang Tama:" else "Why This Is Correct:",
+                            body = why,
+                            accent = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+
                     // Context Alert (If launched due to incorrect answer)
                     if (triggerContext != null) {
                         Surface(
@@ -161,50 +201,16 @@ fun DrivingDemoDialog(
                         Spacer(modifier = Modifier.height(12.dp))
                     }
 
-                    // Authentic 3D Video Demonstration Player
-                    DrivingDemoPlayer(
-                        demo = demo,
-                        initialLanguageIsFilipino = isFilipino,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Safe Maneuver Explanation Card
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = EmeraldGreen.copy(alpha = 0.08f),
-                        border = BorderStroke(1.2.dp, EmeraldGreen.copy(alpha = 0.35f)),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.CheckCircle,
-                                    contentDescription = null,
-                                    tint = EmeraldGreen,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Text(
-                                    text = if (isFilipino) "Ang Wastong Defensive Driving Procedure:" else "The Proper Defensive Driving Procedure:",
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                                    color = EmeraldGreen
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = if (isFilipino) demo.descriptionFil else demo.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                lineHeight = 18.sp
-                            )
-                        }
+                    // Important Safety Reminder
+                    demo.recommendedAction.takeIf { it.isNotBlank() }?.let { reminder ->
+                        FeedbackSection(
+                            icon = Icons.Rounded.Shield,
+                            title = if (isFilipino) "Mahalagang Paalala sa Kaligtasan:" else "Important Safety Reminder:",
+                            body = reminder,
+                            accent = AmberYellow
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
                     }
-
-                    Spacer(modifier = Modifier.height(10.dp))
 
                     // Official Statutory Citation Banner
                     val legalCitation = if (isFilipino) demo.legalReferenceFil else demo.legalReference
@@ -256,15 +262,56 @@ fun DrivingDemoDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    AppOutlinedButton(
+                        text = if (isFilipino) "Ulitin ang Video" else "Replay Video",
+                        onClick = { replayRequest++ },
+                        modifier = Modifier.weight(1f)
+                    )
                     AppButton(
-                        text = if (isFilipino) "Naiintindihan Ko Na • Magpatuloy" else "Understood • Continue",
+                        text = if (isFilipino) "Magpatuloy" else "Continue",
                         onClick = {
                             onContinue?.invoke() ?: onDismiss()
                         },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.weight(1f)
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun FeedbackSection(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    body: String,
+    accent: Color
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = accent.copy(alpha = 0.08f),
+        border = BorderStroke(1.2.dp, accent.copy(alpha = 0.35f)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(12.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(imageVector = icon, contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                    color = accent
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                lineHeight = 18.sp
+            )
         }
     }
 }

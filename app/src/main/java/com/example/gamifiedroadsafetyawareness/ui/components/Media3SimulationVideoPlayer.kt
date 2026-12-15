@@ -162,7 +162,9 @@ fun Media3SimulationVideoPlayer(
     isProperManeuver: Boolean,
     isFilipino: Boolean,
     modifier: Modifier = Modifier,
-    fallbackContent: (@Composable () -> Unit)? = null
+    fallbackContent: (@Composable () -> Unit)? = null,
+    /** When true the player stays paused (e.g. while a full-screen demonstration dialog covers it). */
+    playbackSuspended: Boolean = false
 ) {
     val context = LocalContext.current
     val metadata = remember(scenarioNumber) { SimulationAssetRegistry.getMetadata(scenarioNumber) }
@@ -203,6 +205,10 @@ fun Media3SimulationVideoPlayer(
     }
 
     PausePlayerWhenBackgrounded(exoPlayer)
+
+    LaunchedEffect(playbackSuspended, exoPlayer) {
+        if (playbackSuspended) exoPlayer?.pause()
+    }
 
     // Attach ExoPlayer listener and progress polling
     DisposableEffect(exoPlayer) {
