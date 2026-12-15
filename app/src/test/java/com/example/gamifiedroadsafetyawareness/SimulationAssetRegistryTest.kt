@@ -132,17 +132,66 @@ class SimulationAssetRegistryTest {
 
     @Test
     fun testScenariosWithoutTheirOwnDemoNeverBorrowAnotherOne() {
+        val repo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
         val newScenarios = ChatScenarios.all.filter { it.scenarioNumber > 20 }
         assertTrue(newScenarios.isNotEmpty())
         for (s in newScenarios) {
-            assertFalse(SimulationAssetRegistry.hasDemonstration(s.scenarioNumber))
-            assertNull(
-                "Scenario ${s.scenarioNumber} must not fall back to another scenario's video",
-                com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(s.scenarioNumber)
-            )
             val meta = SimulationAssetRegistry.getMetadata(s.scenarioNumber)
             assertEquals("Metadata must come from the scenario itself", s.title, meta.title)
             assertEquals("No borrowed legal reference", s.legalReference, meta.legalReference)
+            val demo = repo.getDemoByScenarioNumber(s.scenarioNumber)
+            if (!SimulationAssetRegistry.hasDemonstration(s.scenarioNumber)) {
+                assertNull("Scenario ${s.scenarioNumber} must not fall back to another scenario's video", demo)
+                continue
+            }
+            // A scenario that has a demo plays only its own files.
+            assertNotNull(demo)
+            val nn = String.format(java.util.Locale.US, "%02d", s.scenarioNumber)
+            assertEquals(s.scenarioNumber, demo!!.scenarioNumber)
+            assertEquals(s.id, demo.scenarioId)
+            assertEquals("demonstrations/scenario_$nn.mp4", demo.properManeuverAssetPath)
+            assertEquals("demonstrations/scenario_$nn.mp4", demo.videoAssetPath)
+            assertEquals("scenarios/scenario_$nn.webp", demo.posterAssetPath)
+        }
+        // SIM-029 and SIM-036 wait for the instructor's definition of the correct action: no media yet.
+        for (simId in listOf("SIM-029", "SIM-036")) {
+            val s = ChatScenarios.all.single { it.simId == simId }
+            assertFalse("$simId must have no demonstration yet", SimulationAssetRegistry.hasDemonstration(s.scenarioNumber))
+            assertNull(repo.getDemoByScenarioNumber(s.scenarioNumber))
+        }
+    }
+
+    @Test
+    fun testDiagramDemonstrationsAreCompleteAndBelongToTheirOwnQuestion() {
+        val repo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
+        val appAssets = java.io.File("src/main/assets").takeIf { it.exists() } ?: java.io.File("app/src/main/assets")
+        val packAssets = java.io.File("../demo_videos/src/main/assets").takeIf { it.exists() } ?: java.io.File("demo_videos/src/main/assets")
+        val diagrams = com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all
+        assertEquals(17, diagrams.size)
+        for ((n, entry) in diagrams) {
+            assertTrue("Diagram demos are only for the new questions", n > 20)
+            val s = ChatScenarios.all.single { it.scenarioNumber == n }
+            assertEquals("Scenario $n video was made for ${entry.simId}", s.simId, entry.simId)
+            // Four steps covering the whole video without gaps, each with its own caption.
+            assertEquals(listOf("Situation", "Hazard", "Correct action", "Safe outcome"), entry.steps.map { it.titleEn })
+            assertEquals(0L, entry.steps.first().startMs)
+            assertEquals(entry.durationMs, entry.steps.last().endMs)
+            entry.steps.zipWithNext { a, b -> assertEquals("${entry.simId} steps must be contiguous", a.endMs, b.startMs) }
+            entry.steps.forEach { assertTrue("${entry.simId} step ${it.number} caption", it.captionEn.isNotBlank()) }
+            // Its own files are bundled and are real WebP / MP4 files.
+            val demo = repo.getDemoByScenarioNumber(n)!!
+            val poster = java.io.File(appAssets, demo.posterAssetPath)
+            val video = java.io.File(packAssets, demo.properManeuverAssetPath)
+            assertTrue("$poster missing", poster.isFile)
+            val head = poster.inputStream().use { it.readNBytes(12) }
+            assertEquals("WEBP", String(head, 8, 4, Charsets.US_ASCII))
+            assertTrue("$video missing or too small", video.isFile && video.length() > 100_000)
+            val box = video.inputStream().use { it.readNBytes(12) }
+            assertEquals("ftyp", String(box, 4, 4, Charsets.US_ASCII))
+            // Honest labelling: generated animation, never "verified" footage; no fake "wrong" clip.
+            assertEquals("GENERATED_DIAGRAM_ANIMATION", demo.videoStatus)
+            assertEquals("", demo.whatWentWrongAssetPath)
+            assertEquals(entry.steps.size, demo.stages.size)
         }
     }
 
@@ -194,16 +243,23 @@ class SimulationAssetRegistryTest {
         val packAssets = java.io.File("../demo_videos/src/main/assets").takeIf { it.exists() } ?: java.io.File("demo_videos/src/main/assets")
         fun bundled(path: String) = java.io.File(appAssets, path).isFile || java.io.File(packAssets, path).isFile
         val demos = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getAllDemos()
-        assertEquals(20, demos.size)
+        assertEquals(SimulationAssetRegistry.demonstrationScenarioNumbers(), demos.map { it.scenarioNumber })
         for (demo in demos) {
-            for (path in listOf(demo.videoAssetPath, demo.properManeuverAssetPath, demo.whatWentWrongAssetPath, demo.posterAssetPath)) {
+            for (path in listOf(demo.videoAssetPath, demo.properManeuverAssetPath, demo.posterAssetPath)) {
                 assertTrue("Scenario ${demo.scenarioNumber}: asset '$path' is not bundled", bundled(path))
             }
-            assertNotEquals(
-                "Scenario ${demo.scenarioNumber}: proper and wrong demonstrations must be different videos",
-                demo.properManeuverAssetPath, demo.whatWentWrongAssetPath
-            )
+            // A "what went wrong" clip, where one is declared, must exist and differ from the proper one.
+            if (demo.whatWentWrongAssetPath.isNotEmpty()) {
+                assertTrue("Scenario ${demo.scenarioNumber}: '${demo.whatWentWrongAssetPath}' is not bundled", bundled(demo.whatWentWrongAssetPath))
+                assertNotEquals(
+                    "Scenario ${demo.scenarioNumber}: proper and wrong demonstrations must be different videos",
+                    demo.properManeuverAssetPath, demo.whatWentWrongAssetPath
+                )
+            } else {
+                assertTrue("Only diagram demos may lack a wrong clip", demo.scenarioNumber > 20)
+            }
         }
+        assertTrue("All 20 recorded demos remain", (1..20).all { n -> demos.any { it.scenarioNumber == n } })
         // Duplicate "_proper" copies were removed; the proper maneuver is the main scenario video.
         val leftovers = java.io.File(packAssets, "demonstrations").list { _, n -> n.endsWith("_proper.mp4") }.orEmpty()
         assertTrue("Duplicate _proper videos re-added: ${leftovers.joinToString()}", leftovers.isEmpty())

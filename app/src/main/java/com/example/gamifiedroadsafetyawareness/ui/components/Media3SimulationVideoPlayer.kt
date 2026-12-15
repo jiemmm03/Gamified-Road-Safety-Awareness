@@ -168,6 +168,10 @@ fun Media3SimulationVideoPlayer(
 ) {
     val context = LocalContext.current
     val metadata = remember(scenarioNumber) { SimulationAssetRegistry.getMetadata(scenarioNumber) }
+    // Bird's-eye instructional animation (not recorded footage): captions come from its own steps.
+    val diagram = remember(scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[scenarioNumber]
+    }
 
     var isFullscreen by remember { mutableStateOf(false) }
     var isMuted by remember { mutableStateOf(false) }
@@ -184,12 +188,15 @@ fun Media3SimulationVideoPlayer(
     LaunchedEffect(scenarioNumber, isProperManeuver, retryCounter) {
         isVideoReady = false
         videoError = false
+        // Clear first: the re-resolved URI is usually equal to the old one, and the player below is
+        // keyed on it, so without this a retry would keep the player that failed.
+        resolvedUri = null
         val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
         if (demo == null) {
             resolvedUri = null
             videoError = true
         } else {
-            resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver)
+            resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver, forceRefresh = retryCounter > 0)
         }
     }
 
@@ -311,7 +318,11 @@ fun Media3SimulationVideoPlayer(
 
     // Current phase calculation (4 phases: 0-3s approach, 3-7s hazard, 7-17s maneuver, 17-25s legal)
     val progressRatio = (currentPositionMs.toFloat() / totalDurationMs.toFloat()).coerceIn(0f, 1f)
-    val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata) {
+    val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata, diagram) {
+        if (diagram != null) {
+            val step = diagram.steps.lastOrNull { currentPositionMs >= it.startMs } ?: diagram.steps.first()
+            return@remember step.captionEn
+        }
         when {
             progressRatio < 0.20f -> if (isFilipino) metadata.step1CaptionFil else metadata.step1CaptionEn
             progressRatio < 0.50f -> if (isFilipino) metadata.hazardIdentifiedFil else metadata.hazardIdentified
@@ -466,7 +477,7 @@ fun Media3SimulationVideoPlayer(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
-                                onClick = { retryCounter++ },
+                                onClick = { resolvedUri = null; retryCounter++ },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoadSafeGold, contentColor = RoadSafeNavyDark)
                             ) {
                                 Text(text = if (isFilipino) "Subukang Muli" else "Retry Playback", fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -512,7 +523,11 @@ fun Media3SimulationVideoPlayer(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = if (isProperManeuver) "PROPER 3D DEMO • #%02d".format(scenarioNumber) else "HAZARD REPLAY • #%02d".format(scenarioNumber),
+                                text = when {
+                                    !isProperManeuver -> "HAZARD REPLAY • #%02d".format(scenarioNumber)
+                                    diagram != null -> "CORRECT WAY • ANIMATION • #%02d".format(scenarioNumber)
+                                    else -> "PROPER 3D DEMO • #%02d".format(scenarioNumber)
+                                },
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,

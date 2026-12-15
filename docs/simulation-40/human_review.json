@@ -1,0 +1,4 @@
+{
+ "_howTo": "Record a person's review here; it is the only way an asset becomes VERIFIED. Example entry: \"SIM-001\": {\"reviewer\": \"name\", \"date\": \"2026-12-20\", \"image\": \"approved\", \"video\": \"approved\", \"realistic\": \"yes\"}. Use \"rejected\" plus \"imageReason\" / \"videoReason\" to fail an asset. A video also needs a passing device result in device_test_results.json.",
+ "approvals": {}
+}

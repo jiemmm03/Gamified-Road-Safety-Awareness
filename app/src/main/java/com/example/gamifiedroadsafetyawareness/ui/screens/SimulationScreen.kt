@@ -227,7 +227,7 @@ fun SimulationScreen(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Scenario ${String.format("%02d", currentScenario.scenarioNumber)} of $totalScenarios",
+                            text = "Scenario ${currentScenarioIndex + 1} of $totalScenarios", // position in this (shuffled) session
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -259,6 +259,7 @@ fun SimulationScreen(
                 // 2. LARGE VISUAL SIMULATION IMAGE (Realistic Educational Driver POV Scene)
                 VisualSimulationScene(
                     scenarioNumber = currentScenario.scenarioNumber,
+                    isFilipino = isFilipino,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(210.dp)
@@ -345,6 +346,8 @@ fun SimulationScreen(
                     AppButton(
                         text = if (isFilipino) "Ipasa ang Desisyon" else "Submit Decision",
                         onClick = {
+                            // Two taps can arrive before recomposition removes this button: record the answer once.
+                            if (isDecisionSubmitted) return@AppButton
                             val option = selectedOption ?: return@AppButton
                             isDecisionSubmitted = true
                             val correctIndex = currentScenario.options.indexOfFirst { it.isCorrect }
@@ -391,7 +394,10 @@ fun SimulationScreen(
                             scenario = currentScenario,
                             chosenOption = chosen,
                             isFilipino = isFilipino,
-                            onNext = {
+                            onNext = onNext@{
+                                // Ignore a second tap (Continue button or the demo dialog's Continue) for the same
+                                // answer: it would skip a question or save the finished attempt twice.
+                                if (!isDecisionSubmitted || isSimulationFinished) return@onNext
                                 if (currentScenarioIndex < totalScenarios - 1) {
                                     currentScenarioIndex++
                                     selectedOption = null
@@ -874,6 +880,11 @@ private fun ProperManeuverDemoCard(
     val metadata = remember(scenario.scenarioNumber) {
         SimulationAssetRegistry.getMetadata(scenario.scenarioNumber)
     }
+    // Scenarios shown with a bird's-eye instructional animation: no separate "what went wrong" clip,
+    // and the card must not call the animation photorealistic 3D footage.
+    val diagram = remember(scenario.scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[scenario.scenarioNumber]
+    }
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -913,6 +924,8 @@ private fun ProperManeuverDemoCard(
                         Text(
                             text = if (isHazardReviewMode) {
                                 if (isFilipino) "3D DEMO: ANO ANG MALING KILOS" else "3D DEMO: HAZARD REVIEW MODE"
+                            } else if (diagram != null) {
+                                if (isFilipino) "ANG TAMANG PARAAN: ANIMASYON" else "PROPER WAY: ANIMATED DIAGRAM"
                             } else {
                                 if (isFilipino) "3D DEMO: ANG TAMANG PARAAN" else "PROPER WAY: 3D VIDEO DEMO"
                             },
@@ -925,6 +938,8 @@ private fun ProperManeuverDemoCard(
                         Text(
                             text = if (isHazardReviewMode) {
                                 if (isFilipino) "Ipinapakita ang panganib ng maling desisyon sa 3D" else "Visualizing the danger of the incorrect choice in 3D"
+                            } else if (diagram != null) {
+                                if (isFilipino) "Panoorin ang tamang kilos, hakbang-hakbang, mula sa itaas" else "Watch the correct driving step by step, seen from above"
                             } else {
                                 if (isFilipino) "Panoorin ang tamang kilos mula sa photorealistic 3D simulation" else "Watch the defensive driving maneuver demonstrated in realistic 3D"
                             },
@@ -965,7 +980,7 @@ private fun ProperManeuverDemoCard(
                     )
                 }
 
-                Surface(
+                if (diagram == null) Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = if (isHazardReviewMode) TrafficRed.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.2.dp, if (isHazardReviewMode) TrafficRed else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
@@ -1397,7 +1412,8 @@ private fun SimulationTelemetryStrip(
 @Composable
 fun VisualSimulationScene(
     scenarioNumber: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isFilipino: Boolean = false
 ) {
     val context = LocalContext.current
     val metadata = remember(scenarioNumber) {
@@ -1455,6 +1471,11 @@ fun VisualSimulationScene(
                             fontWeight = FontWeight.Medium,
                             color = PureWhite.copy(alpha = 0.85f)
                         )
+                    )
+                    // Missing or unreadable image: say so plainly; the question itself is unaffected.
+                    Text(
+                        text = if (isFilipino) "Hindi available ang larawan ng sitwasyon" else "Scene image not available",
+                        style = MaterialTheme.typography.labelSmall.copy(color = PureWhite.copy(alpha = 0.7f))
                     )
                 }
             }

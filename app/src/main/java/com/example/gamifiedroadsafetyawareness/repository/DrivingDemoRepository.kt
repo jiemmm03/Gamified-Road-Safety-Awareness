@@ -32,6 +32,7 @@ object DrivingDemoRepository {
 
     private const val TAG = "DrivingDemoRepository"
     private const val DEMO_COLLECTION = "driving_demonstrations"
+    private val DIAGRAM_STEP_TITLES_FIL = listOf("Sitwasyon", "Panganib", "Tamang Kilos", "Ligtas na Resulta")
 
     // In-memory catalog initialized from authoritative SimulationAssetRegistry
     private val demoCatalog = ConcurrentHashMap<String, DrivingDemoMetadata>()
@@ -43,11 +44,24 @@ object DrivingDemoRepository {
     }
 
     private fun initializeCatalog() {
-        for (i in 1..20) {
+        for (i in SimulationAssetRegistry.demonstrationScenarioNumbers()) {
             val meta = SimulationAssetRegistry.getMetadata(i)
             val demoId = "demo_${String.format(Locale.US, "%02d", i)}"
+            // Bird's-eye instructional animation: its own four on-screen steps and timings, no
+            // separate "what went wrong" clip, and labelled as generated (not verified footage).
+            val diagram = com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[i]
 
-            val stages = listOf(
+            val stages = diagram?.steps?.map { step ->
+                DemoStage(
+                    stageNumber = step.number,
+                    titleEn = step.titleEn,
+                    titleFil = DIAGRAM_STEP_TITLES_FIL.getOrElse(step.number - 1) { step.titleEn },
+                    captionEn = step.captionEn,
+                    captionFil = "", // Filipino captions to be supplied by the owner; the player falls back to English.
+                    startMs = step.startMs,
+                    endMs = step.endMs
+                )
+            } ?: listOf(
                 DemoStage(
                     stageNumber = 1,
                     titleEn = "Road Situation & Hazard Identification",
@@ -107,15 +121,15 @@ object DrivingDemoRepository {
                 properManeuverVideoUrl = null,
                 whatWentWrongVideoUrl = null,
                 properManeuverAssetPath = SimulationAssetRegistry.properVideoAssetPath(i),
-                whatWentWrongAssetPath = SimulationAssetRegistry.wrongVideoAssetPath(i),
+                whatWentWrongAssetPath = if (diagram != null) "" else SimulationAssetRegistry.wrongVideoAssetPath(i),
                 incorrectAnswerMapping = sc?.options?.filter { !it.isCorrect }?.associate { it.label to it.riskLevel } ?: emptyMap(),
                 hazardDescription = sc?.hazardIdentified ?: meta.hazardIdentified,
                 recommendedAction = sc?.recommendedAction ?: meta.safeActionSummary,
                 safetyPrinciple = sc?.safetyPrinciple ?: meta.legalReference,
                 weatherCondition = sc?.weather ?: "Clear Daylight",
                 roadCondition = sc?.roadGripReduction ?: "0% Grip Loss",
-                videoDurationSec = 15,
-                videoStatus = "VERIFIED_FPV_PHOTOREAL_V8"
+                videoDurationSec = diagram?.let { (it.durationMs / 1000L).toInt() } ?: 15,
+                videoStatus = if (diagram != null) "GENERATED_DIAGRAM_ANIMATION" else "VERIFIED_FPV_PHOTOREAL_V8"
             )
 
             demoCatalog[demoId] = demo
@@ -218,7 +232,10 @@ object DrivingDemoRepository {
     suspend fun resolvePlayableVideoUri(
         context: Context,
         demo: DrivingDemoMetadata,
-        isProperManeuver: Boolean = true
+        isProperManeuver: Boolean = true,
+        // Set on a retry after a playback error: discard the cached copy (it may be damaged) and
+        // re-extract this scenario's own bundled video. Never substitutes another scenario's video.
+        forceRefresh: Boolean = false
     ): Uri {
         return withContext(Dispatchers.IO) {
             // 1. If remote video URL is configured and network is preferred, return remote URI
@@ -233,6 +250,7 @@ object DrivingDemoRepository {
                 val cacheDir = demoCacheDir(context)
 
                 val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.mp4")
+                if (forceRefresh && targetFile.exists()) targetFile.delete()
                 if (targetFile.exists() && targetFile.length() > 50000L) {
                     return@withContext Uri.fromFile(targetFile)
                 }

@@ -495,8 +495,15 @@ object SimulationAssetRegistry {
     fun posterAssetPath(scenarioNumber: Int): String =
         String.format(java.util.Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber)
 
-    /** True if this scenario has its own registered poster and demonstration videos. */
-    fun hasDemonstration(scenarioNumber: Int): Boolean = registry.containsKey(scenarioNumber)
+    /**
+     * True if this scenario has its own scene image and demonstration video: a recorded one (1..20) or
+     * its own bird's-eye instructional animation (DiagramDemonstrations). Never another scenario's.
+     */
+    fun hasDemonstration(scenarioNumber: Int): Boolean =
+        registry.containsKey(scenarioNumber) || DiagramDemonstrations.all.containsKey(scenarioNumber)
+
+    /** Every scenario number that has its own demonstration, ascending. */
+    fun demonstrationScenarioNumbers(): List<Int> = (registry.keys + DiagramDemonstrations.all.keys).sorted()
 
     /**
      * Registered metadata, or, for a scenario with no registered assets yet, neutral metadata built

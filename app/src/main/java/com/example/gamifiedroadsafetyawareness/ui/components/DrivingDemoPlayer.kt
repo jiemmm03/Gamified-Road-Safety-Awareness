@@ -95,12 +95,16 @@ fun DrivingDemoPlayer(
     var videoError by remember { mutableStateOf(false) }
     var showControls by remember { mutableStateOf(true) }
     var resolvedUri by remember { mutableStateOf<Uri?>(null) }
+    var retryCounter by remember { mutableIntStateOf(0) }
 
     // Resolve local cached video file
     LaunchedEffect(demo) {
-        val uri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo)
-        resolvedUri = uri
         DrivingDemoRepository.recordDemoView(demo.demoId)
+    }
+    // A retry re-extracts this scenario's own bundled video, in case the cached copy is damaged.
+    LaunchedEffect(demo, retryCounter) {
+        resolvedUri = null // the player is keyed on the URI; clearing forces a fresh player on retry
+        resolvedUri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo, forceRefresh = retryCounter > 0)
     }
 
     // Initialize ExoPlayer
@@ -233,7 +237,8 @@ fun DrivingDemoPlayer(
     val activeCaption = remember(currentPositionMs, isFilipino, demo.stages) {
         val stage = demo.stages.firstOrNull { currentPositionMs in it.startMs..it.endMs }
             ?: demo.stages.getOrElse((activeStageIndex - 1).coerceIn(0, demo.stages.size - 1)) { demo.stages.first() }
-        if (isFilipino) stage.captionFil else stage.captionEn
+        // A step without a Filipino caption yet shows the English one rather than an empty bar.
+        if (isFilipino && stage.captionFil.isNotBlank()) stage.captionFil else stage.captionEn
     }
 
     val playerContent: @Composable (isFull: Boolean) -> Unit = { isFull ->
@@ -363,11 +368,9 @@ fun DrivingDemoPlayer(
                             OutlinedButton(
                                 onClick = {
                                     videoError = false
-                                    exoPlayer?.apply {
-                                        seekTo(0L)
-                                        prepare()
-                                        play()
-                                    }
+                                    isVideoReady = false
+                                    resolvedUri = null // releases the failed player now
+                                    retryCounter++
                                 },
                                 border = BorderStroke(1.dp, DemoGold)
                             ) {
@@ -418,7 +421,7 @@ fun DrivingDemoPlayer(
                                 modifier = Modifier.size(12.dp)
                             )
                             Text(
-                                text = if (isFilipino) "Tamang Kilos • Yugto $activeStageIndex/3" else "Proper Action • Stage $activeStageIndex/3",
+                                text = if (isFilipino) "Tamang Kilos • Yugto $activeStageIndex/${demo.stages.size}" else "Proper Action • Stage $activeStageIndex/${demo.stages.size}",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 10.sp

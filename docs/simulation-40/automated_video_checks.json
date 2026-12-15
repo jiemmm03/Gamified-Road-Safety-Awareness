@@ -1,0 +1,339 @@
+{
+ "1": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.71,
+  "problems": []
+ },
+ "2": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 3.75,
+  "scene_change_p75": 6.8,
+  "problems": [
+   "frozen 3.75s (limit 2s)"
+  ]
+ },
+ "3": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 8.81,
+  "problems": []
+ },
+ "4": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.5,
+  "scene_change_p75": 5.78,
+  "problems": []
+ },
+ "5": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.25,
+  "scene_change_p75": 18.99,
+  "problems": []
+ },
+ "6": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 8.11,
+  "problems": []
+ },
+ "7": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.04,
+  "problems": []
+ },
+ "8": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 4.25,
+  "scene_change_p75": 6.08,
+  "problems": [
+   "frozen 4.25s (limit 2s)"
+  ]
+ },
+ "9": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.73,
+  "problems": []
+ },
+ "10": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 9.01,
+  "problems": []
+ },
+ "11": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 9.19,
+  "problems": []
+ },
+ "12": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.14,
+  "problems": []
+ },
+ "13": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 24.13,
+  "problems": []
+ },
+ "14": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 8.86,
+  "problems": []
+ },
+ "15": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.25,
+  "scene_change_p75": 9.78,
+  "problems": []
+ },
+ "16": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 5.98,
+  "problems": []
+ },
+ "17": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 3.98,
+  "problems": []
+ },
+ "18": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 3.59,
+  "problems": []
+ },
+ "19": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.79,
+  "problems": []
+ },
+ "20": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 14.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.99,
+  "problems": []
+ },
+ "21": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 17.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 6.37,
+  "problems": []
+ },
+ "22": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 1.25,
+  "scene_change_p75": 5.73,
+  "problems": []
+ },
+ "23": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 12.6,
+  "problems": []
+ },
+ "24": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 10.73,
+  "problems": []
+ },
+ "25": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 3.98,
+  "problems": []
+ },
+ "26": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 4.92,
+  "problems": []
+ },
+ "27": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 5.06,
+  "problems": []
+ },
+ "28": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 18.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 4.73,
+  "problems": []
+ },
+ "29": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 17.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 5.03,
+  "problems": []
+ },
+ "30": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 17.0,
+  "frozen_sec": 0.5,
+  "scene_change_p75": 4.53,
+  "problems": []
+ },
+ "32": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 10.79,
+  "problems": []
+ },
+ "33": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 4.77,
+  "problems": []
+ },
+ "34": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 17.0,
+  "frozen_sec": 0.5,
+  "scene_change_p75": 4.66,
+  "problems": []
+ },
+ "36": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 18.0,
+  "frozen_sec": 1.0,
+  "scene_change_p75": 6.14,
+  "problems": []
+ },
+ "37": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 19.0,
+  "frozen_sec": 1.5,
+  "scene_change_p75": 7.22,
+  "problems": []
+ },
+ "38": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 4.44,
+  "problems": []
+ },
+ "39": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 17.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 10.39,
+  "problems": []
+ }
+}

@@ -118,7 +118,7 @@ fun AssessmentScreen(
                             border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
                         ) {
                             Text(
-                                text = "20 Scenarios",
+                                text = "${com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.size} Scenarios",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = BadgeGold,
@@ -130,14 +130,14 @@ fun AssessmentScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "20-Scenario Visual Driving Simulation",
+                        text = "Visual Driving Simulation",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Experience 20 realistic Philippine road scenarios covering pedestrian crossings, traffic signals, heavy rain, blind spots, emergency vehicles, and complex intersections.",
+                        text = "Experience ${com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.size} realistic Philippine road scenarios covering pedestrian crossings, traffic signals, heavy rain, blind spots, emergency vehicles, and complex intersections.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp
