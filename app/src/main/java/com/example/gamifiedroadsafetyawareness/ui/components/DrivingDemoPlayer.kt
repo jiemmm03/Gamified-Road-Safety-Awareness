@@ -49,6 +49,7 @@ import androidx.media3.ui.PlayerView
 import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.DrivingDemoMetadata
 import com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
+import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
@@ -704,6 +705,7 @@ fun DrivingDemoPlayer(
                     .fillMaxSize()
                     .background(Color.Black)
             ) {
+                SecureDialogWindowEffect(enabled = true)
                 playerContent(true)
 
                 IconButton(

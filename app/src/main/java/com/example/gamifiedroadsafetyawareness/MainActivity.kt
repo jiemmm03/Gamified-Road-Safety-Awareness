@@ -10,6 +10,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.example.gamifiedroadsafetyawareness.firebase.FirebaseInitializer
 import com.example.gamifiedroadsafetyawareness.ui.RoadSafetyApp
 import com.example.gamifiedroadsafetyawareness.ui.theme.GamifiedRoadSafetyAwarenessTheme
 
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
         splashScreen.setKeepOnScreenCondition { keepSystemSplash }
 
         super.onCreate(savedInstanceState)
+        FirebaseInitializer.ensureInitialized(applicationContext)
         enableEdgeToEdge()
         setContent {
             SideEffect {

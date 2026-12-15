@@ -50,6 +50,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.SimulationAssetRegistry
+import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.util.Locale
@@ -764,6 +765,7 @@ fun Media3SimulationVideoPlayer(
                     .fillMaxSize()
                     .background(Color.Black)
             ) {
+                SecureDialogWindowEffect(enabled = true)
                 content(true)
             }
         }

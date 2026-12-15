@@ -795,19 +795,24 @@ class FirebaseSyncManager {
             return@callbackFlow
         }
 
-        val listener = firestore.collection(COLLECTION_USERS).document(trimmed)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeUserRole listener error for $trimmed: ${error.message}")
-                    return@addSnapshotListener
+        val listener = try {
+            firestore.collection(COLLECTION_USERS).document(trimmed)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeUserRole listener error for $trimmed: ${error.message}")
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null && snapshot.exists()) {
+                        val rawRole = snapshot.safeString("role", snapshot.safeString("accountRole", "user"))
+                        val role = UserRole.fromRoleString(rawRole)
+                        trySend(role)
+                    }
                 }
-                if (snapshot != null && snapshot.exists()) {
-                    val rawRole = snapshot.safeString("role", snapshot.safeString("accountRole", "user"))
-                    val role = UserRole.fromRoleString(rawRole)
-                    trySend(role)
-                }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeUserRole unavailable: ${e.message}")
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
@@ -920,106 +925,124 @@ class FirebaseSyncManager {
      * Real-time stream of all users tracked in Cloud Firestore along with their online presence and stats.
      */
     fun observeCloudUsers(): Flow<List<CloudUserStatus>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_USERS)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeCloudUsers snapshot error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
+        val listener = try {
+            firestore.collection(COLLECTION_USERS)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeCloudUsers snapshot error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null) {
+                        val users = snapshot.documents.mapNotNull { doc ->
+                            try {
+                                CloudUserStatus(
+                                    username = doc.safeString("username", doc.id),
+                                    displayName = doc.safeString("displayName", doc.id),
+                                    role = doc.safeString("role", "USER"),
+                                    isOnline = doc.safeBoolean("isOnline", false),
+                                    lastLoginAt = doc.safeLong("lastLoginAt", 0L),
+                                    lastLogoutAt = doc.safeLong("lastLogoutAt", 0L),
+                                    deviceInfo = doc.safeString("deviceInfo", ""),
+                                    loginCount = doc.safeInt("loginCount", 0)
+                                )
+                            } catch (e: Exception) {
+                                null
+                            }
+                        }.sortedByDescending { it.lastLoginAt }
+                        trySend(users)
+                    }
                 }
-                if (snapshot != null) {
-                    val users = snapshot.documents.mapNotNull { doc ->
-                        try {
-                            CloudUserStatus(
-                                username = doc.safeString("username", doc.id),
-                                displayName = doc.safeString("displayName", doc.id),
-                                role = doc.safeString("role", "USER"),
-                                isOnline = doc.safeBoolean("isOnline", false),
-                                lastLoginAt = doc.safeLong("lastLoginAt", 0L),
-                                lastLogoutAt = doc.safeLong("lastLogoutAt", 0L),
-                                deviceInfo = doc.safeString("deviceInfo", ""),
-                                loginCount = doc.safeInt("loginCount", 0)
-                            )
-                        } catch (e: Exception) {
-                            null
-                        }
-                    }.sortedByDescending { it.lastLoginAt }
-                    trySend(users)
-                }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeCloudUsers unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
      * Real-time stream of user login, logout, and security events from all connected mobile phones.
      */
     fun observeRecentCloudLogins(limit: Long = 100): Flow<List<CloudLoginEntry>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_USER_LOGINS)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(limit)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeRecentCloudLogins error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-                if (snapshot != null) {
-                    val logins = snapshot.documents.mapNotNull { doc ->
-                        try {
-                            CloudLoginEntry(
-                                username = doc.safeString("username"),
-                                displayName = doc.safeString("displayName"),
-                                role = doc.safeString("role", "USER"),
-                                eventType = doc.safeString("eventType", "LOGIN"),
-                                status = doc.safeString("status", "SUCCESS"),
-                                failureReason = doc.getString("failureReason"),
-                                deviceInfo = doc.safeString("deviceInfo"),
-                                timestamp = doc.safeLong("timestamp", 0L)
-                            )
-                        } catch (e: Exception) {
-                            null
-                        }
+        val listener = try {
+            firestore.collection(COLLECTION_USER_LOGINS)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(limit)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeRecentCloudLogins error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
                     }
-                    trySend(logins)
+                    if (snapshot != null) {
+                        val logins = snapshot.documents.mapNotNull { doc ->
+                            try {
+                                CloudLoginEntry(
+                                    username = doc.safeString("username"),
+                                    displayName = doc.safeString("displayName"),
+                                    role = doc.safeString("role", "USER"),
+                                    eventType = doc.safeString("eventType", "LOGIN"),
+                                    status = doc.safeString("status", "SUCCESS"),
+                                    failureReason = doc.getString("failureReason"),
+                                    deviceInfo = doc.safeString("deviceInfo"),
+                                    timestamp = doc.safeLong("timestamp", 0L)
+                                )
+                            } catch (e: Exception) {
+                                null
+                            }
+                        }
+                        trySend(logins)
+                    }
                 }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeRecentCloudLogins unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
      * Real-time stream of quiz attempts and exam results submitted from all phones.
      */
     fun observeCloudQuizAttempts(limit: Long = 50): Flow<List<CloudQuizAttemptEntry>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_QUIZ_ATTEMPTS)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(limit)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeCloudQuizAttempts error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-                if (snapshot != null) {
-                    val attempts = snapshot.documents.mapNotNull { doc ->
-                        try {
-                            CloudQuizAttemptEntry(
-                                userId = doc.safeString("userId"),
-                                quizId = doc.safeString("quizId"),
-                                score = doc.safeInt("score", 0),
-                                totalQuestions = doc.safeInt("totalQuestions", 0),
-                                percentage = doc.safeInt("percentage", 0),
-                                passed = doc.safeBoolean("passed", false),
-                                timeSpentSeconds = doc.safeInt("timeSpentSeconds", 0),
-                                timestamp = doc.safeLong("timestamp", 0L)
-                            )
-                        } catch (e: Exception) {
-                            null
-                        }
+        val listener = try {
+            firestore.collection(COLLECTION_QUIZ_ATTEMPTS)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(limit)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeCloudQuizAttempts error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
                     }
-                    trySend(attempts)
+                    if (snapshot != null) {
+                        val attempts = snapshot.documents.mapNotNull { doc ->
+                            try {
+                                CloudQuizAttemptEntry(
+                                    userId = doc.safeString("userId"),
+                                    quizId = doc.safeString("quizId"),
+                                    score = doc.safeInt("score", 0),
+                                    totalQuestions = doc.safeInt("totalQuestions", 0),
+                                    percentage = doc.safeInt("percentage", 0),
+                                    passed = doc.safeBoolean("passed", false),
+                                    timeSpentSeconds = doc.safeInt("timeSpentSeconds", 0),
+                                    timestamp = doc.safeLong("timestamp", 0L)
+                                )
+                            } catch (e: Exception) {
+                                null
+                            }
+                        }
+                        trySend(attempts)
+                    }
                 }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeCloudQuizAttempts unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
@@ -1657,46 +1680,52 @@ class FirebaseSyncManager {
      * Real-time stream of driver AI coaching queries from Cloud Firestore.
      */
     fun observeAiInteractions(limit: Long = 50): Flow<List<AiInteractionEntry>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_AI_INTERACTIONS)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(limit)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeAiInteractions error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-                if (snapshot == null) {
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-
-                val entries = snapshot.documents.mapNotNull { doc ->
-                    try {
-                        val ts = doc.get("timestamp")
-                        val timeMillis = when (ts) {
-                            is com.google.firebase.Timestamp -> ts.toDate().time
-                            is Number -> ts.toLong()
-                            else -> 0L
-                        }
-                        AiInteractionEntry(
-                            id = doc.id,
-                            userId = doc.safeString("userId"),
-                            prompt = doc.safeString("prompt"),
-                            response = doc.safeString("response"),
-                            topic = doc.safeString("topic"),
-                            language = doc.safeString("language", "EN"),
-                            timestamp = timeMillis,
-                            source = doc.safeString("source", "mobile_app")
-                        )
-                    } catch (e: Exception) {
-                        null
+        val listener = try {
+            firestore.collection(COLLECTION_AI_INTERACTIONS)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(limit)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeAiInteractions error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
                     }
-                }
-                trySend(entries)
-            }
+                    if (snapshot == null) {
+                        trySend(emptyList())
+                        return@addSnapshotListener
+                    }
 
-        awaitClose { listener.remove() }
+                    val entries = snapshot.documents.mapNotNull { doc ->
+                        try {
+                            val ts = doc.get("timestamp")
+                            val timeMillis = when (ts) {
+                                is com.google.firebase.Timestamp -> ts.toDate().time
+                                is Number -> ts.toLong()
+                                else -> 0L
+                            }
+                            AiInteractionEntry(
+                                id = doc.id,
+                                userId = doc.safeString("userId"),
+                                prompt = doc.safeString("prompt"),
+                                response = doc.safeString("response"),
+                                topic = doc.safeString("topic"),
+                                language = doc.safeString("language", "EN"),
+                                timestamp = timeMillis,
+                                source = doc.safeString("source", "mobile_app")
+                            )
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                    trySend(entries)
+                }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeAiInteractions unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+
+        awaitClose { listener?.remove() }
     }
 
     /**

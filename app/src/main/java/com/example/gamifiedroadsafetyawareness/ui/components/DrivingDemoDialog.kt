@@ -22,6 +22,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.example.gamifiedroadsafetyawareness.model.DemoTriggerContext
 import com.example.gamifiedroadsafetyawareness.model.DrivingDemoMetadata
+import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
@@ -47,6 +48,7 @@ fun DrivingDemoDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        SecureDialogWindowEffect(enabled = true)
         Surface(
             modifier = Modifier
                 .fillMaxWidth(0.95f)

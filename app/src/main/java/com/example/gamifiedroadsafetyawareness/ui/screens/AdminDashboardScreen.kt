@@ -117,7 +117,7 @@ fun AdminDashboardScreen(
     val syncManager = remember { FirebaseSyncManager.getInstance() }
     val appConfig by syncManager.appConfigFlow.collectAsState(initial = AppConfig())
     val isFirebaseAuthConnected = remember {
-        FirebaseAuth.getInstance().currentUser != null
+        runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false)
     }
 
     // ── 4. KPI Calculations (Exact formulas from prompt) ────────────────────

@@ -11,14 +11,22 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
@@ -124,6 +132,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.LanguageManager
+import com.example.gamifiedroadsafetyawareness.security.ScreenCaptureProtectionEffect
+import com.example.gamifiedroadsafetyawareness.security.ScreenCaptureProtectionManager
 import androidx.compose.material.icons.rounded.RateReview
 import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Settings
@@ -314,6 +324,24 @@ private fun RoadSafetyAuthenticatedHost(
     var activeAnalyticsQuizId by remember { mutableStateOf("") }
     var historyFilterAccount by remember { mutableStateOf<UserAccount?>(null) }
     val coroutineScope = rememberCoroutineScope()
+
+    // Centralized screenshot & screen-recording protection (FLAG_SECURE)
+    val isProtectedScreen = ScreenCaptureProtectionManager.isProtectedRoute(currentScreen.route)
+    ScreenCaptureProtectionEffect(isProtected = isProtectedScreen)
+
+    var wasProtected by remember { mutableStateOf(false) }
+    var showProtectionNotice by remember { mutableStateOf(false) }
+    LaunchedEffect(isProtectedScreen) {
+        if (isProtectedScreen && !wasProtected) {
+            wasProtected = true
+            showProtectionNotice = true
+            kotlinx.coroutines.delay(3600L)
+            showProtectionNotice = false
+        } else if (!isProtectedScreen) {
+            wasProtected = false
+            showProtectionNotice = false
+        }
+    }
 
     fun homeScreen(): Screen = when (currentUserRole) {
         UserRole.ADMIN, UserRole.SUPER_ADMIN -> Screen.AdminDashboard
@@ -1203,6 +1231,47 @@ private fun RoadSafetyAuthenticatedHost(
             }
         }
     }
+
+        Box(modifier = Modifier.fillMaxSize()) {
+            AnimatedVisibility(
+                visible = showProtectionNotice,
+                enter = fadeIn(tween(220)) + slideInVertically(initialOffsetY = { -it }),
+                exit = fadeOut(tween(220)) + slideOutVertically(targetOffsetY = { -it }),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = NavyPrimary.copy(alpha = 0.95f),
+                    border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.65f)),
+                    shadowElevation = 6.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Security,
+                            contentDescription = "Screen Capture Protection",
+                            tint = BadgeGold,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = ScreenCaptureProtectionManager.PROTECTION_NOTICE_MESSAGE,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontWeight = FontWeight.Medium,
+                                lineHeight = 16.sp
+                            ),
+                            color = PureWhite
+                        )
+                    }
+                }
+            }
+        }
     }
     }
 }

@@ -12,6 +12,7 @@ import com.example.gamifiedroadsafetyawareness.auth.AuthManager
 import com.example.gamifiedroadsafetyawareness.auth.LoginResult
 import com.example.gamifiedroadsafetyawareness.auth.Permission
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
+import com.example.gamifiedroadsafetyawareness.firebase.FirebaseInitializer
 import com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager
 import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.model.LanguageManager
@@ -228,6 +229,7 @@ private class AndroidStartupGateway(private val appContext: Context) : StartupGa
     }
 
     override suspend fun initializeCoreResources(): StartupServices {
+        FirebaseInitializer.ensureInitialized(appContext)
         GamificationConstants.init(appContext)
         val languageManager = LanguageManager(appContext)
         val initialLanguage = languageManager.getLanguage()
@@ -250,6 +252,7 @@ private class AndroidStartupGateway(private val appContext: Context) : StartupGa
 
     override suspend fun initializeCloudServices() {
         try {
+            FirebaseInitializer.ensureInitialized(appContext)
             FirebaseSyncManager.getInstance().listenToModuleSettings()
         } catch (e: Exception) {
             Log.w(tag, "Firebase cloud listener skipped during startup: ${e.message}")
