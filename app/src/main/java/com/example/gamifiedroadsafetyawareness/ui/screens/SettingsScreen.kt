@@ -54,24 +54,25 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
+    isAdmin: Boolean = false,
     currentLanguage: String,
     onLanguageChange: (String) -> Unit,
+    onNavigateToProfile: () -> Unit = {},
     onNavigateToAccountSecurity: () -> Unit,
-    onNavigateToFeedback: () -> Unit = {},
-    onNavigateToPrivacyPolicy: () -> Unit = {},
-    onNavigateToTermsOfService: () -> Unit = {},
+    onNavigateToUserManagement: () -> Unit = {},
+    onNavigateToSystemSettings: () -> Unit = {},
+    onNavigateToSecurity: () -> Unit = {},
+    onNavigateToAuditTrail: () -> Unit = {},
     onLogout: () -> Unit,
-    onDeleteAccount: () -> Unit,
+    onDeleteAccount: () -> Unit = {},
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showLogoutConfirm by rememberSaveable { mutableStateOf(false) }
-    var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
-    // Preference toggles with no matching feature yet (no notification channel, no sound
-    // effects, no manual theme override wired up) — stored per-session only, not pretending
-    // to be functional beyond what the app can actually honor today.
+    var showHelpDialog by rememberSaveable { mutableStateOf(false) }
+    var showPrivacyDialog by rememberSaveable { mutableStateOf(false) }
+    var showAboutDialog by rememberSaveable { mutableStateOf(false) }
     var notificationsEnabled by rememberSaveable { mutableStateOf(true) }
-    var soundEffectsEnabled by rememberSaveable { mutableStateOf(true) }
     var darkModeEnabled by rememberSaveable { mutableStateOf(false) }
 
     val windowInfo = LocalResponsiveWindow.current
@@ -86,15 +87,27 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
         }
 
-        item { SectionLabel(stringResource(R.string.settings_section_account)) }
+        item { SectionLabel(if (isAdmin) "Admin Account" else stringResource(R.string.settings_section_account)) }
         item {
             AppCard(modifier = Modifier.fillMaxWidth()) {
                 Column {
                     SettingsRow(
+                        icon = Icons.Rounded.Person,
+                        label = if (isAdmin) "Admin Profile" else "Profile",
+                        onClick = onNavigateToProfile
+                    )
+                    SettingsRow(
                         icon = Icons.Rounded.Security,
-                        label = "Account & Security",
+                        label = "Change Password",
                         onClick = onNavigateToAccountSecurity
                     )
+                    if (isAdmin) {
+                        SettingsRow(
+                            icon = Icons.Rounded.Person,
+                            label = "User Management",
+                            onClick = onNavigateToUserManagement
+                        )
+                    }
                 }
             }
         }
@@ -103,103 +116,78 @@ fun SettingsScreen(
         item {
             AppCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Rounded.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = stringResource(R.string.settings_language),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 16.dp, bottom = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(
-                                selected = currentLanguage == LanguageManager.ENGLISH,
-                                onClick = { onLanguageChange(LanguageManager.ENGLISH) }
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_language_english),
-                                style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.clickable { onLanguageChange(LanguageManager.ENGLISH) }
-                            )
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(
-                                selected = currentLanguage == LanguageManager.TAGALOG,
-                                onClick = { onLanguageChange(LanguageManager.TAGALOG) }
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_language_tagalog),
-                                style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.clickable { onLanguageChange(LanguageManager.TAGALOG) }
-                            )
-                        }
-                    }
                     SettingsToggleRow(
                         icon = Icons.Rounded.Notifications,
                         label = stringResource(R.string.settings_notifications),
                         checked = notificationsEnabled,
                         onCheckedChange = { notificationsEnabled = it }
                     )
-                    SettingsToggleRow(
-                        icon = Icons.AutoMirrored.Rounded.VolumeUp,
-                        label = stringResource(R.string.settings_sound_effects),
-                        checked = soundEffectsEnabled,
-                        onCheckedChange = { soundEffectsEnabled = it }
-                    )
-                    SettingsToggleRow(
-                        icon = Icons.Rounded.DarkMode,
-                        label = stringResource(R.string.settings_dark_mode),
-                        checked = darkModeEnabled,
-                        onCheckedChange = { darkModeEnabled = it }
-                    )
-                }
-            }
-        }
-
-        item { SectionLabel(stringResource(R.string.settings_section_safety_privacy)) }
-        item {
-            AppCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.PrivacyTip, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Text(
-                            text = stringResource(R.string.settings_privacy_settings),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                    if (!isAdmin) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Rounded.Language, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = stringResource(R.string.settings_language),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 16.dp, bottom = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(
+                                    selected = currentLanguage == LanguageManager.ENGLISH,
+                                    onClick = { onLanguageChange(LanguageManager.ENGLISH) }
+                                )
+                                Text(
+                                    text = stringResource(R.string.settings_language_english),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.clickable { onLanguageChange(LanguageManager.ENGLISH) }
+                                )
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                RadioButton(
+                                    selected = currentLanguage == LanguageManager.TAGALOG,
+                                    onClick = { onLanguageChange(LanguageManager.TAGALOG) }
+                                )
+                                Text(
+                                    text = stringResource(R.string.settings_language_tagalog),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    modifier = Modifier.clickable { onLanguageChange(LanguageManager.TAGALOG) }
+                                )
+                            }
+                        }
+                        SettingsToggleRow(
+                            icon = Icons.Rounded.DarkMode,
+                            label = stringResource(R.string.settings_dark_mode),
+                            checked = darkModeEnabled,
+                            onCheckedChange = { darkModeEnabled = it }
+                        )
+                    } else {
+                        SettingsRow(
+                            icon = Icons.Rounded.Security,
+                            label = "System Preferences",
+                            onClick = onNavigateToSystemSettings
+                        )
+                        SettingsRow(
+                            icon = Icons.Rounded.Security,
+                            label = "Security",
+                            onClick = onNavigateToSecurity
+                        )
+                        SettingsRow(
+                            icon = Icons.Rounded.PrivacyTip,
+                            label = "Audit Trail",
+                            onClick = onNavigateToAuditTrail
                         )
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_privacy_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = stringResource(R.string.settings_terms_of_service),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_terms_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
                 }
             }
         }
@@ -207,31 +195,23 @@ fun SettingsScreen(
         item { SectionLabel(stringResource(R.string.settings_section_support)) }
         item {
             AppCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = stringResource(R.string.settings_help_center),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                Column {
+                    SettingsRow(
+                        icon = Icons.Rounded.PrivacyTip,
+                        label = "Help & Support",
+                        onClick = { showHelpDialog = true }
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_help_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = stringResource(R.string.settings_about_app),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_about_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    if (!isAdmin) {
+                        SettingsRow(
+                            icon = Icons.Rounded.PrivacyTip,
+                            label = "Privacy Policy",
+                            onClick = { showPrivacyDialog = true }
+                        )
+                    }
+                    SettingsRow(
+                        icon = Icons.Rounded.Person,
+                        label = if (isAdmin) "About System" else "About App",
+                        onClick = { showAboutDialog = true }
                     )
                 }
             }
@@ -243,13 +223,8 @@ fun SettingsScreen(
                 Column {
                     SettingsRow(
                         icon = Icons.AutoMirrored.Rounded.Logout,
-                        label = stringResource(R.string.settings_log_out),
-                        onClick = { showLogoutConfirm = true }
-                    )
-                    SettingsRow(
-                        icon = Icons.Rounded.DeleteForever,
-                        label = stringResource(R.string.settings_delete_account),
-                        onClick = { showDeleteConfirm = true },
+                        label = "Sign Out",
+                        onClick = { showLogoutConfirm = true },
                         tint = TrafficRed
                     )
                 }
@@ -273,17 +248,36 @@ fun SettingsScreen(
         )
     }
 
-    if (showDeleteConfirm) {
+    if (showHelpDialog) {
         ConfirmActionDialog(
-            title = stringResource(R.string.settings_delete_account_confirm_title),
-            message = stringResource(R.string.settings_delete_account_confirm_message),
-            confirmLabel = stringResource(R.string.settings_delete_account),
-            destructive = true,
-            onConfirm = {
-                showDeleteConfirm = false
-                onDeleteAccount()
-            },
-            onDismiss = { showDeleteConfirm = false }
+            title = "Help & Support",
+            message = stringResource(R.string.settings_help_body),
+            confirmLabel = "Close",
+            destructive = false,
+            onConfirm = { showHelpDialog = false },
+            onDismiss = { showHelpDialog = false }
+        )
+    }
+
+    if (showPrivacyDialog) {
+        ConfirmActionDialog(
+            title = "Privacy Policy",
+            message = stringResource(R.string.settings_privacy_body),
+            confirmLabel = "Close",
+            destructive = false,
+            onConfirm = { showPrivacyDialog = false },
+            onDismiss = { showPrivacyDialog = false }
+        )
+    }
+
+    if (showAboutDialog) {
+        ConfirmActionDialog(
+            title = if (isAdmin) "About System" else "About App",
+            message = stringResource(R.string.settings_about_body),
+            confirmLabel = "Close",
+            destructive = false,
+            onConfirm = { showAboutDialog = false },
+            onDismiss = { showAboutDialog = false }
         )
     }
 }

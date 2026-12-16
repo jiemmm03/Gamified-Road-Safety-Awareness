@@ -1055,12 +1055,18 @@ private fun RoadSafetyAuthenticatedHost(
                 }
                 Screen.Settings -> {
                     SettingsScreen(
+                        isAdmin = currentUserRole == UserRole.ADMIN || currentUserRole == UserRole.SUPER_ADMIN,
                         currentLanguage = languageCode,
                         onLanguageChange = { code ->
                             languageManager.setLanguage(code)
                             languageCode = code
                         },
+                        onNavigateToProfile = { navigateTo(Screen.Profile) },
                         onNavigateToAccountSecurity = { navigateTo(Screen.AccountSecurity) },
+                        onNavigateToUserManagement = { navigateTo(Screen.AdminUserManagement) },
+                        onNavigateToSystemSettings = { navigateTo(Screen.AdminSystemSettings) },
+                        onNavigateToSecurity = { navigateTo(Screen.SuperAdminSecurity) },
+                        onNavigateToAuditTrail = { navigateTo(Screen.AuditDashboard) },
                         onLogout = { performLogout() },
                         onDeleteAccount = {
                             authManager.deleteAccount(loggedInUsername)
