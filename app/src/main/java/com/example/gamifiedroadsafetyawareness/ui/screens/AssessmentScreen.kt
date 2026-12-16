@@ -175,10 +175,9 @@ fun AssessmentScreen(
                 elevation = 4
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
-                    FlowRow(
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
                     ) {
                         Surface(
                             shape = RoundedCornerShape(8.dp),
@@ -482,10 +481,9 @@ fun ModuleCard(
             Spacer(modifier = Modifier.height(14.dp))
 
             // Footer Row: Metadata Chip + Action Buttons (wraps cleanly on 320dp phones)
-            FlowRow(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 // Simplified clean metadata chip: "Educational Module"
                 Surface(

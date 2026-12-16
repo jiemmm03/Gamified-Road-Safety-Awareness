@@ -116,12 +116,11 @@ fun SettingsScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
-                    FlowRow(
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(start = 16.dp, bottom = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalArrangement = Arrangement.Center
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             RadioButton(

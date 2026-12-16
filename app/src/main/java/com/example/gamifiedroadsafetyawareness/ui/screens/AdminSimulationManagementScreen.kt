@@ -268,10 +268,9 @@ private fun ScenarioAdminCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(Dimens.cardPadding)) {
             // Top row: ID, Difficulty chip, Weather chip, and Test Button (wraps cleanly on 320dp)
-            FlowRow(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

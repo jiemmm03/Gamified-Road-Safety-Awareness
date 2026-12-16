@@ -286,10 +286,9 @@ fun AdminSystemSettingsScreen(
                         onCheckedChange = { langFilipino = it }
                     )
 
-                    FlowRow(
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Column(modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp)) {
                             Text("Default Pre-Selected Language", style = MaterialTheme.typography.titleSmall)

@@ -236,10 +236,9 @@ fun AdminModuleManagementScreen(
                 OutlinedTextField(value = modTitle, onValueChange = { modTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 OutlinedTextField(value = modDesc, onValueChange = { modDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
 
-                FlowRow(
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     listOf(ModuleType.EASY, ModuleType.MEDIUM, ModuleType.HARD).forEach { t ->
                         FilterChip(selected = modType == t, onClick = { modType = t }, label = { Text(t.label) })

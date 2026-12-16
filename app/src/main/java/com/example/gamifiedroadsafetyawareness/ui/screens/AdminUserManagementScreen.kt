@@ -94,7 +94,36 @@ fun AdminUserManagementScreen(
 ) {
     val context = LocalContext.current
     var refreshTrigger by remember { mutableIntStateOf(0) }
-    val allAccounts = remember(refreshTrigger) { authManager.getAllAccounts() }
+    val localAccounts = remember(refreshTrigger) { authManager.getAllAccounts() }
+    var cloudAccounts by remember { mutableStateOf<List<UserAccount>>(emptyList()) }
+
+    LaunchedEffect(refreshTrigger) {
+        val fetched = withContext(Dispatchers.IO) {
+            try {
+                FirebaseSyncManager.getInstance().getCloudUsers().map { cloudUser ->
+                    val role = UserRole.fromRoleString(cloudUser.role)
+                    UserAccount(
+                        username = cloudUser.username,
+                        passwordHash = "",
+                        role = role.backendValue,
+                        displayName = cloudUser.displayName.ifBlank { cloudUser.username },
+                        permissions = emptySet(),
+                        createdAt = cloudUser.lastLoginAt,
+                        isActive = true
+                    )
+                }
+            } catch (_: Exception) {
+                emptyList()
+            }
+        }
+        cloudAccounts = fetched
+    }
+
+    val allAccounts = remember(localAccounts, cloudAccounts) {
+        val localUsernames = localAccounts.map { it.username.lowercase() }.toSet()
+        val extraCloud = cloudAccounts.filter { it.username.lowercase() !in localUsernames }
+        (localAccounts + extraCloud).sortedBy { it.username.lowercase() }
+    }
 
     var selectedTab by remember { mutableStateOf(AdminUserTab.ACCOUNTS) }
 
@@ -112,7 +141,7 @@ fun AdminUserManagementScreen(
             val matchesQuery = searchQuery.isBlank() ||
                 account.username.contains(searchQuery, ignoreCase = true) ||
                 account.displayName.contains(searchQuery, ignoreCase = true)
-            val matchesRole = roleFilter == null || account.role == roleFilter
+            val matchesRole = roleFilter == null || account.role.equals(roleFilter, ignoreCase = true)
             val matchesStatus = statusFilter == null || account.isActive == statusFilter
             matchesQuery && matchesRole && matchesStatus
         }
@@ -174,7 +203,7 @@ fun AdminUserManagementScreen(
                     FilterChip(
                         selected = selectedTab == AdminUserTab.RECORDS,
                         onClick = { selectedTab = AdminUserTab.RECORDS },
-                        label = { Text("Registration Records") }
+                        label = { Text("Records") }
                     )
                 }
 
@@ -420,20 +449,18 @@ fun AdminUserManagementScreen(
                             OutlinedTextField(value = newAge, onValueChange = { newAge = it }, label = { Text("Age") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                         }
                         item {
-                            FlowRow(
+                            Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 FilterChip(selected = newGender == "Male", onClick = { newGender = "Male" }, label = { Text("Male") })
                                 FilterChip(selected = newGender == "Female", onClick = { newGender = "Female" }, label = { Text("Female") })
                             }
                         }
                         item {
-                            FlowRow(
+                            Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 FilterChip(selected = newRole == UserRole.USER, onClick = { newRole = UserRole.USER }, label = { Text("Driver / User") })
                                 FilterChip(selected = newRole == UserRole.ADMIN, onClick = { newRole = UserRole.ADMIN }, label = { Text("Traffic Officer (Admin)") })
@@ -600,7 +627,7 @@ private fun AdminUserDetailView(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
             Spacer(modifier = Modifier.height(16.dp))
@@ -888,7 +915,7 @@ private fun RegistrationRecordsList(
             val matchesQuery = searchQuery.isBlank() ||
                 account.username.contains(searchQuery, ignoreCase = true) ||
                 account.displayName.contains(searchQuery, ignoreCase = true)
-            val matchesRole = roleFilter == null || account.role == roleFilter
+            val matchesRole = roleFilter == null || account.role.equals(roleFilter, ignoreCase = true)
             val matchesGender = genderFilter == null || account.gender == genderFilter
             matchesQuery && matchesRole && matchesGender
         }
@@ -927,9 +954,8 @@ private fun RegistrationRecordsList(
         }
 
         item {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChip(selected = roleFilter == null, onClick = { roleFilter = null }, label = { Text("All Roles") })
                 FilterChip(selected = roleFilter == "USER", onClick = { roleFilter = "USER" }, label = { Text("Users") })
@@ -938,9 +964,8 @@ private fun RegistrationRecordsList(
         }
 
         item {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChip(selected = genderFilter == null, onClick = { genderFilter = null }, label = { Text("All Genders") })
                 FilterChip(selected = genderFilter == "MALE", onClick = { genderFilter = "MALE" }, label = { Text("Male") })

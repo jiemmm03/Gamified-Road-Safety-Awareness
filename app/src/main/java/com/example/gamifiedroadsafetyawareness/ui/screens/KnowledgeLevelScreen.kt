@@ -310,9 +310,8 @@ fun KnowledgeLevelScreen(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    FlowRow(
+                    Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         FilterChip(
@@ -446,10 +445,9 @@ private fun QuestionChoiceCard(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             // Header Row: Question number + Tier badge + Topic tag (wraps cleanly on 320dp)
-            FlowRow(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

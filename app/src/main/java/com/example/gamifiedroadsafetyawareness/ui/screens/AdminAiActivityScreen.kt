@@ -398,10 +398,9 @@ private fun AiInteractionCard(
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(Dimens.cardPadding)) {
             // Header Row: User handle, Language badge, Topic pill, Time (wraps cleanly on 320dp)
-            FlowRow(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
