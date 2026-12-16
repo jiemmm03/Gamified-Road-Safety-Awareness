@@ -1,6 +1,6 @@
 # RoadSafe AI — Deep System Feature & Architecture Audit
 **Municipality of Dagami, Leyte · Road Safety Awareness, Traffic Rule Education, and Driver Decision-Making System**
-*Document Version: 4.1.0 | Audit Date: November 2026 | System Status: Production Ready, Full Mobile Parity & Operational*
+*Document Version: 4.2.0 | Audit Date: December 2026 | System Status: Production Ready, Full Mobile Parity & Operational*
 
 ---
 
@@ -12,6 +12,18 @@ This document provides an exhaustive, line-by-line architectural and functional 
 1. **Android Mobile Application (`/app`)**: Built with **Kotlin 2.0 & Jetpack Compose (Material 3)**, utilizing an **Offline-First Architecture** with **Room SQLite v8** for local persistence and real-time bidirectional synchronization with **Google Cloud Firestore**. Features unified design tokens, smart question/answer randomization, dual user/admin dashboards, an offline AI driving tutor, 60 Knowledge Levels, and an official 60-question LTO road signage curriculum.
 2. **Mobile Admin & Super Admin Command Center**: Fully integrated into the native Android application with complete role-based governance (Learner, Admin/Traffic Officer, and Executive Super Administrator). Includes User Management, Curriculum/Module Management, Question Bank, Knowledge Levels 1–60, Hazard Decision Simulations, Answer Review, and System Control Center.
 3. **Cloud Infrastructure & Backend Services**: Real-time **Google Cloud Firestore NoSQL Database**, **Firebase Authentication**, security rules (`firestore.rules`), and an automated **GitHub Actions CI/CD release pipeline**.
+
+---
+
+## 🔒 System Upgrades & Security Hardening (v4.2.0 — December 2026)
+
+1. **First-Person Photorealistic 3D Driving Simulation Videos (`60 MP4 Assets`)**:
+   - Upgraded all 20 Dagami, Leyte simulation scenarios (`sim_01`–`sim_20`, `Proper Maneuver` & `What Went Wrong` variants) in `app/src/main/assets/demonstrations/` to `1280×720`, `30 FPS` H.264 first-person driver-cockpit POV with live OEM gauges, rotating steering wheel & hands, live rearview/side mirrors, and Philippine road/traffic environments.
+   - Updated `Media3SimulationVideoPlayer.kt`, `DrivingDemoPlayer.kt`, and `DrivingDemoRepository.kt` (`_v8.mp4` cache invalidation) so captions render below the unobstructed 16:9 viewport and play exclusively in the Simulation module on incorrect answers.
+2. **Guaranteed `FirebaseApp` Initialization & Crash-Safe Listeners**:
+   - Added `RoadSafeApplication.kt` and `FirebaseInitializer.kt` with `FirebaseOptions` fallback from `R.string` (`google_app_id`, `google_api_key`, `project_id`, `google_storage_bucket`, `gcm_defaultSenderId`), plus `try/catch` guards across all Firestore `callbackFlow` listeners in `FirebaseSyncManager.kt`.
+3. **Screenshot & Screen-Recording Protection (`FLAG_SECURE`)**:
+   - Added `ScreenCaptureProtectionManager.kt` and integrated `ScreenCaptureProtectionEffect` into `RoadSafetyApp.kt` for all Quiz, Assessment, Simulation, and Results/Review routes (`quiz_taking`, `assessment`, `knowledge_levels`, `simulation`, `feedback`, `module_summary`, `module_review`), along with `SecureDialogWindowEffect` on `DrivingDemoDialog.kt`, `Media3SimulationVideoPlayer.kt`, and `DrivingDemoPlayer.kt`.
 
 ---
 

@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
  * - Add custom questions, edit existing questions, or remove obsolete items.
  * - Citizen progression resets and municipal-wide management with audit logging.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun AdminKnowledgeLevelScreen(
     currentAdminUsername: String,
@@ -139,11 +139,12 @@ fun AdminKnowledgeLevelScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = windowInfo.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item { Spacer(modifier = Modifier.height(4.dp)) }
@@ -177,7 +178,7 @@ fun AdminKnowledgeLevelScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             IconButton(
                                 onClick = { showResetUserDialog = true },
-                                modifier = Modifier.size(36.dp)
+                                modifier = Modifier.size(40.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.RestartAlt,
@@ -188,7 +189,7 @@ fun AdminKnowledgeLevelScreen(
                             if (currentUserRole == UserRole.SUPER_ADMIN) {
                                 IconButton(
                                     onClick = { showMunicipalResetDialog = true },
-                                    modifier = Modifier.size(36.dp)
+                                    modifier = Modifier.size(40.dp)
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.DeleteSweep,
@@ -286,8 +287,9 @@ fun AdminKnowledgeLevelScreen(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Row(
+                    FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         FilterChip(
@@ -476,63 +478,52 @@ fun AdminKnowledgeLevelScreen(
     // ── Reset User Progression Dialog ────────────────────────────────────────
     if (showResetUserDialog) {
         Dialog(onDismissRequest = { showResetUserDialog = false }) {
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 6.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
+            ResponsiveModalSurface(
+                header = {
                     Text(
                         text = "Reset Learner Assessment",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
-                    Text(
-                        text = "Reset the comprehensive assessment progress for a specific learner. Historical attempt logs will be preserved.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                footer = {
+                    AppOutlinedButton(
+                        text = "Cancel",
+                        onClick = { showResetUserDialog = false },
+                        modifier = Modifier.weight(1f)
                     )
-
-                    AppTextField(
-                        value = resetTargetUsername,
-                        onValueChange = { resetTargetUsername = it },
-                        label = "Learner Username",
-                        placeholder = "e.g. driver_john",
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        AppOutlinedButton(
-                            text = "Cancel",
-                            onClick = { showResetUserDialog = false },
-                            modifier = Modifier.weight(1f)
-                        )
-                        AppButton(
-                            text = "Reset Progress",
-                            enabled = resetTargetUsername.isNotBlank(),
-                            onClick = {
-                                val target = resetTargetUsername.trim()
-                                showResetUserDialog = false
-                                coroutineScope.launch {
-                                    val success = knowledgeManager.resetUserProgression(currentAdminUsername, target)
-                                    if (success) {
-                                        Toast.makeText(context, "Reset assessment progress for @$target", Toast.LENGTH_SHORT).show()
-                                    } else {
-                                        Toast.makeText(context, "Failed to reset progression", Toast.LENGTH_SHORT).show()
-                                    }
+                    AppButton(
+                        text = "Reset Progress",
+                        enabled = resetTargetUsername.isNotBlank(),
+                        onClick = {
+                            val target = resetTargetUsername.trim()
+                            showResetUserDialog = false
+                            coroutineScope.launch {
+                                val success = knowledgeManager.resetUserProgression(currentAdminUsername, target)
+                                if (success) {
+                                    Toast.makeText(context, "Reset assessment progress for @$target", Toast.LENGTH_SHORT).show()
+                                } else {
+                                    Toast.makeText(context, "Failed to reset progression", Toast.LENGTH_SHORT).show()
                                 }
-                            },
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+                            }
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
                 }
+            ) {
+                Text(
+                    text = "Reset the comprehensive assessment progress for a specific learner. Historical attempt logs will be preserved.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                AppTextField(
+                    value = resetTargetUsername,
+                    onValueChange = { resetTargetUsername = it },
+                    label = "Learner Username",
+                    placeholder = "e.g. driver_john",
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }
@@ -644,7 +635,7 @@ private fun AdminQuestionItemCard(
                 }
 
                 if (isCustom) {
-                    IconButton(onClick = onDelete, modifier = Modifier.size(28.dp)) {
+                    IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
                             contentDescription = "Delete",
@@ -729,6 +720,7 @@ private fun AdminQuestionItemCard(
 /**
  * Dialog to add a custom question to the Question Bank.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddKnowledgeQuestionDialog(
     defaultTier: ModuleType,
@@ -753,8 +745,11 @@ private fun AddKnowledgeQuestionDialog(
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             modifier = Modifier
+                .widthIn(max = 560.dp)
                 .fillMaxWidth()
-                .padding(vertical = 12.dp)
+                .fillMaxHeight(0.9f)
+                .imePadding()
+                .padding(vertical = 8.dp)
         ) {
             LazyColumn(
                 modifier = Modifier
@@ -776,9 +771,10 @@ private fun AddKnowledgeQuestionDialog(
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold
                     )
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         listOf(
                             ModuleType.EASY to "🟢 Easy",

@@ -87,6 +87,9 @@ interface QuizAttemptDao {
     suspend fun getAttemptsForUserByModule(userId: String, moduleId: String): List<QuizAttemptEntity>
 
     // ── Admin-scoped: only reachable from permission-gated admin screens ───────────────────────
+    @Query("SELECT * FROM quiz_attempts ORDER BY completed_at DESC")
+    suspend fun getAllAttemptsAll(): List<QuizAttemptEntity>
+
     @Query("SELECT * FROM quiz_attempts ORDER BY completed_at DESC LIMIT :limit")
     suspend fun getRecentAttemptsAll(limit: Int): List<QuizAttemptEntity>
 

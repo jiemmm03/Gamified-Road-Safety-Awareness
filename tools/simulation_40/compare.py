@@ -35,7 +35,7 @@ MANUAL = {
     "SIM-009": ("reuse", 3, "Both: active school zone with children; slow down and be ready to stop. Existing record states a 20 km/h limit (see validation report)."),
     "SIM-017": ("reuse", 6, "Both: aggressive/tailgating driver; do not retaliate, give way."),
     "SIM-005": ("reuse", 7, "Both: heavy rain, reduced visibility; slow down, increase following distance, lights on."),
-    "SIM-004": ("partial", 8, "Existing #8 is a jeepney stopping abruptly ahead; SIM-004 is generic sudden braking by the lead vehicle. Overlaps with SIM-025."),
+    "SIM-004": ("duplicate", 8, "DUPLICATE of #08 / SIM-025: both test sudden lead-vehicle braking, identical wrong-answer swerve traps, and firm controlled straight-line braking."),
     "SIM-025": ("reuse", 8, "Both: jeepney suddenly stops to load passengers; keep distance, brake smoothly, do not swerve blindly."),
     "SIM-008": ("reuse", 9, "Both: unsafe overtaking with limited sight distance/oncoming traffic; stay behind."),
     "SIM-018": ("reuse", 10, "Both: pedestrian/child suddenly emerging; controlled emergency braking."),
@@ -43,14 +43,14 @@ MANUAL = {
     "SIM-033": ("reuse", 12, "Both: livestock on a rural road; slow down and wait, no honking stampede."),
     "SIM-023": ("reuse", 13, "Both: roundabout entry; yield to traffic already circulating."),
     "SIM-013": ("reuse", 15, "Both: mobile phone distraction; do not use the phone while driving."),
-    "SIM-030": ("partial", 16, "Same descent, different decision: SIM-030 is preventing brake fade (lower gear, engine braking); existing #16 is total brake failure (pump brakes, downshift, parking brake)."),
+    "SIM-030": ("partial", 16, "PARTIAL OVERLAP with #16: both are steep mountain descents with brake fade/loss, teaching downshifting for engine braking and sharing Neutral/ignition-off distractors."),
     "SIM-007": ("reuse", 18, "Both: emergency vehicle with siren approaching; move aside safely and let it pass."),
     "SIM-019": ("reuse", 20, "Both: front tire blowout at speed; grip wheel, ease off, no harsh braking. Note the number shift: SIM-019 is existing sim_20."),
-    "SIM-011": ("partial", 4, "Existing #4 is a STOP sign with a vehicle on the right; SIM-011 is a general intersection conflict."),
-    "SIM-003": ("partial", 5, "Both teach a blind-spot check before moving across a motorcycle's path; #5 is a right turn, SIM-003 a left lane change. #14 (motorcycle beside a truck) is related."),
-    "SIM-010": ("partial", 14, "#14 has a motorcycle squeezing beside you; SIM-010 is general dense motorcycle traffic (predictable lane position)."),
-    "SIM-016": ("partial", 17, "Both are traction loss (ease off, no harsh braking); #17 is front-wheel hydroplaning in standing water, SIM-016 a rear-wheel slide in a curve."),
-    "SIM-032": ("partial", 19, "Both: oncoming vehicle in your lane; #19 is a truck swinging wide on a blind curve at night, SIM-032 a wrong-way vehicle on a straight provincial road."),
+    "SIM-016": ("needs_approval", 17, "NEEDS APPROVAL / PARTIAL OVERLAP with #17: mirrors all 4 wet-traction-loss choices A-D and awaits instructor specification of drivetrain-specific counter-steer."),
+    "SIM-003": ("new", None, "UNIQUE (approved): multi-lane left lane change where mirrors appear clear and only a physical shoulder check reveals a motorcycle in the rear-left blind spot."),
+    "SIM-010": ("new", None, "UNIQUE (approved): dense urban traffic with motorcycles filtering simultaneously on both left and right sides; teaches predictable lane centering and early signaling."),
+    "SIM-011": ("new", None, "UNIQUE (approved): uncontrolled 4-way intersection (no STOP sign) where cross-traffic from the left is speeding; teaches defensive yielding rather than insisting on right-of-way."),
+    "SIM-032": ("new", None, "UNIQUE (approved): straight two-way provincial road with a wrong-way vehicle approaching head-on in your lane; teaches controlled deceleration and assessing safe space without blind swerving."),
 }
 
 
@@ -132,7 +132,7 @@ def main():
         decision, num, note = MANUAL.get(t["id"], ("new", None, "No existing question covers this situation."))
         linked = next((s for s in existing if s.get("simId") == t["id"]), None)
         if linked and decision == "new":
-            decision, num, note = "present", linked["scenarioNumber"], "Already imported (linked by simId); nothing to add."
+            decision, num, note = "present", linked["scenarioNumber"], f"Approved UNIQUE target integrated as {linked['id']}; {note}"
         elif linked and linked["scenarioNumber"] != num:
             raise SystemExit(f"{t['id']} is linked to scenario {linked['scenarioNumber']} but mapped to {num}")
         if num is not None:
@@ -171,8 +171,9 @@ def main():
          "**Where the current questions live:** hard-coded in `model/ChatScenarios.kt` (ids `sim_01`..`sim_20`), with Filipino text in "
          "`model/SimulationLocalization.kt`. They are **not** stored in Room or Firestore, so there are no database rows to duplicate; "
          "the duplicate risk is adding a second Kotlin record that teaches the same thing.", "",
-         f"**Summary:** {c['reuse']} targets reuse an existing question, {c['partial']} partly overlap one (owner decision needed), "
-         f"{c['new']} are new and not yet in the app, {c['present']} new ones are already imported.", "",
+         f"**Summary:** {c['reuse']} targets reuse an existing question, {c['present']} unique targets are imported in the app, "
+         f"{c['duplicate']} is a functional duplicate (not imported), {c['partial']} partly overlaps (manual review), "
+         f"{c['needs_approval']} awaits instructor approval, and {c['new']} are pending import.", "",
          "Score = TF-IDF cosine similarity of title + situation + correct answer + explanation (0 to 1). "
          "The decision column was made by reading both questions; the score is supporting evidence only.", "",
          "| SIM id | Target title | Decision | Existing question | Score (best match) | Approval needed | Note |",

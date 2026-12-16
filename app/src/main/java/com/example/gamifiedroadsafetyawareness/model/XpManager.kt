@@ -233,6 +233,9 @@ class XpManager(context: Context) {
         db.quizAttemptDao().highestScorePercent(key(username), quizId) ?: 0
 
     /** Admin-only: all users' attempts. Only call from permission-gated admin screens. */
+    suspend fun getAllQuizAttempts(): List<QuizAttemptEntity> =
+        db.quizAttemptDao().getAllAttemptsAll()
+
     suspend fun getAllQuizAttempts(limit: Int = 200): List<QuizAttemptEntity> =
         db.quizAttemptDao().getRecentAttemptsAll(limit)
 

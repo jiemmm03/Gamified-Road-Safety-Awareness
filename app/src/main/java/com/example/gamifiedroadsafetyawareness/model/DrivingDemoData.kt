@@ -83,5 +83,6 @@ data class DemoTriggerContext(
     val whyCorrectExplanation: String,
     val legalReference: String,
     val isFilipino: Boolean = false,
-    val demoMetadata: DrivingDemoMetadata
+    val demoMetadata: DrivingDemoMetadata,
+    val isIncorrectTrigger: Boolean = true
 )

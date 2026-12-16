@@ -116,18 +116,29 @@ class SimulationAssetRegistryTest {
     @Test
     fun testFullCatalogHasStableUniqueIds() {
         val all = ChatScenarios.all
-        assertEquals("20 original + 19 new questions from the 40-question reference", 39, all.size)
+        assertEquals("20 original + 19 initial + 4 approved unique target questions", 43, all.size)
         assertEquals((1..all.size).toList(), all.map { it.scenarioNumber }.sorted())
         for (s in all) {
             assertEquals(String.format(java.util.Locale.US, "sim_%02d", s.scenarioNumber), s.id)
         }
         val simIds = all.map { it.simId }.filter { it.isNotBlank() }
-        assertEquals("14 reused + 19 new questions are linked to a SIM id", 33, simIds.size)
+        assertEquals("14 reused + 23 new/approved questions are linked to a SIM id", 37, simIds.size)
         assertEquals("A SIM id must be linked to only one question", simIds.size, simIds.toSet().size)
         simIds.forEach { assertTrue("Bad SIM id $it", Regex("SIM-\\d{3}").matches(it) && it.takeLast(3).toInt() in 1..40) }
         // Spot-check links that do not follow position (SIM-019 is the existing tire-blowout question).
         assertEquals("SIM-019", all.single { it.id == "sim_20" }.simId)
         assertEquals("SIM-001", all.single { it.id == "sim_01" }.simId)
+        // Verify repaired & newly integrated unique target questions keep stable IDs
+        assertEquals("SIM-029", all.single { it.id == "sim_31" }.simId)
+        assertEquals("SIM-036", all.single { it.id == "sim_35" }.simId)
+        assertEquals("SIM-003", all.single { it.id == "sim_40" }.simId)
+        assertEquals("SIM-010", all.single { it.id == "sim_41" }.simId)
+        assertEquals("SIM-011", all.single { it.id == "sim_42" }.simId)
+        assertEquals("SIM-032", all.single { it.id == "sim_43" }.simId)
+        // Duplicate / partial-overlap held targets must NOT be silently duplicated in active catalog
+        for (held in listOf("SIM-004", "SIM-016", "SIM-030")) {
+            assertTrue("$held must not be integrated without approval", all.none { it.simId == held })
+        }
     }
 
     @Test
@@ -153,11 +164,23 @@ class SimulationAssetRegistryTest {
             assertEquals("demonstrations/scenario_$nn.mp4", demo.videoAssetPath)
             assertEquals("scenarios/scenario_$nn.webp", demo.posterAssetPath)
         }
-        // SIM-029 and SIM-036 wait for the instructor's definition of the correct action: no media yet.
-        for (simId in listOf("SIM-029", "SIM-036")) {
-            val s = ChatScenarios.all.single { it.simId == simId }
-            assertFalse("$simId must have no demonstration yet", SimulationAssetRegistry.hasDemonstration(s.scenarioNumber))
-            assertNull(repo.getDemoByScenarioNumber(s.scenarioNumber))
+        // Unmapped scenario numbers (e.g. 999) must never borrow another scenario's demo.
+        assertFalse(SimulationAssetRegistry.hasDemonstration(999))
+        assertNull(repo.getDemoByScenarioNumber(999))
+    }
+
+    @Test
+    fun testAllActiveQuestionsPassPhase11AutomatedMediaValidation() {
+        val appAssets = java.io.File("src/main/assets").takeIf { it.exists() } ?: java.io.File("app/src/main/assets")
+        val packAssets = java.io.File("../demo_videos/src/main/assets").takeIf { it.exists() } ?: java.io.File("demo_videos/src/main/assets")
+        val records = SimulationAssetRegistry.validateAllQuestionMediaRecords(appAssets, packAssets)
+        assertEquals(43, records.size)
+        for (record in records) {
+            assertEquals(
+                "Scenario ${record.questionId} (${record.simId}) failed Phase 11 media validation: ${record.mediaStatus}",
+                SimulationAssetRegistry.SimulationMediaStatus.COMPLETE,
+                record.mediaStatus
+            )
         }
     }
 
@@ -256,7 +279,7 @@ class SimulationAssetRegistryTest {
                     demo.properManeuverAssetPath, demo.whatWentWrongAssetPath
                 )
             } else {
-                assertTrue("Only diagram demos may lack a wrong clip", demo.scenarioNumber > 20)
+                assertTrue("Only scenarios > 20 may ship a single corrective clip without a _wrong clip", demo.scenarioNumber > 20)
             }
         }
         assertTrue("All 20 recorded demos remain", (1..20).all { n -> demos.any { it.scenarioNumber == n } })

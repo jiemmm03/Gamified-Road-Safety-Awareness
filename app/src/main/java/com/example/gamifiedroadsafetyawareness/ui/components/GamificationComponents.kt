@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -97,7 +98,7 @@ fun AnimatedProgressRing(
 @Composable
 fun BadgeTile(
     badge: BadgeItem,
-    modifier: Modifier = Modifier.width(130.dp)
+    modifier: Modifier = Modifier.widthIn(min = 120.dp, max = 160.dp)
 ) {
     val accentColor = if (badge.isUnlocked) BadgeGold else MaterialTheme.colorScheme.onSurfaceVariant
     val subtitle = if (badge.isUnlocked) badge.progressText ?: "Unlocked" else badge.progressText ?: "Locked"

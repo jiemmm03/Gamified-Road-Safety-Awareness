@@ -4,8 +4,10 @@ import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -35,6 +37,8 @@ import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppTextField
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
+import com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveModalSurface
 
 @Composable
 fun AccountSecurityScreen(
@@ -49,11 +53,14 @@ fun AccountSecurityScreen(
     var showChangePasswordDialog by remember { mutableStateOf(false) }
     var showSignOutConfirm by remember { mutableStateOf(false) }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp)
+            .verticalScroll(rememberScrollState())
+            .imePadding()
+            .padding(horizontal = windowInfo.horizontalPadding)
     ) {
         Spacer(modifier = Modifier.height(16.dp))
         Text(
@@ -175,95 +182,85 @@ private fun ChangePasswordDialog(
     var error by remember { mutableStateOf<String?>(null) }
 
     Dialog(onDismissRequest = onDismiss) {
-        AppCard(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(24.dp)) {
+        ResponsiveModalSurface(
+            header = {
                 Text(
                     text = "Change Password",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Spacer(modifier = Modifier.height(16.dp))
-
-                AppTextField(
-                    value = current,
-                    onValueChange = { current = it; error = null },
-                    label = "Current Password",
-                    leadingIcon = Icons.Rounded.Lock,
-                    trailingIcon = {
-                        IconButton(onClick = { currentVisible = !currentVisible }) {
-                            Icon(
-                                imageVector = if (currentVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                contentDescription = "Toggle password visibility",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+            },
+            footer = {
+                TextButton(onClick = onDismiss) { Text("Cancel") }
+                Button(
+                    onClick = {
+                        if (current.isBlank() || new.isBlank() || confirm.isBlank()) {
+                            error = "All fields are required."
+                        } else {
+                            error = onSubmit(current, new, confirm)
                         }
                     },
-                    visualTransformation = if (currentVisible) VisualTransformation.None else PasswordVisualTransformation()
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-
-                AppTextField(
-                    value = new,
-                    onValueChange = { new = it; error = null },
-                    label = "New Password",
-                    leadingIcon = Icons.Rounded.Lock,
-                    trailingIcon = {
-                        IconButton(onClick = { newVisible = !newVisible }) {
-                            Icon(
-                                imageVector = if (newVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                contentDescription = "Toggle password visibility",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    },
-                    visualTransformation = if (newVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                    supportingText = "At least ${AuthManager.MIN_PASSWORD_LENGTH} characters, with a letter and a number"
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-
-                AppTextField(
-                    value = confirm,
-                    onValueChange = { confirm = it; error = null },
-                    label = "Confirm New Password",
-                    leadingIcon = Icons.Rounded.Lock,
-                    trailingIcon = {
-                        IconButton(onClick = { confirmVisible = !confirmVisible }) {
-                            Icon(
-                                imageVector = if (confirmVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                contentDescription = "Toggle password visibility",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    },
-                    visualTransformation = if (confirmVisible) VisualTransformation.None else PasswordVisualTransformation()
-                )
-
-                if (error != null) {
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(error!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall)
-                }
-
-                Spacer(modifier = Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                 ) {
-                    TextButton(onClick = onDismiss) { Text("Cancel") }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Button(
-                        onClick = {
-                            if (current.isBlank() || new.isBlank() || confirm.isBlank()) {
-                                error = "All fields are required."
-                            } else {
-                                error = onSubmit(current, new, confirm)
-                            }
-                        },
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                    ) {
-                        Text("Update", color = Color.White)
-                    }
+                    Text("Update", color = Color.White)
                 }
+            }
+        ) {
+            AppTextField(
+                value = current,
+                onValueChange = { current = it; error = null },
+                label = "Current Password",
+                leadingIcon = Icons.Rounded.Lock,
+                trailingIcon = {
+                    IconButton(onClick = { currentVisible = !currentVisible }) {
+                        Icon(
+                            imageVector = if (currentVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = "Toggle password visibility",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                visualTransformation = if (currentVisible) VisualTransformation.None else PasswordVisualTransformation()
+            )
+
+            AppTextField(
+                value = new,
+                onValueChange = { new = it; error = null },
+                label = "New Password",
+                leadingIcon = Icons.Rounded.Lock,
+                trailingIcon = {
+                    IconButton(onClick = { newVisible = !newVisible }) {
+                        Icon(
+                            imageVector = if (newVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = "Toggle password visibility",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                visualTransformation = if (newVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                supportingText = "At least ${AuthManager.MIN_PASSWORD_LENGTH} characters, with a letter and a number"
+            )
+
+            AppTextField(
+                value = confirm,
+                onValueChange = { confirm = it; error = null },
+                label = "Confirm New Password",
+                leadingIcon = Icons.Rounded.Lock,
+                trailingIcon = {
+                    IconButton(onClick = { confirmVisible = !confirmVisible }) {
+                        Icon(
+                            imageVector = if (confirmVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = "Toggle password visibility",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                visualTransformation = if (confirmVisible) VisualTransformation.None else PasswordVisualTransformation()
+            )
+
+            if (error != null) {
+                Text(error!!, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.labelSmall)
             }
         }
     }

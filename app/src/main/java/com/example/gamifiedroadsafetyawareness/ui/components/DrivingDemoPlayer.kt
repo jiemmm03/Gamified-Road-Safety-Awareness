@@ -746,7 +746,7 @@ fun DrivingDemoPlayer(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(16.dp)
-                        .size(36.dp)
+                        .size(44.dp)
                         .background(Color.Black.copy(alpha = 0.6f), CircleShape)
                 ) {
                     Icon(

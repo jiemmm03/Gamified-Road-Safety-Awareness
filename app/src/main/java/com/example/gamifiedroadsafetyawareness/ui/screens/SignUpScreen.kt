@@ -333,6 +333,7 @@ fun SignUpScreen(
 
         AppCard(
             modifier = Modifier
+                .widthIn(max = 460.dp)
                 .fillMaxWidth()
                 .alpha(fadeAnim.value)
                 .graphicsLayer { translationX = shakeAnim.value },

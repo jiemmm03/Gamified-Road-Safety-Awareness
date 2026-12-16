@@ -31,11 +31,12 @@ fun AdminManagementScreen(
     onSuperAdminSecurity: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── Header ──────────────────────────────────────────────────────────

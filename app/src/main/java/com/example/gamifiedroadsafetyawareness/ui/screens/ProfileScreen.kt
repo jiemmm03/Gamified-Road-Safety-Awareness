@@ -26,12 +26,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.auth.AuthManager
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -68,12 +70,14 @@ fun ProfileScreen(
         .joinToString("")
         .ifBlank { "?" }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.screenHorizontalPadding, vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.screenVerticalPadding),
+            .imePadding()
+            .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
@@ -104,7 +108,9 @@ fun ProfileScreen(
                 singleLine = true,
                 isError = nameEditError != null,
                 supportingText = nameEditError?.let { err -> { Text(err, color = TrafficRed) } },
-                modifier = Modifier.fillMaxWidth(0.75f)
+                modifier = Modifier
+                    .widthIn(max = 360.dp)
+                    .fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingSmall))
             Row {
@@ -138,7 +144,7 @@ fun ProfileScreen(
                 )
                 if (authManager != null) {
                     Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingTiny))
-                    IconButton(onClick = { isEditingName = true }, modifier = Modifier.size(28.dp)) {
+                    IconButton(onClick = { isEditingName = true }, modifier = Modifier.size(40.dp)) {
                         Icon(
                             imageVector = Icons.Rounded.Edit,
                             contentDescription = "Edit display name",
@@ -307,18 +313,23 @@ private fun DetailRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.Top
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .weight(0.45f)
+                .padding(end = 8.dp)
         )
         Text(
             text = value,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(0.55f)
         )
     }
 }

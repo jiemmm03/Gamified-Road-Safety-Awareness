@@ -111,11 +111,12 @@ fun AdminQuestionManagementScreen(
     val mediumCount = remember(allQuestions) { allQuestions.count { it.second == ModuleType.MEDIUM } }
     val hardCount = remember(allQuestions) { allQuestions.count { it.second == ModuleType.HARD } }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Bar & Action Header ──────────────────────────────────────────
@@ -158,45 +159,51 @@ fun AdminQuestionManagementScreen(
             }
         }
 
-        // ── 2. KPI Summary Strip ────────────────────────────────────────────────
+        // ── 2. KPI Summary Strip (2×2 on compact phones, 4×1 on wide viewports) ──
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall)
-            ) {
-                DifficultyKpiPill(
-                    label = "Total Questions",
-                    count = allQuestions.size,
-                    color = MaterialTheme.colorScheme.primary,
-                    isSelected = selectedDifficulty == null,
-                    onClick = { selectedDifficulty = null },
-                    modifier = Modifier.weight(1f)
-                )
-                DifficultyKpiPill(
-                    label = "Easy (🟢)",
-                    count = easyCount,
-                    color = EmeraldGreen,
-                    isSelected = selectedDifficulty == ModuleType.EASY,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == ModuleType.EASY) null else ModuleType.EASY },
-                    modifier = Modifier.weight(1f)
-                )
-                DifficultyKpiPill(
-                    label = "Medium (🟡)",
-                    count = mediumCount,
-                    color = AmberYellow,
-                    isSelected = selectedDifficulty == ModuleType.MEDIUM,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == ModuleType.MEDIUM) null else ModuleType.MEDIUM },
-                    modifier = Modifier.weight(1f)
-                )
-                DifficultyKpiPill(
-                    label = "Hard (🔴)",
-                    count = hardCount,
-                    color = TrafficRed,
-                    isSelected = selectedDifficulty == ModuleType.HARD,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == ModuleType.HARD) null else ModuleType.HARD },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            ResponsiveFourItemGrid(
+                spacing = Dimens.spacingSmall,
+                first = { mod ->
+                    DifficultyKpiPill(
+                        label = "Total Questions",
+                        count = allQuestions.size,
+                        color = MaterialTheme.colorScheme.primary,
+                        isSelected = selectedDifficulty == null,
+                        onClick = { selectedDifficulty = null },
+                        modifier = mod
+                    )
+                },
+                second = { mod ->
+                    DifficultyKpiPill(
+                        label = "Easy (🟢)",
+                        count = easyCount,
+                        color = EmeraldGreen,
+                        isSelected = selectedDifficulty == ModuleType.EASY,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == ModuleType.EASY) null else ModuleType.EASY },
+                        modifier = mod
+                    )
+                },
+                third = { mod ->
+                    DifficultyKpiPill(
+                        label = "Medium (🟡)",
+                        count = mediumCount,
+                        color = AmberYellow,
+                        isSelected = selectedDifficulty == ModuleType.MEDIUM,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == ModuleType.MEDIUM) null else ModuleType.MEDIUM },
+                        modifier = mod
+                    )
+                },
+                fourth = { mod ->
+                    DifficultyKpiPill(
+                        label = "Hard (🔴)",
+                        count = hardCount,
+                        color = TrafficRed,
+                        isSelected = selectedDifficulty == ModuleType.HARD,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == ModuleType.HARD) null else ModuleType.HARD },
+                        modifier = mod
+                    )
+                }
+            )
         }
 
         // ── 3. Search Bar ───────────────────────────────────────────────────────
@@ -463,10 +470,10 @@ private fun QuestionAdminCard(
                 }
 
                 Row {
-                    IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
                         Icon(Icons.Rounded.Edit, contentDescription = "Edit", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                     }
-                    IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
                         Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = TrafficRed, modifier = Modifier.size(18.dp))
                     }
                 }
@@ -608,7 +615,11 @@ private fun QuestionEditorDialog(
         Surface(
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth().fillMaxHeight(0.9f)
+            modifier = Modifier
+                .widthIn(max = 560.dp)
+                .fillMaxWidth()
+                .fillMaxHeight(0.9f)
+                .imePadding()
         ) {
             Column(
                 modifier = Modifier

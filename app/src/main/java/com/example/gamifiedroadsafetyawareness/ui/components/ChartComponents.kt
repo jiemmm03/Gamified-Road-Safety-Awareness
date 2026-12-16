@@ -56,14 +56,21 @@ private fun CompetencyBarRow(metric: CompetencyMetric) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 8.dp)
+            ) {
                 Text(
                     text = metric.skillName,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f, fill = false)
                 )
                 if (metric.isFocusArea) {
                     Spacer(modifier = Modifier.width(6.dp))
@@ -74,7 +81,9 @@ private fun CompetencyBarRow(metric: CompetencyMetric) {
                 text = "${metric.percentage}%",
                 style = MaterialTheme.typography.labelMedium,
                 color = barColor,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -121,18 +130,21 @@ fun TrendLineChart(
     val maxValue = (values.maxOrNull() ?: 0f).coerceAtLeast(1f)
 
     Canvas(modifier = modifier) {
-        val stepX = if (values.size > 1) size.width / (values.size - 1) else 0f
+        val inset = 6.dp.toPx()
+        val usableWidth = (size.width - inset * 2f).coerceAtLeast(1f)
+        val usableHeight = (size.height - inset * 2f).coerceAtLeast(1f)
+        val stepX = if (values.size > 1) usableWidth / (values.size - 1) else 0f
         val points = values.mapIndexed { index, value ->
             Offset(
-                x = index * stepX,
-                y = size.height - (value / maxValue) * size.height
+                x = inset + index * stepX,
+                y = inset + usableHeight - (value / maxValue) * usableHeight
             )
         }
 
         val fillPath = Path().apply {
-            moveTo(points.first().x, size.height)
+            moveTo(points.first().x, inset + usableHeight)
             points.forEach { lineTo(it.x, it.y) }
-            lineTo(points.last().x, size.height)
+            lineTo(points.last().x, inset + usableHeight)
             close()
         }
         drawPath(path = fillPath, color = lineColor.copy(alpha = 0.15f))

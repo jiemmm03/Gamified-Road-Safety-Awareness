@@ -40,6 +40,7 @@ import java.util.Locale
  * - Topic classification & keyword tagging.
  * - Deep-dive Inspector dialog for viewing full AI coaching dialogue and legal basis.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AdminAiActivityScreen(
     onBackClick: () -> Unit,
@@ -82,11 +83,12 @@ fun AdminAiActivityScreen(
     val filCount = remember(interactions) { interactions.count { it.language.equals("FIL", ignoreCase = true) } }
     val uniqueUsers = remember(interactions) { interactions.map { it.userId }.distinct().size }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Header ───────────────────────────────────────────────────────
@@ -106,45 +108,51 @@ fun AdminAiActivityScreen(
             }
         }
 
-        // ── 2. KPI Summary Strip ────────────────────────────────────────────────
+        // ── 2. KPI Summary Strip (2×2 on compact phones, 4×1 on wide viewports) ──
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall)
-            ) {
-                AiKpiPill(
-                    label = "Total Queries",
-                    count = totalQueries,
-                    color = MaterialTheme.colorScheme.primary,
-                    isSelected = selectedLanguage == null,
-                    onClick = { selectedLanguage = null },
-                    modifier = Modifier.weight(1f)
-                )
-                AiKpiPill(
-                    label = "English 🇬🇧",
-                    count = enCount,
-                    color = InfoBlue,
-                    isSelected = selectedLanguage == "EN",
-                    onClick = { selectedLanguage = if (selectedLanguage == "EN") null else "EN" },
-                    modifier = Modifier.weight(1f)
-                )
-                AiKpiPill(
-                    label = "Filipino 🇵🇭",
-                    count = filCount,
-                    color = BadgeGold,
-                    isSelected = selectedLanguage == "FIL",
-                    onClick = { selectedLanguage = if (selectedLanguage == "FIL") null else "FIL" },
-                    modifier = Modifier.weight(1f)
-                )
-                AiKpiPill(
-                    label = "Active Inquirers",
-                    count = uniqueUsers,
-                    color = EmeraldGreen,
-                    isSelected = false,
-                    onClick = {},
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            ResponsiveFourItemGrid(
+                spacing = Dimens.spacingSmall,
+                first = { mod ->
+                    AiKpiPill(
+                        label = "Total Queries",
+                        count = totalQueries,
+                        color = MaterialTheme.colorScheme.primary,
+                        isSelected = selectedLanguage == null,
+                        onClick = { selectedLanguage = null },
+                        modifier = mod
+                    )
+                },
+                second = { mod ->
+                    AiKpiPill(
+                        label = "English 🇬🇧",
+                        count = enCount,
+                        color = InfoBlue,
+                        isSelected = selectedLanguage == "EN",
+                        onClick = { selectedLanguage = if (selectedLanguage == "EN") null else "EN" },
+                        modifier = mod
+                    )
+                },
+                third = { mod ->
+                    AiKpiPill(
+                        label = "Filipino 🇵🇭",
+                        count = filCount,
+                        color = BadgeGold,
+                        isSelected = selectedLanguage == "FIL",
+                        onClick = { selectedLanguage = if (selectedLanguage == "FIL") null else "FIL" },
+                        modifier = mod
+                    )
+                },
+                fourth = { mod ->
+                    AiKpiPill(
+                        label = "Active Inquirers",
+                        count = uniqueUsers,
+                        color = EmeraldGreen,
+                        isSelected = false,
+                        onClick = {},
+                        modifier = mod
+                    )
+                }
+            )
         }
 
         // ── 3. Search Bar ───────────────────────────────────────────────────────
@@ -227,7 +235,10 @@ fun AdminAiActivityScreen(
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth().fillMaxHeight(0.85f)
+                modifier = Modifier
+                    .widthIn(max = 560.dp)
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.85f)
             ) {
                 Column(
                     modifier = Modifier
@@ -360,6 +371,7 @@ private fun AiKpiPill(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AiInteractionCard(
     entry: AiInteractionEntry,
@@ -385,11 +397,11 @@ private fun AiInteractionCard(
         elevation = 2
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(Dimens.cardPadding)) {
-            // Header Row: User handle, Language badge, Topic pill, Time
-            Row(
+            // Header Row: User handle, Language badge, Topic pill, Time (wraps cleanly on 320dp)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(

@@ -48,6 +48,7 @@ import kotlinx.coroutines.launch
  * 7. User Sessions, Security & Notifications
  * 8. Sticky Action Buttons (Save System Preferences & Reset to Defaults)
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AdminSystemSettingsScreen(
     currentAdminUsername: String,
@@ -98,11 +99,13 @@ fun AdminSystemSettingsScreen(
     var isSaving by remember { mutableStateOf(false) }
     var showResetDefaultsConfirm by remember { mutableStateOf(false) }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .imePadding()
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Header ───────────────────────────────────────────────────────
@@ -283,12 +286,12 @@ fun AdminSystemSettingsScreen(
                         onCheckedChange = { langFilipino = it }
                     )
 
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                        Column(modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp)) {
                             Text("Default Pre-Selected Language", style = MaterialTheme.typography.titleSmall)
                             Text("Initial selection when entering an assessment session", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }

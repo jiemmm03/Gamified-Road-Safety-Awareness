@@ -1013,7 +1013,219 @@ object Sim40Scenarios {
         legalReference = ""
     )
 
+    val scenario40 = SimulationScenario(
+        id = "sim_40",
+        scenarioNumber = 40,
+        simId = "SIM-003",
+        title = "40 — Motorcycle Blind Spot",
+        difficulty = SimulationDifficulty.MEDIUM,
+        weather = "",
+        roadGripReduction = "",
+        description = "You intend to change to the left lane. Your mirrors appear clear, but a shoulder check reveals a motorcycle traveling in your rear-left blind spot.",
+        prompt = "What should you do?",
+        options = listOf(
+            DecisionOption(
+                id = "s40_a",
+                label = "Option A",
+                description = "Change lanes immediately because the mirrors looked clear.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Mirrors do not show every area around your vehicle. Check blind spots before changing lanes, and wait until the adjacent lane is clear."
+            ),
+            DecisionOption(
+                id = "s40_b",
+                label = "Option B",
+                description = "Maintain your lane, allow the motorcycle to pass, check mirrors and blind spots again, and change lanes only when safe.",
+                isCorrect = true,
+                riskLevel = "Safe Choice",
+                explanation = "Mirrors do not show every area around your vehicle. Check blind spots before changing lanes, and wait until the adjacent lane is clear.",
+                tier = SimulationTier.PERFECT_SIMULATION,
+                aiRecommended = true
+            ),
+            DecisionOption(
+                id = "s40_c",
+                label = "Option C",
+                description = "Brake abruptly to force the motorcycle to slow down.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Mirrors do not show every area around your vehicle. Check blind spots before changing lanes, and wait until the adjacent lane is clear."
+            ),
+            DecisionOption(
+                id = "s40_d",
+                label = "Option D",
+                description = "Honk and move into the left lane.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Mirrors do not show every area around your vehicle. Check blind spots before changing lanes, and wait until the adjacent lane is clear."
+            )
+        ),
+        timeLimitSeconds = 20,
+        safetyPrinciple = "Mirrors do not show every area around your vehicle. Check blind spots before changing lanes, and wait until the adjacent lane is clear.",
+        recommendedAction = "Maintain your lane, allow the motorcycle to pass, check mirrors and blind spots again, and change lanes only when safe.",
+        topicTag = "Motorcycle Blind Spot",
+        legalReference = ""
+    )
+
+    val scenario41 = SimulationScenario(
+        id = "sim_41",
+        scenarioNumber = 41,
+        simId = "SIM-010",
+        title = "41 — Motorcycle Traffic",
+        difficulty = SimulationDifficulty.MEDIUM,
+        weather = "",
+        roadGripReduction = "",
+        description = "You are driving through dense urban traffic. Motorcycles are traveling close to your vehicle on both sides.",
+        prompt = "What is the safest approach?",
+        options = listOf(
+            DecisionOption(
+                id = "s41_a",
+                label = "Option A",
+                description = "Weave between lanes to block motorcycles.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Predictable driving reduces conflict with motorcycles. Maintain awareness of surrounding road users and avoid sudden lane changes."
+            ),
+            DecisionOption(
+                id = "s41_b",
+                label = "Option B",
+                description = "Maintain a predictable lane position, avoid sudden movements, and signal intentions early.",
+                isCorrect = true,
+                riskLevel = "Safe Choice",
+                explanation = "Predictable driving reduces conflict with motorcycles. Maintain awareness of surrounding road users and avoid sudden lane changes.",
+                tier = SimulationTier.PERFECT_SIMULATION,
+                aiRecommended = true
+            ),
+            DecisionOption(
+                id = "s41_c",
+                label = "Option C",
+                description = "Open your vehicle door to discourage motorcycles.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Predictable driving reduces conflict with motorcycles. Maintain awareness of surrounding road users and avoid sudden lane changes."
+            ),
+            DecisionOption(
+                id = "s41_d",
+                label = "Option D",
+                description = "Accelerate aggressively to move away from them.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Predictable driving reduces conflict with motorcycles. Maintain awareness of surrounding road users and avoid sudden lane changes."
+            )
+        ),
+        timeLimitSeconds = 20,
+        safetyPrinciple = "Predictable driving reduces conflict with motorcycles. Maintain awareness of surrounding road users and avoid sudden lane changes.",
+        recommendedAction = "Maintain a predictable lane position, avoid sudden movements, and signal intentions early.",
+        topicTag = "Motorcycle Traffic",
+        legalReference = ""
+    )
+
+    val scenario42 = SimulationScenario(
+        id = "sim_42",
+        scenarioNumber = 42,
+        simId = "SIM-011",
+        title = "42 — Intersection Conflict",
+        difficulty = SimulationDifficulty.MEDIUM,
+        weather = "",
+        roadGripReduction = "",
+        description = "You approach an uncontrolled four-way intersection. A vehicle approaching from the left appears to be traveling too fast.",
+        prompt = "What should you do?",
+        options = listOf(
+            DecisionOption(
+                id = "s42_a",
+                label = "Option A",
+                description = "Accelerate to cross before the other vehicle.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Do not assume another driver will stop. Reduce speed, assess conflicting traffic, and avoid entering an unsafe intersection."
+            ),
+            DecisionOption(
+                id = "s42_b",
+                label = "Option B",
+                description = "Slow down, prepare to stop, assess the traffic situation, and proceed only when safe under the applicable right-of-way rules.",
+                isCorrect = true,
+                riskLevel = "Safe Choice",
+                explanation = "Do not assume another driver will stop. Reduce speed, assess conflicting traffic, and avoid entering an unsafe intersection.",
+                tier = SimulationTier.PERFECT_SIMULATION,
+                aiRecommended = true
+            ),
+            DecisionOption(
+                id = "s42_c",
+                label = "Option C",
+                description = "Honk and maintain your speed.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Do not assume another driver will stop. Reduce speed, assess conflicting traffic, and avoid entering an unsafe intersection."
+            ),
+            DecisionOption(
+                id = "s42_d",
+                label = "Option D",
+                description = "Drive onto the sidewalk.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "Do not assume another driver will stop. Reduce speed, assess conflicting traffic, and avoid entering an unsafe intersection."
+            )
+        ),
+        timeLimitSeconds = 20,
+        safetyPrinciple = "Do not assume another driver will stop. Reduce speed, assess conflicting traffic, and avoid entering an unsafe intersection.",
+        recommendedAction = "Slow down, prepare to stop, assess the traffic situation, and proceed only when safe under the applicable right-of-way rules.",
+        topicTag = "Intersection Conflict",
+        legalReference = ""
+    )
+
+    val scenario43 = SimulationScenario(
+        id = "sim_43",
+        scenarioNumber = 43,
+        simId = "SIM-032",
+        title = "43 — Avoiding a Wrong-Way Vehicle",
+        difficulty = SimulationDifficulty.MEDIUM,
+        weather = "",
+        roadGripReduction = "",
+        description = "A vehicle approaches you in your lane from the opposite direction on a two-way provincial road.",
+        prompt = "What should you do?",
+        options = listOf(
+            DecisionOption(
+                id = "s43_a",
+                label = "Option A",
+                description = "Accelerate toward it.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "A wrong-way vehicle creates an immediate hazard. Maintain control, reduce speed, assess available safe options, and avoid creating another collision."
+            ),
+            DecisionOption(
+                id = "s43_b",
+                label = "Option B",
+                description = "Assume the other driver will correct the situation.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "A wrong-way vehicle creates an immediate hazard. Maintain control, reduce speed, assess available safe options, and avoid creating another collision."
+            ),
+            DecisionOption(
+                id = "s43_c",
+                label = "Option C",
+                description = "Reduce speed, remain predictable, assess available safe space, and avoid dangerous sudden maneuvers.",
+                isCorrect = true,
+                riskLevel = "Safe Choice",
+                explanation = "A wrong-way vehicle creates an immediate hazard. Maintain control, reduce speed, assess available safe options, and avoid creating another collision.",
+                tier = SimulationTier.PERFECT_SIMULATION,
+                aiRecommended = true
+            ),
+            DecisionOption(
+                id = "s43_d",
+                label = "Option D",
+                description = "Swerve blindly into another vehicle's path.",
+                isCorrect = false,
+                riskLevel = "High Risk",
+                explanation = "A wrong-way vehicle creates an immediate hazard. Maintain control, reduce speed, assess available safe options, and avoid creating another collision."
+            )
+        ),
+        timeLimitSeconds = 20,
+        safetyPrinciple = "A wrong-way vehicle creates an immediate hazard. Maintain control, reduce speed, assess available safe options, and avoid creating another collision.",
+        recommendedAction = "Reduce speed, remain predictable, assess available safe space, and avoid dangerous sudden maneuvers.",
+        topicTag = "Avoiding a Wrong-Way Vehicle",
+        legalReference = ""
+    )
+
     val all: List<SimulationScenario> = listOf(
-        scenario21, scenario22, scenario23, scenario24, scenario25, scenario26, scenario27, scenario28, scenario29, scenario30, scenario31, scenario32, scenario33, scenario34, scenario35, scenario36, scenario37, scenario38, scenario39
+        scenario21, scenario22, scenario23, scenario24, scenario25, scenario26, scenario27, scenario28, scenario29, scenario30, scenario31, scenario32, scenario33, scenario34, scenario35, scenario36, scenario37, scenario38, scenario39, scenario40, scenario41, scenario42, scenario43
     )
 }

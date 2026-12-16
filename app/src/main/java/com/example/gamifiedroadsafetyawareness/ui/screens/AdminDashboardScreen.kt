@@ -7,8 +7,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
@@ -36,6 +38,7 @@ import com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager
 import com.example.gamifiedroadsafetyawareness.model.AppConfig
 import com.example.gamifiedroadsafetyawareness.model.MockData
 import com.example.gamifiedroadsafetyawareness.model.XpManager
+import com.example.gamifiedroadsafetyawareness.model.AdminDashboardMetricCalculator
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.db.UserProgressEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
@@ -85,7 +88,8 @@ fun AdminDashboardScreen(
     modifier: Modifier = Modifier
 ) {
     // ── 1. Real account records ─────────────────────────────────────────────
-    val allAccounts = remember { authManager.getAllAccounts() }
+    var dashboardRefreshTrigger by remember { mutableIntStateOf(0) }
+    val allAccounts = remember(dashboardRefreshTrigger) { authManager.getAllAccounts() }
     val learnerAccounts = remember(allAccounts) {
         allAccounts.filter { it.role == "USER" }
     }
@@ -101,14 +105,19 @@ fun AdminDashboardScreen(
     var allProgress by remember { mutableStateOf<List<UserProgressEntity>>(emptyList()) }
     var allQuizAttempts by remember { mutableStateOf<List<QuizAttemptEntity>>(emptyList()) }
     var isLoadingMetrics by remember { mutableStateOf(true) }
+    var metricsLoadError by remember { mutableStateOf<String?>(null) }
 
-    LaunchedEffect(xpManager) {
+    LaunchedEffect(xpManager, dashboardRefreshTrigger) {
+        isLoadingMetrics = true
+        metricsLoadError = null
         if (xpManager != null) {
             try {
                 allProgress = xpManager.getAllUsersProgress()
-                allQuizAttempts = xpManager.getAllQuizAttempts(limit = 250)
+                allQuizAttempts = xpManager.getAllQuizAttempts()
             } catch (_: Exception) {
-                // Fallback
+                allProgress = emptyList()
+                allQuizAttempts = emptyList()
+                metricsLoadError = "Dashboard data could not be loaded."
             }
         }
         isLoadingMetrics = false
@@ -125,46 +134,34 @@ fun AdminDashboardScreen(
     val sevenDaysAgo = remember { System.currentTimeMillis() - (7L * 24 * 60 * 60 * 1000) }
     val thirtyDaysAgo = remember { System.currentTimeMillis() - (30L * 24 * 60 * 60 * 1000) }
 
-    // Active Users (7 days): distinct learner usernames who had a quiz attempt or progress update within 7 days
-    val activeLearners7d = remember(allQuizAttempts, allProgress, learnerUsernames) {
-        val activeFromAttempts = allQuizAttempts
-            .filter { it.completedAt >= sevenDaysAgo && it.userId.trim().lowercase() in learnerUsernames }
-            .map { it.userId.trim().lowercase() }
-
-        val activeFromProgress = allProgress
-            .filter { it.userId.trim().lowercase() in learnerUsernames && it.updatedAt >= sevenDaysAgo }
-            .map { it.userId.trim().lowercase() }
-
-        (activeFromAttempts + activeFromProgress).distinct().size
+    val eligibleModuleIds = remember {
+        MockData.learningModules.filter { it.hasQuiz }.map { it.id }.toSet()
     }
-
-    // Learning Completion: percentage of eligible learners who completed all modules
-    val totalRequiredModules = MockData.learningModules.size
-    val learnersCompletedAll = remember(allProgress, learnerUsernames, totalRequiredModules) {
-        allProgress.count { progress ->
-            if (progress.userId.trim().lowercase() !in learnerUsernames) return@count false
-            val completedCount = progress.completedModuleIds.split(",").filter { it.isNotBlank() }.size
-            totalRequiredModules > 0 && completedCount >= totalRequiredModules
-        }
+    val dashboardMetrics = remember(allAccounts, allProgress, allQuizAttempts, eligibleModuleIds) {
+        AdminDashboardMetricCalculator.calculate(
+            accounts = allAccounts,
+            progress = allProgress,
+            attempts = allQuizAttempts,
+            eligibleModuleIds = eligibleModuleIds
+        )
     }
-    val learningCompletionRate = if (totalRegisteredLearners > 0) {
-        ((learnersCompletedAll.toFloat() / totalRegisteredLearners) * 100).toInt().coerceIn(0, 100)
-    } else 0
-
-    // Quiz Pass Rate: percentage of completed graded attempts that passed
-    val totalAttemptsCount = allQuizAttempts.size
-    val passedAttemptsCount = allQuizAttempts.count { it.passed }
-    val overallPassRate = if (totalAttemptsCount > 0) {
-        ((passedAttemptsCount.toFloat() / totalAttemptsCount) * 100).toInt().coerceIn(0, 100)
-    } else 0
+    val activeLearners7d = dashboardMetrics.activeLearners7d
+    val learnersCompletedAll = dashboardMetrics.completedModuleAssignments
+    val learningCompletionRate = dashboardMetrics.moduleCompletionPercent
+    val totalAttemptsCount = dashboardMetrics.validGradedAttempts
+    val passedAttemptsCount = dashboardMetrics.passedAttempts
+    val overallPassRate = dashboardMetrics.quizPassRatePercent
 
     // ── 5. Time Filter for Learner Performance Overview ─────────────────────
     var selectedTimeFilter by remember { mutableIntStateOf(0) } // 0: 7 Days, 1: 30 Days, 2: All Time
-    val filteredAttempts = remember(selectedTimeFilter, allQuizAttempts) {
+    val filteredAttempts = remember(selectedTimeFilter, allQuizAttempts, learnerUsernames) {
+        val validLearnerAttempts = allQuizAttempts
+            .filter { it.userId.trim().lowercase() in learnerUsernames }
+            .filter { it.completedAt > 0L && it.totalQuestions > 0 && it.scorePercent in 0..100 && it.attemptNumber > 0 }
         when (selectedTimeFilter) {
-            0 -> allQuizAttempts.filter { it.completedAt >= sevenDaysAgo }
-            1 -> allQuizAttempts.filter { it.completedAt >= thirtyDaysAgo }
-            else -> allQuizAttempts
+            0 -> validLearnerAttempts.filter { it.completedAt >= sevenDaysAgo }
+            1 -> validLearnerAttempts.filter { it.completedAt >= thirtyDaysAgo }
+            else -> validLearnerAttempts
         }
     }
     val filteredAttemptsCount = filteredAttempts.size
@@ -242,11 +239,12 @@ fun AdminDashboardScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Admin Welcome Header ─────────────────────────────────────────
@@ -326,11 +324,26 @@ fun AdminDashboardScreen(
                             }
                         }
 
-                        PoliceBadgeInsignia(
-                            size = 52.dp,
-                            badgeColor = BadgeGold,
-                            baseColor = NavyPrimary
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            IconButton(
+                                onClick = { dashboardRefreshTrigger++ },
+                                enabled = !isLoadingMetrics
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Refresh,
+                                    contentDescription = "Refresh dashboard",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            PoliceBadgeInsignia(
+                                size = 52.dp,
+                                badgeColor = BadgeGold,
+                                baseColor = NavyPrimary
+                            )
+                        }
                     }
                 }
             }
@@ -346,53 +359,78 @@ fun AdminDashboardScreen(
                 )
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
-                // KPI Row 1: Total Users & Active Users
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    KpiCard(
-                        title = "Total Registered",
-                        value = totalRegisteredLearners.toString(),
-                        subtitle = "Citizen learner accounts",
-                        icon = Icons.Rounded.People,
-                        iconTint = NavyPrimary,
-                        modifier = Modifier.weight(1f)
-                    )
-                    KpiCard(
-                        title = "Active Users",
-                        value = activeLearners7d.toString(),
-                        subtitle = "Active in past 7 days",
-                        icon = Icons.AutoMirrored.Rounded.TrendingUp,
-                        iconTint = EmeraldGreen,
-                        modifier = Modifier.weight(1f)
-                    )
+                if (metricsLoadError != null) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = TrafficRed.copy(alpha = 0.08f),
+                        border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.25f))
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = metricsLoadError ?: "",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = TrafficRed,
+                                modifier = Modifier.weight(1f)
+                            )
+                            TextButton(onClick = { dashboardRefreshTrigger++ }) {
+                                Text("Retry")
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
                 }
 
-                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
-
-                // KPI Row 2: Learning Completion & Quiz Pass Rate
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    KpiCard(
-                        title = "Module Completion",
-                        value = "$learningCompletionRate%",
-                        subtitle = "$learnersCompletedAll of $totalRegisteredLearners completed all",
-                        icon = Icons.Rounded.School,
-                        iconTint = BadgeGold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    KpiCard(
-                        title = "Quiz Pass Rate",
-                        value = "$overallPassRate%",
-                        subtitle = "$passedAttemptsCount of $totalAttemptsCount attempts",
-                        icon = Icons.Rounded.Quiz,
-                        iconTint = AmberYellow,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+                // Responsive 4-KPI grid: 2×2 on compact phones, 4×1 on expanded viewports
+                ResponsiveFourItemGrid(
+                    spacing = windowInfo.gridSpacing,
+                    first = { mod ->
+                        KpiCard(
+                            title = "Total Registered",
+                            value = totalRegisteredLearners.toString(),
+                            subtitle = "Citizen learner accounts",
+                            icon = Icons.Rounded.People,
+                            iconTint = NavyPrimary,
+                            modifier = mod
+                        )
+                    },
+                    second = { mod ->
+                        KpiCard(
+                            title = "Active Users",
+                            value = activeLearners7d.toString(),
+                            subtitle = "Active in past 7 days",
+                            icon = Icons.AutoMirrored.Rounded.TrendingUp,
+                            iconTint = EmeraldGreen,
+                            modifier = mod
+                        )
+                    },
+                    third = { mod ->
+                        KpiCard(
+                            title = "Module Completion",
+                            value = if (isLoadingMetrics) "—" else learningCompletionRate?.let { "$it%" } ?: "—",
+                            subtitle = if (dashboardMetrics.eligibleModuleAssignments == 0) "No modules assigned yet" else "$learnersCompletedAll of ${dashboardMetrics.eligibleModuleAssignments} assignments completed",
+                            icon = Icons.Rounded.School,
+                            iconTint = BadgeGold,
+                            modifier = mod
+                        )
+                    },
+                    fourth = { mod ->
+                        KpiCard(
+                            title = "Quiz Pass Rate",
+                            value = if (isLoadingMetrics) "—" else overallPassRate?.let { "$it%" } ?: "—",
+                            subtitle = if (totalAttemptsCount == 0) "No graded attempts yet" else "$passedAttemptsCount of $totalAttemptsCount attempts",
+                            icon = Icons.Rounded.Quiz,
+                            iconTint = AmberYellow,
+                            modifier = mod
+                        )
+                    }
+                )
             }
         }
 
@@ -443,8 +481,11 @@ fun AdminDashboardScreen(
 
                 DashboardCard {
                     Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-                        val recentAttemptsList = remember(allQuizAttempts) {
-                            allQuizAttempts.take(6)
+                        val recentAttemptsList = remember(allQuizAttempts, learnerUsernames) {
+                            allQuizAttempts
+                                .filter { it.userId.trim().lowercase() in learnerUsernames }
+                                .filter { it.completedAt > 0L && it.totalQuestions > 0 && it.scorePercent in 0..100 && it.attemptNumber > 0 }
+                                .take(6)
                         }
 
                         if (recentAttemptsList.isEmpty()) {
@@ -790,52 +831,39 @@ fun AdminDashboardScreen(
                 }
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
-                // 2x2 Core Governance Pillars
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    AdminManagementCard(
-                        title = "User Governance",
-                        description = "$totalRegisteredLearners citizen accounts & clearances",
-                        icon = Icons.Rounded.ManageAccounts,
-                        iconTint = NavyPrimary,
-                        onClick = onManageUsers,
-                        modifier = Modifier.weight(1f)
+                // Core Governance Pillars (adaptive 1 / 2 / 4 columns)
+                AdminHubCardGrid(
+                    cards = listOf(
+                        AdminHubCardSpec(
+                            title = "User Governance",
+                            description = "$totalRegisteredLearners citizen accounts & clearances",
+                            icon = Icons.Rounded.ManageAccounts,
+                            iconTint = NavyPrimary,
+                            onClick = onManageUsers
+                        ),
+                        AdminHubCardSpec(
+                            title = "Knowledge Levels",
+                            description = "60-level progressive curriculum",
+                            icon = Icons.Rounded.School,
+                            iconTint = BadgeGold,
+                            onClick = onManageKnowledgeLevels
+                        ),
+                        AdminHubCardSpec(
+                            title = "Hazard Trials",
+                            description = "43 situational driving scenarios & physics",
+                            icon = Icons.Rounded.Psychology,
+                            iconTint = EmeraldGreen,
+                            onClick = onManageSimulations
+                        ),
+                        AdminHubCardSpec(
+                            title = "System Policies",
+                            description = "Passing standards, timers & security",
+                            icon = Icons.Rounded.Tune,
+                            iconTint = MaterialTheme.colorScheme.primary,
+                            onClick = onSystemSettings
+                        )
                     )
-                    AdminManagementCard(
-                        title = "Knowledge Levels",
-                        description = "60-level progressive curriculum",
-                        icon = Icons.Rounded.School,
-                        iconTint = BadgeGold,
-                        onClick = onManageKnowledgeLevels,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(Dimens.cardVerticalSpacing))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                ) {
-                    AdminManagementCard(
-                        title = "Hazard Trials",
-                        description = "20 situational driving scenarios & physics",
-                        icon = Icons.Rounded.Psychology,
-                        iconTint = EmeraldGreen,
-                        onClick = onManageSimulations,
-                        modifier = Modifier.weight(1f)
-                    )
-                    AdminManagementCard(
-                        title = "System Policies",
-                        description = "Passing standards, timers & security",
-                        icon = Icons.Rounded.Tune,
-                        iconTint = MaterialTheme.colorScheme.primary,
-                        onClick = onSystemSettings,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+                )
 
                 Spacer(modifier = Modifier.height(Dimens.spacingMedium))
 
@@ -861,47 +889,45 @@ fun AdminDashboardScreen(
 
                 DashboardCard {
                     Column(modifier = Modifier.padding(Dimens.cardPadding)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            SystemHealthPill(
-                                label = "Firebase Status",
-                                status = if (isFirebaseAuthConnected) "Online & Authed" else "Local Offline",
-                                isHealthy = isFirebaseAuthConnected,
-                                icon = Icons.Rounded.CloudSync,
-                                modifier = Modifier.weight(1f)
-                            )
-                            SystemHealthPill(
-                                label = "Maintenance Mode",
-                                status = if (appConfig.maintenanceMode) "MAINTENANCE" else "Normal Operation",
-                                isHealthy = !appConfig.maintenanceMode,
-                                icon = Icons.Rounded.Security,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            SystemHealthPill(
-                                label = "Sync Frequency",
-                                status = if (appConfig.autoSyncProgress) "Auto (${appConfig.syncFrequency})" else "Manual Only",
-                                isHealthy = appConfig.autoSyncProgress,
-                                icon = Icons.Rounded.Sync,
-                                modifier = Modifier.weight(1f)
-                            )
-                            SystemHealthPill(
-                                label = "Config Version",
-                                status = appConfig.contentVersion,
-                                isHealthy = true,
-                                icon = Icons.Rounded.Storage,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        ResponsiveFourItemGrid(
+                            spacing = 8.dp,
+                            first = { mod ->
+                                SystemHealthPill(
+                                    label = "Firebase Status",
+                                    status = if (isFirebaseAuthConnected) "Online & Authed" else "Local Offline",
+                                    isHealthy = isFirebaseAuthConnected,
+                                    icon = Icons.Rounded.CloudSync,
+                                    modifier = mod
+                                )
+                            },
+                            second = { mod ->
+                                SystemHealthPill(
+                                    label = "Maintenance Mode",
+                                    status = if (appConfig.maintenanceMode) "MAINTENANCE" else "Normal Operation",
+                                    isHealthy = !appConfig.maintenanceMode,
+                                    icon = Icons.Rounded.Security,
+                                    modifier = mod
+                                )
+                            },
+                            third = { mod ->
+                                SystemHealthPill(
+                                    label = "Sync Frequency",
+                                    status = if (appConfig.autoSyncProgress) "Auto (${appConfig.syncFrequency})" else "Manual Only",
+                                    isHealthy = appConfig.autoSyncProgress,
+                                    icon = Icons.Rounded.Sync,
+                                    modifier = mod
+                                )
+                            },
+                            fourth = { mod ->
+                                SystemHealthPill(
+                                    label = "Config Version",
+                                    status = appConfig.contentVersion,
+                                    isHealthy = true,
+                                    icon = Icons.Rounded.Storage,
+                                    modifier = mod
+                                )
+                            }
+                        )
 
                         Spacer(modifier = Modifier.height(10.dp))
 
@@ -1181,9 +1207,7 @@ private fun AdminActivityRow(
                     )
                     Text(
                         text = formattedDateTime,
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            fontSize = 11.sp
-                        ),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -1303,43 +1327,25 @@ data class AdminHubCardSpec(
 @Composable
 fun AdminHubCardGrid(cards: List<AdminHubCardSpec>, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        if (maxWidth >= 480.dp) {
-            val rows = cards.chunked(2)
-            Column(verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)) {
-                rows.forEach { row ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
-                    ) {
-                        row.forEach { spec ->
-                            AdminManagementCard(
-                                title = spec.title,
-                                description = spec.description,
-                                icon = spec.icon,
-                                iconTint = spec.iconTint,
-                                onClick = spec.onClick,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                        if (row.size == 1) {
-                            Spacer(modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
-            }
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)) {
-                cards.forEach { spec ->
-                    AdminManagementCard(
-                        title = spec.title,
-                        description = spec.description,
-                        icon = spec.icon,
-                        iconTint = spec.iconTint,
-                        onClick = spec.onClick,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
+        val cols = when {
+            maxWidth >= 840.dp -> 3
+            maxWidth >= 460.dp -> 2
+            else -> 1
+        }
+        ResponsiveAdaptiveGrid(
+            items = cards,
+            columns = cols,
+            horizontalSpacing = Dimens.cardVerticalSpacing,
+            verticalSpacing = Dimens.cardVerticalSpacing
+        ) { spec, itemModifier ->
+            AdminManagementCard(
+                title = spec.title,
+                description = spec.description,
+                icon = spec.icon,
+                iconTint = spec.iconTint,
+                onClick = spec.onClick,
+                modifier = itemModifier
+            )
         }
     }
 }
@@ -1380,7 +1386,9 @@ fun ManagePermissionsDialog(
                 Spacer(modifier = Modifier.height(Dimens.spacingMedium))
 
                 Column(
-                    modifier = Modifier.heightIn(max = 240.dp)
+                    modifier = Modifier
+                        .heightIn(max = 260.dp)
+                        .verticalScroll(rememberScrollState())
                 ) {
                     Permission.values().forEach { permission ->
                         val hasPerm = editedPermissions.contains(permission)

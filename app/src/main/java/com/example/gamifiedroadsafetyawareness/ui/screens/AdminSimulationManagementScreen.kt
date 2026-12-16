@@ -41,6 +41,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
  * - Decision consequence tiers inspection: Perfect (+100 XP), Safe (+75 XP), Moderate Risk, Critical Hazard.
  * - Direct "Test / Launch Simulation" launcher capability for admins.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AdminSimulationManagementScreen(
     onLaunchSimulation: (scenarioId: String) -> Unit,
@@ -69,11 +70,12 @@ fun AdminSimulationManagementScreen(
     val mediumCount = remember(scenarios) { scenarios.count { it.difficulty == SimulationDifficulty.MEDIUM } }
     val hardCount = remember(scenarios) { scenarios.count { it.difficulty == SimulationDifficulty.HARD } }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Header ───────────────────────────────────────────────────────
@@ -86,52 +88,58 @@ fun AdminSimulationManagementScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "20 interactive situational driving scenarios with environmental physics",
+                    text = "${scenarios.size} interactive situational driving scenarios with environmental physics",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
 
-        // ── 2. KPI Summary Strip ────────────────────────────────────────────────
+        // ── 2. KPI Summary Strip (2×2 on compact phones, 4×1 on wide viewports) ──
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall)
-            ) {
-                ScenarioKpiPill(
-                    label = "Total Scenarios",
-                    count = scenarios.size,
-                    color = MaterialTheme.colorScheme.primary,
-                    isSelected = selectedDifficulty == null,
-                    onClick = { selectedDifficulty = null },
-                    modifier = Modifier.weight(1f)
-                )
-                ScenarioKpiPill(
-                    label = "Easy (🟢)",
-                    count = easyCount,
-                    color = EmeraldGreen,
-                    isSelected = selectedDifficulty == SimulationDifficulty.EASY,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.EASY) null else SimulationDifficulty.EASY },
-                    modifier = Modifier.weight(1f)
-                )
-                ScenarioKpiPill(
-                    label = "Medium (🟡)",
-                    count = mediumCount,
-                    color = AmberYellow,
-                    isSelected = selectedDifficulty == SimulationDifficulty.MEDIUM,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.MEDIUM) null else SimulationDifficulty.MEDIUM },
-                    modifier = Modifier.weight(1f)
-                )
-                ScenarioKpiPill(
-                    label = "Hard (🔴)",
-                    count = hardCount,
-                    color = TrafficRed,
-                    isSelected = selectedDifficulty == SimulationDifficulty.HARD,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.HARD) null else SimulationDifficulty.HARD },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            ResponsiveFourItemGrid(
+                spacing = Dimens.spacingSmall,
+                first = { mod ->
+                    ScenarioKpiPill(
+                        label = "Total Scenarios",
+                        count = scenarios.size,
+                        color = MaterialTheme.colorScheme.primary,
+                        isSelected = selectedDifficulty == null,
+                        onClick = { selectedDifficulty = null },
+                        modifier = mod
+                    )
+                },
+                second = { mod ->
+                    ScenarioKpiPill(
+                        label = "Easy (🟢)",
+                        count = easyCount,
+                        color = EmeraldGreen,
+                        isSelected = selectedDifficulty == SimulationDifficulty.EASY,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.EASY) null else SimulationDifficulty.EASY },
+                        modifier = mod
+                    )
+                },
+                third = { mod ->
+                    ScenarioKpiPill(
+                        label = "Medium (🟡)",
+                        count = mediumCount,
+                        color = AmberYellow,
+                        isSelected = selectedDifficulty == SimulationDifficulty.MEDIUM,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.MEDIUM) null else SimulationDifficulty.MEDIUM },
+                        modifier = mod
+                    )
+                },
+                fourth = { mod ->
+                    ScenarioKpiPill(
+                        label = "Hard (🔴)",
+                        count = hardCount,
+                        color = TrafficRed,
+                        isSelected = selectedDifficulty == SimulationDifficulty.HARD,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.HARD) null else SimulationDifficulty.HARD },
+                        modifier = mod
+                    )
+                }
+            )
         }
 
         // ── 3. Search Filter ────────────────────────────────────────────────────
@@ -239,6 +247,7 @@ private fun ScenarioKpiPill(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScenarioAdminCard(
     scenario: SimulationScenario,
@@ -258,11 +267,11 @@ private fun ScenarioAdminCard(
         elevation = 2
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(Dimens.cardPadding)) {
-            // Top row: ID, Difficulty chip, Weather chip, and Test Button
-            Row(
+            // Top row: ID, Difficulty chip, Weather chip, and Test Button (wraps cleanly on 320dp)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

@@ -324,18 +324,18 @@ fun Media3SimulationVideoPlayer(
             return@remember step.captionEn
         }
         when {
-            progressRatio < 0.20f -> if (isFilipino) metadata.step1CaptionFil else metadata.step1CaptionEn
-            progressRatio < 0.50f -> if (isFilipino) metadata.hazardIdentifiedFil else metadata.hazardIdentified
+            progressRatio < 0.20f -> if (isFilipino) metadata.step1CaptionFil.ifBlank { metadata.step1CaptionEn } else metadata.step1CaptionEn
+            progressRatio < 0.50f -> if (isFilipino) metadata.hazardIdentifiedFil.ifBlank { metadata.hazardIdentified } else metadata.hazardIdentified
             progressRatio < 0.85f -> {
                 if (isProperManeuver) {
-                    if (isFilipino) metadata.step2CaptionFil else metadata.step2CaptionEn
+                    if (isFilipino) metadata.step2CaptionFil.ifBlank { metadata.step2CaptionEn } else metadata.step2CaptionEn
                 } else {
-                    if (isFilipino) metadata.unsafeConsequenceSummaryFil else metadata.unsafeConsequenceSummary
+                    if (isFilipino) metadata.unsafeConsequenceSummaryFil.ifBlank { metadata.unsafeConsequenceSummary } else metadata.unsafeConsequenceSummary
                 }
             }
             else -> {
                 if (isProperManeuver) {
-                    if (isFilipino) metadata.step3CaptionFil else metadata.step3CaptionEn
+                    if (isFilipino) metadata.step3CaptionFil.ifBlank { metadata.step3CaptionEn } else metadata.step3CaptionEn
                 } else {
                     if (isFilipino) "Babala: Ang maling aksyon ay labag sa ${metadata.legalReferenceFil}" else "Safety Alert: Unsafe maneuver violates ${metadata.legalReference}"
                 }

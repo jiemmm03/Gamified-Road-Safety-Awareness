@@ -57,12 +57,12 @@
   {
    "simId": "SIM-003",
    "title": "Motorcycle Blind Spot",
-   "decision": "partial",
-   "existingScenarioNumber": 5,
-   "existingId": "sim_05",
-   "existingTitle": "Right Turn Across a Barangay Bicycle & Motorcycle Lane",
-   "manualApprovalRequired": true,
-   "note": "Both teach a blind-spot check before moving across a motorcycle's path; #5 is a right turn, SIM-003 a left lane change. #14 (motorcycle beside a truck) is related.",
+   "decision": "present",
+   "existingScenarioNumber": 40,
+   "existingId": "sim_40",
+   "existingTitle": "Motorcycle Blind Spot",
+   "manualApprovalRequired": false,
+   "note": "Approved UNIQUE target integrated as sim_40; UNIQUE (approved): multi-lane left lane change where mirrors appear clear and only a physical shoulder check reveals a motorcycle in the rear-left blind spot.",
    "topMatches": [
     {
      "existingId": "sim_14",
@@ -84,12 +84,12 @@
   {
    "simId": "SIM-004",
    "title": "Sudden Braking",
-   "decision": "partial",
+   "decision": "duplicate",
    "existingScenarioNumber": 8,
    "existingId": "sim_08",
    "existingTitle": "Emergency Braking Behind a Jeepney Stopping Without Signals",
    "manualApprovalRequired": true,
-   "note": "Existing #8 is a jeepney stopping abruptly ahead; SIM-004 is generic sudden braking by the lead vehicle. Overlaps with SIM-025.",
+   "note": "DUPLICATE of #08 / SIM-025: both test sudden lead-vehicle braking, identical wrong-answer swerve traps, and firm controlled straight-line braking.",
    "topMatches": [
     {
      "existingId": "sim_08",
@@ -143,7 +143,7 @@
    "existingId": "sim_21",
    "existingTitle": "Road Obstruction",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_21; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_09",
@@ -246,12 +246,12 @@
   {
    "simId": "SIM-010",
    "title": "Motorcycle Traffic",
-   "decision": "partial",
-   "existingScenarioNumber": 14,
-   "existingId": "sim_14",
-   "existingTitle": "Motorcycle Lane-Splitting Inside a Truck's Blind Spot ('No-Zone')",
-   "manualApprovalRequired": true,
-   "note": "#14 has a motorcycle squeezing beside you; SIM-010 is general dense motorcycle traffic (predictable lane position).",
+   "decision": "present",
+   "existingScenarioNumber": 41,
+   "existingId": "sim_41",
+   "existingTitle": "Motorcycle Traffic",
+   "manualApprovalRequired": false,
+   "note": "Approved UNIQUE target integrated as sim_41; UNIQUE (approved): dense urban traffic with motorcycles filtering simultaneously on both left and right sides; teaches predictable lane centering and early signaling.",
    "topMatches": [
     {
      "existingId": "sim_05",
@@ -273,12 +273,12 @@
   {
    "simId": "SIM-011",
    "title": "Intersection Conflict",
-   "decision": "partial",
-   "existingScenarioNumber": 4,
-   "existingId": "sim_04",
-   "existingTitle": "Four-Way Uncontrolled Barangay Intersection Stop Sign",
-   "manualApprovalRequired": true,
-   "note": "Existing #4 is a STOP sign with a vehicle on the right; SIM-011 is a general intersection conflict.",
+   "decision": "present",
+   "existingScenarioNumber": 42,
+   "existingId": "sim_42",
+   "existingTitle": "Intersection Conflict",
+   "manualApprovalRequired": false,
+   "note": "Approved UNIQUE target integrated as sim_42; UNIQUE (approved): uncontrolled 4-way intersection (no STOP sign) where cross-traffic from the left is speeding; teaches defensive yielding rather than insisting on right-of-way.",
    "topMatches": [
     {
      "existingId": "sim_04",
@@ -359,7 +359,7 @@
    "existingId": "sim_22",
    "existingTitle": "Fatigued Driving",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_22; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_15",
@@ -386,7 +386,7 @@
    "existingId": "sim_23",
    "existingTitle": "Traffic Sign Recognition",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_23; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_04",
@@ -408,12 +408,12 @@
   {
    "simId": "SIM-016",
    "title": "Slippery Road",
-   "decision": "partial",
+   "decision": "needs_approval",
    "existingScenarioNumber": 17,
    "existingId": "sim_17",
    "existingTitle": "Severe Hydroplaning on Flooded Highway Ruts",
    "manualApprovalRequired": true,
-   "note": "Both are traction loss (ease off, no harsh braking); #17 is front-wheel hydroplaning in standing water, SIM-016 a rear-wheel slide in a curve.",
+   "note": "NEEDS APPROVAL / PARTIAL OVERLAP with #17: mirrors all 4 wet-traction-loss choices A-D and awaits instructor specification of drivetrain-specific counter-steer.",
    "topMatches": [
     {
      "existingId": "sim_17",
@@ -521,7 +521,7 @@
    "existingId": "sim_24",
    "existingTitle": "Complex Road-Safety Scenario",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_24; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_08",
@@ -548,7 +548,7 @@
    "existingId": "sim_25",
    "existingTitle": "Driving Through a Flooded Road",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_25; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_17",
@@ -575,7 +575,7 @@
    "existingId": "sim_26",
    "existingTitle": "Approaching a Railway Level Crossing",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_26; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_12",
@@ -629,7 +629,7 @@
    "existingId": "sim_27",
    "existingTitle": "Merging Into a Busy Highway",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_27; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_14",
@@ -683,7 +683,7 @@
    "existingId": "sim_28",
    "existingTitle": "Sharing a Narrow Road With a Tricycle",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_28; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -710,7 +710,7 @@
    "existingId": "sim_29",
    "existingTitle": "Road Construction With a Flag Person",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_29; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -737,7 +737,7 @@
    "existingId": "sim_30",
    "existingTitle": "Passing Through a Narrow Bridge",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_30; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -764,7 +764,7 @@
    "existingId": "sim_31",
    "existingTitle": "Starting on a Steep Uphill Road",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_31; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_16",
@@ -791,7 +791,7 @@
    "existingId": "sim_16",
    "existingTitle": "Sudden Brake Fade / Hydraulic Failure on a Steep Upland Descent",
    "manualApprovalRequired": true,
-   "note": "Same descent, different decision: SIM-030 is preventing brake fade (lower gear, engine braking); existing #16 is total brake failure (pump brakes, downshift, parking brake).",
+   "note": "PARTIAL OVERLAP with #16: both are steep mountain descents with brake fade/loss, teaching downshifting for engine braking and sharing Neutral/ignition-off distractors.",
    "topMatches": [
     {
      "existingId": "sim_16",
@@ -818,7 +818,7 @@
    "existingId": "sim_32",
    "existingTitle": "Unprotected Left Turn at an Intersection",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_32; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_05",
@@ -840,12 +840,12 @@
   {
    "simId": "SIM-032",
    "title": "Avoiding a Wrong-Way Vehicle",
-   "decision": "partial",
-   "existingScenarioNumber": 19,
-   "existingId": "sim_19",
-   "existingTitle": "Blind Mountain Curve Encroachment by an Overloaded Oncoming Truck",
-   "manualApprovalRequired": true,
-   "note": "Both: oncoming vehicle in your lane; #19 is a truck swinging wide on a blind curve at night, SIM-032 a wrong-way vehicle on a straight provincial road.",
+   "decision": "present",
+   "existingScenarioNumber": 43,
+   "existingId": "sim_43",
+   "existingTitle": "Avoiding a Wrong-Way Vehicle",
+   "manualApprovalRequired": false,
+   "note": "Approved UNIQUE target integrated as sim_43; UNIQUE (approved): straight two-way provincial road with a wrong-way vehicle approaching head-on in your lane; teaches controlled deceleration and assessing safe space without blind swerving.",
    "topMatches": [
     {
      "existingId": "sim_04",
@@ -899,7 +899,7 @@
    "existingId": "sim_33",
    "existingTitle": "Passenger Suddenly Opens a Vehicle Door",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_33; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_08",
@@ -926,7 +926,7 @@
    "existingId": "sim_34",
    "existingTitle": "Unsecured Cargo Shifts During Driving",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_34; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_09",
@@ -953,7 +953,7 @@
    "existingId": "sim_35",
    "existingTitle": "Parking on a Sloping Roadside",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_35; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_15",
@@ -980,7 +980,7 @@
    "existingId": "sim_36",
    "existingTitle": "Approaching a Toll Plaza",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_36; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_09",
@@ -1007,7 +1007,7 @@
    "existingId": "sim_37",
    "existingTitle": "Entering a Ferry Loading Ramp",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_37; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_18",
@@ -1034,7 +1034,7 @@
    "existingId": "sim_38",
    "existingTitle": "Approaching a Road With Loose Gravel",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_38; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_20",
@@ -1061,7 +1061,7 @@
    "existingId": "sim_39",
    "existingTitle": "Multiple Hazards at a Busy Barangay Intersection",
    "manualApprovalRequired": false,
-   "note": "Already imported (linked by simId); nothing to add.",
+   "note": "Approved UNIQUE target integrated as sim_39; No existing question covers this situation.",
    "topMatches": [
     {
      "existingId": "sim_04",
@@ -1108,5 +1108,10 @@
    "SIM-018"
   ]
  ],
- "unmatchedExisting": []
+ "unmatchedExisting": [
+  "sim_04",
+  "sim_05",
+  "sim_14",
+  "sim_19"
+ ]
 }

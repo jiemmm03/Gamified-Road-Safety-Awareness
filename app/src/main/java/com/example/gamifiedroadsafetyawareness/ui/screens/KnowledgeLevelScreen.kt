@@ -45,7 +45,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
  * - Take the full 60-question assessment or practice individual questions.
  * - Bilingual English and Filipino support with official LTO citations.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun KnowledgeLevelScreen(
     username: String,
@@ -155,11 +155,12 @@ fun KnowledgeLevelScreen(
         },
         modifier = modifier.fillMaxSize()
     ) { innerPadding ->
+        val windowInfo = LocalResponsiveWindow.current
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = windowInfo.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
@@ -309,8 +310,9 @@ fun KnowledgeLevelScreen(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Row(
+                    FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         FilterChip(
@@ -349,13 +351,13 @@ fun KnowledgeLevelScreen(
                     leadingIcon = {
                         Icon(Icons.Rounded.Search, contentDescription = "Search", modifier = Modifier.size(18.dp))
                     },
-                    trailingIcon = if (searchQuery.isNotBlank()) {
-                        {
-                            IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(24.dp)) {
-                                Icon(Icons.Rounded.Clear, contentDescription = "Clear", modifier = Modifier.size(16.dp))
+                        trailingIcon = if (searchQuery.isNotBlank()) {
+                            {
+                                IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(40.dp)) {
+                                    Icon(Icons.Rounded.Clear, contentDescription = "Clear", modifier = Modifier.size(18.dp))
+                                }
                             }
-                        }
-                    } else null,
+                        } else null,
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -404,6 +406,7 @@ fun KnowledgeLevelScreen(
 /**
  * Clean card displaying a single question with its 4 multiple choices.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun QuestionChoiceCard(
     questionNumber: Int,
@@ -442,11 +445,11 @@ private fun QuestionChoiceCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Header Row: Question number + Tier badge + Topic tag
-            Row(
+            // Header Row: Question number + Tier badge + Topic tag (wraps cleanly on 320dp)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

@@ -983,7 +983,7 @@ object ChatScenarios {
             "⚠️ Hazard 2: Sudden spin-out hazard if wheels are turned sharply or locked when grip returns"
         ),
         prompt = "How must you recover from active hydroplaning?",
-        options = listOf(
+            options = listOf(
             DecisionOption(
                 id = "s17_a",
                 label = "Option A",

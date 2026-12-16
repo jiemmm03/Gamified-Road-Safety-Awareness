@@ -22,11 +22,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
@@ -493,10 +500,13 @@ private fun RoadSafetyAuthenticatedHost(
         UserRole.ADMIN, UserRole.SUPER_ADMIN -> adminPrimaryScreens
     }
 
+    val windowInfo = com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow.current
     val focusMode = currentScreen.focusMode
     val isAuthScreen   = focusMode == FocusMode.AUTH
     val isInFocusMode  = focusMode != FocusMode.NAVIGATION && !isAuthScreen
-    val showBottomBar  = !isAuthScreen && !isInFocusMode && currentUserRole == UserRole.USER
+    val showUserPrimaryNav = !isAuthScreen && !isInFocusMode && currentUserRole == UserRole.USER
+    val showNavigationRail = showUserPrimaryNav && windowInfo.useNavigationRail
+    val showBottomBar  = showUserPrimaryNav && !windowInfo.useNavigationRail
     val showFullTopBar = !isAuthScreen && !isInFocusMode
     val showFocusTopBar= !isAuthScreen && isInFocusMode
     // Keep the original name so the rest of the file (drawer gesturesEnabled) still compiles
@@ -679,7 +689,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Dashboard,
                             onClick = { navigateToTab(Screen.Dashboard) },
                             icon = { Icon(Icons.Rounded.Home, contentDescription = "Home") },
-                            label = { Text("Home", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -692,7 +702,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Assessment,
                             onClick = { navigateToTab(Screen.Assessment) },
                             icon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = "Modules") },
-                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -705,7 +715,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Simulation || currentScreen == Screen.QuizTaking,
                             onClick = { navigateTo(Screen.Simulation) },
                             icon = { Icon(Icons.Rounded.Quiz, contentDescription = "Quiz") },
-                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -718,7 +728,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Gamification,
                             onClick = { navigateToTab(Screen.Gamification) },
                             icon = { Icon(Icons.AutoMirrored.Rounded.TrendingUp, contentDescription = "Progress") },
-                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -731,7 +741,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Profile,
                             onClick = { navigateToTab(Screen.Profile) },
                             icon = { Icon(Icons.Rounded.Person, contentDescription = "Profile") },
-                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -745,11 +755,80 @@ private fun RoadSafetyAuthenticatedHost(
             }
         },
         containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    ) { scaffoldPadding ->
+        val innerPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+        val routeMaxWidth = if (isInFocusMode) windowInfo.focusedMaxWidth else windowInfo.dashboardMaxWidth
         Surface(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(scaffoldPadding),
             color = MaterialTheme.colorScheme.background
         ) {
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (showNavigationRail) {
+                    val railColors = NavigationRailItemDefaults.colors(
+                        selectedIconColor = BadgeGold,
+                        selectedTextColor = BadgeGold,
+                        indicatorColor = BadgeGold.copy(alpha = 0.15f),
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    NavigationRail(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .navigationBarsPadding()
+                    ) {
+                        Spacer(modifier = Modifier.weight(1f))
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Dashboard,
+                            onClick = { navigateToTab(Screen.Dashboard) },
+                            icon = { Icon(Icons.Rounded.Home, contentDescription = "Home") },
+                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Assessment,
+                            onClick = { navigateToTab(Screen.Assessment) },
+                            icon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = "Modules") },
+                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Simulation || currentScreen == Screen.QuizTaking,
+                            onClick = { navigateTo(Screen.Simulation) },
+                            icon = { Icon(Icons.Rounded.Quiz, contentDescription = "Quiz") },
+                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Gamification,
+                            onClick = { navigateToTab(Screen.Gamification) },
+                            icon = { Icon(Icons.AutoMirrored.Rounded.TrendingUp, contentDescription = "Progress") },
+                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Profile,
+                            onClick = { navigateToTab(Screen.Profile) },
+                            icon = { Icon(Icons.Rounded.Person, contentDescription = "Profile") },
+                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                    VerticalDivider(
+                        thickness = 1.dp,
+                        color = BadgeGold.copy(alpha = 0.18f)
+                    )
+                }
+
+                com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveContentContainer(
+                    maxWidth = routeMaxWidth,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) {
             // Keeps each screen's entire composition (scroll position, form inputs, filters,
             // in-progress quiz state, ...) alive-but-deactivated when navigated away from, and
             // restores it exactly as left when navigated back to — the same mechanism Jetpack
@@ -1229,6 +1308,8 @@ private fun RoadSafetyAuthenticatedHost(
                 else -> { /* Handled pre-auth */ }
                 }
             }
+                }
+            }
         }
     }
 
@@ -1247,7 +1328,9 @@ private fun RoadSafetyAuthenticatedHost(
                     color = NavyPrimary.copy(alpha = 0.95f),
                     border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.65f)),
                     shadowElevation = 6.dp,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .widthIn(max = 620.dp)
+                        .fillMaxWidth()
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),

@@ -22,6 +22,7 @@ import com.example.gamifiedroadsafetyawareness.auth.Permission
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 
 @Composable
 fun AccessDeniedScreen(
@@ -30,16 +31,17 @@ fun AccessDeniedScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(24.dp),
+            .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(if (windowInfo.isCompactHeight) 16.dp else 48.dp))
 
         Box(
             modifier = Modifier

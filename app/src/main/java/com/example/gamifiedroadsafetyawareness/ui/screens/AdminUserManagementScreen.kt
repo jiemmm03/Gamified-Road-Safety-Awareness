@@ -8,8 +8,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Add
@@ -33,6 +35,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -59,6 +63,7 @@ import com.example.gamifiedroadsafetyawareness.ui.components.BadgeTile
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
 import com.example.gamifiedroadsafetyawareness.ui.components.SearchFilterBar
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -74,6 +79,7 @@ import java.time.temporal.ChronoUnit
 
 private enum class AdminUserTab { ACCOUNTS, RECORDS }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AdminUserManagementScreen(
     authManager: AuthManager,
@@ -138,20 +144,24 @@ fun AdminUserManagementScreen(
             modifier = modifier
         )
     } else {
+        val windowInfo = LocalResponsiveWindow.current
         Column(
             modifier = modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
             Spacer(modifier = Modifier.height(8.dp))
-            Row(
+            FlowRow(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                    .padding(horizontal = windowInfo.horizontalPadding),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
                     FilterChip(
                         selected = selectedTab == AdminUserTab.ACCOUNTS,
                         onClick = { selectedTab = AdminUserTab.ACCOUNTS },
@@ -168,7 +178,7 @@ fun AdminUserManagementScreen(
                     FilledTonalButton(
                         onClick = { showRegisterUserDialog = true },
                         shape = AppShapeTokens.Button,
-                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                     ) {
                         Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
@@ -182,7 +192,7 @@ fun AdminUserManagementScreen(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = windowInfo.horizontalPadding),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item {
@@ -194,7 +204,10 @@ fun AdminUserManagementScreen(
                     }
 
                     item {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
                             FilterChip(
                                 selected = roleFilter == null,
                                 onClick = { roleFilter = null },
@@ -214,7 +227,10 @@ fun AdminUserManagementScreen(
                     }
 
                     item {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
                             FilterChip(
                                 selected = statusFilter == null,
                                 onClick = { statusFilter = null },
@@ -316,45 +332,43 @@ fun AdminUserManagementScreen(
         var editRole by remember { mutableStateOf(target.role.uppercase()) }
 
         Dialog(onDismissRequest = { accountPendingEdit = null }) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("Edit User: @${target.username}", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-
-                    OutlinedTextField(value = editName, onValueChange = { editName = it }, label = { Text("Display Name*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = editContact, onValueChange = { editContact = it }, label = { Text("Contact Number") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = editAge, onValueChange = { editAge = it }, label = { Text("Age") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = editGender, onValueChange = { editGender = it }, label = { Text("Gender (Male / Female)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        OutlinedButton(onClick = { accountPendingEdit = null }, modifier = Modifier.weight(1f)) {
-                            Text("Cancel")
-                        }
-                        Button(
-                            onClick = {
-                                val roleEnum = if (editRole == "ADMIN") UserRole.ADMIN else if (editRole == "SUPER_ADMIN") UserRole.SUPER_ADMIN else UserRole.USER
-                                authManager.updateUserProfile(
-                                    username = target.username,
-                                    displayName = editName.trim(),
-                                    contactNumber = editContact.trim(),
-                                    age = editAge.toIntOrNull(),
-                                    gender = editGender.trim(),
-                                    role = roleEnum
-                                )
-                                Toast.makeText(context, "Profile updated for @${target.username}", Toast.LENGTH_SHORT).show()
-                                refreshTrigger++
-                                accountPendingEdit = null
-                            },
-                            modifier = Modifier.weight(1f),
-                            enabled = editName.isNotBlank()
-                        ) {
-                            Text("Save Changes")
-                        }
+            com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveModalSurface(
+                header = {
+                    Text(
+                        "Edit User: @${target.username}",
+                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                    )
+                },
+                footer = {
+                    OutlinedButton(onClick = { accountPendingEdit = null }, modifier = Modifier.weight(1f)) {
+                        Text("Cancel")
+                    }
+                    Button(
+                        onClick = {
+                            val roleEnum = if (editRole == "ADMIN") UserRole.ADMIN else if (editRole == "SUPER_ADMIN") UserRole.SUPER_ADMIN else UserRole.USER
+                            authManager.updateUserProfile(
+                                username = target.username,
+                                displayName = editName.trim(),
+                                contactNumber = editContact.trim(),
+                                age = editAge.toIntOrNull(),
+                                gender = editGender.trim(),
+                                role = roleEnum
+                            )
+                            Toast.makeText(context, "Profile updated for @${target.username}", Toast.LENGTH_SHORT).show()
+                            refreshTrigger++
+                            accountPendingEdit = null
+                        },
+                        modifier = Modifier.weight(1f),
+                        enabled = editName.isNotBlank()
+                    ) {
+                        Text("Save Changes")
                     }
                 }
+            ) {
+                OutlinedTextField(value = editName, onValueChange = { editName = it }, label = { Text("Display Name*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = editContact, onValueChange = { editContact = it }, label = { Text("Contact Number") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = editAge, onValueChange = { editAge = it }, label = { Text("Age") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = editGender, onValueChange = { editGender = it }, label = { Text("Gender (Male / Female)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             }
         }
     }
@@ -372,7 +386,11 @@ fun AdminUserManagementScreen(
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth().fillMaxHeight(0.85f)
+                modifier = Modifier
+                    .widthIn(max = 540.dp)
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.88f)
+                    .imePadding()
             ) {
                 Column(modifier = Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("Register Driver Account", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
@@ -395,13 +413,21 @@ fun AdminUserManagementScreen(
                             OutlinedTextField(value = newAge, onValueChange = { newAge = it }, label = { Text("Age") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                         }
                         item {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 FilterChip(selected = newGender == "Male", onClick = { newGender = "Male" }, label = { Text("Male") })
                                 FilterChip(selected = newGender == "Female", onClick = { newGender = "Female" }, label = { Text("Female") })
                             }
                         }
                         item {
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
                                 FilterChip(selected = newRole == UserRole.USER, onClick = { newRole = UserRole.USER }, label = { Text("Driver / User") })
                                 FilterChip(selected = newRole == UserRole.ADMIN, onClick = { newRole = UserRole.ADMIN }, label = { Text("Traffic Officer (Admin)") })
                             }
@@ -460,7 +486,10 @@ private fun AdminUserListCard(account: UserAccount, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
                 Box(
                     modifier = Modifier
                         .size(40.dp)
@@ -476,7 +505,10 @@ private fun AdminUserListCard(account: UserAccount, onClick: () -> Unit) {
                 }
                 Spacer(modifier = Modifier.width(16.dp))
                 Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
                         Text(
                             text = account.displayName,
                             style = MaterialTheme.typography.titleMedium,
@@ -805,6 +837,7 @@ private fun formatRegistrationDate(epochMillis: Long): String =
     if (epochMillis <= 0L) "Unknown"
     else Instant.ofEpochMilli(epochMillis).atZone(ZoneId.systemDefault()).toLocalDate().format(registrationDateFormatter)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RegistrationRecordsList(
     allAccounts: List<UserAccount>,
@@ -856,20 +889,25 @@ private fun RegistrationRecordsList(
         if (sortAscending) sorted else sorted.reversed()
     }
 
+    val windowInfo = com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                RecordStatChip("Total", allAccounts.size.toString(), Modifier.weight(1f))
-                RecordStatChip("This Week", thisWeekCount.toString(), Modifier.weight(1f))
-                RecordStatChip("This Month", thisMonthCount.toString(), Modifier.weight(1f))
+            com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveAdaptiveGrid(
+                items = listOf(
+                    "Total" to allAccounts.size.toString(),
+                    "This Week" to thisWeekCount.toString(),
+                    "This Month" to thisMonthCount.toString()
+                ),
+                columns = windowInfo.threeStatColumns,
+                horizontalSpacing = 8.dp,
+                verticalSpacing = 8.dp
+            ) { (label, value), itemMod ->
+                RecordStatChip(label, value, itemMod)
             }
         }
 
@@ -882,7 +920,10 @@ private fun RegistrationRecordsList(
         }
 
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 FilterChip(selected = roleFilter == null, onClick = { roleFilter = null }, label = { Text("All Roles") })
                 FilterChip(selected = roleFilter == "USER", onClick = { roleFilter = "USER" }, label = { Text("Users") })
                 FilterChip(selected = roleFilter == "ADMIN", onClick = { roleFilter = "ADMIN" }, label = { Text("Admins") })
@@ -890,7 +931,10 @@ private fun RegistrationRecordsList(
         }
 
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 FilterChip(selected = genderFilter == null, onClick = { genderFilter = null }, label = { Text("All Genders") })
                 FilterChip(selected = genderFilter == "MALE", onClick = { genderFilter = "MALE" }, label = { Text("Male") })
                 FilterChip(selected = genderFilter == "FEMALE", onClick = { genderFilter = "FEMALE" }, label = { Text("Female") })
@@ -908,7 +952,10 @@ private fun RegistrationRecordsList(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
                     TextButton(onClick = { sortAscending = !sortAscending }) {
                         Icon(
                             imageVector = if (sortAscending) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
@@ -1061,35 +1108,34 @@ private fun RegistrationRecordCard(account: UserAccount, registrationSource: Str
 @Composable
 private fun RegistrationRecordDetailDialog(account: UserAccount, registrationSource: String?, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
-        AppCard(modifier = Modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(24.dp)) {
+        com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveModalSurface(
+            header = {
                 Text(
                     text = "Registration Record",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Spacer(modifier = Modifier.height(16.dp))
-                RecordDetailRow("Full Name", account.displayName)
-                RecordDetailRow("Username", "@${account.username}")
-                RecordDetailRow("Role", account.role)
-                RecordDetailRow(
-                    "Gender",
-                    when (account.gender) {
-                        "MALE" -> "Male"
-                        "FEMALE" -> "Female"
-                        else -> "Not specified"
-                    }
-                )
-                RecordDetailRow("Contact Number", account.contactNumber.ifBlank { "Not provided" })
-                RecordDetailRow("Registered On", formatRegistrationDate(account.createdAt))
-                RecordDetailRow("Registration Source", registrationSource ?: "Unknown")
-                RecordDetailRow("Status", if (account.isActive) "Active" else "Inactive")
-                Spacer(modifier = Modifier.height(20.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = onDismiss) { Text("Close") }
-                }
+            },
+            footer = {
+                TextButton(onClick = onDismiss) { Text("Close") }
             }
+        ) {
+            RecordDetailRow("Full Name", account.displayName)
+            RecordDetailRow("Username", "@${account.username}")
+            RecordDetailRow("Role", account.role)
+            RecordDetailRow(
+                "Gender",
+                when (account.gender) {
+                    "MALE" -> "Male"
+                    "FEMALE" -> "Female"
+                    else -> "Not specified"
+                }
+            )
+            RecordDetailRow("Contact Number", account.contactNumber.ifBlank { "Not provided" })
+            RecordDetailRow("Registered On", formatRegistrationDate(account.createdAt))
+            RecordDetailRow("Registration Source", registrationSource ?: "Unknown")
+            RecordDetailRow("Status", if (account.isActive) "Active" else "Inactive")
         }
     }
 }
@@ -1099,11 +1145,26 @@ private fun RecordDetailRow(label: String, value: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top
     ) {
-        Text(text = label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(text = value, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .weight(0.45f)
+                .padding(end = 8.dp)
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(0.55f)
+        )
     }
 }
 

@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 
 /**
  * Minimal top bar used during focused learning activities (Quiz, AI Tutor, Simulation,
@@ -40,12 +41,13 @@ fun FocusTopBar(
         tonalElevation = 2.dp,
         shadowElevation = 4.dp
     ) {
+        val windowInfo = LocalResponsiveWindow.current
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(horizontal = windowInfo.horizontalPadding.coerceAtMost(24.dp), vertical = 10.dp)
         ) {
-            // Left: Back Button
+            // Left: Back Button (44dp accessible touch target)
             Surface(
                 onClick = onBackClick,
                 shape = AppShapeTokens.TopBarButton,
@@ -55,7 +57,7 @@ fun FocusTopBar(
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
                 ),
                 modifier = Modifier
-                    .size(Dimens.topBarButtonSize)
+                    .size(44.dp)
                     .align(Alignment.CenterStart)
             ) {
                 Box(contentAlignment = Alignment.Center) {

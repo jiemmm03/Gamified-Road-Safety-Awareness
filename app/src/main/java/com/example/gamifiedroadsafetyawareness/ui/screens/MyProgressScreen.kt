@@ -78,11 +78,12 @@ fun MyProgressScreen(
     val scenariosCompleted = progress?.scenariosCompleted ?: 0
     val totalQuestionsAnswered = progress?.completedQuestionsCount ?: 0
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
@@ -222,23 +223,12 @@ fun MyProgressScreen(
         }
 
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                ProgressMetricCard("Total Quizzes", "$quizzesTaken Taken", Icons.Rounded.Quiz, MaterialTheme.colorScheme.primary, Modifier.weight(1f))
-                ProgressMetricCard("Pass Rate", "$passRatePercent%", Icons.Rounded.CheckCircle, EmeraldGreen, Modifier.weight(1f))
-            }
-        }
-
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                ProgressMetricCard("Average Score", "$averageScorePercent%", Icons.Rounded.Analytics, BadgeGold, Modifier.weight(1f))
-                ProgressMetricCard("Perfect Scores", "$perfectQuizzes", Icons.Rounded.Star, MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
-            }
+            ResponsiveFourItemGrid(
+                first = { mod -> ProgressMetricCard("Total Quizzes", "$quizzesTaken Taken", Icons.Rounded.Quiz, MaterialTheme.colorScheme.primary, mod) },
+                second = { mod -> ProgressMetricCard("Pass Rate", "$passRatePercent%", Icons.Rounded.CheckCircle, EmeraldGreen, mod) },
+                third = { mod -> ProgressMetricCard("Average Score", "$averageScorePercent%", Icons.Rounded.Analytics, BadgeGold, mod) },
+                fourth = { mod -> ProgressMetricCard("Perfect Scores", "$perfectQuizzes", Icons.Rounded.Star, MaterialTheme.colorScheme.secondary, mod) }
+            )
         }
 
         // ── 4. Driving Simulation Decision Performance ──────────────────────

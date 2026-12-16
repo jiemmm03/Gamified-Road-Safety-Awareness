@@ -28,6 +28,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.InfoBlue
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -134,6 +135,7 @@ fun AuditDashboardScreen(
     val userActions = allLogs.count { it.module == Module.USER_MANAGEMENT }
     val moduleActions = allLogs.count { it.module == Module.CONTENT_DATA }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -178,7 +180,7 @@ fun AuditDashboardScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = Dimens.dashboardHorizontalPadding),
+                .padding(horizontal = windowInfo.horizontalPadding),
             contentPadding = PaddingValues(vertical = Dimens.spacingMedium)
         ) {
             // ── Subtitle ────────────────────────────────────────────────────

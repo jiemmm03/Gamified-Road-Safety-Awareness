@@ -335,5 +335,59 @@
   "frozen_sec": 0.0,
   "scene_change_p75": 10.39,
   "problems": []
+ },
+ "31": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 8.43,
+  "problems": []
+ },
+ "35": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 16.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.79,
+  "problems": []
+ },
+ "40": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.5,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 12.64,
+  "problems": []
+ },
+ "41": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 7.37,
+  "problems": []
+ },
+ "42": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.0,
+  "frozen_sec": 0.25,
+  "scene_change_p75": 10.25,
+  "problems": []
+ },
+ "43": {
+  "width": 1280,
+  "height": 720,
+  "fps": 30.0,
+  "duration": 15.0,
+  "frozen_sec": 0.0,
+  "scene_change_p75": 9.3,
+  "problems": []
  }
 }

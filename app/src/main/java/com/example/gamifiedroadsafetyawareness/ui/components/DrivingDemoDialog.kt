@@ -53,6 +53,7 @@ fun DrivingDemoDialog(
         SecureDialogWindowEffect(enabled = true)
         Surface(
             modifier = Modifier
+                .widthIn(max = 680.dp)
                 .fillMaxWidth(0.95f)
                 .fillMaxHeight(0.92f)
                 .clip(RoundedCornerShape(20.dp)),
@@ -91,11 +92,17 @@ fun DrivingDemoDialog(
                         }
 
                         Column {
-                            if (triggerContext != null) {
+                            if (triggerContext != null && triggerContext.isIncorrectTrigger) {
                                 Text(
                                     text = if (isFilipino) "MALING SAGOT" else "INCORRECT ANSWER",
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp),
                                     color = TrafficRed
+                                )
+                            } else if (triggerContext != null) {
+                                Text(
+                                    text = if (isFilipino) "TAMANG SAGOT • 3D REVIEW" else "CORRECT ANSWER • 3D REVIEW",
+                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp),
+                                    color = EmeraldGreen
                                 )
                             }
                             Text(
@@ -115,7 +122,7 @@ fun DrivingDemoDialog(
 
                     IconButton(
                         onClick = onDismiss,
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(40.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
@@ -165,7 +172,7 @@ fun DrivingDemoDialog(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     // Context Alert (If launched due to incorrect answer)
-                    if (triggerContext != null) {
+                    if (triggerContext != null && triggerContext.isIncorrectTrigger && triggerContext.whyIncorrectExplanation.isNotBlank()) {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = TrafficRed.copy(alpha = 0.08f),

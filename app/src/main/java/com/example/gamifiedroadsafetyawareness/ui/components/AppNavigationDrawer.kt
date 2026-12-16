@@ -85,9 +85,10 @@ fun AppNavigationDrawer(
         mutableStateOf(isManagementScreenActive)
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     ModalDrawerSheet(
         modifier = modifier
-            .width(320.dp)
+            .width(windowInfo.drawerWidth)
             .fillMaxHeight(),
         drawerContainerColor = MaterialTheme.colorScheme.background,
         drawerShape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
@@ -131,7 +132,8 @@ fun AppNavigationDrawer(
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.weight(1f)
                             ) {
                                 Image(
                                     painter = painterResource(id = R.drawable.logo),
@@ -141,7 +143,7 @@ fun AppNavigationDrawer(
                                         .clip(RoundedCornerShape(8.dp))
                                 )
 
-                                Column {
+                                Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = "RoadSafe AI",
                                         style = MaterialTheme.typography.titleMedium.copy(
@@ -149,21 +151,27 @@ fun AppNavigationDrawer(
                                             fontSize = 16.sp,
                                             letterSpacing = 0.3.sp
                                         ),
-                                        color = PureWhite
+                                        color = PureWhite,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
                                         text = "Municipality of Dagami, Leyte",
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                                        color = PureWhite.copy(alpha = 0.8f)
+                                        color = PureWhite.copy(alpha = 0.8f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
 
-                            // Accessible Close Menu Button
+                            Spacer(modifier = Modifier.width(8.dp))
+
+                            // Accessible Close Menu Button (40dp target)
                             IconButton(
                                 onClick = onClose,
                                 modifier = Modifier
-                                    .size(32.dp)
+                                    .size(40.dp)
                                     .clip(CircleShape)
                                     .background(PureWhite.copy(alpha = 0.15f))
                             ) {

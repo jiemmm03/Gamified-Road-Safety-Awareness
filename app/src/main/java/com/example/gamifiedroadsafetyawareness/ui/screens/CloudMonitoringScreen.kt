@@ -10,8 +10,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -144,6 +146,7 @@ fun CloudMonitoringScreen(
     val onlineCount = remember(cloudUsers) { cloudUsers.count { it.isOnline } }
     val failedAttempts = remember(cloudLogins) { cloudLogins.count { it.eventType == "FAILED_LOGIN" } }
 
+    val windowInfo = LocalResponsiveWindow.current
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -200,7 +203,7 @@ fun CloudMonitoringScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
-                .padding(horizontal = Dimens.dashboardHorizontalPadding),
+                .padding(horizontal = windowInfo.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing),
             contentPadding = PaddingValues(vertical = Dimens.spacingMedium)
         ) {
@@ -277,43 +280,46 @@ fun CloudMonitoringScreen(
                             }
                         }
 
-                        // Metric Counter Row
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            CloudMetricBox(
-                                label = "ONLINE NOW",
-                                value = onlineCount.toString(),
-                                valueColor = EmeraldGreen,
-                                icon = Icons.Rounded.Wifi,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
-                                label = "PHONES",
-                                value = cloudUsers.size.toString(),
-                                valueColor = MaterialTheme.colorScheme.primary,
-                                icon = Icons.Rounded.PhoneAndroid,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
-                                label = "QUIZZES",
-                                value = cloudQuizzes.size.toString(),
-                                valueColor = InfoBlue,
-                                icon = Icons.Rounded.Quiz,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
-                                label = "ALERTS",
-                                value = failedAttempts.toString(),
-                                valueColor = if (failedAttempts > 0) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant,
-                                icon = Icons.Rounded.Security,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        // Metric Counter Grid (2×2 on compact phones, 4×1 on wide viewports)
+                        ResponsiveFourItemGrid(
+                            spacing = 8.dp,
+                            first = { mod ->
+                                CloudMetricBox(
+                                    label = "ONLINE NOW",
+                                    value = onlineCount.toString(),
+                                    valueColor = EmeraldGreen,
+                                    icon = Icons.Rounded.Wifi,
+                                    modifier = mod
+                                )
+                            },
+                            second = { mod ->
+                                CloudMetricBox(
+                                    label = "PHONES",
+                                    value = cloudUsers.size.toString(),
+                                    valueColor = MaterialTheme.colorScheme.primary,
+                                    icon = Icons.Rounded.PhoneAndroid,
+                                    modifier = mod
+                                )
+                            },
+                            third = { mod ->
+                                CloudMetricBox(
+                                    label = "QUIZZES",
+                                    value = cloudQuizzes.size.toString(),
+                                    valueColor = InfoBlue,
+                                    icon = Icons.Rounded.Quiz,
+                                    modifier = mod
+                                )
+                            },
+                            fourth = { mod ->
+                                CloudMetricBox(
+                                    label = "ALERTS",
+                                    value = failedAttempts.toString(),
+                                    valueColor = if (failedAttempts > 0) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    icon = Icons.Rounded.Security,
+                                    modifier = mod
+                                )
+                            }
+                        )
                     }
                 }
             }
@@ -493,6 +499,7 @@ fun CloudMonitoringScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(20.dp)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(14.dp)

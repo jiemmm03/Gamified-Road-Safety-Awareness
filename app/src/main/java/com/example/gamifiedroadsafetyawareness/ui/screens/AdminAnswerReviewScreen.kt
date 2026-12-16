@@ -71,7 +71,9 @@ import com.example.gamifiedroadsafetyawareness.ui.components.SearchFilterBar
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.InfoBlue
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.NeutralGray
+import com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveFourItemGrid
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -153,11 +155,12 @@ fun AdminAnswerReviewScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // ── Header ──────────────────────────────────────────────────────────────
@@ -207,46 +210,45 @@ fun AdminAnswerReviewScreen(
                     }
                 } else {
                     item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            DashMetric(
-                                label = "Total Attempts",
-                                value = "${stats.totalAttempts}",
-                                icon = Icons.Rounded.Quiz,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            DashMetric(
-                                label = "Total Answers",
-                                value = "${stats.totalAnswers}",
-                                icon = Icons.Rounded.Analytics,
-                                color = InfoBlue,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                    item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            DashMetric(
-                                label = "Correct",
-                                value = "${stats.correctAnswers}",
-                                icon = Icons.Rounded.CheckCircle,
-                                color = EmeraldGreen,
-                                modifier = Modifier.weight(1f)
-                            )
-                            DashMetric(
-                                label = "Incorrect",
-                                value = "${stats.incorrectAnswers}",
-                                icon = Icons.Rounded.Cancel,
-                                color = TrafficRed,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        ResponsiveFourItemGrid(
+                            spacing = windowInfo.gridSpacing,
+                            first = { mod ->
+                                DashMetric(
+                                    label = "Total Attempts",
+                                    value = "${stats.totalAttempts}",
+                                    icon = Icons.Rounded.Quiz,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = mod
+                                )
+                            },
+                            second = { mod ->
+                                DashMetric(
+                                    label = "Total Answers",
+                                    value = "${stats.totalAnswers}",
+                                    icon = Icons.Rounded.Analytics,
+                                    color = InfoBlue,
+                                    modifier = mod
+                                )
+                            },
+                            third = { mod ->
+                                DashMetric(
+                                    label = "Correct",
+                                    value = "${stats.correctAnswers}",
+                                    icon = Icons.Rounded.CheckCircle,
+                                    color = EmeraldGreen,
+                                    modifier = mod
+                                )
+                            },
+                            fourth = { mod ->
+                                DashMetric(
+                                    label = "Incorrect",
+                                    value = "${stats.incorrectAnswers}",
+                                    icon = Icons.Rounded.Cancel,
+                                    color = TrafficRed,
+                                    modifier = mod
+                                )
+                            }
+                        )
                     }
                     item {
                         val accuracy = if (stats.totalAnswers > 0) {

@@ -17,9 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Star
@@ -92,7 +95,7 @@ fun AppButton(
         enabled = enabled,
         modifier = modifier
             .fillMaxWidth()
-            .height(Dimens.buttonHeight)
+            .heightIn(min = Dimens.buttonHeight)
             .shadow(
                 elevation = if (enabled) Dimens.elevationMedium else Dimens.elevationNone,
                 shape = AppShapeTokens.Button,
@@ -102,7 +105,8 @@ fun AppButton(
             containerColor = containerColor,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
-        shape = AppShapeTokens.Button
+        shape = AppShapeTokens.Button,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     ) {
         val contentColor = if (enabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
         if (icon != null) {
@@ -117,7 +121,10 @@ fun AppButton(
         Text(
             text = text,
             style = MaterialTheme.typography.labelLarge,
-            color = contentColor
+            color = contentColor,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -133,14 +140,18 @@ fun AppOutlinedButton(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .height(Dimens.buttonHeight),
+            .heightIn(min = Dimens.buttonHeight),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
         border = BorderStroke(1.dp, borderColor),
-        shape = AppShapeTokens.Button
+        shape = AppShapeTokens.Button,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelLarge
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -153,14 +164,16 @@ fun ScreenScaffold(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scrollState = rememberScrollState()
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(backgroundColor)
             .statusBarsPadding()
             .navigationBarsPadding()
+            .imePadding()
             .then(if (scrollable) Modifier.verticalScroll(scrollState) else Modifier)
-            .padding(horizontal = Dimens.screenHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         content()
@@ -237,7 +250,19 @@ fun ConfirmActionDialog(
         onDismissRequest = onDismiss,
         shape = AppShapeTokens.Dialog,
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-        text = { Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 300.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Text(
+                    message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
         confirmButton = {
             TextButton(onClick = onConfirm) {
                 Text(

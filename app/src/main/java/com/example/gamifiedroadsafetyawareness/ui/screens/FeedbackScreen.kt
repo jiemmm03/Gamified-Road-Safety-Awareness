@@ -32,6 +32,7 @@ import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.ui.components.CelebrationBurst
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
 @Composable
@@ -50,6 +51,7 @@ fun FeedbackScreen(
     val icon = if (isCorrect) "✅" else "❌"
     val title = if (isCorrect) "DECISION APPROVED" else "CRITICAL ERROR"
 
+    val windowInfo = LocalResponsiveWindow.current
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -59,7 +61,7 @@ fun FeedbackScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

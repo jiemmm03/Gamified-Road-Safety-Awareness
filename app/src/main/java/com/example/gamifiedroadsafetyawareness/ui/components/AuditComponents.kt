@@ -3,8 +3,10 @@ package com.example.gamifiedroadsafetyawareness.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -170,8 +172,10 @@ fun AuditDetailPanel(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = Dimens.dashboardHorizontalPadding, vertical = 8.dp)
                 .padding(bottom = 32.dp)
+                .navigationBarsPadding()
         ) {
             val iconAndColor = getActionIconAndColor(log.actionType)
             val humanAction = getHumanReadableAction(log.actionType)

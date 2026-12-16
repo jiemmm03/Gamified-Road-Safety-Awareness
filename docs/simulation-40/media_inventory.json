@@ -50,41 +50,45 @@
  {
   "simId": "SIM-003",
   "title": "Motorcycle Blind Spot",
-  "decision": "partial",
-  "scenarioId": null,
-  "scenarioNumber": null,
+  "decision": "present",
+  "scenarioId": "sim_40",
+  "scenarioNumber": 40,
   "image": {
    "mediaId": "SIM-003-IMG",
-   "status": "NOT_CREATED",
-   "path": null,
-   "note": "question not in app (partial; owner decision pending)"
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_40.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 184220,
+   "sha256": "2c6df93d24278831c8e440b249bd59a03658b6d0256ceff0a765c6ccf2bd7514"
   },
   "video": {
    "mediaId": "SIM-003-VID",
-   "status": "NOT_CREATED",
-   "path": null,
-   "version": null,
-   "note": "question not in app (partial)"
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_40.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5276949,
+   "sha256": "01a5004ee4b1e88363518deff630aa6cef20c83295c0df366bc2fd0a5083dcfb"
   }
  },
  {
   "simId": "SIM-004",
   "title": "Sudden Braking",
-  "decision": "partial",
+  "decision": "duplicate",
   "scenarioId": null,
   "scenarioNumber": null,
   "image": {
    "mediaId": "SIM-004-IMG",
    "status": "NOT_CREATED",
    "path": null,
-   "note": "question not in app (partial; owner decision pending)"
+   "note": "question not in app (duplicate; owner decision pending)"
   },
   "video": {
    "mediaId": "SIM-004-VID",
    "status": "NOT_CREATED",
    "path": null,
    "version": null,
-   "note": "question not in app (partial)"
+   "note": "question not in app (duplicate)"
   }
  },
  {
@@ -210,41 +214,49 @@
  {
   "simId": "SIM-010",
   "title": "Motorcycle Traffic",
-  "decision": "partial",
-  "scenarioId": null,
-  "scenarioNumber": null,
+  "decision": "present",
+  "scenarioId": "sim_41",
+  "scenarioNumber": 41,
   "image": {
    "mediaId": "SIM-010-IMG",
-   "status": "NOT_CREATED",
-   "path": null,
-   "note": "question not in app (partial; owner decision pending)"
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_41.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 172328,
+   "sha256": "03c01b7ea8dd34a8a8de997cba89e5bb5a595b2ccf29f54d5209b50f68a33cd5"
   },
   "video": {
    "mediaId": "SIM-010-VID",
-   "status": "NOT_CREATED",
-   "path": null,
-   "version": null,
-   "note": "question not in app (partial)"
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_41.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5138816,
+   "sha256": "7278075915807772692ebef50848df88c0cb9c894451c35051b12f986b28c1a4"
   }
  },
  {
   "simId": "SIM-011",
   "title": "Intersection Conflict",
-  "decision": "partial",
-  "scenarioId": null,
-  "scenarioNumber": null,
+  "decision": "present",
+  "scenarioId": "sim_42",
+  "scenarioNumber": 42,
   "image": {
    "mediaId": "SIM-011-IMG",
-   "status": "NOT_CREATED",
-   "path": null,
-   "note": "question not in app (partial; owner decision pending)"
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_42.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 197836,
+   "sha256": "83b9e2e159f79c23ade08e9f0ab512e87e684631e8cab8e922a9178190784585"
   },
   "video": {
    "mediaId": "SIM-011-VID",
-   "status": "NOT_CREATED",
-   "path": null,
-   "version": null,
-   "note": "question not in app (partial)"
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_42.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5116345,
+   "sha256": "b455d0030d8eda527148ee5112b48bc42a525f9483e4da17b8809205425ee80c"
   }
  },
  {
@@ -346,21 +358,21 @@
  {
   "simId": "SIM-016",
   "title": "Slippery Road",
-  "decision": "partial",
+  "decision": "needs_approval",
   "scenarioId": null,
   "scenarioNumber": null,
   "image": {
    "mediaId": "SIM-016-IMG",
    "status": "NOT_CREATED",
    "path": null,
-   "note": "question not in app (partial; owner decision pending)"
+   "note": "question not in app (needs_approval; owner decision pending)"
   },
   "video": {
    "mediaId": "SIM-016-VID",
    "status": "NOT_CREATED",
    "path": null,
    "version": null,
-   "note": "question not in app (partial)"
+   "note": "question not in app (needs_approval)"
   }
  },
  {
@@ -659,16 +671,20 @@
   "scenarioNumber": 31,
   "image": {
    "mediaId": "SIM-029-IMG",
-   "status": "NOT_CREATED",
-   "path": null,
-   "note": "no scene image for this question yet"
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_31.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 201154,
+   "sha256": "801193a144c3963ffd7344c625393654be72765266aec33303e70578da0a5502"
   },
   "video": {
    "mediaId": "SIM-029-VID",
-   "status": "NOT_CREATED",
-   "path": null,
-   "version": null,
-   "note": "no demonstration video for this question yet (the app shows none, never a substitute)"
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_31.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5244796,
+   "sha256": "c33b92cce8368c6f2ce1402326a6395bfedcb19d77de49156b54bc9b8134ac1d"
   }
  },
  {
@@ -718,21 +734,25 @@
  {
   "simId": "SIM-032",
   "title": "Avoiding a Wrong-Way Vehicle",
-  "decision": "partial",
-  "scenarioId": null,
-  "scenarioNumber": null,
+  "decision": "present",
+  "scenarioId": "sim_43",
+  "scenarioNumber": 43,
   "image": {
    "mediaId": "SIM-032-IMG",
-   "status": "NOT_CREATED",
-   "path": null,
-   "note": "question not in app (partial; owner decision pending)"
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_43.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 170918,
+   "sha256": "e21680aed591e0586b154f45876f092ea94dd719854abc956e84c5efe4e0c7b7"
   },
   "video": {
    "mediaId": "SIM-032-VID",
-   "status": "NOT_CREATED",
-   "path": null,
-   "version": null,
-   "note": "question not in app (partial)"
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_43.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5123745,
+   "sha256": "d95f40be5ffae66ab2b84bd5f0ac4fabbd84039df81622c3f513c5705af4aee6"
   }
  },
  {
@@ -815,16 +835,20 @@
   "scenarioNumber": 35,
   "image": {
    "mediaId": "SIM-036-IMG",
-   "status": "NOT_CREATED",
-   "path": null,
-   "note": "no scene image for this question yet"
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_35.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 211910,
+   "sha256": "1e7f37c4e5938b63526b73fb9c25ac3813690f4605bc8ad655501d5fb1a321c3"
   },
   "video": {
    "mediaId": "SIM-036-VID",
-   "status": "NOT_CREATED",
-   "path": null,
-   "version": null,
-   "note": "no demonstration video for this question yet (the app shows none, never a substitute)"
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_35.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4442635,
+   "sha256": "f5492834755aa5adf4e1f835c16d748c9092995e6cdde9c10793a1f7651c6e03"
   }
  },
  {

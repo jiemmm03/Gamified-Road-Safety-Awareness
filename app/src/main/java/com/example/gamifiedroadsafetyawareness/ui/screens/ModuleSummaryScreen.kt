@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,6 +45,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
 /** Excellent/Very Good/Good/Needs Improvement/Failed — independent of the pass/fail line. */
@@ -73,6 +76,7 @@ private fun difficultyLabel(difficulty: String): String = when (difficulty) {
  * celebratory reward breakdown/level-up modal render) and when reopening a past attempt from
  * Learning History ([awardResult] null — just the factual breakdown, no confetti).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ModuleSummaryScreen(
     attempt: QuizAttemptEntity,
@@ -89,13 +93,14 @@ fun ModuleSummaryScreen(
         (attempt.correctCount * 100) / (attempt.correctCount + attempt.incorrectCount)
     } else 0
 
+    val windowInfo = LocalResponsiveWindow.current
     Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
-                .padding(24.dp),
+                .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -137,7 +142,10 @@ fun ModuleSummaryScreen(
             )
 
             Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 StatusPill(
                     text = if (attempt.passed) "Passed" else "Failed",
                     color = if (attempt.passed) EmeraldGreen else TrafficRed

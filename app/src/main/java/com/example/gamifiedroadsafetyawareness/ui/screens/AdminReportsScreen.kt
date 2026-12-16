@@ -29,6 +29,8 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.InfoBlue
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
+import com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveFourItemGrid
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.time.Instant
 import java.time.LocalDate
@@ -125,11 +127,12 @@ fun AdminReportsScreen(
             .map { it.key to it.value }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── Header ──────────────────────────────────────────────────────────
@@ -137,44 +140,43 @@ fun AdminReportsScreen(
             Spacer(modifier = Modifier.height(Dimens.spacingMedium))
         }
 
-        // ── ① Summary Stats (2×2 grid) ─────────────────────────────────────
+        // ── ① Summary Stats (2×2 on compact phones, 4×1 on wide viewports) ──
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)
-                ) {
+            ResponsiveFourItemGrid(
+                spacing = windowInfo.gridSpacing,
+                first = { mod ->
                     ReportStatCard(
                         label = "Total Learners",
                         value = totalLearners.toString(),
                         color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.weight(1f)
+                        modifier = mod
                     )
+                },
+                second = { mod ->
                     ReportStatCard(
                         label = "Active (7 days)",
                         value = activeUsers7d.toString(),
                         color = EmeraldGreen,
-                        modifier = Modifier.weight(1f)
+                        modifier = mod
                     )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(Dimens.spacingMedium)
-                ) {
+                },
+                third = { mod ->
                     ReportStatCard(
                         label = "Average Score",
                         value = if (quizAggregates.isNotEmpty()) "${avgScore.toInt()}%" else "—",
                         color = if (avgScore >= 75) EmeraldGreen else AmberYellow,
-                        modifier = Modifier.weight(1f)
+                        modifier = mod
                     )
+                },
+                fourth = { mod ->
                     ReportStatCard(
                         label = "Quiz Pass Rate",
                         value = if (totalAttempts > 0) "${quizPassRate.toInt()}%" else "—",
                         color = if (quizPassRate >= 70) EmeraldGreen else AmberYellow,
-                        modifier = Modifier.weight(1f)
+                        modifier = mod
                     )
                 }
-            }
+            )
         }
 
         // ── ② Registration Trend ────────────────────────────────────────────
@@ -378,7 +380,7 @@ private fun RankingRow(rank: String, title: String, detail: String, color: Color
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
             Text(
                 text = rank,
                 style = MaterialTheme.typography.labelSmall,

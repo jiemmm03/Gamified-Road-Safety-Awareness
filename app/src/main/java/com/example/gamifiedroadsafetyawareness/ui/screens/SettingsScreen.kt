@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,8 +48,10 @@ import com.example.gamifiedroadsafetyawareness.model.LanguageManager
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.ConfirmActionDialog
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     currentLanguage: String,
@@ -70,11 +74,12 @@ fun SettingsScreen(
     var soundEffectsEnabled by rememberSaveable { mutableStateOf(true) }
     var darkModeEnabled by rememberSaveable { mutableStateOf(false) }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
@@ -111,29 +116,35 @@ fun SettingsScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 32.dp, bottom = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    FlowRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, bottom = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.Center
                     ) {
-                        RadioButton(
-                            selected = currentLanguage == LanguageManager.ENGLISH,
-                            onClick = { onLanguageChange(LanguageManager.ENGLISH) }
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_language_english),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.clickable { onLanguageChange(LanguageManager.ENGLISH) }
-                        )
-                        Spacer(modifier = Modifier.width(16.dp))
-                        RadioButton(
-                            selected = currentLanguage == LanguageManager.TAGALOG,
-                            onClick = { onLanguageChange(LanguageManager.TAGALOG) }
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_language_tagalog),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.clickable { onLanguageChange(LanguageManager.TAGALOG) }
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(
+                                selected = currentLanguage == LanguageManager.ENGLISH,
+                                onClick = { onLanguageChange(LanguageManager.ENGLISH) }
+                            )
+                            Text(
+                                text = stringResource(R.string.settings_language_english),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.clickable { onLanguageChange(LanguageManager.ENGLISH) }
+                            )
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(
+                                selected = currentLanguage == LanguageManager.TAGALOG,
+                                onClick = { onLanguageChange(LanguageManager.TAGALOG) }
+                            )
+                            Text(
+                                text = stringResource(R.string.settings_language_tagalog),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.clickable { onLanguageChange(LanguageManager.TAGALOG) }
+                            )
+                        }
                     }
                     SettingsToggleRow(
                         icon = Icons.Rounded.Notifications,

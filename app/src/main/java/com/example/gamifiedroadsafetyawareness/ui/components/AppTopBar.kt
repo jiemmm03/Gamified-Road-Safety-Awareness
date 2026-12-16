@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.model.db.UserProgressEntity
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.NavyPrimary
 import com.example.gamifiedroadsafetyawareness.ui.theme.PoliceBlue
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
@@ -51,10 +52,12 @@ fun AppTopBar(
         tonalElevation = 2.dp,
         shadowElevation = 4.dp
     ) {
+        val windowInfo = LocalResponsiveWindow.current
+        val titleHorizontalReserve = if (canGoBack && onBackClick != null) 96.dp else 54.dp
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .padding(horizontal = windowInfo.horizontalPadding.coerceAtMost(24.dp), vertical = 10.dp)
         ) {
             // ── Left: Hamburger Menu or Back Button ──────────────────────
             Row(
@@ -111,7 +114,7 @@ fun AppTopBar(
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .padding(horizontal = 88.dp),
+                    .padding(horizontal = titleHorizontalReserve),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -138,20 +141,20 @@ fun AppTopBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                // AI Tutor Quick Shortcut
+                // AI Tutor Quick Shortcut (44dp accessible touch target)
                 if (onNavigateToAiTutor != null) {
                     Surface(
                         onClick = onNavigateToAiTutor,
                         shape = CircleShape,
                         color = MaterialTheme.colorScheme.primaryContainer,
-                        modifier = Modifier.size(36.dp)
+                        modifier = Modifier.size(44.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Rounded.AutoAwesome,
                                 contentDescription = "RoadSafe AI Coach",
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }

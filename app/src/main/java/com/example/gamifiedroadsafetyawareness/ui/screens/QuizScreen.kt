@@ -59,6 +59,7 @@ import com.example.gamifiedroadsafetyawareness.ui.components.LanguageSwitchPill
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import kotlinx.coroutines.delay
@@ -396,13 +397,14 @@ fun QuizScreen(
         }
         val correctAnswerId = question.answerIds.getOrNull(question.correctAnswerIndex).orEmpty()
 
+        val windowInfo = LocalResponsiveWindow.current
         Box(modifier = modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding)
             ) {
                 // ── Header Bar ───────────────────────────────────────────────
                 Row(
@@ -501,12 +503,15 @@ fun QuizScreen(
                     elevation = 4
                 ) {
                     Column(modifier = Modifier.padding(18.dp)) {
-                        // Official Road-Sign Image Display
+                        // Official Road-Sign Image Display (responsive height for landscape & tablets)
                         if (question.imageRes != null) {
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(140.dp),
+                                    .heightIn(
+                                        min = if (windowInfo.isCompactHeight) 104.dp else 132.dp,
+                                        max = if (windowInfo.isCompactHeight) 132.dp else 196.dp
+                                    ),
                                 shape = RoundedCornerShape(12.dp),
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
@@ -637,7 +642,7 @@ fun QuizScreen(
                         enabled = selectedOptionId.isNotBlank(),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .heightIn(min = 54.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
                             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
@@ -774,7 +779,7 @@ fun QuizScreen(
                         enabled = currentQuestionIndex > 0,
                         modifier = Modifier
                             .weight(1f)
-                            .height(54.dp),
+                            .heightIn(min = 52.dp),
                         shape = RoundedCornerShape(14.dp)
                     ) {
                         Icon(
@@ -805,7 +810,7 @@ fun QuizScreen(
                         enabled = isNextEnabled,
                         modifier = Modifier
                             .weight(1.2f)
-                            .height(54.dp),
+                            .heightIn(min = 52.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                         shape = RoundedCornerShape(14.dp)
                     ) {

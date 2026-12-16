@@ -121,12 +121,13 @@ fun DashboardScreen(
     }
     val allModulesFinished = completedModuleIds.size >= totalModules && totalModules > 0
 
+    val windowInfo = LocalResponsiveWindow.current
     if (isLoadingData && userProgress == null) {
         Column(
             modifier = modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(Dimens.dashboardHorizontalPadding),
+                .padding(windowInfo.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
         ) {
             Spacer(modifier = Modifier.height(Dimens.spacingMedium))
@@ -146,7 +147,7 @@ fun DashboardScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // ── 1. Welcome Message & Municipal Header ───────────────────────────
@@ -330,36 +331,89 @@ fun DashboardScreen(
                 Spacer(modifier = Modifier.height(Dimens.titleToDescriptionSpacing))
 
                 DashboardCard {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = Dimens.spacingMedium, horizontal = Dimens.spacingSmall),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        StatCell(
-                            label = "Modules Done",
-                            value = "$completedModulesCount / $totalModules",
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        StatDivider()
-                        StatCell(
-                            label = "Passed Exams",
-                            value = "$passedQuizzesCount",
-                            color = EmeraldGreen
-                        )
-                        StatDivider()
-                        StatCell(
-                            label = "Simulations",
-                            value = "$scenariosCompleted",
-                            color = BadgeGold
-                        )
-                        StatDivider()
-                        StatCell(
-                            label = "Items Correct",
-                            value = "$totalQuestionsMastered",
-                            color = MaterialTheme.colorScheme.secondary
-                        )
+                    if (windowInfo.fourStatColumns >= 4) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = Dimens.spacingMedium, horizontal = Dimens.spacingSmall),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            StatCell(
+                                label = "Modules Done",
+                                value = "$completedModulesCount / $totalModules",
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            StatDivider()
+                            StatCell(
+                                label = "Passed Exams",
+                                value = "$passedQuizzesCount",
+                                color = EmeraldGreen
+                            )
+                            StatDivider()
+                            StatCell(
+                                label = "Simulations",
+                                value = "$scenariosCompleted",
+                                color = BadgeGold
+                            )
+                            StatDivider()
+                            StatCell(
+                                label = "Items Correct",
+                                value = "$totalQuestionsMastered",
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
+                    } else {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(windowInfo.cardPadding),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                    StatCell(
+                                        label = "Modules Done",
+                                        value = "$completedModulesCount / $totalModules",
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                                StatDivider()
+                                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                    StatCell(
+                                        label = "Passed Exams",
+                                        value = "$passedQuizzesCount",
+                                        color = EmeraldGreen
+                                    )
+                                }
+                            }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                    StatCell(
+                                        label = "Simulations",
+                                        value = "$scenariosCompleted",
+                                        color = BadgeGold
+                                    )
+                                }
+                                StatDivider()
+                                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                    StatCell(
+                                        label = "Items Correct",
+                                        value = "$totalQuestionsMastered",
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -652,16 +706,22 @@ fun DashboardScreen(
 
                         Spacer(modifier = Modifier.height(12.dp))
 
-                        // Category Chips
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            SignCategoryChip("🛑 Regulatory", MaterialTheme.colorScheme.error.copy(alpha = 0.1f), MaterialTheme.colorScheme.error, Modifier.weight(1f))
-                            SignCategoryChip("⚠️ Warning", AmberYellow.copy(alpha = 0.15f), AmberYellow, Modifier.weight(1f))
-                            SignCategoryChip("ℹ️ Guide", InfoBlue.copy(alpha = 0.15f), InfoBlue, Modifier.weight(1f))
-                            SignCategoryChip("🛣️ Highway", EmeraldGreen.copy(alpha = 0.15f), EmeraldGreen, Modifier.weight(1f))
-                        }
+                        // Category Chips (2×2 on compact phones, 4×1 on medium/expanded viewports)
+                        ResponsiveFourItemGrid(
+                            spacing = 8.dp,
+                            first = { mod ->
+                                SignCategoryChip("🛑 Regulatory", MaterialTheme.colorScheme.error.copy(alpha = 0.1f), MaterialTheme.colorScheme.error, mod)
+                            },
+                            second = { mod ->
+                                SignCategoryChip("⚠️ Warning", AmberYellow.copy(alpha = 0.15f), AmberYellow, mod)
+                            },
+                            third = { mod ->
+                                SignCategoryChip("ℹ️ Guide", InfoBlue.copy(alpha = 0.15f), InfoBlue, mod)
+                            },
+                            fourth = { mod ->
+                                SignCategoryChip("🛣️ Highway", EmeraldGreen.copy(alpha = 0.15f), EmeraldGreen, mod)
+                            }
+                        )
 
                         Spacer(modifier = Modifier.height(14.dp))
 
@@ -842,13 +902,17 @@ private fun AssessmentLevelPill(
             Text(
                 text = title,
                 style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                color = color
+                color = color,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -868,10 +932,12 @@ private fun SignCategoryChip(
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
             color = textColor,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(vertical = 4.dp, horizontal = 2.dp)
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(vertical = 6.dp, horizontal = 6.dp)
         )
     }
 }
@@ -892,7 +958,9 @@ private fun StatCell(
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
