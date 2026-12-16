@@ -162,7 +162,8 @@ fun AuditLogItem(
 @Composable
 fun AuditDetailPanel(
     log: AuditLog,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onRemove: (() -> Unit)? = null
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -308,6 +309,19 @@ fun AuditDetailPanel(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (onRemove != null) {
+                Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+                OutlinedButton(
+                    onClick = onRemove,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = TrafficRed
+                    ),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, TrafficRed.copy(alpha = 0.5f))
+                ) {
+                    Text("Remove from Timeline")
+                }
+            }
         }
     }
 }

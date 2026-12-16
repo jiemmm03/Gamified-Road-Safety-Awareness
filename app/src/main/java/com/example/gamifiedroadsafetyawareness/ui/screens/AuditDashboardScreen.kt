@@ -442,7 +442,11 @@ fun AuditDashboardScreen(
     selectedLog?.let { log ->
         AuditDetailPanel(
             log = log,
-            onDismiss = { selectedLog = null }
+            onDismiss = { selectedLog = null },
+            onRemove = {
+                allLogs = allLogs.filterNot { it.auditId == log.auditId }
+                selectedLog = null
+            }
         )
     }
 }

@@ -109,7 +109,12 @@ fun AdminAnswerReviewScreen(
 
     // User drill-down data
     var searchQuery by remember { mutableStateOf("") }
-    val allUsers = remember { authManager.getAllAccounts().filter { it.role == "USER" } }
+    val localUsers = remember { authManager.getAllAccounts().filter { it.role.equals("USER", ignoreCase = true) } }
+    var cloudUsers by remember { mutableStateOf<List<com.example.gamifiedroadsafetyawareness.model.UserAccount>>(emptyList()) }
+    val allUsers = remember(localUsers, cloudUsers) {
+        val localSet = localUsers.map { it.username.lowercase() }.toSet()
+        localUsers + cloudUsers.filter { it.username.lowercase() !in localSet }
+    }
     val filteredUsers = remember(allUsers, searchQuery) {
         if (searchQuery.isBlank()) allUsers
         else allUsers.filter { it.username.contains(searchQuery, ignoreCase = true) }
@@ -129,7 +134,40 @@ fun AdminAnswerReviewScreen(
 
     // Load dashboard on start
     LaunchedEffect(Unit) {
-        globalStats = xpManager.getGlobalAnswerStats()
+        val localStats = xpManager.getGlobalAnswerStats()
+        if (localStats.totalAttempts > 0) {
+            globalStats = localStats
+        } else {
+            val cloudStats = try {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val sync = com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance()
+                    cloudUsers = sync.getCloudUsers().map { cu ->
+                        com.example.gamifiedroadsafetyawareness.model.UserAccount(
+                            username = cu.username,
+                            passwordHash = "",
+                            role = com.example.gamifiedroadsafetyawareness.auth.UserRole.fromRoleString(cu.role).backendValue,
+                            displayName = cu.displayName.ifBlank { cu.username },
+                            permissions = emptySet(),
+                            createdAt = cu.lastLoginAt,
+                            isActive = true
+                        )
+                    }
+                    val attempts = sync.getCloudQuizAttempts(limit = 50)
+                    val totalAnswers = attempts.sumOf { it.totalQuestions }
+                    val totalCorrect = attempts.sumOf { it.score }
+                    val totalIncorrect = (totalAnswers - totalCorrect).coerceAtLeast(0)
+                    GlobalAnswerStatsRow(
+                        totalAttempts = attempts.size,
+                        totalAnswers = totalAnswers,
+                        correctAnswers = totalCorrect,
+                        incorrectAnswers = totalIncorrect
+                    )
+                }
+            } catch (_: Exception) {
+                localStats
+            }
+            globalStats = cloudStats
+        }
         incorrectAnalytics = xpManager.getIncorrectAnswerAnalytics()
     }
 

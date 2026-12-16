@@ -89,9 +89,15 @@ fun AdminDashboardScreen(
 ) {
     // ── 1. Real account records ─────────────────────────────────────────────
     var dashboardRefreshTrigger by remember { mutableIntStateOf(0) }
-    val allAccounts = remember(dashboardRefreshTrigger) { authManager.getAllAccounts() }
+    val localAccounts = remember(dashboardRefreshTrigger) { authManager.getAllAccounts() }
+    var cloudAccounts by remember { mutableStateOf<List<UserAccount>>(emptyList()) }
+    val allAccounts = remember(localAccounts, cloudAccounts) {
+        val localSet = localAccounts.map { it.username.trim().lowercase() }.toSet()
+        val extra = cloudAccounts.filter { it.username.trim().lowercase() !in localSet }
+        localAccounts + extra
+    }
     val learnerAccounts = remember(allAccounts) {
-        allAccounts.filter { it.role == "USER" }
+        allAccounts.filter { it.role.equals("USER", ignoreCase = true) }
     }
     val totalRegisteredLearners = learnerAccounts.size
     val learnerUsernames = remember(learnerAccounts) {
@@ -113,7 +119,53 @@ fun AdminDashboardScreen(
         if (xpManager != null) {
             try {
                 allProgress = xpManager.getAllUsersProgress()
-                allQuizAttempts = xpManager.getAllQuizAttempts()
+                val localAttempts = xpManager.getAllQuizAttempts()
+                val cloudAttempts = try {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        val sync = com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance()
+                        cloudAccounts = sync.getCloudUsers().map { cu ->
+                            UserAccount(
+                                username = cu.username,
+                                passwordHash = "",
+                                role = com.example.gamifiedroadsafetyawareness.auth.UserRole.fromRoleString(cu.role).backendValue,
+                                displayName = cu.displayName.ifBlank { cu.username },
+                                permissions = emptySet(),
+                                createdAt = cu.lastLoginAt,
+                                isActive = true
+                            )
+                        }
+                        sync.getCloudQuizAttempts(limit = 50).map { q ->
+                            val pct = if (q.totalQuestions > 0) (q.score * 100) / q.totalQuestions else 0
+                            QuizAttemptEntity(
+                                userId = q.userId,
+                                moduleId = "",
+                                quizId = q.quizId,
+                                quizTitle = q.quizId,
+                                difficulty = "",
+                                attemptNumber = 1,
+                                totalQuestions = q.totalQuestions,
+                                correctCount = q.score,
+                                incorrectCount = (q.totalQuestions - q.score).coerceAtLeast(0),
+                                unansweredCount = 0,
+                                scorePercent = pct,
+                                passed = q.passed,
+                                xpEarned = 0,
+                                bestComboStreak = 0,
+                                leveledUp = false,
+                                levelAfter = 1,
+                                timeSpentSeconds = 0,
+                                timeChallengeCompleted = false,
+                                startedAt = q.timestamp,
+                                completedAt = q.timestamp
+                            )
+                        }
+                    }
+                } catch (_: Exception) {
+                    emptyList()
+                }
+                val localKeys = localAttempts.map { "${it.userId}_${it.quizId}_${it.completedAt}" }.toSet()
+                val extraAttempts = cloudAttempts.filter { "${it.userId}_${it.quizId}_${it.completedAt}" !in localKeys }
+                allQuizAttempts = (localAttempts + extraAttempts).sortedByDescending { it.completedAt }
             } catch (_: Exception) {
                 allProgress = emptyList()
                 allQuizAttempts = emptyList()
