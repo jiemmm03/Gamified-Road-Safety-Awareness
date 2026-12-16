@@ -577,8 +577,14 @@ fun CloudMonitoringScreen(
                         DetailInfoRow(label = "📱 Mobile Device", value = user.deviceInfo.ifBlank { "Unknown Android Phone" })
                         DetailInfoRow(label = "🔢 Total Sessions", value = "${user.loginCount} logins recorded")
                         if (user.lastLoginAt > 0) {
-                            val df = SimpleDateFormat("MMM dd, yyyy · hh:mm:ss a", Locale.getDefault())
-                            DetailInfoRow(label = "🕒 Last Seen", value = df.format(Date(user.lastLoginAt)))
+                            val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
+                            DetailInfoRow(
+                                label = "🕒 Last Seen",
+                                value = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTimeWithSeconds(
+                                    user.lastLoginAt,
+                                    dateTimeState
+                                )
+                            )
                         }
                     }
                 }
@@ -762,7 +768,7 @@ private fun CloudUserCard(
     user: CloudUserStatus,
     onClick: () -> Unit
 ) {
-    val timeFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm a", Locale.getDefault()) }
+    val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
 
     Surface(
         modifier = Modifier
@@ -849,7 +855,7 @@ private fun CloudUserCard(
                 }
                 if (user.lastLoginAt > 0) {
                     Text(
-                        text = "Last active: ${timeFormat.format(Date(user.lastLoginAt))}",
+                        text = "Last active: ${com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(user.lastLoginAt, dateTimeState)}",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -881,7 +887,7 @@ private fun CloudUserCard(
 
 @Composable
 private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
-    val timeFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm a", Locale.getDefault()) }
+    val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
     val statusColor = if (quiz.passed) EmeraldGreen else TrafficRed
 
     Surface(
@@ -957,7 +963,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
                 }
 
                 Text(
-                    text = timeFormat.format(Date(quiz.timestamp)),
+                    text = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(quiz.timestamp, dateTimeState),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                 )
@@ -968,7 +974,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
 
 @Composable
 private fun CloudLoginCard(login: CloudLoginEntry) {
-    val timeFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm:ss a", Locale.getDefault()) }
+    val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
     val isSuccess = login.status == "SUCCESS"
     val isLogout = login.eventType == "LOGOUT"
 
@@ -1062,7 +1068,7 @@ private fun CloudLoginCard(login: CloudLoginEntry) {
                 }
 
                 Text(
-                    text = timeFormat.format(Date(login.timestamp)),
+                    text = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTimeWithSeconds(login.timestamp, dateTimeState),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                 )

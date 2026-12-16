@@ -5,6 +5,7 @@ import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -151,16 +152,19 @@ fun AdminUserManagementScreen(
                 .background(MaterialTheme.colorScheme.background)
         ) {
             Spacer(modifier = Modifier.height(8.dp))
-            FlowRow(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = windowInfo.horizontalPadding),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                FlowRow(
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     FilterChip(
                         selected = selectedTab == AdminUserTab.ACCOUNTS,
@@ -175,6 +179,7 @@ fun AdminUserManagementScreen(
                 }
 
                 if (selectedTab == AdminUserTab.ACCOUNTS) {
+                    Spacer(modifier = Modifier.width(8.dp))
                     FilledTonalButton(
                         onClick = { showRegisterUserDialog = true },
                         shape = AppShapeTokens.Button,
@@ -204,9 +209,10 @@ fun AdminUserManagementScreen(
                     }
 
                     item {
-                        FlowRow(
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             FilterChip(
                                 selected = roleFilter == null,
@@ -227,9 +233,10 @@ fun AdminUserManagementScreen(
                     }
 
                     item {
-                        FlowRow(
+                        Row(
+                            modifier = Modifier.horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             FilterChip(
                                 selected = statusFilter == null,

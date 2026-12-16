@@ -1122,6 +1122,7 @@ class FirebaseSyncManager {
      */
     @Synchronized
     fun listenToAppConfig() {
+        listenToDateTimeConfig()
         if (appConfigRegistration != null) return
         try {
             appConfigRegistration = firestore.collection("system_settings").document("app_config")
@@ -1139,6 +1140,61 @@ class FirebaseSyncManager {
                 }
         } catch (e: Exception) {
             Log.w(tag, "Failed to attach app config listener: ${e.message}")
+        }
+    }
+
+    private var dateTimeConfigRegistration: com.google.firebase.firestore.ListenerRegistration? = null
+
+    /**
+     * Real-time sync listener for central Date & Time configuration from system_settings/datetime_config.
+     */
+    @Synchronized
+    fun listenToDateTimeConfig() {
+        if (dateTimeConfigRegistration != null) return
+        try {
+            dateTimeConfigRegistration = firestore.collection("system_settings").document("datetime_config")
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "DateTime config listen error: ${error.message}")
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null && snapshot.exists()) {
+                        val remote = com.example.gamifiedroadsafetyawareness.model.DateTimeState(
+                            timezoneId = snapshot.getString("timezoneId")
+                                ?: com.example.gamifiedroadsafetyawareness.model.DateTimeService.DEFAULT_TIMEZONE_ID,
+                            demoEnabled = snapshot.getBoolean("demoEnabled") ?: false,
+                            demoOffsetMillis = snapshot.getLong("demoOffsetMillis") ?: 0L,
+                            updatedBy = snapshot.getString("updatedBy") ?: "",
+                            updatedAtUtc = snapshot.getLong("updatedAtUtc") ?: 0L
+                        )
+                        com.example.gamifiedroadsafetyawareness.model.DateTimeService.applyRemoteState(remote)
+                    }
+                }
+        } catch (e: Exception) {
+            Log.w(tag, "Failed to attach datetime config listener: ${e.message}")
+        }
+    }
+
+    /**
+     * Persists centralized Date & Time configuration to Cloud Firestore (system_settings/datetime_config).
+     */
+    fun saveDateTimeConfig(state: com.example.gamifiedroadsafetyawareness.model.DateTimeState) {
+        try {
+            val payload = hashMapOf(
+                "timezoneId" to state.timezoneId,
+                "demoEnabled" to state.demoEnabled,
+                "demoOffsetMillis" to state.demoOffsetMillis,
+                "updatedBy" to state.updatedBy,
+                "updatedAtUtc" to state.updatedAtUtc,
+                "serverUpdatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+            )
+            firestore.collection("system_settings").document("datetime_config")
+                .set(payload, SetOptions.merge())
+                .addOnFailureListener { e ->
+                    Log.w(tag, "Failed to save datetime config: ${e.message}")
+                }
+        } catch (e: Exception) {
+            Log.w(tag, "Failed to save datetime config: ${e.message}")
         }
     }
 

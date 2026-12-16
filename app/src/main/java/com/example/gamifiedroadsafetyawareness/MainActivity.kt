@@ -21,6 +21,7 @@ class MainActivity : ComponentActivity() {
         splashScreen.setKeepOnScreenCondition { keepSystemSplash }
 
         super.onCreate(savedInstanceState)
+        com.example.gamifiedroadsafetyawareness.model.DateTimeService.init(applicationContext)
         FirebaseInitializer.ensureInitialized(applicationContext)
         enableEdgeToEdge()
         setContent {

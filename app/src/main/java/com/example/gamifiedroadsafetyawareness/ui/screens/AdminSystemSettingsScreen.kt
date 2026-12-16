@@ -418,6 +418,138 @@ fun AdminSystemSettingsScreen(
             }
         }
 
+        // ── 8b. Centralized Date & Time / Demo Adjustment ───────────────────────
+        item {
+            val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
+            var demoDateInput by remember { mutableStateOf("2026-12-04") }
+            var demoTimeInput by remember { mutableStateOf("22:33") }
+            var dateTimeError by remember { mutableStateOf<String?>(null) }
+
+            Text(
+                text = "Centralized Date & Time",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            AppCard(modifier = Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "Timezone: ${dateTimeState.timezoneId} • Mode: ${if (dateTimeState.demoEnabled) "DEMO" else "LIVE"}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = if (dateTimeState.demoEnabled) AmberYellow else EmeraldGreen
+                    )
+                    Text(
+                        text = "Display Now: ${com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(com.example.gamifiedroadsafetyawareness.model.DateTimeService.actualNowMillis(), dateTimeState)}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlinedTextField(
+                            value = demoDateInput,
+                            onValueChange = { demoDateInput = it; dateTimeError = null },
+                            label = { Text("Demo Date (YYYY-MM-DD)") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f)
+                        )
+                        OutlinedTextField(
+                            value = demoTimeInput,
+                            onValueChange = { demoTimeInput = it; dateTimeError = null },
+                            label = { Text("Time (HH:MM)") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (dateTimeError != null) {
+                        Text(
+                            text = dateTimeError!!,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                try {
+                                    val parsedDate = java.time.LocalDate.parse(demoDateInput.trim())
+                                    val parsedTime = java.time.LocalTime.parse(demoTimeInput.trim())
+                                    val previousDesc = if (dateTimeState.demoEnabled) {
+                                        com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(
+                                            com.example.gamifiedroadsafetyawareness.model.DateTimeService.actualNowMillis(),
+                                            dateTimeState
+                                        )
+                                    } else {
+                                        "LIVE (${dateTimeState.timezoneId})"
+                                    }
+                                    val updated = com.example.gamifiedroadsafetyawareness.model.DateTimeService.setDemoDateTime(
+                                        parsedDate,
+                                        parsedTime,
+                                        currentAdminUsername
+                                    )
+                                    syncManager.saveDateTimeConfig(updated)
+                                    auditManager.logAction(
+                                        userId = currentAdminUsername,
+                                        fullName = currentAdminUsername,
+                                        username = currentAdminUsername,
+                                        role = "ADMIN",
+                                        actionType = ActionType.SYSTEM_SETTINGS_MODIFIED,
+                                        module = AuditModule.SYSTEM,
+                                        description = "Updated demo date/time from '$previousDesc' to '$demoDateInput $demoTimeInput (${updated.timezoneId})'",
+                                        result = AuditResult.SUCCESS,
+                                        riskLevel = RiskLevel.MEDIUM
+                                    )
+                                    Toast.makeText(context, "Demo date & time applied system-wide", Toast.LENGTH_SHORT).show()
+                                } catch (_: Exception) {
+                                    dateTimeError = "Use YYYY-MM-DD and HH:MM (24h) format"
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Apply Demo Time", maxLines = 1)
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                val previousDesc = if (dateTimeState.demoEnabled) {
+                                    com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(
+                                        com.example.gamifiedroadsafetyawareness.model.DateTimeService.actualNowMillis(),
+                                        dateTimeState
+                                    )
+                                } else {
+                                    "LIVE"
+                                }
+                                val updated = com.example.gamifiedroadsafetyawareness.model.DateTimeService.resetToActualTime(
+                                    currentAdminUsername
+                                )
+                                syncManager.saveDateTimeConfig(updated)
+                                auditManager.logAction(
+                                    userId = currentAdminUsername,
+                                    fullName = currentAdminUsername,
+                                    username = currentAdminUsername,
+                                    role = "ADMIN",
+                                    actionType = ActionType.SYSTEM_SETTINGS_MODIFIED,
+                                    module = AuditModule.SYSTEM,
+                                    description = "Restored actual system time from '$previousDesc'",
+                                    result = AuditResult.SUCCESS,
+                                    riskLevel = RiskLevel.MEDIUM
+                                )
+                                Toast.makeText(context, "Restored actual system time", Toast.LENGTH_SHORT).show()
+                            },
+                            enabled = dateTimeState.demoEnabled,
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Restore Actual", maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+
         // ── 9. Sticky Actions ───────────────────────────────────────────────────
         item {
             Spacer(modifier = Modifier.height(8.dp))

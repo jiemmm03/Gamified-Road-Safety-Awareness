@@ -227,7 +227,9 @@ fun AdminDashboardScreen(
     }
 
     val currentDateStr = remember {
-        SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault()).format(Date())
+        com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDate(
+            com.example.gamifiedroadsafetyawareness.model.DateTimeService.actualNowMillis()
+        )
     }
 
     val currentHour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
@@ -1077,7 +1079,7 @@ private fun AdminActivityRow(
     val resultColor = if (passed) EmeraldGreen else TrafficRed
     val formattedDateTime = remember(timestamp) {
         if (timestamp <= 0) "Recently"
-        else SimpleDateFormat("MMM d, yyyy • h:mm a", Locale.getDefault()).format(Date(timestamp))
+        else com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(timestamp)
     }
     val userInitial = remember(userName) {
         userName.firstOrNull()?.uppercaseChar()?.toString() ?: "U"
