@@ -48,12 +48,15 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.SimulationAssetRegistry
+import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.util.Locale
-import java.io.InputStream
 
 // RoadSafe AI Navy & Gold Palette
 private val RoadSafeNavyDark = Color(0xFF0A1628)
@@ -77,12 +80,7 @@ object ScenarioAssetLoader {
             memoryCache[cacheKey]?.let { return it }
         }
 
-        val candidatePaths = listOf(
-            String.format(Locale.US, "scenarios/scenario_%02d.jpg", scenarioNumber),
-            String.format(Locale.US, "scenarios/scenario_%d.jpg", scenarioNumber),
-            String.format(Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber),
-            String.format(Locale.US, "scenarios/scenario_%02d.png", scenarioNumber)
-        )
+        val candidatePaths = listOf(SimulationAssetRegistry.posterAssetPath(scenarioNumber))
 
         for (path in candidatePaths) {
             try {
@@ -117,37 +115,33 @@ object ScenarioAssetLoader {
         }
         return null
     }
+}
 
-    fun hasVideoAsset(context: Context, scenarioNumber: Int): Boolean {
-        val candidatePaths = listOf(
-            String.format(Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber),
-            String.format(Locale.US, "demonstrations/scenario_%d.mp4", scenarioNumber)
-        )
-        for (path in candidatePaths) {
-            try {
-                context.assets.open(path).use { return true }
-            } catch (_: Throwable) {
-                // Not found
-            }
-        }
-        return false
-    }
-
-    fun getVideoAssetUri(context: Context, scenarioNumber: Int): Uri? {
-        val candidatePaths = listOf(
-            String.format(Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber),
-            String.format(Locale.US, "demonstrations/scenario_%d.mp4", scenarioNumber)
-        )
-        for (path in candidatePaths) {
-            try {
-                context.assets.open(path).use {
-                    return Uri.parse("asset:///$path")
+/**
+ * Pauses [player] while the host Activity is stopped (app in background / screen off) and resumes
+ * it on return if it was playing. Prevents video decoding from draining battery off-screen.
+ */
+@Composable
+internal fun PausePlayerWhenBackgrounded(player: Player?) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(player, lifecycleOwner) {
+        if (player == null) return@DisposableEffect onDispose {}
+        var resumeOnStart = false
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_STOP -> {
+                    resumeOnStart = player.playWhenReady
+                    player.pause()
                 }
-            } catch (_: Throwable) {
-                // Next
+                Lifecycle.Event.ON_START -> if (resumeOnStart) {
+                    resumeOnStart = false
+                    player.play()
+                }
+                else -> Unit
             }
         }
-        return null
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 }
 
@@ -168,10 +162,16 @@ fun Media3SimulationVideoPlayer(
     isProperManeuver: Boolean,
     isFilipino: Boolean,
     modifier: Modifier = Modifier,
-    fallbackContent: (@Composable () -> Unit)? = null
+    fallbackContent: (@Composable () -> Unit)? = null,
+    /** When true the player stays paused (e.g. while a full-screen demonstration dialog covers it). */
+    playbackSuspended: Boolean = false
 ) {
     val context = LocalContext.current
     val metadata = remember(scenarioNumber) { SimulationAssetRegistry.getMetadata(scenarioNumber) }
+    // Bird's-eye instructional animation (not recorded footage): captions come from its own steps.
+    val diagram = remember(scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[scenarioNumber]
+    }
 
     var isFullscreen by remember { mutableStateOf(false) }
     var isMuted by remember { mutableStateOf(false) }
@@ -188,8 +188,16 @@ fun Media3SimulationVideoPlayer(
     LaunchedEffect(scenarioNumber, isProperManeuver, retryCounter) {
         isVideoReady = false
         videoError = false
+        // Clear first: the re-resolved URI is usually equal to the old one, and the player below is
+        // keyed on it, so without this a retry would keep the player that failed.
+        resolvedUri = null
         val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
-        resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver)
+        if (demo == null) {
+            resolvedUri = null
+            videoError = true
+        } else {
+            resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver, forceRefresh = retryCounter > 0)
+        }
     }
 
     // Prepare ExoPlayer instance if video asset is present
@@ -206,6 +214,12 @@ fun Media3SimulationVideoPlayer(
         } catch (_: Exception) {
             null
         }
+    }
+
+    PausePlayerWhenBackgrounded(exoPlayer)
+
+    LaunchedEffect(playbackSuspended, exoPlayer) {
+        if (playbackSuspended) exoPlayer?.pause()
     }
 
     // Attach ExoPlayer listener and progress polling
@@ -304,20 +318,24 @@ fun Media3SimulationVideoPlayer(
 
     // Current phase calculation (4 phases: 0-3s approach, 3-7s hazard, 7-17s maneuver, 17-25s legal)
     val progressRatio = (currentPositionMs.toFloat() / totalDurationMs.toFloat()).coerceIn(0f, 1f)
-    val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata) {
+    val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata, diagram) {
+        if (diagram != null) {
+            val step = diagram.steps.lastOrNull { currentPositionMs >= it.startMs } ?: diagram.steps.first()
+            return@remember step.captionEn
+        }
         when {
-            progressRatio < 0.20f -> if (isFilipino) metadata.step1CaptionFil else metadata.step1CaptionEn
-            progressRatio < 0.50f -> if (isFilipino) metadata.hazardIdentifiedFil else metadata.hazardIdentified
+            progressRatio < 0.20f -> if (isFilipino) metadata.step1CaptionFil.ifBlank { metadata.step1CaptionEn } else metadata.step1CaptionEn
+            progressRatio < 0.50f -> if (isFilipino) metadata.hazardIdentifiedFil.ifBlank { metadata.hazardIdentified } else metadata.hazardIdentified
             progressRatio < 0.85f -> {
                 if (isProperManeuver) {
-                    if (isFilipino) metadata.step2CaptionFil else metadata.step2CaptionEn
+                    if (isFilipino) metadata.step2CaptionFil.ifBlank { metadata.step2CaptionEn } else metadata.step2CaptionEn
                 } else {
-                    if (isFilipino) metadata.unsafeConsequenceSummaryFil else metadata.unsafeConsequenceSummary
+                    if (isFilipino) metadata.unsafeConsequenceSummaryFil.ifBlank { metadata.unsafeConsequenceSummary } else metadata.unsafeConsequenceSummary
                 }
             }
             else -> {
                 if (isProperManeuver) {
-                    if (isFilipino) metadata.step3CaptionFil else metadata.step3CaptionEn
+                    if (isFilipino) metadata.step3CaptionFil.ifBlank { metadata.step3CaptionEn } else metadata.step3CaptionEn
                 } else {
                     if (isFilipino) "Babala: Ang maling aksyon ay labag sa ${metadata.legalReferenceFil}" else "Safety Alert: Unsafe maneuver violates ${metadata.legalReference}"
                 }
@@ -459,7 +477,7 @@ fun Media3SimulationVideoPlayer(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
-                                onClick = { retryCounter++ },
+                                onClick = { resolvedUri = null; retryCounter++ },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoadSafeGold, contentColor = RoadSafeNavyDark)
                             ) {
                                 Text(text = if (isFilipino) "Subukang Muli" else "Retry Playback", fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -505,7 +523,11 @@ fun Media3SimulationVideoPlayer(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = if (isProperManeuver) "PROPER 3D DEMO • #%02d".format(scenarioNumber) else "HAZARD REPLAY • #%02d".format(scenarioNumber),
+                                text = when {
+                                    !isProperManeuver -> "HAZARD REPLAY • #%02d".format(scenarioNumber)
+                                    diagram != null -> "CORRECT WAY • ANIMATION • #%02d".format(scenarioNumber)
+                                    else -> "PROPER 3D DEMO • #%02d".format(scenarioNumber)
+                                },
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
@@ -764,6 +786,7 @@ fun Media3SimulationVideoPlayer(
                     .fillMaxSize()
                     .background(Color.Black)
             ) {
+                SecureDialogWindowEffect(enabled = true)
                 content(true)
             }
         }

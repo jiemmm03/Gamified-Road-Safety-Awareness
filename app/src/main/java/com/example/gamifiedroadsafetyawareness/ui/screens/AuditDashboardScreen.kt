@@ -28,6 +28,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.InfoBlue
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -83,11 +84,53 @@ fun AuditDashboardScreen(
                 CategoryFilter.SYSTEM -> Module.SYSTEM
             }
             val filtered = withContext(Dispatchers.IO) {
-                auditManager.searchAndFilterLogs(
+                val localLogs = auditManager.searchAndFilterLogs(
                     query = searchQuery,
                     module = moduleFilter,
                     username = filterUsername
                 )
+                val cloudLogs = try {
+                    val sync = com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance()
+                    val loginLogs = sync.getRecentCloudLogins(limit = 50).map { login ->
+                        AuditLog(
+                            timestampUtc = login.timestamp,
+                            userId = login.username,
+                            fullName = login.username,
+                            username = login.username,
+                            role = login.role,
+                            actionType = ActionType.LOGIN,
+                            module = Module.AUTHENTICATION,
+                            description = "Cloud login (${login.role})",
+                            result = AuditResult.SUCCESS,
+                            riskLevel = RiskLevel.LOW
+                        )
+                    }
+                    val quizLogs = sync.getCloudQuizAttempts(limit = 50).map { quiz ->
+                        AuditLog(
+                            timestampUtc = quiz.timestamp,
+                            userId = quiz.userId,
+                            fullName = quiz.userId,
+                            username = quiz.userId,
+                            role = "USER",
+                            actionType = ActionType.QUIZ_COMPLETED,
+                            module = Module.CONTENT_DATA,
+                            description = "Completed quiz/simulation (${quiz.score}/${quiz.totalQuestions})",
+                            result = AuditResult.SUCCESS,
+                            riskLevel = RiskLevel.LOW
+                        )
+                    }
+                    (loginLogs + quizLogs).filter { log ->
+                        val matchesModule = moduleFilter == null || log.module == moduleFilter
+                        val matchesUser = filterUsername == null || log.username.equals(filterUsername, ignoreCase = true)
+                        val matchesQuery = searchQuery.isBlank() ||
+                            log.username.contains(searchQuery, ignoreCase = true) ||
+                            log.description.contains(searchQuery, ignoreCase = true)
+                        matchesModule && matchesUser && matchesQuery
+                    }
+                } catch (_: Exception) {
+                    emptyList()
+                }
+                (localLogs + cloudLogs).sortedByDescending { it.timestampUtc }
             }
             // Additional client-side filter for Quizzes (quiz-specific action types within CONTENT_DATA)
             allLogs = if (selectedCategory == CategoryFilter.QUIZZES) {
@@ -134,6 +177,7 @@ fun AuditDashboardScreen(
     val userActions = allLogs.count { it.module == Module.USER_MANAGEMENT }
     val moduleActions = allLogs.count { it.module == Module.CONTENT_DATA }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -178,7 +222,7 @@ fun AuditDashboardScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = Dimens.dashboardHorizontalPadding),
+                .padding(horizontal = windowInfo.horizontalPadding),
             contentPadding = PaddingValues(vertical = Dimens.spacingMedium)
         ) {
             // ── Subtitle ────────────────────────────────────────────────────
@@ -398,7 +442,11 @@ fun AuditDashboardScreen(
     selectedLog?.let { log ->
         AuditDetailPanel(
             log = log,
-            onDismiss = { selectedLog = null }
+            onDismiss = { selectedLog = null },
+            onRemove = {
+                allLogs = allLogs.filterNot { it.auditId == log.auditId }
+                selectedLog = null
+            }
         )
     }
 }

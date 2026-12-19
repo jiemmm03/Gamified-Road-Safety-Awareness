@@ -527,7 +527,9 @@ object SimulationLocalization {
 
     fun getLocalizedScenario(scenario: SimulationScenario, isFilipino: Boolean): SimulationScenario {
         if (!isFilipino) return scenario
-        val translation = scenarioTranslations[scenario.scenarioNumber] ?: return scenario
+        val translation = scenarioTranslations[scenario.scenarioNumber]
+            ?: Sim40Localization.translations[scenario.scenarioNumber]
+            ?: return scenario
 
         val localizedOptions = scenario.options.map { option ->
             val descFil = translation.optionDescriptionsFil[option.id] ?: option.description

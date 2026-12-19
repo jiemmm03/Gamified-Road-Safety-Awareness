@@ -17,10 +17,11 @@ import java.util.Locale
 @Composable
 fun ProvideLocalizedContext(languageCode: String, content: @Composable () -> Unit) {
     val baseContext = LocalContext.current
-    val localizedContext = remember(baseContext, languageCode) {
+    val baseConfiguration = androidx.compose.ui.platform.LocalConfiguration.current
+    val localizedContext = remember(baseContext, baseConfiguration, languageCode) {
         val locale = Locale.forLanguageTag(languageCode)
         Locale.setDefault(locale)
-        val configuration = Configuration(baseContext.resources.configuration).apply {
+        val configuration = Configuration(baseConfiguration).apply {
             setLocale(locale)
             setLayoutDirection(locale)
         }

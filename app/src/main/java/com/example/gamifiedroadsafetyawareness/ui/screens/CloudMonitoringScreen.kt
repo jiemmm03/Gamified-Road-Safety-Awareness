@@ -10,8 +10,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -144,6 +146,7 @@ fun CloudMonitoringScreen(
     val onlineCount = remember(cloudUsers) { cloudUsers.count { it.isOnline } }
     val failedAttempts = remember(cloudLogins) { cloudLogins.count { it.eventType == "FAILED_LOGIN" } }
 
+    val windowInfo = LocalResponsiveWindow.current
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -200,7 +203,7 @@ fun CloudMonitoringScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
-                .padding(horizontal = Dimens.dashboardHorizontalPadding),
+                .padding(horizontal = windowInfo.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing),
             contentPadding = PaddingValues(vertical = Dimens.spacingMedium)
         ) {
@@ -277,43 +280,46 @@ fun CloudMonitoringScreen(
                             }
                         }
 
-                        // Metric Counter Row
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            CloudMetricBox(
-                                label = "ONLINE NOW",
-                                value = onlineCount.toString(),
-                                valueColor = EmeraldGreen,
-                                icon = Icons.Rounded.Wifi,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
-                                label = "PHONES",
-                                value = cloudUsers.size.toString(),
-                                valueColor = MaterialTheme.colorScheme.primary,
-                                icon = Icons.Rounded.PhoneAndroid,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
-                                label = "QUIZZES",
-                                value = cloudQuizzes.size.toString(),
-                                valueColor = InfoBlue,
-                                icon = Icons.Rounded.Quiz,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            CloudMetricBox(
-                                label = "ALERTS",
-                                value = failedAttempts.toString(),
-                                valueColor = if (failedAttempts > 0) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant,
-                                icon = Icons.Rounded.Security,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        // Metric Counter Grid (2×2 on compact phones, 4×1 on wide viewports)
+                        ResponsiveFourItemGrid(
+                            spacing = 8.dp,
+                            first = { mod ->
+                                CloudMetricBox(
+                                    label = "ONLINE NOW",
+                                    value = onlineCount.toString(),
+                                    valueColor = EmeraldGreen,
+                                    icon = Icons.Rounded.Wifi,
+                                    modifier = mod
+                                )
+                            },
+                            second = { mod ->
+                                CloudMetricBox(
+                                    label = "PHONES",
+                                    value = cloudUsers.size.toString(),
+                                    valueColor = MaterialTheme.colorScheme.primary,
+                                    icon = Icons.Rounded.PhoneAndroid,
+                                    modifier = mod
+                                )
+                            },
+                            third = { mod ->
+                                CloudMetricBox(
+                                    label = "QUIZZES",
+                                    value = cloudQuizzes.size.toString(),
+                                    valueColor = InfoBlue,
+                                    icon = Icons.Rounded.Quiz,
+                                    modifier = mod
+                                )
+                            },
+                            fourth = { mod ->
+                                CloudMetricBox(
+                                    label = "ALERTS",
+                                    value = failedAttempts.toString(),
+                                    valueColor = if (failedAttempts > 0) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    icon = Icons.Rounded.Security,
+                                    modifier = mod
+                                )
+                            }
+                        )
                     }
                 }
             }
@@ -493,6 +499,7 @@ fun CloudMonitoringScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(20.dp)
                     .navigationBarsPadding(),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -570,8 +577,14 @@ fun CloudMonitoringScreen(
                         DetailInfoRow(label = "📱 Mobile Device", value = user.deviceInfo.ifBlank { "Unknown Android Phone" })
                         DetailInfoRow(label = "🔢 Total Sessions", value = "${user.loginCount} logins recorded")
                         if (user.lastLoginAt > 0) {
-                            val df = SimpleDateFormat("MMM dd, yyyy · hh:mm:ss a", Locale.getDefault())
-                            DetailInfoRow(label = "🕒 Last Seen", value = df.format(Date(user.lastLoginAt)))
+                            val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
+                            DetailInfoRow(
+                                label = "🕒 Last Seen",
+                                value = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTimeWithSeconds(
+                                    user.lastLoginAt,
+                                    dateTimeState
+                                )
+                            )
                         }
                     }
                 }
@@ -755,7 +768,7 @@ private fun CloudUserCard(
     user: CloudUserStatus,
     onClick: () -> Unit
 ) {
-    val timeFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm a", Locale.getDefault()) }
+    val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
 
     Surface(
         modifier = Modifier
@@ -842,7 +855,7 @@ private fun CloudUserCard(
                 }
                 if (user.lastLoginAt > 0) {
                     Text(
-                        text = "Last active: ${timeFormat.format(Date(user.lastLoginAt))}",
+                        text = "Last active: ${com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(user.lastLoginAt, dateTimeState)}",
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
@@ -874,7 +887,7 @@ private fun CloudUserCard(
 
 @Composable
 private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
-    val timeFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm a", Locale.getDefault()) }
+    val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
     val statusColor = if (quiz.passed) EmeraldGreen else TrafficRed
 
     Surface(
@@ -950,7 +963,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
                 }
 
                 Text(
-                    text = timeFormat.format(Date(quiz.timestamp)),
+                    text = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(quiz.timestamp, dateTimeState),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                 )
@@ -961,7 +974,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
 
 @Composable
 private fun CloudLoginCard(login: CloudLoginEntry) {
-    val timeFormat = remember { SimpleDateFormat("MMM dd, yyyy · hh:mm:ss a", Locale.getDefault()) }
+    val dateTimeState by com.example.gamifiedroadsafetyawareness.model.DateTimeService.state.collectAsState()
     val isSuccess = login.status == "SUCCESS"
     val isLogout = login.eventType == "LOGOUT"
 
@@ -1055,7 +1068,7 @@ private fun CloudLoginCard(login: CloudLoginEntry) {
                 }
 
                 Text(
-                    text = timeFormat.format(Date(login.timestamp)),
+                    text = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTimeWithSeconds(login.timestamp, dateTimeState),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                 )

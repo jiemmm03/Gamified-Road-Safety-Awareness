@@ -1,5 +1,6 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -63,7 +64,7 @@ fun SimulationScreen(
     onSubmitDecision: ((DecisionOption) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
+    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsStateWithLifecycle()
     var sessionSeed by rememberSaveable { mutableLongStateOf(kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }) }
     var attemptRandomizeQuestions by rememberSaveable { mutableStateOf(true) }
     var attemptRandomizeChoices by rememberSaveable { mutableStateOf(true) }
@@ -99,7 +100,7 @@ fun SimulationScreen(
     var showExitConfirm by remember { mutableStateOf(false) }
     var isSimulationFinished by remember { mutableStateOf(false) }
 
-    // Session scoring state across all 20 scenarios
+    // Session scoring state across all scenarios
     var correctCount by remember { mutableIntStateOf(0) }
     val incorrectScenarios = remember { mutableStateListOf<SimulationScenario>() }
     val simulationAnswerRecords = remember { mutableStateListOf<QuestionAnswerRecord>() }
@@ -154,11 +155,12 @@ fun SimulationScreen(
                 onReturnHome = onBackClick
             )
         } else {
+            val windowInfo = LocalResponsiveWindow.current
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding)
             ) {
                 // Header Bar: Language Switcher Pill + Progress & Score
                 var decisionTimerLeft by remember(currentScenarioIndex, sessionSeed) {
@@ -226,7 +228,7 @@ fun SimulationScreen(
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "Scenario ${String.format("%02d", currentScenario.scenarioNumber)} of $totalScenarios",
+                            text = "Scenario ${currentScenarioIndex + 1} of $totalScenarios", // position in this (shuffled) session
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
@@ -255,12 +257,14 @@ fun SimulationScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                // 2. LARGE VISUAL SIMULATION IMAGE (Realistic Educational Driver POV Scene)
+                // 2. LARGE VISUAL SIMULATION IMAGE (Realistic Educational Driver POV Scene — responsive 16:9 bound)
                 VisualSimulationScene(
                     scenarioNumber = currentScenario.scenarioNumber,
+                    isFilipino = isFilipino,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(210.dp)
+                        .heightIn(min = 148.dp, max = windowInfo.simulationSceneMaxHeight)
+                        .aspectRatio(16f / 9f)
                         .clip(RoundedCornerShape(18.dp))
                         .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
                         .shadow(4.dp, RoundedCornerShape(18.dp))
@@ -344,6 +348,8 @@ fun SimulationScreen(
                     AppButton(
                         text = if (isFilipino) "Ipasa ang Desisyon" else "Submit Decision",
                         onClick = {
+                            // Two taps can arrive before recomposition removes this button: record the answer once.
+                            if (isDecisionSubmitted) return@AppButton
                             val option = selectedOption ?: return@AppButton
                             isDecisionSubmitted = true
                             val correctIndex = currentScenario.options.indexOfFirst { it.isCorrect }
@@ -390,13 +396,16 @@ fun SimulationScreen(
                             scenario = currentScenario,
                             chosenOption = chosen,
                             isFilipino = isFilipino,
-                            onNext = {
+                            onNext = onNext@{
+                                // Ignore a second tap (Continue button or the demo dialog's Continue) for the same
+                                // answer: it would skip a question or save the finished attempt twice.
+                                if (!isDecisionSubmitted || isSimulationFinished) return@onNext
                                 if (currentScenarioIndex < totalScenarios - 1) {
                                     currentScenarioIndex++
                                     selectedOption = null
                                     isDecisionSubmitted = false
                                 } else {
-                                    // Finished all 20 scenarios!
+                                    // Finished all scenarios!
                                     isSimulationFinished = true
                                     // Persist attempt record for Admin & Super Admin Monitoring
                                     if (username.isNotBlank() && xpManager != null) {
@@ -616,7 +625,14 @@ private fun AiFeedbackSection(
     val correctOption = remember(scenario) {
         scenario.options.firstOrNull { it.isCorrect } ?: scenario.options.first()
     }
-    var showFullDemoDialog by remember { mutableStateOf(false) }
+    // Only scenarios with their own recorded demonstration show one; never substitute another scenario's video.
+    val demo = remember(scenario.scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+            ?.takeIf { SimulationAssetRegistry.hasDemonstration(scenario.scenarioNumber) }
+    }
+    // Wrong answer: open the correct-driving demonstration automatically, once per question.
+    // Saveable so closing it isn't undone by recomposition or rotation; the button below reopens it.
+    var showFullDemoDialog by rememberSaveable(scenario.id) { mutableStateOf(!isCorrect && demo != null) }
 
     AppCard(
         modifier = Modifier.fillMaxWidth(),
@@ -689,6 +705,34 @@ private fun AiFeedbackSection(
             }
 
             Spacer(modifier = Modifier.height(10.dp))
+
+            // Explicit Correct Answer Banner when learner submits an incorrect choice (Phase 8 requirement)
+            if (!isCorrect) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = EmeraldGreen.copy(alpha = 0.12f),
+                    border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.45f)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text(
+                            text = if (isFilipino) "Tamang Sagot:" else "Correct Answer:",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = EmeraldGreen
+                        )
+                        Spacer(modifier = Modifier.height(3.dp))
+                        Text(
+                            text = correctOption.description,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            lineHeight = 19.sp
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+            }
 
             // Official Philippine Traffic Law Reference Banner
             val legalRef = if (isFilipino) {
@@ -772,42 +816,53 @@ private fun AiFeedbackSection(
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
-            // AUTOMATIC 3D DEMONSTRATION ON INCORRECT ANSWER
-            if (!isCorrect) {
-                Button(
-                    onClick = { showFullDemoDialog = true },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = EmeraldGreen,
-                        contentColor = PureWhite
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.PlayCircle,
-                        contentDescription = null,
-                        tint = PureWhite,
-                        modifier = Modifier.size(22.dp)
+            // Reopen the correct-driving demonstration (opens automatically on an incorrect answer;
+            // also accessible on a correct answer so learners can watch & replay any scenario's 3D demo).
+            if (demo != null) {
+                if (isCorrect) {
+                    AppOutlinedButton(
+                        text = if (isFilipino) "Panoorin ang 3D Demonstrasyon" else "Play Demonstration Video",
+                        onClick = { showFullDemoDialog = true },
+                        modifier = Modifier.fillMaxWidth()
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = if (isFilipino) "PANOORIN ANG 3D DEMONSTRASYON" else "WATCH CORRECT DRIVING DEMONSTRATION",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.5.sp
+                    Spacer(modifier = Modifier.height(12.dp))
+                } else {
+                    Button(
+                        onClick = { showFullDemoDialog = true },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = EmeraldGreen,
+                            contentColor = PureWhite
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.PlayCircle,
+                            contentDescription = null,
+                            tint = PureWhite,
+                            modifier = Modifier.size(22.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = if (isFilipino) "PANOORIN ANG 3D DEMONSTRASYON" else "WATCH CORRECT DRIVING DEMONSTRATION",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.5.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    ProperManeuverDemoCard(
+                        scenario = scenario,
+                        chosenOption = chosenOption,
+                        correctOption = correctOption,
+                        isFilipino = isFilipino,
+                        playbackSuspended = showFullDemoDialog
                     )
+                    Spacer(modifier = Modifier.height(14.dp))
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                ProperManeuverDemoCard(
-                    scenario = scenario,
-                    chosenOption = chosenOption,
-                    correctOption = correctOption,
-                    isFilipino = isFilipino
-                )
-                Spacer(modifier = Modifier.height(14.dp))
             }
 
             // Continue to Next Scenario / View Results Button
@@ -823,8 +878,7 @@ private fun AiFeedbackSection(
         }
     }
 
-    if (showFullDemoDialog) {
-        val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+    if (showFullDemoDialog && demo != null) {
         com.example.gamifiedroadsafetyawareness.ui.components.DrivingDemoDialog(
             demo = demo,
             triggerContext = com.example.gamifiedroadsafetyawareness.model.DemoTriggerContext(
@@ -833,16 +887,18 @@ private fun AiFeedbackSection(
                 questionTitle = scenario.title,
                 selectedAnswerText = chosenOption.description,
                 correctAnswerText = correctOption.description,
-                whyIncorrectExplanation = chosenOption.explanation,
+                whyIncorrectExplanation = if (isCorrect) "" else chosenOption.explanation,
                 whyCorrectExplanation = correctOption.explanation,
                 legalReference = scenario.legalReference.ifBlank { metadata.legalReference },
                 isFilipino = isFilipino,
-                demoMetadata = demo
+                demoMetadata = demo,
+                isIncorrectTrigger = !isCorrect
             ),
             isFilipino = isFilipino,
             onDismiss = { showFullDemoDialog = false },
             onContinue = {
                 showFullDemoDialog = false
+                onNext()
             }
         )
     }
@@ -858,11 +914,23 @@ private fun ProperManeuverDemoCard(
     chosenOption: DecisionOption,
     correctOption: DecisionOption,
     isFilipino: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    playbackSuspended: Boolean = false
 ) {
     var isHazardReviewMode by remember { mutableStateOf(false) }
     val metadata = remember(scenario.scenarioNumber) {
         SimulationAssetRegistry.getMetadata(scenario.scenarioNumber)
+    }
+    // Scenarios shown with a bird's-eye instructional animation: no separate "what went wrong" clip,
+    // and the card must not call the animation photorealistic 3D footage.
+    val diagram = remember(scenario.scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[scenario.scenarioNumber]
+    }
+    val hasWrongClip = remember(scenario.scenarioNumber) {
+        com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
+            .getDemoByScenarioNumber(scenario.scenarioNumber)
+            ?.whatWentWrongAssetPath
+            ?.isNotEmpty() == true
     }
 
     Surface(
@@ -903,6 +971,8 @@ private fun ProperManeuverDemoCard(
                         Text(
                             text = if (isHazardReviewMode) {
                                 if (isFilipino) "3D DEMO: ANO ANG MALING KILOS" else "3D DEMO: HAZARD REVIEW MODE"
+                            } else if (diagram != null) {
+                                if (isFilipino) "ANG TAMANG PARAAN: ANIMASYON" else "PROPER WAY: ANIMATED DIAGRAM"
                             } else {
                                 if (isFilipino) "3D DEMO: ANG TAMANG PARAAN" else "PROPER WAY: 3D VIDEO DEMO"
                             },
@@ -915,6 +985,8 @@ private fun ProperManeuverDemoCard(
                         Text(
                             text = if (isHazardReviewMode) {
                                 if (isFilipino) "Ipinapakita ang panganib ng maling desisyon sa 3D" else "Visualizing the danger of the incorrect choice in 3D"
+                            } else if (diagram != null) {
+                                if (isFilipino) "Panoorin ang tamang kilos, hakbang-hakbang, mula sa itaas" else "Watch the correct driving step by step, seen from above"
                             } else {
                                 if (isFilipino) "Panoorin ang tamang kilos mula sa photorealistic 3D simulation" else "Watch the defensive driving maneuver demonstrated in realistic 3D"
                             },
@@ -955,7 +1027,7 @@ private fun ProperManeuverDemoCard(
                     )
                 }
 
-                Surface(
+                if (hasWrongClip) Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = if (isHazardReviewMode) TrafficRed.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.2.dp, if (isHazardReviewMode) TrafficRed else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
@@ -988,7 +1060,8 @@ private fun ProperManeuverDemoCard(
                 isFilipino = isFilipino,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(14.dp)),
+                playbackSuspended = playbackSuspended
             )
 
             Spacer(modifier = Modifier.height(12.dp))
@@ -1165,9 +1238,9 @@ private fun SimulationCompleteView(
                 if (incorrectScenarios.isEmpty()) {
                     Text(
                         text = if (isFilipino) {
-                            "Napakahusay na pagganap! Naipamalas mo ang kahusayan sa mga batas trapiko ng Pilipinas, pag-iwas sa panganib, at ligtas na pagmamaneho sa lahat ng 20 senaryo."
+                            "Napakahusay na pagganap! Naipamalas mo ang kahusayan sa mga batas trapiko ng Pilipinas, pag-iwas sa panganib, at ligtas na pagmamaneho sa lahat ng senaryo."
                         } else {
-                            "Outstanding performance! You demonstrated mastery of Philippine road safety laws, hazard anticipation, and defensive decision-making in all 20 scenarios."
+                            "Outstanding performance! You demonstrated mastery of Philippine road safety laws, hazard anticipation, and defensive decision-making in every scenario."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
@@ -1340,7 +1413,7 @@ private fun SimulationTelemetryStrip(
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
-                        text = weather,
+                        text = weather.ifBlank { "—" },
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -1365,26 +1438,29 @@ private fun SimulationTelemetryStrip(
                     )
                 }
             }
-            Text(
-                text = "Road Grip: $roadGrip",
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (roadGrip.isNotBlank()) {
+                Text(
+                    text = "Road Grip: $roadGrip",
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
 
 /**
  * VisualSimulationScene renders the photorealistic driving scenario image
- * from assets/scenarios/scenario_XX.jpg during question evaluation.
+ * from assets/scenarios/scenario_XX.webp during question evaluation.
  * 3D video demonstrations are displayed after submission when an incorrect answer is selected.
  */
 @Composable
 fun VisualSimulationScene(
     scenarioNumber: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isFilipino: Boolean = false
 ) {
     val context = LocalContext.current
     val metadata = remember(scenarioNumber) {
@@ -1443,6 +1519,11 @@ fun VisualSimulationScene(
                             color = PureWhite.copy(alpha = 0.85f)
                         )
                     )
+                    // Missing or unreadable image: say so plainly; the question itself is unaffected.
+                    Text(
+                        text = if (isFilipino) "Hindi available ang larawan ng sitwasyon" else "Scene image not available",
+                        style = MaterialTheme.typography.labelSmall.copy(color = PureWhite.copy(alpha = 0.7f))
+                    )
                 }
             }
         }
@@ -1485,14 +1566,14 @@ fun VisualSimulationScene(
             IconButton(
                 onClick = { isExpandedView = true },
                 modifier = Modifier
-                    .size(28.dp)
+                    .size(38.dp)
                     .background(Color.Black.copy(alpha = 0.65f), CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Fullscreen,
                     contentDescription = "Expand Scenario Image",
                     tint = PureWhite,
-                    modifier = Modifier.size(16.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
         }

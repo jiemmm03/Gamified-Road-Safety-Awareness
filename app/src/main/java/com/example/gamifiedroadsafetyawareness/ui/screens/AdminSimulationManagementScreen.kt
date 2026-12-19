@@ -41,6 +41,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
  * - Decision consequence tiers inspection: Perfect (+100 XP), Safe (+75 XP), Moderate Risk, Critical Hazard.
  * - Direct "Test / Launch Simulation" launcher capability for admins.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AdminSimulationManagementScreen(
     onLaunchSimulation: (scenarioId: String) -> Unit,
@@ -69,11 +70,12 @@ fun AdminSimulationManagementScreen(
     val mediumCount = remember(scenarios) { scenarios.count { it.difficulty == SimulationDifficulty.MEDIUM } }
     val hardCount = remember(scenarios) { scenarios.count { it.difficulty == SimulationDifficulty.HARD } }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Header ───────────────────────────────────────────────────────
@@ -86,52 +88,58 @@ fun AdminSimulationManagementScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "20 interactive situational driving scenarios with environmental physics",
+                    text = "${scenarios.size} interactive situational driving scenarios with environmental physics",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
 
-        // ── 2. KPI Summary Strip ────────────────────────────────────────────────
+        // ── 2. KPI Summary Strip (2×2 on compact phones, 4×1 on wide viewports) ──
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Dimens.spacingSmall)
-            ) {
-                ScenarioKpiPill(
-                    label = "Total Scenarios",
-                    count = scenarios.size,
-                    color = MaterialTheme.colorScheme.primary,
-                    isSelected = selectedDifficulty == null,
-                    onClick = { selectedDifficulty = null },
-                    modifier = Modifier.weight(1f)
-                )
-                ScenarioKpiPill(
-                    label = "Easy (🟢)",
-                    count = easyCount,
-                    color = EmeraldGreen,
-                    isSelected = selectedDifficulty == SimulationDifficulty.EASY,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.EASY) null else SimulationDifficulty.EASY },
-                    modifier = Modifier.weight(1f)
-                )
-                ScenarioKpiPill(
-                    label = "Medium (🟡)",
-                    count = mediumCount,
-                    color = AmberYellow,
-                    isSelected = selectedDifficulty == SimulationDifficulty.MEDIUM,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.MEDIUM) null else SimulationDifficulty.MEDIUM },
-                    modifier = Modifier.weight(1f)
-                )
-                ScenarioKpiPill(
-                    label = "Hard (🔴)",
-                    count = hardCount,
-                    color = TrafficRed,
-                    isSelected = selectedDifficulty == SimulationDifficulty.HARD,
-                    onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.HARD) null else SimulationDifficulty.HARD },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            ResponsiveFourItemGrid(
+                spacing = Dimens.spacingSmall,
+                first = { mod ->
+                    ScenarioKpiPill(
+                        label = "Total Scenarios",
+                        count = scenarios.size,
+                        color = MaterialTheme.colorScheme.primary,
+                        isSelected = selectedDifficulty == null,
+                        onClick = { selectedDifficulty = null },
+                        modifier = mod
+                    )
+                },
+                second = { mod ->
+                    ScenarioKpiPill(
+                        label = "Easy (🟢)",
+                        count = easyCount,
+                        color = EmeraldGreen,
+                        isSelected = selectedDifficulty == SimulationDifficulty.EASY,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.EASY) null else SimulationDifficulty.EASY },
+                        modifier = mod
+                    )
+                },
+                third = { mod ->
+                    ScenarioKpiPill(
+                        label = "Medium (🟡)",
+                        count = mediumCount,
+                        color = AmberYellow,
+                        isSelected = selectedDifficulty == SimulationDifficulty.MEDIUM,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.MEDIUM) null else SimulationDifficulty.MEDIUM },
+                        modifier = mod
+                    )
+                },
+                fourth = { mod ->
+                    ScenarioKpiPill(
+                        label = "Hard (🔴)",
+                        count = hardCount,
+                        color = TrafficRed,
+                        isSelected = selectedDifficulty == SimulationDifficulty.HARD,
+                        onClick = { selectedDifficulty = if (selectedDifficulty == SimulationDifficulty.HARD) null else SimulationDifficulty.HARD },
+                        modifier = mod
+                    )
+                }
+            )
         }
 
         // ── 3. Search Filter ────────────────────────────────────────────────────
@@ -239,6 +247,7 @@ private fun ScenarioKpiPill(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ScenarioAdminCard(
     scenario: SimulationScenario,
@@ -258,10 +267,9 @@ private fun ScenarioAdminCard(
         elevation = 2
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(Dimens.cardPadding)) {
-            // Top row: ID, Difficulty chip, Weather chip, and Test Button
+            // Top row: ID, Difficulty chip, Weather chip, and Test Button (wraps cleanly on 320dp)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Row(
@@ -296,11 +304,12 @@ private fun ScenarioAdminCard(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val previewDemo = remember(scenario.scenarioNumber) {
+                        DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
+                    }
                     FilledTonalButton(
-                        onClick = {
-                            val demo = DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
-                            onPreviewDemo(demo)
-                        },
+                        onClick = { previewDemo?.let(onPreviewDemo) },
+                        enabled = previewDemo != null,
                         shape = AppShapeTokens.Button,
                         colors = ButtonDefaults.filledTonalButtonColors(
                             containerColor = EmeraldGreen.copy(alpha = 0.18f),
@@ -359,50 +368,52 @@ private fun ScenarioAdminCard(
             val demo = remember(scenario.scenarioNumber) {
                 DrivingDemoRepository.getDemoByScenarioNumber(scenario.scenarioNumber)
             }
-            var isDemoActive by remember(demo) { mutableStateOf(demo.isEnabled) }
+            if (demo != null) {
+                var isDemoActive by remember(demo) { mutableStateOf(demo.isEnabled) }
 
-            Spacer(modifier = Modifier.height(8.dp))
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = if (isDemoActive) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
-                border = BorderStroke(1.dp, if (isDemoActive) EmeraldGreen.copy(alpha = 0.3f) else TrafficRed.copy(alpha = 0.3f)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
+                Spacer(modifier = Modifier.height(8.dp))
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = if (isDemoActive) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
+                    border = BorderStroke(1.dp, if (isDemoActive) EmeraldGreen.copy(alpha = 0.3f) else TrafficRed.copy(alpha = 0.3f)),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Icon(
-                            imageVector = if (isDemoActive) Icons.Rounded.Videocam else Icons.Rounded.VideocamOff,
-                            contentDescription = null,
-                            tint = if (isDemoActive) EmeraldGreen else TrafficRed,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Text(
-                            text = if (isDemoActive) "3D Demo: Active" else "3D Demo: Disabled",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = if (isDemoActive) EmeraldGreen else TrafficRed
-                        )
-                        Text(
-                            text = "• ${demo.viewCount} views",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (isDemoActive) Icons.Rounded.Videocam else Icons.Rounded.VideocamOff,
+                                contentDescription = null,
+                                tint = if (isDemoActive) EmeraldGreen else TrafficRed,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = if (isDemoActive) "3D Demo: Active" else "3D Demo: Disabled",
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+                                color = if (isDemoActive) EmeraldGreen else TrafficRed
+                            )
+                            Text(
+                                text = "• ${demo.viewCount} views",
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Switch(
+                            checked = isDemoActive,
+                            onCheckedChange = { active ->
+                                isDemoActive = active
+                                DrivingDemoRepository.toggleDemoEnabled(demo.demoId, active)
+                            },
+                            modifier = Modifier.scale(0.7f).height(24.dp)
                         )
                     }
-
-                    Switch(
-                        checked = isDemoActive,
-                        onCheckedChange = { active ->
-                            isDemoActive = active
-                            DrivingDemoRepository.toggleDemoEnabled(demo.demoId, active)
-                        },
-                        modifier = Modifier.scale(0.7f).height(24.dp)
-                    )
                 }
             }
 

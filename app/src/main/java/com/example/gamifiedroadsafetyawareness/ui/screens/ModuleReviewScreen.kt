@@ -57,6 +57,7 @@ import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.NeutralGray
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.text.SimpleDateFormat
@@ -108,11 +109,12 @@ fun ModuleReviewScreen(
         } ?: emptyList()
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -442,23 +444,6 @@ fun DifficultyBadge(difficulty: String) {
             text = difficulty.lowercase().replaceFirstChar { it.uppercase() },
             style = MaterialTheme.typography.labelSmall,
             color = color,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
-
-@Composable
-fun XpBadge(xp: Int) {
-    Box(
-        modifier = Modifier
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-            .padding(horizontal = 8.dp, vertical = 2.dp)
-    ) {
-        Text(
-            text = "+$xp XP",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold
         )
     }

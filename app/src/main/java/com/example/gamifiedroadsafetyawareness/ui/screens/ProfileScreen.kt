@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,12 +27,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.auth.AuthManager
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -48,6 +51,9 @@ fun ProfileScreen(
     onNavigateToAccountSecurity: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
     onLogout: () -> Unit,
+    idStatus: com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus =
+        com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus.NOT_SUBMITTED,
+    onOpenIdVerification: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var isEditingName by remember(displayName) { mutableStateOf(false) }
@@ -68,12 +74,14 @@ fun ProfileScreen(
         .joinToString("")
         .ifBlank { "?" }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.screenHorizontalPadding, vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.screenVerticalPadding),
+            .imePadding()
+            .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
@@ -104,7 +112,9 @@ fun ProfileScreen(
                 singleLine = true,
                 isError = nameEditError != null,
                 supportingText = nameEditError?.let { err -> { Text(err, color = TrafficRed) } },
-                modifier = Modifier.fillMaxWidth(0.75f)
+                modifier = Modifier
+                    .widthIn(max = 360.dp)
+                    .fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingSmall))
             Row {
@@ -138,7 +148,7 @@ fun ProfileScreen(
                 )
                 if (authManager != null) {
                     Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingTiny))
-                    IconButton(onClick = { isEditingName = true }, modifier = Modifier.size(28.dp)) {
+                    IconButton(onClick = { isEditingName = true }, modifier = Modifier.size(40.dp)) {
                         Icon(
                             imageVector = Icons.Rounded.Edit,
                             contentDescription = "Edit display name",
@@ -187,11 +197,62 @@ fun ProfileScreen(
                 HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 DetailRow("Jurisdiction", "Municipality of Dagami, Leyte")
                 HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                DetailRow("Authentication Status", "Verified ✅")
+                DetailRow("ID Verification", idStatus.label)
             }
         }
 
         Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingLarge))
+
+        AppCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpenIdVerification),
+            elevation = 2
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.cardPadding),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(statusColor(idStatus).copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.VerifiedUser,
+                        contentDescription = null,
+                        tint = statusColor(idStatus)
+                    )
+                }
+                Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Identity verification",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Optional: verify with a driver's license or student ID",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    StatusPill(idStatus)
+                }
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall))
 
         AppCard(
             modifier = Modifier
@@ -307,18 +368,23 @@ private fun DetailRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.Top
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .weight(0.45f)
+                .padding(end = 8.dp)
         )
         Text(
             text = value,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(0.55f)
         )
     }
 }

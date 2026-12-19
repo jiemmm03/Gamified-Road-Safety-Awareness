@@ -1,5 +1,6 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -33,10 +34,12 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.GraphiteInk
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.NavyPrimary
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AssessmentScreen(
     username: String,
@@ -52,7 +55,7 @@ fun AssessmentScreen(
 ) {
     val modules = MockData.learningModules.sortedBy { it.moduleType.ordinal }
     var moduleUnlockStatus by remember { mutableStateOf<Map<String, Pair<Boolean, String>>>(emptyMap()) }
-    val moduleSettingsState by GamificationConstants.ContentSettings.moduleSettingsFlow.collectAsState()
+    val moduleSettingsState by GamificationConstants.ContentSettings.moduleSettingsFlow.collectAsStateWithLifecycle()
 
     LaunchedEffect(username, xpManager) {
         val manager = xpManager ?: return@LaunchedEffect
@@ -61,11 +64,12 @@ fun AssessmentScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
@@ -117,7 +121,7 @@ fun AssessmentScreen(
                             border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
                         ) {
                             Text(
-                                text = "20 Scenarios",
+                                text = "${com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.size} Scenarios",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = BadgeGold,
@@ -129,14 +133,14 @@ fun AssessmentScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "20-Scenario Visual Driving Simulation",
+                        text = "Visual Driving Simulation",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Experience 20 realistic Philippine road scenarios covering pedestrian crossings, traffic signals, heavy rain, blind spots, emergency vehicles, and complex intersections.",
+                        text = "Experience ${com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.size} realistic Philippine road scenarios covering pedestrian crossings, traffic signals, heavy rain, blind spots, emergency vehicles, and complex intersections.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         lineHeight = 18.sp
@@ -173,8 +177,7 @@ fun AssessmentScreen(
                 Column(modifier = Modifier.padding(18.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
                     ) {
                         Surface(
                             shape = RoundedCornerShape(8.dp),
@@ -219,59 +222,112 @@ fun AssessmentScreen(
                         lineHeight = 20.sp
                     )
                     Spacer(modifier = Modifier.height(14.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Button(
-                            onClick = { onStartQuiz("comprehensive_quiz") },
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
-                            shape = RoundedCornerShape(12.dp)
+                    if (windowInfo.isExtraCompactWidth) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.PlayArrow,
-                                contentDescription = null,
-                                tint = NavyPrimary,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "START QUIZ",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = NavyPrimary,
-                                maxLines = 1,
-                                softWrap = false
-                            )
+                            Button(
+                                onClick = { onStartQuiz("comprehensive_quiz") },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.PlayArrow,
+                                    contentDescription = null,
+                                    tint = NavyPrimary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "START QUIZ",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = NavyPrimary
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = onOpenKnowledgeLevels,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 48.dp),
+                                border = BorderStroke(1.dp, BadgeGold),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = PureWhite),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.School,
+                                    contentDescription = null,
+                                    tint = BadgeGold,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "VIEW QUESTIONS",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = PureWhite
+                                )
+                            }
                         }
-
-                        OutlinedButton(
-                            onClick = onOpenKnowledgeLevels,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp),
-                            border = BorderStroke(1.dp, BadgeGold),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = PureWhite),
-                            shape = RoundedCornerShape(12.dp)
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Rounded.School,
-                                contentDescription = null,
-                                tint = BadgeGold,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "VIEW QUESTIONS",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = PureWhite,
-                                maxLines = 1,
-                                softWrap = false
-                            )
+                            Button(
+                                onClick = { onStartQuiz("comprehensive_quiz") },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp),
+                                colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.PlayArrow,
+                                    contentDescription = null,
+                                    tint = NavyPrimary,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "START QUIZ",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = NavyPrimary,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
+
+                            OutlinedButton(
+                                onClick = onOpenKnowledgeLevels,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp),
+                                border = BorderStroke(1.dp, BadgeGold),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = PureWhite),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.School,
+                                    contentDescription = null,
+                                    tint = BadgeGold,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = "VIEW QUESTIONS",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = PureWhite,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
                         }
                     }
                 }
@@ -311,6 +367,7 @@ fun AssessmentScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ModuleCard(
     module: LearningModule,
@@ -423,11 +480,10 @@ fun ModuleCard(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Footer Row: Metadata Chip + Action Buttons
+            // Footer Row: Metadata Chip + Action Buttons (wraps cleanly on 320dp phones)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 // Simplified clean metadata chip: "Educational Module"
                 Surface(

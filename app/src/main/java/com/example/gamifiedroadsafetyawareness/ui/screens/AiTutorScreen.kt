@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -40,6 +42,7 @@ import com.example.gamifiedroadsafetyawareness.ui.components.AnswerOptionsColumn
 import com.example.gamifiedroadsafetyawareness.ui.components.AppTextField
 import com.example.gamifiedroadsafetyawareness.ui.components.QuickReplyChipRow
 import com.example.gamifiedroadsafetyawareness.ui.components.UserMessageBubble
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import kotlinx.coroutines.launch
 
 private data class ChatEntry(
@@ -97,10 +100,12 @@ fun AiTutorScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .imePadding()
     ) {
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -110,7 +115,7 @@ fun AiTutorScreen(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = windowInfo.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             items(messages.size) { index ->
@@ -168,13 +173,15 @@ fun AiTutorScreen(
                 onSelect = { chip -> sendFreeText(chip) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp)
+                    .padding(horizontal = windowInfo.horizontalPadding, vertical = 4.dp)
             )
         }
 
         // ── Input row ─────────────────────────────────────────────────────────────
         Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = windowInfo.horizontalPadding, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppTextField(
@@ -184,7 +191,10 @@ fun AiTutorScreen(
                 modifier = Modifier.weight(1f)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            IconButton(onClick = { sendFreeText(inputText) }) {
+            IconButton(
+                onClick = { sendFreeText(inputText) },
+                modifier = Modifier.size(48.dp)
+            ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Send,
                     contentDescription = "Send",

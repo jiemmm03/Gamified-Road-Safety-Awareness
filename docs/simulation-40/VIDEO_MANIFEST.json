@@ -1,0 +1,622 @@
+{
+ "videos": [
+  {
+   "simId": "SIM-001",
+   "title": "Pedestrian Crossing",
+   "targetFilename": "SIM-001.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_01",
+    "assetPath": "demonstrations/scenario_01.mp4",
+    "sizeBytes": 4374189,
+    "sha256": "c236415afc05254929294de3a5275adffbdc4cf3b848f5ba002196ca02535cd7",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-002",
+   "title": "Changing Traffic Light",
+   "targetFilename": "SIM-002.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_02",
+    "assetPath": "demonstrations/scenario_02.mp4",
+    "sizeBytes": 3329214,
+    "sha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-003",
+   "title": "Motorcycle Blind Spot",
+   "targetFilename": "SIM-003.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_05",
+    "assetPath": "demonstrations/scenario_05.mp4",
+    "sizeBytes": 4456309,
+    "sha256": "256df6c57c21fe95fc38e1acb9834948a3bfecb2d9f2cc14be9ea82a2cb8f137",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-004",
+   "title": "Sudden Braking",
+   "targetFilename": "SIM-004.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_08",
+    "assetPath": "demonstrations/scenario_08.mp4",
+    "sizeBytes": 3408249,
+    "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-005",
+   "title": "Heavy Rain",
+   "targetFilename": "SIM-005.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_07",
+    "assetPath": "demonstrations/scenario_07.mp4",
+    "sizeBytes": 4953624,
+    "sha256": "7ec37866539c27cc5fb9ecd2f665afb4b793766fcb687a29f339d657fa8e7656",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-006",
+   "title": "Road Obstruction",
+   "targetFilename": "SIM-006.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-007",
+   "title": "Emergency Vehicle",
+   "targetFilename": "SIM-007.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_18",
+    "assetPath": "demonstrations/scenario_18.mp4",
+    "sizeBytes": 4460671,
+    "sha256": "8b1fbdd4192b4991e430acaf89861431ccfb3943872c0c96b2907039df10646d",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-008",
+   "title": "Unsafe Overtaking",
+   "targetFilename": "SIM-008.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_09",
+    "assetPath": "demonstrations/scenario_09.mp4",
+    "sizeBytes": 4964177,
+    "sha256": "138fff750aa67614be6b05ac620d8678daa3653e3f437305cba7a5c278606d4e",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-009",
+   "title": "School Zone",
+   "targetFilename": "SIM-009.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_03",
+    "assetPath": "demonstrations/scenario_03.mp4",
+    "sizeBytes": 4959879,
+    "sha256": "53f41165e1069e19ba364da17b0362e0d80f83a35acca2901ed36bc825b4a82a",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-010",
+   "title": "Motorcycle Traffic",
+   "targetFilename": "SIM-010.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_14",
+    "assetPath": "demonstrations/scenario_14.mp4",
+    "sizeBytes": 4952352,
+    "sha256": "7130c09ccd53a244873e2b476e0037ca8d1c57a27a1055eadf80aff8b70b9e59",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-011",
+   "title": "Intersection Conflict",
+   "targetFilename": "SIM-011.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_04",
+    "assetPath": "demonstrations/scenario_04.mp4",
+    "sizeBytes": 4471027,
+    "sha256": "29b06d1ea57a13316afea26851316b1ba53efeacc8d007eb04615250099b240b",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-012",
+   "title": "Night Driving",
+   "targetFilename": "SIM-012.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_11",
+    "assetPath": "demonstrations/scenario_11.mp4",
+    "sizeBytes": 3957101,
+    "sha256": "1d5c50cac87e57d6bd9b86c2a08ba59e3e11487fc6c9f1888d49bfa81dd10845",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-013",
+   "title": "Distracted Driving",
+   "targetFilename": "SIM-013.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_15",
+    "assetPath": "demonstrations/scenario_15.mp4",
+    "sizeBytes": 3864442,
+    "sha256": "5c9c1700225e6eaf658d9e2158ced5d43c1ebfcac6770ae5f0d750ed46d08f72",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-014",
+   "title": "Fatigued Driving",
+   "targetFilename": "SIM-014.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-015",
+   "title": "Traffic Sign Recognition",
+   "targetFilename": "SIM-015.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-016",
+   "title": "Slippery Road",
+   "targetFilename": "SIM-016.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_17",
+    "assetPath": "demonstrations/scenario_17.mp4",
+    "sizeBytes": 4961393,
+    "sha256": "16dd94406439309b0afd354e1202e55ba82902e2e5b21fcbb9da9202fdd4a79d",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-017",
+   "title": "Aggressive Driver",
+   "targetFilename": "SIM-017.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_06",
+    "assetPath": "demonstrations/scenario_06.mp4",
+    "sizeBytes": 4944796,
+    "sha256": "8ade7f89cb5621c7bc91536b2e4e9132c9b529e66c8afb18d6fdbc4d57149727",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-018",
+   "title": "Sudden Pedestrian Hazard",
+   "targetFilename": "SIM-018.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_10",
+    "assetPath": "demonstrations/scenario_10.mp4",
+    "sizeBytes": 4474025,
+    "sha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-019",
+   "title": "Vehicle/Tire Problem",
+   "targetFilename": "SIM-019.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_20",
+    "assetPath": "demonstrations/scenario_20.mp4",
+    "sizeBytes": 4811201,
+    "sha256": "07d0aa34f4ec56a347651e61769e79ca69891677b35cdcb0c5ee69d21e5f837a",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-020",
+   "title": "Complex Road-Safety Scenario",
+   "targetFilename": "SIM-020.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-021",
+   "title": "Driving Through a Flooded Road",
+   "targetFilename": "SIM-021.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-022",
+   "title": "Approaching a Railway Level Crossing",
+   "targetFilename": "SIM-022.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-023",
+   "title": "Entering a Roundabout",
+   "targetFilename": "SIM-023.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_13",
+    "assetPath": "demonstrations/scenario_13.mp4",
+    "sizeBytes": 4713446,
+    "sha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-024",
+   "title": "Merging Into a Busy Highway",
+   "targetFilename": "SIM-024.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-025",
+   "title": "Jeepney Suddenly Stops to Load Passengers",
+   "targetFilename": "SIM-025.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_08",
+    "assetPath": "demonstrations/scenario_08.mp4",
+    "sizeBytes": 3408249,
+    "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-026",
+   "title": "Sharing a Narrow Road With a Tricycle",
+   "targetFilename": "SIM-026.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-027",
+   "title": "Road Construction With a Flag Person",
+   "targetFilename": "SIM-027.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-028",
+   "title": "Passing Through a Narrow Bridge",
+   "targetFilename": "SIM-028.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-029",
+   "title": "Starting on a Steep Uphill Road",
+   "targetFilename": "SIM-029.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-030",
+   "title": "Descending a Steep Mountain Road",
+   "targetFilename": "SIM-030.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_16",
+    "assetPath": "demonstrations/scenario_16.mp4",
+    "sizeBytes": 4600358,
+    "sha256": "522bdebd4e411edbd54ed7e2d93d17558ac00691ac7048f9b9c9f582b4d64e94",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-031",
+   "title": "Unprotected Left Turn at an Intersection",
+   "targetFilename": "SIM-031.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-032",
+   "title": "Avoiding a Wrong-Way Vehicle",
+   "targetFilename": "SIM-032.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_19",
+    "assetPath": "demonstrations/scenario_19.mp4",
+    "sizeBytes": 3260528,
+    "sha256": "9a5395cb8a948119915a3693a77e6cc98d0796990c925c6db91c1bb67450b6de",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "partial"
+   }
+  },
+  {
+   "simId": "SIM-033",
+   "title": "Livestock Crossing a Rural Road",
+   "targetFilename": "SIM-033.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": {
+    "existingId": "sim_12",
+    "assetPath": "demonstrations/scenario_12.mp4",
+    "sizeBytes": 4957905,
+    "sha256": "e6f133cf7dad9147c3b0819d49e870178fa2ba06e6c1e24b79a1b684da554fb3",
+    "durationSec": 14.5,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "audio": false,
+    "status": "not validated against target",
+    "relation": "reuse"
+   }
+  },
+  {
+   "simId": "SIM-034",
+   "title": "Passenger Suddenly Opens a Vehicle Door",
+   "targetFilename": "SIM-034.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-035",
+   "title": "Unsecured Cargo Shifts During Driving",
+   "targetFilename": "SIM-035.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-036",
+   "title": "Parking on a Sloping Roadside",
+   "targetFilename": "SIM-036.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-037",
+   "title": "Approaching a Toll Plaza",
+   "targetFilename": "SIM-037.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-038",
+   "title": "Entering a Ferry Loading Ramp",
+   "targetFilename": "SIM-038.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-039",
+   "title": "Approaching a Road With Loose Gravel",
+   "targetFilename": "SIM-039.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  },
+  {
+   "simId": "SIM-040",
+   "title": "Multiple Hazards at a Busy Barangay Intersection",
+   "targetFilename": "SIM-040.mp4",
+   "targetVideo": null,
+   "validationStatus": "missing",
+   "approvalStatus": "not approved",
+   "existingCandidate": null
+  }
+ ],
+ "sharedCandidates": [
+  [
+   "SIM-004",
+   "SIM-025"
+  ]
+ ]
+}

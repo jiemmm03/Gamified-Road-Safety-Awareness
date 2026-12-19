@@ -1,0 +1,15 @@
+{
+ "_status": "Device test skipped by the owner on 2026-12-15 after a partial run. No scenario is marked as device-tested.",
+ "device": "Infinix X669D, Android 12 (debug build installed 2026-12-15 15:21)",
+ "offline": "NOT TESTED (owner declined airplane mode)",
+ "crashes": "NOT TESTED (none observed in the partial run)",
+ "build": "PASS",
+ "regression": "NOT TESTED",
+ "observations": [
+  "Scenario 10: wrong answer opened the demo dialog titled '10 - Sudden Jaywalker Emerging Behind a Parked Bus'; player showed 00:02 / 00:14 (read from the UI tree).",
+  "Scenarios 20 and 17: wrong answer opened the demo dialog with the matching title; playback progress was not captured (test tooling issue).",
+  "New questions sim_35, sim_36, sim_26, sim_38, sim_27: wrong answer showed no demonstration, as intended (none recorded).",
+  "New question sim_35: 'Scene image not available' placeholder displayed."
+ ],
+ "scenarios": {}
+}

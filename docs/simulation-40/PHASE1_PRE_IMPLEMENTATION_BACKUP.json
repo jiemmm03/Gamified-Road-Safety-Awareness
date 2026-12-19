@@ -1,0 +1,1052 @@
+{
+  "phase": "Phase 1 Pre-Implementation Audit & Backup",
+  "gitBranch": "optimize/apk-size-and-cleanup",
+  "gitBackupBranch": "backup/pre-optimization-2026-12-15",
+  "gitHeadCommit": "52909ee",
+  "activeQuestionCount": 39,
+  "existingValidImageCount": 37,
+  "existingValidPrimaryVideoCount": 37,
+  "existingTotalVideoFiles": 57,
+  "roomDatabase": {
+    "databaseName": "gamification.db",
+    "schemaVersion": 8,
+    "entities": [
+      "UserProgressEntity",
+      "XpHistoryEntity",
+      "AchievementUnlockEntity",
+      "QuizAttemptEntity",
+      "QuizAttemptAnswerEntity",
+      "KnowledgeLevelProgressEntity",
+      "KnowledgeLevelQuestionEntity",
+      "KnowledgeLevelMetaEntity"
+    ],
+    "note": "Simulation questions live in Kotlin (ChatScenarios.kt + Sim40Scenarios.kt); attempts are logged to quiz_attempts / quiz_attempt_answers under quizId='simulation_20_scenarios'."
+  },
+  "firebaseReferences": {
+    "firestoreDemoCollection": "driving_demonstrations",
+    "firestoreConfigFlow": "FirebaseSyncManager.appConfigFlow",
+    "storageDelivery": "Play Asset Delivery (:demo_videos install-time asset pack) + remoteVideoUrl / remotePosterUrl override support + local build-stamped cacheDir extraction"
+  },
+  "questions": [
+    {
+      "id": "sim_01",
+      "scenarioNumber": 1,
+      "simId": "SIM-001",
+      "title": "01 \u2014 Pedestrian Crosswalk Near Dagami Public Market",
+      "difficulty": "EASY",
+      "correctOptionId": "s01_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Decelerate smoothly, come to a complete stop before the crosswalk line, and wait until the pedestrian fully crosses.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_01.webp",
+      "imageSha256": "de927b5b968715a7a103c69febb2e2d9c8208f90d5ca087881203c70b3660b50",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_01.mp4",
+      "videoSha256": "c236415afc05254929294de3a5275adffbdc4cf3b848f5ba002196ca02535cd7"
+    },
+    {
+      "id": "sim_02",
+      "scenarioNumber": 2,
+      "simId": "SIM-002",
+      "title": "02 \u2014 The Amber (Yellow) Traffic Light Dilemma at Poblacion Intersection",
+      "difficulty": "EASY",
+      "correctOptionId": "s02_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Apply gradual, controlled braking to come to a complete stop behind the white stop line.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_02.webp",
+      "imageSha256": "76d9348b752d6cd975760442a429754f6c08e34a245fb8668b1fcf46cbb901e1",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_02.mp4",
+      "videoSha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496"
+    },
+    {
+      "id": "sim_03",
+      "scenarioNumber": 3,
+      "simId": "SIM-009",
+      "title": "03 \u2014 Active School Zone Dismissal at Dagami Central School",
+      "difficulty": "EASY",
+      "correctOptionId": "s03_a",
+      "correctOptionLabel": "Option A (Recommended)",
+      "correctAnswerText": "Reduce speed to 20 km/h or below, scan both shoulders continuously, and prepare for sudden stops.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_03.webp",
+      "imageSha256": "045f3de8c525d0e7ac2b01e26e1ebe6851aadbaff7f7e183d0455c750fd7d9b8",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_03.mp4",
+      "videoSha256": "53f41165e1069e19ba364da17b0362e0d80f83a35acca2901ed36bc825b4a82a"
+    },
+    {
+      "id": "sim_04",
+      "scenarioNumber": 4,
+      "simId": "",
+      "title": "04 \u2014 Four-Way Uncontrolled Barangay Intersection Stop Sign",
+      "difficulty": "EASY",
+      "correctOptionId": "s04_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Come to a full stop, yield the right-of-way to the multicab on your right, and proceed only when clear.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_04.webp",
+      "imageSha256": "1009a95dd003ee21eb22e30eb2bf0c034bc2dc32f6c3c3cedfd71ddc818a490c",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_04.mp4",
+      "videoSha256": "29b06d1ea57a13316afea26851316b1ba53efeacc8d007eb04615250099b240b"
+    },
+    {
+      "id": "sim_05",
+      "scenarioNumber": 5,
+      "simId": "",
+      "title": "05 \u2014 Right Turn Across a Barangay Bicycle & Motorcycle Lane",
+      "difficulty": "EASY",
+      "correctOptionId": "s05_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Signal 30 meters early, check mirrors and blind spot, yield to the straight-going cyclist and motorcycle, then execute the right turn.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_05.webp",
+      "imageSha256": "458e4edc962c136eaf67399a8949dad4d180e1bae870af6f1feae1d692edb5f2",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_05.mp4",
+      "videoSha256": "256df6c57c21fe95fc38e1acb9834948a3bfecb2d9f2cc14be9ea82a2cb8f137"
+    },
+    {
+      "id": "sim_06",
+      "scenarioNumber": 6,
+      "simId": "SIM-017",
+      "title": "06 \u2014 Aggressive Tailgating on the Dagami\u2013Tanauan Provincial Road",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s06_c",
+      "correctOptionLabel": "Option C (Recommended)",
+      "correctAnswerText": "Maintain steady speed, increase your following distance ahead, signal right, and safely pull slightly to the shoulder when clear so the van can pass.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_06.webp",
+      "imageSha256": "775015a38a759cc874afc5affe67e0b678c84be8e58258378e48916b792499c6",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_06.mp4",
+      "videoSha256": "8ade7f89cb5621c7bc91536b2e4e9132c9b529e66c8afb18d6fdbc4d57149727"
+    },
+    {
+      "id": "sim_07",
+      "scenarioNumber": 7,
+      "simId": "SIM-005",
+      "title": "07 \u2014 Sudden Tropical Monsoon Downpour on Worn Asphalt",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s07_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Switch on low-beam headlights and wipers, reduce speed by at least 20\u201330%, and double your following distance to 4+ seconds.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_07.webp",
+      "imageSha256": "d5eee97c8c9b3d9c77269053c2362a443a4aec7395a098b4e7cc6ed943a2d31a",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_07.mp4",
+      "videoSha256": "7ec37866539c27cc5fb9ecd2f665afb4b793766fcb687a29f339d657fa8e7656"
+    },
+    {
+      "id": "sim_08",
+      "scenarioNumber": 8,
+      "simId": "SIM-025",
+      "title": "08 \u2014 Emergency Braking Behind a Jeepney Stopping Without Signals",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s08_a",
+      "correctOptionLabel": "Option A (Recommended)",
+      "correctAnswerText": "Apply firm, progressive threshold braking (or steady ABS pressure), check mirrors, and come to a controlled stop behind the jeepney.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_08.webp",
+      "imageSha256": "85801497156e29147e2858ddcf1fba90bdac07e784075196b5f36febfc7adbd9",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_08.mp4",
+      "videoSha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b"
+    },
+    {
+      "id": "sim_09",
+      "scenarioNumber": 9,
+      "simId": "SIM-008",
+      "title": "09 \u2014 Overtaking a Slow-Moving Cargo Truck on a Two-Lane Highway",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s09_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Hold your position behind the truck, remain in your lane, and wait until the road clears past the solid yellow zone.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_09.webp",
+      "imageSha256": "4f270e5bddfb78fd05f1020c147495ad31ce78828ade75829530e94abab8f0da",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_09.mp4",
+      "videoSha256": "138fff750aa67614be6b05ac620d8678daa3653e3f437305cba7a5c278606d4e"
+    },
+    {
+      "id": "sim_10",
+      "scenarioNumber": 10,
+      "simId": "SIM-018",
+      "title": "10 \u2014 Sudden Jaywalker Emerging Behind a Parked Bus",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s10_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Brake immediately, sound a brief warning tap on the horn, and prepare to stop completely before reaching the bus front.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_10.webp",
+      "imageSha256": "601b53bad1050915535bdbb2370ec3743af3d45bd409d6f048ddf34bf25efd8a",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_10.mp4",
+      "videoSha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153"
+    },
+    {
+      "id": "sim_11",
+      "scenarioNumber": 11,
+      "simId": "SIM-012",
+      "title": "11 \u2014 Blinding High-Beam Glare on an Unlit Barangay Road at Night",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s11_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Keep your headlights on low beam, reduce speed, and avert your gaze toward the white edge line on the right side of the road.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_11.webp",
+      "imageSha256": "be6c312f37feed90d43ae34cd585e73d93b1c166d159c00de8ac99be77f23412",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_11.mp4",
+      "videoSha256": "1d5c50cac87e57d6bd9b86c2a08ba59e3e11487fc6c9f1888d49bfa81dd10845"
+    },
+    {
+      "id": "sim_12",
+      "scenarioNumber": 12,
+      "simId": "SIM-033",
+      "title": "12 \u2014 Unsecured Carabao / Livestock Crossing on a Rural Farm-to-Market Road",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s12_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Slow down to a crawl (10\u201315 km/h), give a wide berth without loud honking, and wait for the farmer to guide the animals clear.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_12.webp",
+      "imageSha256": "ebf6dfbba0d12c2cf29ce1ec9b77a317d3edd93b8ac04814b7b84fb1cc456dd1",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_12.mp4",
+      "videoSha256": "e6f133cf7dad9147c3b0819d49e870178fa2ba06e6c1e24b79a1b684da554fb3"
+    },
+    {
+      "id": "sim_13",
+      "scenarioNumber": 13,
+      "simId": "SIM-023",
+      "title": "13 \u2014 Navigating a Multi-Lane Roundabout / Rotonda Yield",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s13_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Yield at the entry line until the circulating sedan passes, enter the inner lane, and signal right before exiting.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_13.webp",
+      "imageSha256": "f34b9915bcb8350c4686c8d97de8e12aa66cbea29c326d2ea4093fb4163ea6b3",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_13.mp4",
+      "videoSha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70"
+    },
+    {
+      "id": "sim_14",
+      "scenarioNumber": 14,
+      "simId": "",
+      "title": "14 \u2014 Motorcycle Lane-Splitting Inside a Truck's Blind Spot ('No-Zone')",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s14_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Ease off the accelerator smoothly, drop back behind the truck's rear axle, and create space for both the truck and motorcycle to clear the bridge.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_14.webp",
+      "imageSha256": "415492c214a8121c7a5804283de53715c166a710d0a3b80df019571848975ce7",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_14.mp4",
+      "videoSha256": "7130c09ccd53a244873e2b476e0037ca8d1c57a27a1055eadf80aff8b70b9e59"
+    },
+    {
+      "id": "sim_15",
+      "scenarioNumber": 15,
+      "simId": "SIM-013",
+      "title": "15 \u2014 Incoming Phone Call & Navigation Alert While Driving in Traffic",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s15_c",
+      "correctOptionLabel": "Option C (Recommended)",
+      "correctAnswerText": "Ignore the phone while moving, pull safely off the roadway into a legal parking area, and engage the parking brake before checking it.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_15.webp",
+      "imageSha256": "32ba393965b588a7978f1282f0aa2f834875d36d8ff5b06a276297e4eeb66f4c",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_15.mp4",
+      "videoSha256": "5c9c1700225e6eaf658d9e2158ced5d43c1ebfcac6770ae5f0d750ed46d08f72"
+    },
+    {
+      "id": "sim_16",
+      "scenarioNumber": 16,
+      "simId": "",
+      "title": "16 \u2014 Sudden Brake Fade / Hydraulic Failure on a Steep Upland Descent",
+      "difficulty": "HARD",
+      "correctOptionId": "s16_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Pump the brake pedal rapidly to rebuild hydraulic pressure, downshift progressively to lower gears (L/2/1) for engine braking, activate hazard lights, and apply the parking brake gradually.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_16.webp",
+      "imageSha256": "3cdb4a31a103b3f803d946b8e18b45f883b583aa1d8cca7ef9ebe06ab80d7287",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_16.mp4",
+      "videoSha256": "522bdebd4e411edbd54ed7e2d93d17558ac00691ac7048f9b9c9f582b4d64e94"
+    },
+    {
+      "id": "sim_17",
+      "scenarioNumber": 17,
+      "simId": "",
+      "title": "17 \u2014 Severe Hydroplaning on Flooded Highway Ruts",
+      "difficulty": "HARD",
+      "correctOptionId": "s17_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Ease your foot completely off the accelerator without braking, hold the steering wheel steady in the direction you want to go, and wait for tire tread contact to return.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_17.webp",
+      "imageSha256": "4e962be7170ce36def4639a1f121d153688ef98cebe042f724a781786ac53c8f",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_17.mp4",
+      "videoSha256": "16dd94406439309b0afd354e1202e55ba82902e2e5b21fcbb9da9202fdd4a79d"
+    },
+    {
+      "id": "sim_18",
+      "scenarioNumber": 18,
+      "simId": "SIM-007",
+      "title": "18 \u2014 Yielding to a Code-3 Ambulance on a Narrow Two-Lane Bridge Approach",
+      "difficulty": "HARD",
+      "correctOptionId": "s18_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Signal right, pull over as far right onto the wide approach shoulder BEFORE the bridge entrance, and come to a complete stop until the ambulance passes.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_18.webp",
+      "imageSha256": "d06e543bd1f1cc752558097a414de1dee823627e33b9ac165f74583bb5b7df29",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_18.mp4",
+      "videoSha256": "8b1fbdd4192b4991e430acaf89861431ccfb3943872c0c96b2907039df10646d"
+    },
+    {
+      "id": "sim_19",
+      "scenarioNumber": 19,
+      "simId": "",
+      "title": "19 \u2014 Blind Mountain Curve Encroachment by an Overloaded Oncoming Truck",
+      "difficulty": "HARD",
+      "correctOptionId": "s19_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Brake firmly in a straight line while steering toward the right shoulder/escape space, and sound your horn/flash lights.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_19.webp",
+      "imageSha256": "0a49d8bd7216ba207ab307becebb430737210e851aa16f3c99cbbf61dc189e5b",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_19.mp4",
+      "videoSha256": "9a5395cb8a948119915a3693a77e6cc98d0796990c925c6db91c1bb67450b6de"
+    },
+    {
+      "id": "sim_20",
+      "scenarioNumber": 20,
+      "simId": "SIM-019",
+      "title": "20 \u2014 High-Speed Front Tire Blowout on the Leyte Provincial Highway",
+      "difficulty": "HARD",
+      "correctOptionId": "s20_b",
+      "correctOptionLabel": "Option B (Recommended)",
+      "correctAnswerText": "Grip the steering wheel firmly at 9-and-3 with both hands, counter-steer gently to keep straight, gradually lift off the accelerator (do NOT brake hard), and coast onto the right shoulder once speed drops below 30 km/h.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_20.webp",
+      "imageSha256": "98a0af1ea1a69ba3562d374e8b3c5fb42e6307bee9a10ca0658300d27bea0675",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_20.mp4",
+      "videoSha256": "07d0aa34f4ec56a347651e61769e79ca69891677b35cdcb0c5ee69d21e5f837a"
+    },
+    {
+      "id": "sim_21",
+      "scenarioNumber": 21,
+      "simId": "SIM-006",
+      "title": "21 \u2014 Road Obstruction",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s21_b",
+      "correctOptionLabel": "Option B",
+      "correctAnswerText": "Slow down or stop at a safe position, yield to opposing traffic, and pass only when there is sufficient clear space.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_21.webp",
+      "imageSha256": "75b0314fc1b5d95840db64e2ae0729ff1361732bea5d9bcb59fcc451d2ce6af1",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_21.mp4",
+      "videoSha256": "9c3ba11f98cd110cd834c2b805070a2f7e41a59ba26f3c986f226dd68e04a9dd"
+    },
+    {
+      "id": "sim_22",
+      "scenarioNumber": 22,
+      "simId": "SIM-014",
+      "title": "22 \u2014 Fatigued Driving",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s22_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Signal, leave the road safely, park in an appropriate rest area, and rest before continuing.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_22.webp",
+      "imageSha256": "0b000dbee27a5d78c295a73b3ee842cb34db7fabeb8d62b3ca1a9103c2329dff",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_22.mp4",
+      "videoSha256": "036c1bd70de3b8e932f758744db50a7e588db60852a5d0f849b2ecb255703a99"
+    },
+    {
+      "id": "sim_23",
+      "scenarioNumber": 23,
+      "simId": "SIM-015",
+      "title": "23 \u2014 Traffic Sign Recognition",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s23_b",
+      "correctOptionLabel": "Option B",
+      "correctAnswerText": "Stop before the stop line and wait until the signal permits the movement.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_23.webp",
+      "imageSha256": "a027d92dc35ceeea23738cc49d4a0c485868cbf9b0c453b7b509729a53ba0db0",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_23.mp4",
+      "videoSha256": "db746f33b215361d2a87ffc66cf12ebbd93111ea2a6f6deed961859253a6eb13"
+    },
+    {
+      "id": "sim_24",
+      "scenarioNumber": 24,
+      "simId": "SIM-020",
+      "title": "24 \u2014 Complex Road-Safety Scenario",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s24_b",
+      "correctOptionLabel": "Option B",
+      "correctAnswerText": "Reduce speed, increase safety margins, yield to pedestrians where required, and monitor all surrounding traffic.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_24.webp",
+      "imageSha256": "22da346b74741abc569c5c780243b75925a57160b7f33019d9c7216a98295bdb",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_24.mp4",
+      "videoSha256": "45e88358bae305db971ebe88548fb401d0c91923ec4eedaee8a48382f6700557"
+    },
+    {
+      "id": "sim_25",
+      "scenarioNumber": 25,
+      "simId": "SIM-021",
+      "title": "25 \u2014 Driving Through a Flooded Road",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s25_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Stop at a safe location and do not enter if the depth, current, or road condition is uncertain.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_25.webp",
+      "imageSha256": "5da87deda36427dbb98906555b8713287585fbb0c3d2447071371a62161c79b3",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_25.mp4",
+      "videoSha256": "b3614a7007ac10a2efdc46be5772d1aab5656ff3ed899be189a5df4f894e6693"
+    },
+    {
+      "id": "sim_26",
+      "scenarioNumber": 26,
+      "simId": "SIM-022",
+      "title": "26 \u2014 Approaching a Railway Level Crossing",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s26_b",
+      "correctOptionLabel": "Option B",
+      "correctAnswerText": "Stop before the crossing and wait until the train has passed and the crossing is clearly safe.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_26.webp",
+      "imageSha256": "7d317873e4e905f668d54f4cbd0a73ccbda8f6db73ea2797825b67f984649c51",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_26.mp4",
+      "videoSha256": "ae634efbfe6f04cda091bbcd9a63bf2baf655ef2c5a02946e5e63953d29ad118"
+    },
+    {
+      "id": "sim_27",
+      "scenarioNumber": 27,
+      "simId": "SIM-024",
+      "title": "27 \u2014 Merging Into a Busy Highway",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s27_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Adjust speed, signal, check mirrors and blind spots, and merge when a safe gap is available.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_27.webp",
+      "imageSha256": "951573381fac3dfd27f99c4093407e3dc4cb3b334691b74a748ee4e332b2447b",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_27.mp4",
+      "videoSha256": "b87de0fa061f1d7c1bd79735bd6cac8d1e9fb2cd2b23028a654d03c3c18fd3f4"
+    },
+    {
+      "id": "sim_28",
+      "scenarioNumber": 28,
+      "simId": "SIM-026",
+      "title": "28 \u2014 Sharing a Narrow Road With a Tricycle",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s28_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Reduce speed, maintain distance, and wait until there is sufficient clear space and passing is permitted.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_28.webp",
+      "imageSha256": "d74b346545579cea300e46f2f7a5b03ed3dfb0ace78e820ad7bfe24007e8d59a",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_28.mp4",
+      "videoSha256": "d6e3806ea275fd3d51d3390fb4d56b2049e5292c3a78908241258428e29f24f2"
+    },
+    {
+      "id": "sim_29",
+      "scenarioNumber": 29,
+      "simId": "SIM-027",
+      "title": "29 \u2014 Road Construction With a Flag Person",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s29_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Slow down and obey the flag person's instructions and temporary traffic controls.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_29.webp",
+      "imageSha256": "fa1291f4bdd71129322d899c5fc088345294d0dfa503a84e5ee09395181d66de",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_29.mp4",
+      "videoSha256": "8439c65856db17a1921c633fb0a82c2dca5c62079c6b8b12b782938cf8124bd2"
+    },
+    {
+      "id": "sim_30",
+      "scenarioNumber": 30,
+      "simId": "SIM-028",
+      "title": "30 \u2014 Passing Through a Narrow Bridge",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s30_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Stop at a safe waiting position until the bridge is clear.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_30.webp",
+      "imageSha256": "5768d0edc331a3d2e405cb9748a77b22d5868339d9858359db5a181a6f51c415",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_30.mp4",
+      "videoSha256": "5bc5eb52f65741d0545d1587f2668d228f6040c96d4c316fc9dd7ef66a23e1d2"
+    },
+    {
+      "id": "sim_31",
+      "scenarioNumber": 31,
+      "simId": "SIM-029",
+      "title": "31 \u2014 Starting on a Steep Uphill Road",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s31_b",
+      "correctOptionLabel": "Option B",
+      "correctAnswerText": "Use the appropriate hill-start technique for the vehicle while controlling the brake and accelerator.",
+      "imagePath": null,
+      "imageSha256": null,
+      "videoPath": null,
+      "videoSha256": null
+    },
+    {
+      "id": "sim_32",
+      "scenarioNumber": 32,
+      "simId": "SIM-031",
+      "title": "32 \u2014 Unprotected Left Turn at an Intersection",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s32_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Wait for a safe gap, yield to conflicting traffic and pedestrians as required, and turn only when clear.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_32.webp",
+      "imageSha256": "53f923cb23ca572f1f52afe15ec2f33d372e69223668e44cb5f4fbca6d74a5f8",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_32.mp4",
+      "videoSha256": "3309d4eb358738cf51e842a0055531ca37d8fa78582a927ae2330f2da85d5001"
+    },
+    {
+      "id": "sim_33",
+      "scenarioNumber": 33,
+      "simId": "SIM-034",
+      "title": "33 \u2014 Passenger Suddenly Opens a Vehicle Door",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s33_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Brake in a controlled manner, maintain safe clearance, and avoid the opening door.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_33.webp",
+      "imageSha256": "58bcb2d951c18d35a671b706c578eadbcf0d794431b4a7613945ad9d3c69f2d2",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_33.mp4",
+      "videoSha256": "0829f4687958ace3f35bf5c922567f9a9b438a25257010cbbc5c4aca0859e979"
+    },
+    {
+      "id": "sim_34",
+      "scenarioNumber": 34,
+      "simId": "SIM-035",
+      "title": "34 \u2014 Unsecured Cargo Shifts During Driving",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s34_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Maintain controlled steering, gradually reduce speed, stop safely, and secure the cargo before continuing.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_34.webp",
+      "imageSha256": "87fc63f5f62bd0880389b00bedfd4986f194a3b4ca699f9cd3971ca86591b19c",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_34.mp4",
+      "videoSha256": "ac82f2ea2f76b36a5f34e45db8eed6b71ff91303baaf3b52e5126648ee16a136"
+    },
+    {
+      "id": "sim_35",
+      "scenarioNumber": 35,
+      "simId": "SIM-036",
+      "title": "35 \u2014 Parking on a Sloping Roadside",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s35_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Choose a safe and lawful parking location, apply the parking brake, select the appropriate gear or Park position, and position the wheels appropriately for the slope.",
+      "imagePath": null,
+      "imageSha256": null,
+      "videoPath": null,
+      "videoSha256": null
+    },
+    {
+      "id": "sim_36",
+      "scenarioNumber": 36,
+      "simId": "SIM-037",
+      "title": "36 \u2014 Approaching a Toll Plaza",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s36_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Reduce speed early, read the signs, select the appropriate lane in advance, and maintain a safe distance.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_36.webp",
+      "imageSha256": "05e35dd61ec0aa8671d5ffef9f2015f9e7eb76436363bdde23343e6cb2236167",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_36.mp4",
+      "videoSha256": "a6ffb0d1f17548b265307e87e25bec648c6cf5fc4ffd297885defac6e4e0157b"
+    },
+    {
+      "id": "sim_37",
+      "scenarioNumber": 37,
+      "simId": "SIM-038",
+      "title": "37 \u2014 Entering a Ferry Loading Ramp",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s37_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Follow the personnel's directions, move slowly, maintain vehicle control, and keep a safe distance.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_37.webp",
+      "imageSha256": "00983a4fe6261bd19980475d0e982ca2508ee828df71a78bf103d88cbd47bedc",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_37.mp4",
+      "videoSha256": "7efcd5453080b8cec97eab9199fcb6d9a9092a98e7c654b0e050c866a2de1f3e"
+    },
+    {
+      "id": "sim_38",
+      "scenarioNumber": 38,
+      "simId": "SIM-039",
+      "title": "38 \u2014 Approaching a Road With Loose Gravel",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s38_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Reduce speed gradually, use smooth steering, increase following distance, and avoid sudden braking or acceleration.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_38.webp",
+      "imageSha256": "031a746e2e208d6948cb19df24bc9e89129c14d565ed63de8510fc05509d7757",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_38.mp4",
+      "videoSha256": "15b6f6503072d1e4cc0514998b66018b8d391b2eb386e00be6d8a964f8eb4be1"
+    },
+    {
+      "id": "sim_39",
+      "scenarioNumber": 39,
+      "simId": "SIM-040",
+      "title": "39 \u2014 Multiple Hazards at a Busy Barangay Intersection",
+      "difficulty": "MEDIUM",
+      "correctOptionId": "s39_c",
+      "correctOptionLabel": "Option C",
+      "correctAnswerText": "Reduce speed, assess the hazards, yield where required, and proceed only when the path is safe.",
+      "imagePath": "app/src/main/assets/scenarios/scenario_39.webp",
+      "imageSha256": "fdfabe2750080e19984e0643b68617a24641b44671a2e4c21eab9bb8197bfb97",
+      "videoPath": "demo_videos/src/main/assets/demonstrations/scenario_39.mp4",
+      "videoSha256": "8b95c9c62ef9ac868aa913fe072c6f53e460d052bbc7293a80601f383336f57d"
+    }
+  ],
+  "protectedExistingImages": {
+    "scenario_01.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_01.webp",
+      "size": 229504,
+      "sha256": "de927b5b968715a7a103c69febb2e2d9c8208f90d5ca087881203c70b3660b50"
+    },
+    "scenario_02.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_02.webp",
+      "size": 216934,
+      "sha256": "76d9348b752d6cd975760442a429754f6c08e34a245fb8668b1fcf46cbb901e1"
+    },
+    "scenario_03.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_03.webp",
+      "size": 176998,
+      "sha256": "045f3de8c525d0e7ac2b01e26e1ebe6851aadbaff7f7e183d0455c750fd7d9b8"
+    },
+    "scenario_04.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_04.webp",
+      "size": 312084,
+      "sha256": "1009a95dd003ee21eb22e30eb2bf0c034bc2dc32f6c3c3cedfd71ddc818a490c"
+    },
+    "scenario_05.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_05.webp",
+      "size": 173626,
+      "sha256": "458e4edc962c136eaf67399a8949dad4d180e1bae870af6f1feae1d692edb5f2"
+    },
+    "scenario_06.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_06.webp",
+      "size": 227344,
+      "sha256": "775015a38a759cc874afc5affe67e0b678c84be8e58258378e48916b792499c6"
+    },
+    "scenario_07.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_07.webp",
+      "size": 184276,
+      "sha256": "d5eee97c8c9b3d9c77269053c2362a443a4aec7395a098b4e7cc6ed943a2d31a"
+    },
+    "scenario_08.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_08.webp",
+      "size": 181562,
+      "sha256": "85801497156e29147e2858ddcf1fba90bdac07e784075196b5f36febfc7adbd9"
+    },
+    "scenario_09.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_09.webp",
+      "size": 304658,
+      "sha256": "4f270e5bddfb78fd05f1020c147495ad31ce78828ade75829530e94abab8f0da"
+    },
+    "scenario_10.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_10.webp",
+      "size": 187790,
+      "sha256": "601b53bad1050915535bdbb2370ec3743af3d45bd409d6f048ddf34bf25efd8a"
+    },
+    "scenario_11.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_11.webp",
+      "size": 132890,
+      "sha256": "be6c312f37feed90d43ae34cd585e73d93b1c166d159c00de8ac99be77f23412"
+    },
+    "scenario_12.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_12.webp",
+      "size": 173558,
+      "sha256": "ebf6dfbba0d12c2cf29ce1ec9b77a317d3edd93b8ac04814b7b84fb1cc456dd1"
+    },
+    "scenario_13.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_13.webp",
+      "size": 188870,
+      "sha256": "f34b9915bcb8350c4686c8d97de8e12aa66cbea29c326d2ea4093fb4163ea6b3"
+    },
+    "scenario_14.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_14.webp",
+      "size": 302868,
+      "sha256": "415492c214a8121c7a5804283de53715c166a710d0a3b80df019571848975ce7"
+    },
+    "scenario_15.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_15.webp",
+      "size": 219118,
+      "sha256": "32ba393965b588a7978f1282f0aa2f834875d36d8ff5b06a276297e4eeb66f4c"
+    },
+    "scenario_16.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_16.webp",
+      "size": 193266,
+      "sha256": "3cdb4a31a103b3f803d946b8e18b45f883b583aa1d8cca7ef9ebe06ab80d7287"
+    },
+    "scenario_17.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_17.webp",
+      "size": 208696,
+      "sha256": "4e962be7170ce36def4639a1f121d153688ef98cebe042f724a781786ac53c8f"
+    },
+    "scenario_18.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_18.webp",
+      "size": 194642,
+      "sha256": "d06e543bd1f1cc752558097a414de1dee823627e33b9ac165f74583bb5b7df29"
+    },
+    "scenario_19.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_19.webp",
+      "size": 76312,
+      "sha256": "0a49d8bd7216ba207ab307becebb430737210e851aa16f3c99cbbf61dc189e5b"
+    },
+    "scenario_20.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_20.webp",
+      "size": 232802,
+      "sha256": "98a0af1ea1a69ba3562d374e8b3c5fb42e6307bee9a10ca0658300d27bea0675"
+    },
+    "scenario_21.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_21.webp",
+      "size": 30076,
+      "sha256": "75b0314fc1b5d95840db64e2ae0729ff1361732bea5d9bcb59fcc451d2ce6af1"
+    },
+    "scenario_22.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_22.webp",
+      "size": 28224,
+      "sha256": "0b000dbee27a5d78c295a73b3ee842cb34db7fabeb8d62b3ca1a9103c2329dff"
+    },
+    "scenario_23.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_23.webp",
+      "size": 25488,
+      "sha256": "a027d92dc35ceeea23738cc49d4a0c485868cbf9b0c453b7b509729a53ba0db0"
+    },
+    "scenario_24.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_24.webp",
+      "size": 34392,
+      "sha256": "22da346b74741abc569c5c780243b75925a57160b7f33019d9c7216a98295bdb"
+    },
+    "scenario_25.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_25.webp",
+      "size": 49054,
+      "sha256": "5da87deda36427dbb98906555b8713287585fbb0c3d2447071371a62161c79b3"
+    },
+    "scenario_26.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_26.webp",
+      "size": 32144,
+      "sha256": "7d317873e4e905f668d54f4cbd0a73ccbda8f6db73ea2797825b67f984649c51"
+    },
+    "scenario_27.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_27.webp",
+      "size": 27638,
+      "sha256": "951573381fac3dfd27f99c4093407e3dc4cb3b334691b74a748ee4e332b2447b"
+    },
+    "scenario_28.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_28.webp",
+      "size": 31218,
+      "sha256": "d74b346545579cea300e46f2f7a5b03ed3dfb0ace78e820ad7bfe24007e8d59a"
+    },
+    "scenario_29.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_29.webp",
+      "size": 30310,
+      "sha256": "fa1291f4bdd71129322d899c5fc088345294d0dfa503a84e5ee09395181d66de"
+    },
+    "scenario_30.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_30.webp",
+      "size": 26768,
+      "sha256": "5768d0edc331a3d2e405cb9748a77b22d5868339d9858359db5a181a6f51c415"
+    },
+    "scenario_32.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_32.webp",
+      "size": 30190,
+      "sha256": "53f923cb23ca572f1f52afe15ec2f33d372e69223668e44cb5f4fbca6d74a5f8"
+    },
+    "scenario_33.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_33.webp",
+      "size": 24866,
+      "sha256": "58bcb2d951c18d35a671b706c578eadbcf0d794431b4a7613945ad9d3c69f2d2"
+    },
+    "scenario_34.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_34.webp",
+      "size": 22146,
+      "sha256": "87fc63f5f62bd0880389b00bedfd4986f194a3b4ca699f9cd3971ca86591b19c"
+    },
+    "scenario_36.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_36.webp",
+      "size": 27660,
+      "sha256": "05e35dd61ec0aa8671d5ffef9f2015f9e7eb76436363bdde23343e6cb2236167"
+    },
+    "scenario_37.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_37.webp",
+      "size": 17772,
+      "sha256": "00983a4fe6261bd19980475d0e982ca2508ee828df71a78bf103d88cbd47bedc"
+    },
+    "scenario_38.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_38.webp",
+      "size": 34128,
+      "sha256": "031a746e2e208d6948cb19df24bc9e89129c14d565ed63de8510fc05509d7757"
+    },
+    "scenario_39.webp": {
+      "path": "app/src/main/assets/scenarios/scenario_39.webp",
+      "size": 33352,
+      "sha256": "fdfabe2750080e19984e0643b68617a24641b44671a2e4c21eab9bb8197bfb97"
+    }
+  },
+  "protectedExistingVideos": {
+    "scenario_01.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_01.mp4",
+      "size": 4374189,
+      "sha256": "c236415afc05254929294de3a5275adffbdc4cf3b848f5ba002196ca02535cd7"
+    },
+    "scenario_01_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_01_wrong.mp4",
+      "size": 4953959,
+      "sha256": "28a71a77b34655172e81cc3bddd6ec69ae961b7c13740f5072e33d754e1f6d2f"
+    },
+    "scenario_02.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_02.mp4",
+      "size": 3329214,
+      "sha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496"
+    },
+    "scenario_02_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_02_wrong.mp4",
+      "size": 4950090,
+      "sha256": "e02c6d71f23ea58c3334ae64ed15436780094d37172c396d1303375f60247062"
+    },
+    "scenario_03.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_03.mp4",
+      "size": 4959879,
+      "sha256": "53f41165e1069e19ba364da17b0362e0d80f83a35acca2901ed36bc825b4a82a"
+    },
+    "scenario_03_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_03_wrong.mp4",
+      "size": 4959736,
+      "sha256": "67f9256e616f7bed1d3bc3884dd4e8e7bd31319ed9a5172e5a3a0958b58121c5"
+    },
+    "scenario_04.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_04.mp4",
+      "size": 4471027,
+      "sha256": "29b06d1ea57a13316afea26851316b1ba53efeacc8d007eb04615250099b240b"
+    },
+    "scenario_04_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_04_wrong.mp4",
+      "size": 4920868,
+      "sha256": "ab7bb3634625a4c67902bf50dd56852c35265a3532097d6747c4937796468cc6"
+    },
+    "scenario_05.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_05.mp4",
+      "size": 4456309,
+      "sha256": "256df6c57c21fe95fc38e1acb9834948a3bfecb2d9f2cc14be9ea82a2cb8f137"
+    },
+    "scenario_05_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_05_wrong.mp4",
+      "size": 3776082,
+      "sha256": "23bcbb2c0cb2b08abc6cdf8ac693189b276b88483f5e083156c5c1797045a256"
+    },
+    "scenario_06.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_06.mp4",
+      "size": 4944796,
+      "sha256": "8ade7f89cb5621c7bc91536b2e4e9132c9b529e66c8afb18d6fdbc4d57149727"
+    },
+    "scenario_06_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_06_wrong.mp4",
+      "size": 4957125,
+      "sha256": "c80cfce03f078fac39b1155579d0f4faf9d4c63bf35ab2fe02a392dbc9d4c7dd"
+    },
+    "scenario_07.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_07.mp4",
+      "size": 4953624,
+      "sha256": "7ec37866539c27cc5fb9ecd2f665afb4b793766fcb687a29f339d657fa8e7656"
+    },
+    "scenario_07_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_07_wrong.mp4",
+      "size": 4948984,
+      "sha256": "bffaa9d161338a04a819b0f5046afb700b53ef9fb11eccdf57ff93cf9ab0fa18"
+    },
+    "scenario_08.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_08.mp4",
+      "size": 3408249,
+      "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b"
+    },
+    "scenario_08_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_08_wrong.mp4",
+      "size": 4772491,
+      "sha256": "f358b0a7dd312ffb7f9065ca1b77c0cf68184a2048ce6ee649ba1a3ef531777f"
+    },
+    "scenario_09.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_09.mp4",
+      "size": 4964177,
+      "sha256": "138fff750aa67614be6b05ac620d8678daa3653e3f437305cba7a5c278606d4e"
+    },
+    "scenario_09_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_09_wrong.mp4",
+      "size": 4953751,
+      "sha256": "87318e2838e4242411869fb29de739514f883dae47f27353b432f2920fb83681"
+    },
+    "scenario_10.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_10.mp4",
+      "size": 4474025,
+      "sha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153"
+    },
+    "scenario_10_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_10_wrong.mp4",
+      "size": 4927663,
+      "sha256": "f1a050d3d312d66dbb664fc58e042f9ece1867c83257466975ed8e81961b5a00"
+    },
+    "scenario_11.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_11.mp4",
+      "size": 3957101,
+      "sha256": "1d5c50cac87e57d6bd9b86c2a08ba59e3e11487fc6c9f1888d49bfa81dd10845"
+    },
+    "scenario_11_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_11_wrong.mp4",
+      "size": 4136514,
+      "sha256": "164a7346f0de1edb4bffa9c0dd81fd7bfd6dad516fa3ab6b8cda960e17aad942"
+    },
+    "scenario_12.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_12.mp4",
+      "size": 4957905,
+      "sha256": "e6f133cf7dad9147c3b0819d49e870178fa2ba06e6c1e24b79a1b684da554fb3"
+    },
+    "scenario_12_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_12_wrong.mp4",
+      "size": 4925039,
+      "sha256": "3729f859b9aa0681e3b1d7fc7b177ef86860348ace31e4f65cd44d88c627cf2d"
+    },
+    "scenario_13.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_13.mp4",
+      "size": 4713446,
+      "sha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70"
+    },
+    "scenario_13_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_13_wrong.mp4",
+      "size": 4905556,
+      "sha256": "9317554708af5d28b69dffba70cbe858eb8e94d4bb358668cdf75f66002c5749"
+    },
+    "scenario_14.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_14.mp4",
+      "size": 4952352,
+      "sha256": "7130c09ccd53a244873e2b476e0037ca8d1c57a27a1055eadf80aff8b70b9e59"
+    },
+    "scenario_14_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_14_wrong.mp4",
+      "size": 4953409,
+      "sha256": "719ed3ee296ea92bc31ae760ae53c71994e9235c6a316370a467c7514a1d326c"
+    },
+    "scenario_15.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_15.mp4",
+      "size": 3864442,
+      "sha256": "5c9c1700225e6eaf658d9e2158ced5d43c1ebfcac6770ae5f0d750ed46d08f72"
+    },
+    "scenario_15_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_15_wrong.mp4",
+      "size": 4933962,
+      "sha256": "0db4b3157f43dabb3a19dd637af80266ff4ca677fa5d784bb384d5fe4589acdd"
+    },
+    "scenario_16.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_16.mp4",
+      "size": 4600358,
+      "sha256": "522bdebd4e411edbd54ed7e2d93d17558ac00691ac7048f9b9c9f582b4d64e94"
+    },
+    "scenario_16_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_16_wrong.mp4",
+      "size": 4953095,
+      "sha256": "292f8d05ffc2269f8eae33995eb6b4db9a50078cbadcf33b095598290810de6e"
+    },
+    "scenario_17.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_17.mp4",
+      "size": 4961393,
+      "sha256": "16dd94406439309b0afd354e1202e55ba82902e2e5b21fcbb9da9202fdd4a79d"
+    },
+    "scenario_17_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_17_wrong.mp4",
+      "size": 4957253,
+      "sha256": "de3df986c3ea1143a4cae76fe2824bc8d93565cc0e5e43fae873a1d585c76a0e"
+    },
+    "scenario_18.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_18.mp4",
+      "size": 4460671,
+      "sha256": "8b1fbdd4192b4991e430acaf89861431ccfb3943872c0c96b2907039df10646d"
+    },
+    "scenario_18_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_18_wrong.mp4",
+      "size": 4486714,
+      "sha256": "a3c7dd6fce40c765a9edb5fb5979ad5ff76f98ea21ad9f25417f23f01110abf5"
+    },
+    "scenario_19.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_19.mp4",
+      "size": 3260528,
+      "sha256": "9a5395cb8a948119915a3693a77e6cc98d0796990c925c6db91c1bb67450b6de"
+    },
+    "scenario_19_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_19_wrong.mp4",
+      "size": 3008704,
+      "sha256": "a82df59f602793474d4f4e4bd76353965c4a04b811fb682419941ef8baa7b6b5"
+    },
+    "scenario_20.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_20.mp4",
+      "size": 4811201,
+      "sha256": "07d0aa34f4ec56a347651e61769e79ca69891677b35cdcb0c5ee69d21e5f837a"
+    },
+    "scenario_20_wrong.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_20_wrong.mp4",
+      "size": 4951555,
+      "sha256": "874cdcd50b8a6c505321ad2fb58dc9d5e564170d0f771897ecec93ee17228132"
+    },
+    "scenario_21.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_21.mp4",
+      "size": 918032,
+      "sha256": "9c3ba11f98cd110cd834c2b805070a2f7e41a59ba26f3c986f226dd68e04a9dd"
+    },
+    "scenario_22.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_22.mp4",
+      "size": 1063102,
+      "sha256": "036c1bd70de3b8e932f758744db50a7e588db60852a5d0f849b2ecb255703a99"
+    },
+    "scenario_23.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_23.mp4",
+      "size": 948952,
+      "sha256": "db746f33b215361d2a87ffc66cf12ebbd93111ea2a6f6deed961859253a6eb13"
+    },
+    "scenario_24.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_24.mp4",
+      "size": 3595674,
+      "sha256": "45e88358bae305db971ebe88548fb401d0c91923ec4eedaee8a48382f6700557"
+    },
+    "scenario_25.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_25.mp4",
+      "size": 3374877,
+      "sha256": "b3614a7007ac10a2efdc46be5772d1aab5656ff3ed899be189a5df4f894e6693"
+    },
+    "scenario_26.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_26.mp4",
+      "size": 691697,
+      "sha256": "ae634efbfe6f04cda091bbcd9a63bf2baf655ef2c5a02946e5e63953d29ad118"
+    },
+    "scenario_27.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_27.mp4",
+      "size": 1200553,
+      "sha256": "b87de0fa061f1d7c1bd79735bd6cac8d1e9fb2cd2b23028a654d03c3c18fd3f4"
+    },
+    "scenario_28.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_28.mp4",
+      "size": 1252981,
+      "sha256": "d6e3806ea275fd3d51d3390fb4d56b2049e5292c3a78908241258428e29f24f2"
+    },
+    "scenario_29.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_29.mp4",
+      "size": 898778,
+      "sha256": "8439c65856db17a1921c633fb0a82c2dca5c62079c6b8b12b782938cf8124bd2"
+    },
+    "scenario_30.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_30.mp4",
+      "size": 886650,
+      "sha256": "5bc5eb52f65741d0545d1587f2668d228f6040c96d4c316fc9dd7ef66a23e1d2"
+    },
+    "scenario_32.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_32.mp4",
+      "size": 926142,
+      "sha256": "3309d4eb358738cf51e842a0055531ca37d8fa78582a927ae2330f2da85d5001"
+    },
+    "scenario_33.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_33.mp4",
+      "size": 897120,
+      "sha256": "0829f4687958ace3f35bf5c922567f9a9b438a25257010cbbc5c4aca0859e979"
+    },
+    "scenario_34.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_34.mp4",
+      "size": 880549,
+      "sha256": "ac82f2ea2f76b36a5f34e45db8eed6b71ff91303baaf3b52e5126648ee16a136"
+    },
+    "scenario_36.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_36.mp4",
+      "size": 1260047,
+      "sha256": "a6ffb0d1f17548b265307e87e25bec648c6cf5fc4ffd297885defac6e4e0157b"
+    },
+    "scenario_37.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_37.mp4",
+      "size": 487818,
+      "sha256": "7efcd5453080b8cec97eab9199fcb6d9a9092a98e7c654b0e050c866a2de1f3e"
+    },
+    "scenario_38.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_38.mp4",
+      "size": 1452194,
+      "sha256": "15b6f6503072d1e4cc0514998b66018b8d391b2eb386e00be6d8a964f8eb4be1"
+    },
+    "scenario_39.mp4": {
+      "path": "demo_videos/src/main/assets/demonstrations/scenario_39.mp4",
+      "size": 995877,
+      "sha256": "8b95c9c62ef9ac868aa913fe072c6f53e460d052bbc7293a80601f383336f57d"
+    }
+  }
+}

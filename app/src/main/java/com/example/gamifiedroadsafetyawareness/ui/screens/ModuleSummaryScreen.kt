@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,16 +37,15 @@ import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.model.XpAwardResult
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedProgressRing
-import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedXpCounter
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.ui.components.CelebrationBurst
-import com.example.gamifiedroadsafetyawareness.ui.components.LevelUpModal
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
 /** Excellent/Very Good/Good/Needs Improvement/Failed — independent of the pass/fail line. */
@@ -75,6 +76,7 @@ private fun difficultyLabel(difficulty: String): String = when (difficulty) {
  * celebratory reward breakdown/level-up modal render) and when reopening a past attempt from
  * Learning History ([awardResult] null — just the factual breakdown, no confetti).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ModuleSummaryScreen(
     attempt: QuizAttemptEntity,
@@ -86,19 +88,19 @@ fun ModuleSummaryScreen(
     modifier: Modifier = Modifier
 ) {
     val celebrate = remember(attempt.id) { awardResult != null && attempt.scorePercent >= 75 }
-    var showLevelUpModal by remember(attempt.id) { mutableStateOf(awardResult?.leveledUp == true) }
     val (ratingLabel, ratingColor) = performanceRating(attempt.scorePercent)
     val accuracyPercent = if (attempt.correctCount + attempt.incorrectCount > 0) {
         (attempt.correctCount * 100) / (attempt.correctCount + attempt.incorrectCount)
     } else 0
 
+    val windowInfo = LocalResponsiveWindow.current
     Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
                 .verticalScroll(rememberScrollState())
-                .padding(24.dp),
+                .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -140,7 +142,9 @@ fun ModuleSummaryScreen(
             )
 
             Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+            ) {
                 StatusPill(
                     text = if (attempt.passed) "Passed" else "Failed",
                     color = if (attempt.passed) EmeraldGreen else TrafficRed
@@ -214,24 +218,3 @@ private fun StatRow(label: String, value: String, valueColor: Color) {
     }
 }
 
-@Composable
-private fun RewardLine(label: String, xp: Int) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 3.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Text(
-            text = "+$xp",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}

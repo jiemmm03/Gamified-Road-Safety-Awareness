@@ -38,8 +38,8 @@ data class DrivingDemoMetadata(
     val scenarioTitle: String = title,
     val properManeuverVideoUrl: String? = remoteVideoUrl,
     val whatWentWrongVideoUrl: String? = null,
-    val properManeuverAssetPath: String = "demonstrations/scenario_${String.format(java.util.Locale.US, "%02d", scenarioNumber)}_proper.mp4",
-    val whatWentWrongAssetPath: String = "demonstrations/scenario_${String.format(java.util.Locale.US, "%02d", scenarioNumber)}_wrong.mp4",
+    val properManeuverAssetPath: String = SimulationAssetRegistry.properVideoAssetPath(scenarioNumber),
+    val whatWentWrongAssetPath: String = SimulationAssetRegistry.wrongVideoAssetPath(scenarioNumber),
     val incorrectAnswerMapping: Map<String, String> = emptyMap(),
     val hazardDescription: String = description,
     val recommendedAction: String = "",
@@ -83,5 +83,6 @@ data class DemoTriggerContext(
     val whyCorrectExplanation: String,
     val legalReference: String,
     val isFilipino: Boolean = false,
-    val demoMetadata: DrivingDemoMetadata
+    val demoMetadata: DrivingDemoMetadata,
+    val isIncorrectTrigger: Boolean = true
 )

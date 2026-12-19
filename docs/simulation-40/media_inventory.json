@@ -1,0 +1,950 @@
+[
+ {
+  "simId": "SIM-001",
+  "title": "Pedestrian Crossing",
+  "decision": "reuse",
+  "scenarioId": "sim_01",
+  "scenarioNumber": 1,
+  "image": {
+   "mediaId": "SIM-001-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_01.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 229504,
+   "sha256": "de927b5b968715a7a103c69febb2e2d9c8208f90d5ca087881203c70b3660b50"
+  },
+  "video": {
+   "mediaId": "SIM-001-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_01.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4374189,
+   "sha256": "c236415afc05254929294de3a5275adffbdc4cf3b848f5ba002196ca02535cd7"
+  }
+ },
+ {
+  "simId": "SIM-002",
+  "title": "Changing Traffic Light",
+  "decision": "reuse",
+  "scenarioId": "sim_02",
+  "scenarioNumber": 2,
+  "image": {
+   "mediaId": "SIM-002-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_02.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 216934,
+   "sha256": "76d9348b752d6cd975760442a429754f6c08e34a245fb8668b1fcf46cbb901e1"
+  },
+  "video": {
+   "mediaId": "SIM-002-VID",
+   "status": "FAILED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_02.mp4",
+   "version": 1,
+   "note": "automated check: frozen 3.75s (limit 2s)",
+   "sizeBytes": 3329214,
+   "sha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496"
+  }
+ },
+ {
+  "simId": "SIM-003",
+  "title": "Motorcycle Blind Spot",
+  "decision": "present",
+  "scenarioId": "sim_40",
+  "scenarioNumber": 40,
+  "image": {
+   "mediaId": "SIM-003-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_40.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 184220,
+   "sha256": "2c6df93d24278831c8e440b249bd59a03658b6d0256ceff0a765c6ccf2bd7514"
+  },
+  "video": {
+   "mediaId": "SIM-003-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_40.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5276949,
+   "sha256": "01a5004ee4b1e88363518deff630aa6cef20c83295c0df366bc2fd0a5083dcfb"
+  }
+ },
+ {
+  "simId": "SIM-004",
+  "title": "Sudden Braking",
+  "decision": "duplicate",
+  "scenarioId": null,
+  "scenarioNumber": null,
+  "image": {
+   "mediaId": "SIM-004-IMG",
+   "status": "NOT_CREATED",
+   "path": null,
+   "note": "question not in app (duplicate; owner decision pending)"
+  },
+  "video": {
+   "mediaId": "SIM-004-VID",
+   "status": "NOT_CREATED",
+   "path": null,
+   "version": null,
+   "note": "question not in app (duplicate)"
+  }
+ },
+ {
+  "simId": "SIM-005",
+  "title": "Heavy Rain",
+  "decision": "reuse",
+  "scenarioId": "sim_07",
+  "scenarioNumber": 7,
+  "image": {
+   "mediaId": "SIM-005-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_07.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 184276,
+   "sha256": "d5eee97c8c9b3d9c77269053c2362a443a4aec7395a098b4e7cc6ed943a2d31a"
+  },
+  "video": {
+   "mediaId": "SIM-005-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_07.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4953624,
+   "sha256": "7ec37866539c27cc5fb9ecd2f665afb4b793766fcb687a29f339d657fa8e7656"
+  }
+ },
+ {
+  "simId": "SIM-006",
+  "title": "Road Obstruction",
+  "decision": "present",
+  "scenarioId": "sim_21",
+  "scenarioNumber": 21,
+  "image": {
+   "mediaId": "SIM-006-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_21.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 30076,
+   "sha256": "75b0314fc1b5d95840db64e2ae0729ff1361732bea5d9bcb59fcc451d2ce6af1"
+  },
+  "video": {
+   "mediaId": "SIM-006-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_21.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 918032,
+   "sha256": "9c3ba11f98cd110cd834c2b805070a2f7e41a59ba26f3c986f226dd68e04a9dd"
+  }
+ },
+ {
+  "simId": "SIM-007",
+  "title": "Emergency Vehicle",
+  "decision": "reuse",
+  "scenarioId": "sim_18",
+  "scenarioNumber": 18,
+  "image": {
+   "mediaId": "SIM-007-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_18.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 194642,
+   "sha256": "d06e543bd1f1cc752558097a414de1dee823627e33b9ac165f74583bb5b7df29"
+  },
+  "video": {
+   "mediaId": "SIM-007-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_18.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4460671,
+   "sha256": "8b1fbdd4192b4991e430acaf89861431ccfb3943872c0c96b2907039df10646d"
+  }
+ },
+ {
+  "simId": "SIM-008",
+  "title": "Unsafe Overtaking",
+  "decision": "reuse",
+  "scenarioId": "sim_09",
+  "scenarioNumber": 9,
+  "image": {
+   "mediaId": "SIM-008-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_09.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 304658,
+   "sha256": "4f270e5bddfb78fd05f1020c147495ad31ce78828ade75829530e94abab8f0da"
+  },
+  "video": {
+   "mediaId": "SIM-008-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_09.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4964177,
+   "sha256": "138fff750aa67614be6b05ac620d8678daa3653e3f437305cba7a5c278606d4e"
+  }
+ },
+ {
+  "simId": "SIM-009",
+  "title": "School Zone",
+  "decision": "reuse",
+  "scenarioId": "sim_03",
+  "scenarioNumber": 3,
+  "image": {
+   "mediaId": "SIM-009-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_03.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 176998,
+   "sha256": "045f3de8c525d0e7ac2b01e26e1ebe6851aadbaff7f7e183d0455c750fd7d9b8"
+  },
+  "video": {
+   "mediaId": "SIM-009-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_03.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4959879,
+   "sha256": "53f41165e1069e19ba364da17b0362e0d80f83a35acca2901ed36bc825b4a82a"
+  }
+ },
+ {
+  "simId": "SIM-010",
+  "title": "Motorcycle Traffic",
+  "decision": "present",
+  "scenarioId": "sim_41",
+  "scenarioNumber": 41,
+  "image": {
+   "mediaId": "SIM-010-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_41.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 172328,
+   "sha256": "03c01b7ea8dd34a8a8de997cba89e5bb5a595b2ccf29f54d5209b50f68a33cd5"
+  },
+  "video": {
+   "mediaId": "SIM-010-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_41.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5138816,
+   "sha256": "7278075915807772692ebef50848df88c0cb9c894451c35051b12f986b28c1a4"
+  }
+ },
+ {
+  "simId": "SIM-011",
+  "title": "Intersection Conflict",
+  "decision": "present",
+  "scenarioId": "sim_42",
+  "scenarioNumber": 42,
+  "image": {
+   "mediaId": "SIM-011-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_42.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 197836,
+   "sha256": "83b9e2e159f79c23ade08e9f0ab512e87e684631e8cab8e922a9178190784585"
+  },
+  "video": {
+   "mediaId": "SIM-011-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_42.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5116345,
+   "sha256": "b455d0030d8eda527148ee5112b48bc42a525f9483e4da17b8809205425ee80c"
+  }
+ },
+ {
+  "simId": "SIM-012",
+  "title": "Night Driving",
+  "decision": "reuse",
+  "scenarioId": "sim_11",
+  "scenarioNumber": 11,
+  "image": {
+   "mediaId": "SIM-012-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_11.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 132890,
+   "sha256": "be6c312f37feed90d43ae34cd585e73d93b1c166d159c00de8ac99be77f23412"
+  },
+  "video": {
+   "mediaId": "SIM-012-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_11.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 3957101,
+   "sha256": "1d5c50cac87e57d6bd9b86c2a08ba59e3e11487fc6c9f1888d49bfa81dd10845"
+  }
+ },
+ {
+  "simId": "SIM-013",
+  "title": "Distracted Driving",
+  "decision": "reuse",
+  "scenarioId": "sim_15",
+  "scenarioNumber": 15,
+  "image": {
+   "mediaId": "SIM-013-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_15.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 219118,
+   "sha256": "32ba393965b588a7978f1282f0aa2f834875d36d8ff5b06a276297e4eeb66f4c"
+  },
+  "video": {
+   "mediaId": "SIM-013-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_15.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 3864442,
+   "sha256": "5c9c1700225e6eaf658d9e2158ced5d43c1ebfcac6770ae5f0d750ed46d08f72"
+  }
+ },
+ {
+  "simId": "SIM-014",
+  "title": "Fatigued Driving",
+  "decision": "present",
+  "scenarioId": "sim_22",
+  "scenarioNumber": 22,
+  "image": {
+   "mediaId": "SIM-014-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_22.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 28224,
+   "sha256": "0b000dbee27a5d78c295a73b3ee842cb34db7fabeb8d62b3ca1a9103c2329dff"
+  },
+  "video": {
+   "mediaId": "SIM-014-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_22.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 1063102,
+   "sha256": "036c1bd70de3b8e932f758744db50a7e588db60852a5d0f849b2ecb255703a99"
+  }
+ },
+ {
+  "simId": "SIM-015",
+  "title": "Traffic Sign Recognition",
+  "decision": "present",
+  "scenarioId": "sim_23",
+  "scenarioNumber": 23,
+  "image": {
+   "mediaId": "SIM-015-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_23.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 25488,
+   "sha256": "a027d92dc35ceeea23738cc49d4a0c485868cbf9b0c453b7b509729a53ba0db0"
+  },
+  "video": {
+   "mediaId": "SIM-015-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_23.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 948952,
+   "sha256": "db746f33b215361d2a87ffc66cf12ebbd93111ea2a6f6deed961859253a6eb13"
+  }
+ },
+ {
+  "simId": "SIM-016",
+  "title": "Slippery Road",
+  "decision": "needs_approval",
+  "scenarioId": null,
+  "scenarioNumber": null,
+  "image": {
+   "mediaId": "SIM-016-IMG",
+   "status": "NOT_CREATED",
+   "path": null,
+   "note": "question not in app (needs_approval; owner decision pending)"
+  },
+  "video": {
+   "mediaId": "SIM-016-VID",
+   "status": "NOT_CREATED",
+   "path": null,
+   "version": null,
+   "note": "question not in app (needs_approval)"
+  }
+ },
+ {
+  "simId": "SIM-017",
+  "title": "Aggressive Driver",
+  "decision": "reuse",
+  "scenarioId": "sim_06",
+  "scenarioNumber": 6,
+  "image": {
+   "mediaId": "SIM-017-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_06.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 227344,
+   "sha256": "775015a38a759cc874afc5affe67e0b678c84be8e58258378e48916b792499c6"
+  },
+  "video": {
+   "mediaId": "SIM-017-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_06.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4944796,
+   "sha256": "8ade7f89cb5621c7bc91536b2e4e9132c9b529e66c8afb18d6fdbc4d57149727"
+  }
+ },
+ {
+  "simId": "SIM-018",
+  "title": "Sudden Pedestrian Hazard",
+  "decision": "reuse",
+  "scenarioId": "sim_10",
+  "scenarioNumber": 10,
+  "image": {
+   "mediaId": "SIM-018-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_10.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 187790,
+   "sha256": "601b53bad1050915535bdbb2370ec3743af3d45bd409d6f048ddf34bf25efd8a"
+  },
+  "video": {
+   "mediaId": "SIM-018-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_10.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4474025,
+   "sha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153"
+  }
+ },
+ {
+  "simId": "SIM-019",
+  "title": "Vehicle/Tire Problem",
+  "decision": "reuse",
+  "scenarioId": "sim_20",
+  "scenarioNumber": 20,
+  "image": {
+   "mediaId": "SIM-019-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_20.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 232802,
+   "sha256": "98a0af1ea1a69ba3562d374e8b3c5fb42e6307bee9a10ca0658300d27bea0675"
+  },
+  "video": {
+   "mediaId": "SIM-019-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_20.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4811201,
+   "sha256": "07d0aa34f4ec56a347651e61769e79ca69891677b35cdcb0c5ee69d21e5f837a"
+  }
+ },
+ {
+  "simId": "SIM-020",
+  "title": "Complex Road-Safety Scenario",
+  "decision": "present",
+  "scenarioId": "sim_24",
+  "scenarioNumber": 24,
+  "image": {
+   "mediaId": "SIM-020-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_24.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 34392,
+   "sha256": "22da346b74741abc569c5c780243b75925a57160b7f33019d9c7216a98295bdb"
+  },
+  "video": {
+   "mediaId": "SIM-020-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_24.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 3595674,
+   "sha256": "45e88358bae305db971ebe88548fb401d0c91923ec4eedaee8a48382f6700557"
+  }
+ },
+ {
+  "simId": "SIM-021",
+  "title": "Driving Through a Flooded Road",
+  "decision": "present",
+  "scenarioId": "sim_25",
+  "scenarioNumber": 25,
+  "image": {
+   "mediaId": "SIM-021-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_25.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 49054,
+   "sha256": "5da87deda36427dbb98906555b8713287585fbb0c3d2447071371a62161c79b3"
+  },
+  "video": {
+   "mediaId": "SIM-021-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_25.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 3374877,
+   "sha256": "b3614a7007ac10a2efdc46be5772d1aab5656ff3ed899be189a5df4f894e6693"
+  }
+ },
+ {
+  "simId": "SIM-022",
+  "title": "Approaching a Railway Level Crossing",
+  "decision": "present",
+  "scenarioId": "sim_26",
+  "scenarioNumber": 26,
+  "image": {
+   "mediaId": "SIM-022-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_26.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 32144,
+   "sha256": "7d317873e4e905f668d54f4cbd0a73ccbda8f6db73ea2797825b67f984649c51"
+  },
+  "video": {
+   "mediaId": "SIM-022-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_26.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 691697,
+   "sha256": "ae634efbfe6f04cda091bbcd9a63bf2baf655ef2c5a02946e5e63953d29ad118"
+  }
+ },
+ {
+  "simId": "SIM-023",
+  "title": "Entering a Roundabout",
+  "decision": "reuse",
+  "scenarioId": "sim_13",
+  "scenarioNumber": 13,
+  "image": {
+   "mediaId": "SIM-023-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_13.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 188870,
+   "sha256": "f34b9915bcb8350c4686c8d97de8e12aa66cbea29c326d2ea4093fb4163ea6b3"
+  },
+  "video": {
+   "mediaId": "SIM-023-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_13.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4713446,
+   "sha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70"
+  }
+ },
+ {
+  "simId": "SIM-024",
+  "title": "Merging Into a Busy Highway",
+  "decision": "present",
+  "scenarioId": "sim_27",
+  "scenarioNumber": 27,
+  "image": {
+   "mediaId": "SIM-024-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_27.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 27638,
+   "sha256": "951573381fac3dfd27f99c4093407e3dc4cb3b334691b74a748ee4e332b2447b"
+  },
+  "video": {
+   "mediaId": "SIM-024-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_27.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 1200553,
+   "sha256": "b87de0fa061f1d7c1bd79735bd6cac8d1e9fb2cd2b23028a654d03c3c18fd3f4"
+  }
+ },
+ {
+  "simId": "SIM-025",
+  "title": "Jeepney Suddenly Stops to Load Passengers",
+  "decision": "reuse",
+  "scenarioId": "sim_08",
+  "scenarioNumber": 8,
+  "image": {
+   "mediaId": "SIM-025-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_08.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 181562,
+   "sha256": "85801497156e29147e2858ddcf1fba90bdac07e784075196b5f36febfc7adbd9"
+  },
+  "video": {
+   "mediaId": "SIM-025-VID",
+   "status": "FAILED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_08.mp4",
+   "version": 1,
+   "note": "automated check: frozen 4.25s (limit 2s)",
+   "sizeBytes": 3408249,
+   "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b"
+  }
+ },
+ {
+  "simId": "SIM-026",
+  "title": "Sharing a Narrow Road With a Tricycle",
+  "decision": "present",
+  "scenarioId": "sim_28",
+  "scenarioNumber": 28,
+  "image": {
+   "mediaId": "SIM-026-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_28.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 31218,
+   "sha256": "d74b346545579cea300e46f2f7a5b03ed3dfb0ace78e820ad7bfe24007e8d59a"
+  },
+  "video": {
+   "mediaId": "SIM-026-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_28.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 1252981,
+   "sha256": "d6e3806ea275fd3d51d3390fb4d56b2049e5292c3a78908241258428e29f24f2"
+  }
+ },
+ {
+  "simId": "SIM-027",
+  "title": "Road Construction With a Flag Person",
+  "decision": "present",
+  "scenarioId": "sim_29",
+  "scenarioNumber": 29,
+  "image": {
+   "mediaId": "SIM-027-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_29.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 30310,
+   "sha256": "fa1291f4bdd71129322d899c5fc088345294d0dfa503a84e5ee09395181d66de"
+  },
+  "video": {
+   "mediaId": "SIM-027-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_29.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 898778,
+   "sha256": "8439c65856db17a1921c633fb0a82c2dca5c62079c6b8b12b782938cf8124bd2"
+  }
+ },
+ {
+  "simId": "SIM-028",
+  "title": "Passing Through a Narrow Bridge",
+  "decision": "present",
+  "scenarioId": "sim_30",
+  "scenarioNumber": 30,
+  "image": {
+   "mediaId": "SIM-028-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_30.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 26768,
+   "sha256": "5768d0edc331a3d2e405cb9748a77b22d5868339d9858359db5a181a6f51c415"
+  },
+  "video": {
+   "mediaId": "SIM-028-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_30.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 886650,
+   "sha256": "5bc5eb52f65741d0545d1587f2668d228f6040c96d4c316fc9dd7ef66a23e1d2"
+  }
+ },
+ {
+  "simId": "SIM-029",
+  "title": "Starting on a Steep Uphill Road",
+  "decision": "present",
+  "scenarioId": "sim_31",
+  "scenarioNumber": 31,
+  "image": {
+   "mediaId": "SIM-029-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_31.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 201154,
+   "sha256": "801193a144c3963ffd7344c625393654be72765266aec33303e70578da0a5502"
+  },
+  "video": {
+   "mediaId": "SIM-029-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_31.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5244796,
+   "sha256": "c33b92cce8368c6f2ce1402326a6395bfedcb19d77de49156b54bc9b8134ac1d"
+  }
+ },
+ {
+  "simId": "SIM-030",
+  "title": "Descending a Steep Mountain Road",
+  "decision": "partial",
+  "scenarioId": null,
+  "scenarioNumber": null,
+  "image": {
+   "mediaId": "SIM-030-IMG",
+   "status": "NOT_CREATED",
+   "path": null,
+   "note": "question not in app (partial; owner decision pending)"
+  },
+  "video": {
+   "mediaId": "SIM-030-VID",
+   "status": "NOT_CREATED",
+   "path": null,
+   "version": null,
+   "note": "question not in app (partial)"
+  }
+ },
+ {
+  "simId": "SIM-031",
+  "title": "Unprotected Left Turn at an Intersection",
+  "decision": "present",
+  "scenarioId": "sim_32",
+  "scenarioNumber": 32,
+  "image": {
+   "mediaId": "SIM-031-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_32.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 30190,
+   "sha256": "53f923cb23ca572f1f52afe15ec2f33d372e69223668e44cb5f4fbca6d74a5f8"
+  },
+  "video": {
+   "mediaId": "SIM-031-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_32.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 926142,
+   "sha256": "3309d4eb358738cf51e842a0055531ca37d8fa78582a927ae2330f2da85d5001"
+  }
+ },
+ {
+  "simId": "SIM-032",
+  "title": "Avoiding a Wrong-Way Vehicle",
+  "decision": "present",
+  "scenarioId": "sim_43",
+  "scenarioNumber": 43,
+  "image": {
+   "mediaId": "SIM-032-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_43.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 170918,
+   "sha256": "e21680aed591e0586b154f45876f092ea94dd719854abc956e84c5efe4e0c7b7"
+  },
+  "video": {
+   "mediaId": "SIM-032-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_43.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 5123745,
+   "sha256": "d95f40be5ffae66ab2b84bd5f0ac4fabbd84039df81622c3f513c5705af4aee6"
+  }
+ },
+ {
+  "simId": "SIM-033",
+  "title": "Livestock Crossing a Rural Road",
+  "decision": "reuse",
+  "scenarioId": "sim_12",
+  "scenarioNumber": 12,
+  "image": {
+   "mediaId": "SIM-033-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_12.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 173558,
+   "sha256": "ebf6dfbba0d12c2cf29ce1ec9b77a317d3edd93b8ac04814b7b84fb1cc456dd1"
+  },
+  "video": {
+   "mediaId": "SIM-033-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_12.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4957905,
+   "sha256": "e6f133cf7dad9147c3b0819d49e870178fa2ba06e6c1e24b79a1b684da554fb3"
+  }
+ },
+ {
+  "simId": "SIM-034",
+  "title": "Passenger Suddenly Opens a Vehicle Door",
+  "decision": "present",
+  "scenarioId": "sim_33",
+  "scenarioNumber": 33,
+  "image": {
+   "mediaId": "SIM-034-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_33.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 24866,
+   "sha256": "58bcb2d951c18d35a671b706c578eadbcf0d794431b4a7613945ad9d3c69f2d2"
+  },
+  "video": {
+   "mediaId": "SIM-034-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_33.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 897120,
+   "sha256": "0829f4687958ace3f35bf5c922567f9a9b438a25257010cbbc5c4aca0859e979"
+  }
+ },
+ {
+  "simId": "SIM-035",
+  "title": "Unsecured Cargo Shifts During Driving",
+  "decision": "present",
+  "scenarioId": "sim_34",
+  "scenarioNumber": 34,
+  "image": {
+   "mediaId": "SIM-035-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_34.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 22146,
+   "sha256": "87fc63f5f62bd0880389b00bedfd4986f194a3b4ca699f9cd3971ca86591b19c"
+  },
+  "video": {
+   "mediaId": "SIM-035-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_34.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 880549,
+   "sha256": "ac82f2ea2f76b36a5f34e45db8eed6b71ff91303baaf3b52e5126648ee16a136"
+  }
+ },
+ {
+  "simId": "SIM-036",
+  "title": "Parking on a Sloping Roadside",
+  "decision": "present",
+  "scenarioId": "sim_35",
+  "scenarioNumber": 35,
+  "image": {
+   "mediaId": "SIM-036-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_35.webp",
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 211910,
+   "sha256": "1e7f37c4e5938b63526b73fb9c25ac3813690f4605bc8ad655501d5fb1a321c3"
+  },
+  "video": {
+   "mediaId": "SIM-036-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_35.mp4",
+   "version": 1,
+   "note": "in app; not yet reviewed against the question",
+   "sizeBytes": 4442635,
+   "sha256": "f5492834755aa5adf4e1f835c16d748c9092995e6cdde9c10793a1f7651c6e03"
+  }
+ },
+ {
+  "simId": "SIM-037",
+  "title": "Approaching a Toll Plaza",
+  "decision": "present",
+  "scenarioId": "sim_36",
+  "scenarioNumber": 36,
+  "image": {
+   "mediaId": "SIM-037-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_36.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 27660,
+   "sha256": "05e35dd61ec0aa8671d5ffef9f2015f9e7eb76436363bdde23343e6cb2236167"
+  },
+  "video": {
+   "mediaId": "SIM-037-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_36.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 1260047,
+   "sha256": "a6ffb0d1f17548b265307e87e25bec648c6cf5fc4ffd297885defac6e4e0157b"
+  }
+ },
+ {
+  "simId": "SIM-038",
+  "title": "Entering a Ferry Loading Ramp",
+  "decision": "present",
+  "scenarioId": "sim_37",
+  "scenarioNumber": 37,
+  "image": {
+   "mediaId": "SIM-038-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_37.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 17772,
+   "sha256": "00983a4fe6261bd19980475d0e982ca2508ee828df71a78bf103d88cbd47bedc"
+  },
+  "video": {
+   "mediaId": "SIM-038-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_37.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 487818,
+   "sha256": "7efcd5453080b8cec97eab9199fcb6d9a9092a98e7c654b0e050c866a2de1f3e"
+  }
+ },
+ {
+  "simId": "SIM-039",
+  "title": "Approaching a Road With Loose Gravel",
+  "decision": "present",
+  "scenarioId": "sim_38",
+  "scenarioNumber": 38,
+  "image": {
+   "mediaId": "SIM-039-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_38.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 34128,
+   "sha256": "031a746e2e208d6948cb19df24bc9e89129c14d565ed63de8510fc05509d7757"
+  },
+  "video": {
+   "mediaId": "SIM-039-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_38.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 1452194,
+   "sha256": "15b6f6503072d1e4cc0514998b66018b8d391b2eb386e00be6d8a964f8eb4be1"
+  }
+ },
+ {
+  "simId": "SIM-040",
+  "title": "Multiple Hazards at a Busy Barangay Intersection",
+  "decision": "present",
+  "scenarioId": "sim_39",
+  "scenarioNumber": 39,
+  "image": {
+   "mediaId": "SIM-040-IMG",
+   "status": "INTEGRATED",
+   "path": "app/src/main/assets/scenarios/scenario_39.webp",
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 33352,
+   "sha256": "fdfabe2750080e19984e0643b68617a24641b44671a2e4c21eab9bb8197bfb97"
+  },
+  "video": {
+   "mediaId": "SIM-040-VID",
+   "status": "INTEGRATED",
+   "path": "demo_videos/src/main/assets/demonstrations/scenario_39.mp4",
+   "version": 1,
+   "note": "bird's-eye diagram animation (generated, not photorealistic); in app; not yet reviewed against the question",
+   "sizeBytes": 995877,
+   "sha256": "8b95c9c62ef9ac868aa913fe072c6f53e460d052bbc7293a80601f383336f57d"
+  }
+ }
+]

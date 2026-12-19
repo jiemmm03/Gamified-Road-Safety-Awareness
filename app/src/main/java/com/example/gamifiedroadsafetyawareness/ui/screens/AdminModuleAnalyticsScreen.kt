@@ -35,6 +35,7 @@ import com.example.gamifiedroadsafetyawareness.model.db.QuestionErrorRateRow
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAggregateRow
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
 private data class QuestionAnalyticsRow(
@@ -78,11 +79,12 @@ fun AdminModuleAnalyticsScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -171,18 +173,22 @@ private fun StatLine(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(0.45f).padding(end = 8.dp)
         )
         Text(
             text = value,
             style = MaterialTheme.typography.bodySmall,
             color = valueColor,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.End,
+            modifier = Modifier.weight(0.55f)
         )
     }
 }

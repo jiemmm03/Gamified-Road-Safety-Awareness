@@ -11,17 +11,33 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
@@ -93,6 +109,13 @@ import com.example.gamifiedroadsafetyawareness.ui.screens.FeedbackScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.LoginScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.MyProgressScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.ProfileScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.IdVerificationScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminIdVerificationScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.IdOwnerProfile
+import com.example.gamifiedroadsafetyawareness.idverification.IdVerificationRepository
+import com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus
+import com.example.gamifiedroadsafetyawareness.auth.FirebaseIdentity
+import com.example.gamifiedroadsafetyawareness.ui.screens.rememberFirebaseUsername
 import com.example.gamifiedroadsafetyawareness.ui.screens.QuizScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SignUpScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SimulationScreen
@@ -124,6 +147,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.model.LanguageManager
+import com.example.gamifiedroadsafetyawareness.security.ScreenCaptureProtectionEffect
+import com.example.gamifiedroadsafetyawareness.security.ScreenCaptureProtectionManager
 import androidx.compose.material.icons.rounded.RateReview
 import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Settings
@@ -172,6 +197,8 @@ sealed class Screen(
     object SuperAdminSecurity : Screen("super_admin_security", "Super Admin Security", { Icons.Rounded.Security }, Permission.VIEW_ADMIN_PANEL)
     object KnowledgeLevelSelector : Screen("knowledge_levels", "Knowledge Levels", { Icons.Rounded.School }, Permission.VIEW_ASSESSMENT)
     object AdminKnowledgeLevel : Screen("admin_knowledge_levels", "Knowledge Level Admin", { Icons.Rounded.School }, Permission.MANAGE_CONTENT)
+    object IdVerification : Screen("id_verification", "ID Verification", { Icons.Rounded.VerifiedUser }, Permission.VIEW_PROFILE)
+    object AdminIdVerification : Screen("admin_id_verification", "ID Verification", { Icons.Rounded.VerifiedUser }, Permission.VIEW_ADMIN_PANEL)
 }
 
 // ─── Context-Aware Focus Mode ────────────────────────────────────────────────
@@ -315,6 +342,24 @@ private fun RoadSafetyAuthenticatedHost(
     var historyFilterAccount by remember { mutableStateOf<UserAccount?>(null) }
     val coroutineScope = rememberCoroutineScope()
 
+    // Centralized screenshot & screen-recording protection (FLAG_SECURE)
+    val isProtectedScreen = ScreenCaptureProtectionManager.isProtectedRoute(currentScreen.route)
+    ScreenCaptureProtectionEffect(isProtected = isProtectedScreen)
+
+    var wasProtected by remember { mutableStateOf(false) }
+    var showProtectionNotice by remember { mutableStateOf(false) }
+    LaunchedEffect(isProtectedScreen) {
+        if (isProtectedScreen && !wasProtected) {
+            wasProtected = true
+            showProtectionNotice = true
+            kotlinx.coroutines.delay(3600L)
+            showProtectionNotice = false
+        } else if (!isProtectedScreen) {
+            wasProtected = false
+            showProtectionNotice = false
+        }
+    }
+
     fun homeScreen(): Screen = when (currentUserRole) {
         UserRole.ADMIN, UserRole.SUPER_ADMIN -> Screen.AdminDashboard
         UserRole.USER -> Screen.Dashboard
@@ -357,12 +402,12 @@ private fun RoadSafetyAuthenticatedHost(
 
     val userProgress by remember(loggedInUsername) {
         if (loggedInUsername.isNotBlank()) xpManager.observeProgress(loggedInUsername) else flowOf(null)
-    }.collectAsState(initial = null)
+    }.collectAsStateWithLifecycle(initialValue = null)
     var lastSimXpEarned by remember { mutableIntStateOf(0) }
     var lastSimLeveledUp by remember { mutableStateOf(false) }
     var lastSimNewLevel by remember { mutableIntStateOf(1) }
 
-    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsState()
+    val appConfig by com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance().appConfigFlow.collectAsStateWithLifecycle()
 
     fun logUserAction(
         actionType: ActionType,
@@ -465,10 +510,13 @@ private fun RoadSafetyAuthenticatedHost(
         UserRole.ADMIN, UserRole.SUPER_ADMIN -> adminPrimaryScreens
     }
 
+    val windowInfo = com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow.current
     val focusMode = currentScreen.focusMode
     val isAuthScreen   = focusMode == FocusMode.AUTH
     val isInFocusMode  = focusMode != FocusMode.NAVIGATION && !isAuthScreen
-    val showBottomBar  = !isAuthScreen && !isInFocusMode && currentUserRole == UserRole.USER
+    val showUserPrimaryNav = !isAuthScreen && !isInFocusMode && currentUserRole == UserRole.USER
+    val showNavigationRail = showUserPrimaryNav && windowInfo.useNavigationRail
+    val showBottomBar  = showUserPrimaryNav && !windowInfo.useNavigationRail
     val showFullTopBar = !isAuthScreen && !isInFocusMode
     val showFocusTopBar= !isAuthScreen && isInFocusMode
     // Keep the original name so the rest of the file (drawer gesturesEnabled) still compiles
@@ -651,7 +699,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Dashboard,
                             onClick = { navigateToTab(Screen.Dashboard) },
                             icon = { Icon(Icons.Rounded.Home, contentDescription = "Home") },
-                            label = { Text("Home", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -664,7 +712,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Assessment,
                             onClick = { navigateToTab(Screen.Assessment) },
                             icon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = "Modules") },
-                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -677,7 +725,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Simulation || currentScreen == Screen.QuizTaking,
                             onClick = { navigateTo(Screen.Simulation) },
                             icon = { Icon(Icons.Rounded.Quiz, contentDescription = "Quiz") },
-                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -690,7 +738,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Gamification,
                             onClick = { navigateToTab(Screen.Gamification) },
                             icon = { Icon(Icons.AutoMirrored.Rounded.TrendingUp, contentDescription = "Progress") },
-                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -703,7 +751,7 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Profile,
                             onClick = { navigateToTab(Screen.Profile) },
                             icon = { Icon(Icons.Rounded.Person, contentDescription = "Profile") },
-                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall) },
+                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = BadgeGold,
                                 selectedTextColor = BadgeGold,
@@ -717,11 +765,80 @@ private fun RoadSafetyAuthenticatedHost(
             }
         },
         containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    ) { scaffoldPadding ->
+        val innerPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+        val routeMaxWidth = if (isInFocusMode) windowInfo.focusedMaxWidth else windowInfo.dashboardMaxWidth
         Surface(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(scaffoldPadding),
             color = MaterialTheme.colorScheme.background
         ) {
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (showNavigationRail) {
+                    val railColors = NavigationRailItemDefaults.colors(
+                        selectedIconColor = BadgeGold,
+                        selectedTextColor = BadgeGold,
+                        indicatorColor = BadgeGold.copy(alpha = 0.15f),
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    NavigationRail(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .navigationBarsPadding()
+                    ) {
+                        Spacer(modifier = Modifier.weight(1f))
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Dashboard,
+                            onClick = { navigateToTab(Screen.Dashboard) },
+                            icon = { Icon(Icons.Rounded.Home, contentDescription = "Home") },
+                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Assessment,
+                            onClick = { navigateToTab(Screen.Assessment) },
+                            icon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = "Modules") },
+                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Simulation || currentScreen == Screen.QuizTaking,
+                            onClick = { navigateTo(Screen.Simulation) },
+                            icon = { Icon(Icons.Rounded.Quiz, contentDescription = "Quiz") },
+                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Gamification,
+                            onClick = { navigateToTab(Screen.Gamification) },
+                            icon = { Icon(Icons.AutoMirrored.Rounded.TrendingUp, contentDescription = "Progress") },
+                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        NavigationRailItem(
+                            selected = currentScreen == Screen.Profile,
+                            onClick = { navigateToTab(Screen.Profile) },
+                            icon = { Icon(Icons.Rounded.Person, contentDescription = "Profile") },
+                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            colors = railColors
+                        )
+                        Spacer(modifier = Modifier.weight(1f))
+                    }
+                    VerticalDivider(
+                        thickness = 1.dp,
+                        color = BadgeGold.copy(alpha = 0.18f)
+                    )
+                }
+
+                com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveContentContainer(
+                    maxWidth = routeMaxWidth,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                ) {
             // Keeps each screen's entire composition (scroll position, form inputs, filters,
             // in-progress quiz state, ...) alive-but-deactivated when navigated away from, and
             // restores it exactly as left when navigated back to — the same mechanism Jetpack
@@ -933,6 +1050,12 @@ private fun RoadSafetyAuthenticatedHost(
                         authManager.getAllAccounts().find { it.username == loggedInUsername }?.createdAt
                             ?: System.currentTimeMillis()
                     }
+                    // Live ID-verification status for the badge; null until the Firebase login is linked.
+                    val linkedUser = rememberFirebaseUsername()
+                    val idUid = if (linkedUser == loggedInUsername) FirebaseIdentity.currentUid() else null
+                    val idRecord by remember(idUid) {
+                        idUid?.let { IdVerificationRepository().observeRecord(it) } ?: kotlinx.coroutines.flow.flowOf(null)
+                    }.collectAsState(initial = null)
                     ProfileScreen(
                         displayName = loggedInDisplayName,
                         username = loggedInUsername,
@@ -943,17 +1066,49 @@ private fun RoadSafetyAuthenticatedHost(
                         onNavigateToAccountSecurity = { navigateTo(Screen.AccountSecurity) },
                         onNavigateToSettings = { navigateTo(Screen.Settings) },
                         onLogout = { performLogout() },
+                        idStatus = idRecord?.status ?: VerificationStatus.NOT_SUBMITTED,
+                        onOpenIdVerification = { navigateTo(Screen.IdVerification) },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.IdVerification -> {
+                    val owner = remember(loggedInUsername) {
+                        val account = authManager.getAllAccounts().find { it.username == loggedInUsername }
+                        IdOwnerProfile(
+                            firstName = account?.firstName.orEmpty(),
+                            middleName = account?.middleName,
+                            lastName = account?.lastName.orEmpty(),
+                            dateOfBirth = account?.dateOfBirth
+                        )
+                    }
+                    IdVerificationScreen(
+                        username = loggedInUsername,
+                        owner = owner,
+                        onRelogin = { performLogout() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminIdVerification -> {
+                    AdminIdVerificationScreen(
+                        username = loggedInUsername,
+                        onRelogin = { performLogout() },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
                 Screen.Settings -> {
                     SettingsScreen(
+                        isAdmin = currentUserRole == UserRole.ADMIN || currentUserRole == UserRole.SUPER_ADMIN,
                         currentLanguage = languageCode,
                         onLanguageChange = { code ->
                             languageManager.setLanguage(code)
                             languageCode = code
                         },
+                        onNavigateToProfile = { navigateTo(Screen.Profile) },
                         onNavigateToAccountSecurity = { navigateTo(Screen.AccountSecurity) },
+                        onNavigateToUserManagement = { navigateTo(Screen.AdminUserManagement) },
+                        onNavigateToSystemSettings = { navigateTo(Screen.AdminSystemSettings) },
+                        onNavigateToSecurity = { navigateTo(Screen.SuperAdminSecurity) },
+                        onNavigateToAuditTrail = { navigateTo(Screen.AuditDashboard) },
                         onLogout = { performLogout() },
                         onDeleteAccount = {
                             authManager.deleteAccount(loggedInUsername)
@@ -1048,6 +1203,9 @@ private fun RoadSafetyAuthenticatedHost(
                         },
                         onSystemSettings = {
                             navigateTo(Screen.AdminSystemSettings)
+                        },
+                        onVerifyIds = {
+                            navigateTo(Screen.AdminIdVerification)
                         },
                         onSuperAdminSecurity = if (currentUserRole == UserRole.SUPER_ADMIN) {
                             { navigateTo(Screen.SuperAdminSecurity) }
@@ -1201,8 +1359,53 @@ private fun RoadSafetyAuthenticatedHost(
                 else -> { /* Handled pre-auth */ }
                 }
             }
+                }
+            }
         }
     }
+
+        Box(modifier = Modifier.fillMaxSize()) {
+            AnimatedVisibility(
+                visible = showProtectionNotice,
+                enter = fadeIn(tween(220)) + slideInVertically(initialOffsetY = { -it }),
+                exit = fadeOut(tween(220)) + slideOutVertically(targetOffsetY = { -it }),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = NavyPrimary.copy(alpha = 0.95f),
+                    border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.65f)),
+                    shadowElevation = 6.dp,
+                    modifier = Modifier
+                        .widthIn(max = 620.dp)
+                        .fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Security,
+                            contentDescription = "Screen Capture Protection",
+                            tint = BadgeGold,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Text(
+                            text = ScreenCaptureProtectionManager.PROTECTION_NOTICE_MESSAGE,
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontWeight = FontWeight.Medium,
+                                lineHeight = 16.sp
+                            ),
+                            color = PureWhite
+                        )
+                    }
+                }
+            }
+        }
     }
     }
 }

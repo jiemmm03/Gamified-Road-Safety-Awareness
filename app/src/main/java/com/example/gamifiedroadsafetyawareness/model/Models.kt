@@ -87,6 +87,8 @@ enum class SimulationDifficulty(val label: String) {
 data class SimulationScenario(
     val id: String,
     val scenarioNumber: Int,
+    /** Stable id from the 40-question content reference (docs/simulation-40), e.g. "SIM-001"; blank if not linked. */
+    val simId: String = "",
     val title: String,
     val weather: String = "Clear",
     val roadGripReduction: String = "0% Grip Loss",
@@ -137,8 +139,13 @@ data class UserAccount(
     val createdAt: Long = System.currentTimeMillis(),
     val isActive: Boolean = true,
     val gender: String = "", // "MALE" or "FEMALE"
+    /** For accounts with a date of birth this is worked out from it, never typed in. */
     val age: Int? = null,
-    val contactNumber: String = ""
+    val contactNumber: String = "",
+    val firstName: String = "",
+    val middleName: String? = null,
+    val lastName: String = "",
+    val dateOfBirth: java.time.LocalDate? = null
 )
 
 object MockData {

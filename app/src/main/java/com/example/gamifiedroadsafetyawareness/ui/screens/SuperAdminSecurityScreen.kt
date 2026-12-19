@@ -7,8 +7,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
@@ -71,11 +73,12 @@ fun SuperAdminSecurityScreen(
     val adminCount = remember(allAccounts) { allAccounts.count { it.role.equals("ADMIN", ignoreCase = true) || it.role.equals("SUPER_ADMIN", ignoreCase = true) } }
     val userCount = remember(allAccounts) { allAccounts.count { it.role.equals("USER", ignoreCase = true) } }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Header ───────────────────────────────────────────────────────
@@ -307,7 +310,12 @@ fun SuperAdminSecurityScreen(
             icon = { Icon(Icons.Rounded.ManageAccounts, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
             title = { Text("Assign Role for @${target.username}") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 280.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Text("Select the access level to grant to this account:")
                     listOf("USER" to "Regular Driver / Learner", "ADMIN" to "Traffic Officer (Full Administrative Access)", "SUPER_ADMIN" to "Executive Super Administrator").forEach { (r, desc) ->
                         Row(
@@ -382,66 +390,61 @@ fun SuperAdminSecurityScreen(
         var adminIsSuper by remember { mutableStateOf(false) }
 
         Dialog(onDismissRequest = { showCreateAdminDialog = false }) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ResponsiveModalSurface(
+                header = {
                     Text("Provision Administrator", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
                     Text("Create a new officer account with administrative command authority.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
-                    OutlinedTextField(value = adminUser, onValueChange = { adminUser = it }, label = { Text("Username*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = adminName, onValueChange = { adminName = it }, label = { Text("Officer Full Name*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = adminContact, onValueChange = { adminContact = it }, label = { Text("Contact Number") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = adminPass, onValueChange = { adminPass = it }, label = { Text("Temporary Password*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = adminIsSuper, onCheckedChange = { adminIsSuper = it })
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Grant Super Administrator Authority", style = MaterialTheme.typography.bodySmall)
+                },
+                footer = {
+                    OutlinedButton(onClick = { showCreateAdminDialog = false }, modifier = Modifier.weight(1f)) {
+                        Text("Cancel")
                     }
-
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        OutlinedButton(onClick = { showCreateAdminDialog = false }, modifier = Modifier.weight(1f)) {
-                            Text("Cancel")
-                        }
-                        Button(
-                            onClick = {
-                                if (adminUser.isBlank() || adminPass.isBlank() || adminName.isBlank()) return@Button
-                                val role = if (adminIsSuper) UserRole.SUPER_ADMIN else UserRole.ADMIN
-                                val ok = authManager.registerAccount(
-                                    username = adminUser.trim().lowercase(),
-                                    password = adminPass,
-                                    role = role,
-                                    displayName = adminName.trim(),
-                                    contactNumber = adminContact.trim()
+                    Button(
+                        onClick = {
+                            if (adminUser.isBlank() || adminPass.isBlank() || adminName.isBlank()) return@Button
+                            val role = if (adminIsSuper) UserRole.SUPER_ADMIN else UserRole.ADMIN
+                            val ok = authManager.registerAccount(
+                                username = adminUser.trim().lowercase(),
+                                password = adminPass,
+                                role = role,
+                                displayName = adminName.trim(),
+                                contactNumber = adminContact.trim()
+                            )
+                            if (ok) {
+                                auditManager.logAction(
+                                    userId = currentSuperAdminUsername,
+                                    fullName = currentSuperAdminUsername,
+                                    username = currentSuperAdminUsername,
+                                    role = "SUPER_ADMIN",
+                                    actionType = ActionType.USER_CREATED,
+                                    module = AuditModule.USER_MANAGEMENT,
+                                    description = "Super Admin provisioned new ${role.backendValue}: @${adminUser.trim()}",
+                                    result = AuditResult.SUCCESS,
+                                    riskLevel = RiskLevel.HIGH
                                 )
-                                if (ok) {
-                                    auditManager.logAction(
-                                        userId = currentSuperAdminUsername,
-                                        fullName = currentSuperAdminUsername,
-                                        username = currentSuperAdminUsername,
-                                        role = "SUPER_ADMIN",
-                                        actionType = ActionType.USER_CREATED,
-                                        module = AuditModule.USER_MANAGEMENT,
-                                        description = "Super Admin provisioned new ${role.backendValue}: @${adminUser.trim()}",
-                                        result = AuditResult.SUCCESS,
-                                        riskLevel = RiskLevel.HIGH
-                                    )
-                                    Toast.makeText(context, "Administrator @${adminUser.trim()} provisioned successfully", Toast.LENGTH_SHORT).show()
-                                    refreshTrigger++
-                                    showCreateAdminDialog = false
-                                } else {
-                                    Toast.makeText(context, "Username already exists or registration failed", Toast.LENGTH_SHORT).show()
-                                }
-                            },
-                            modifier = Modifier.weight(1f),
-                            enabled = adminUser.isNotBlank() && adminPass.isNotBlank() && adminName.isNotBlank()
-                        ) {
-                            Text("Create Officer")
-                        }
+                                Toast.makeText(context, "Administrator @${adminUser.trim()} provisioned successfully", Toast.LENGTH_SHORT).show()
+                                refreshTrigger++
+                                showCreateAdminDialog = false
+                            } else {
+                                Toast.makeText(context, "Username already exists or registration failed", Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        modifier = Modifier.weight(1f),
+                        enabled = adminUser.isNotBlank() && adminPass.isNotBlank() && adminName.isNotBlank()
+                    ) {
+                        Text("Create Officer")
                     }
+                }
+            ) {
+                OutlinedTextField(value = adminUser, onValueChange = { adminUser = it }, label = { Text("Username*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = adminName, onValueChange = { adminName = it }, label = { Text("Officer Full Name*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = adminContact, onValueChange = { adminContact = it }, label = { Text("Contact Number") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = adminPass, onValueChange = { adminPass = it }, label = { Text("Temporary Password*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = adminIsSuper, onCheckedChange = { adminIsSuper = it })
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Grant Super Administrator Authority", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

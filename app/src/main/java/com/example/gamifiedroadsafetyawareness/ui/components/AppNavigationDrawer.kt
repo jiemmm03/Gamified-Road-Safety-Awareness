@@ -85,9 +85,10 @@ fun AppNavigationDrawer(
         mutableStateOf(isManagementScreenActive)
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     ModalDrawerSheet(
         modifier = modifier
-            .width(320.dp)
+            .width(windowInfo.drawerWidth)
             .fillMaxHeight(),
         drawerContainerColor = MaterialTheme.colorScheme.background,
         drawerShape = RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)
@@ -131,7 +132,8 @@ fun AppNavigationDrawer(
                         ) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.weight(1f)
                             ) {
                                 Image(
                                     painter = painterResource(id = R.drawable.logo),
@@ -141,7 +143,7 @@ fun AppNavigationDrawer(
                                         .clip(RoundedCornerShape(8.dp))
                                 )
 
-                                Column {
+                                Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = "RoadSafe AI",
                                         style = MaterialTheme.typography.titleMedium.copy(
@@ -149,21 +151,27 @@ fun AppNavigationDrawer(
                                             fontSize = 16.sp,
                                             letterSpacing = 0.3.sp
                                         ),
-                                        color = PureWhite
+                                        color = PureWhite,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
                                         text = "Municipality of Dagami, Leyte",
                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                                        color = PureWhite.copy(alpha = 0.8f)
+                                        color = PureWhite.copy(alpha = 0.8f),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
 
-                            // Accessible Close Menu Button
+                            Spacer(modifier = Modifier.width(8.dp))
+
+                            // Accessible Close Menu Button (40dp target)
                             IconButton(
                                 onClick = onClose,
                                 modifier = Modifier
-                                    .size(32.dp)
+                                    .size(40.dp)
                                     .clip(CircleShape)
                                     .background(PureWhite.copy(alpha = 0.15f))
                             ) {
@@ -873,202 +881,3 @@ private fun SidebarMenuItem(
     }
 }
 
-@Composable
-private fun ExpandableParentMenuItem(
-    label: String,
-    subtitle: String,
-    icon: ImageVector,
-    isExpanded: Boolean,
-    hasActiveChild: Boolean,
-    onToggleExpand: () -> Unit
-) {
-    val rotationAngle by animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
-        animationSpec = tween(durationMillis = 200),
-        label = "chevronRotation"
-    )
-
-    val backgroundColor = if (hasActiveChild) {
-        PoliceBlue.copy(alpha = 0.08f)
-    } else {
-        Color.Transparent
-    }
-
-    val contentColor = if (hasActiveChild) {
-        PoliceBlue
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
-
-    Surface(
-        onClick = onToggleExpand,
-        shape = RoundedCornerShape(12.dp),
-        color = backgroundColor,
-        border = if (hasActiveChild) {
-            BorderStroke(1.dp, PoliceBlue.copy(alpha = 0.3f))
-        } else {
-            null
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(34.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(
-                            if (hasActiveChild) PoliceBlue.copy(alpha = 0.2f)
-                            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = label,
-                        tint = contentColor,
-                        modifier = Modifier.size(19.dp)
-                    )
-                }
-
-                Column {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.bodyMedium.copy(
-                            fontWeight = if (hasActiveChild) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 14.sp
-                        ),
-                        color = contentColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            Icon(
-                imageVector = Icons.Rounded.KeyboardArrowDown,
-                contentDescription = if (isExpanded) "Collapse" else "Expand",
-                tint = if (hasActiveChild) PoliceBlue else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .size(20.dp)
-                    .rotate(rotationAngle)
-            )
-        }
-    }
-}
-
-@Composable
-private fun SidebarSubMenuItem(
-    label: String,
-    subtitle: String,
-    icon: ImageVector,
-    isActive: Boolean,
-    onClick: () -> Unit
-) {
-    val backgroundColor = if (isActive) {
-        PoliceBlue.copy(alpha = 0.12f)
-    } else {
-        Color.Transparent
-    }
-
-    val contentColor = if (isActive) {
-        PoliceBlue
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
-
-    Surface(
-        onClick = onClick,
-        shape = RoundedCornerShape(10.dp),
-        color = backgroundColor,
-        border = if (isActive) {
-            BorderStroke(1.dp, PoliceBlue.copy(alpha = 0.4f))
-        } else {
-            null
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 44.dp)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.weight(1f)
-            ) {
-                // Sub-item visual connector dot/icon
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(
-                            if (isActive) PoliceBlue.copy(alpha = 0.2f)
-                            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = label,
-                        tint = contentColor,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-
-                Column {
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
-                            fontSize = 13.sp
-                        ),
-                        color = contentColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-
-            if (isActive) {
-                Box(
-                    modifier = Modifier
-                        .size(6.dp)
-                        .clip(CircleShape)
-                        .background(BadgeGold)
-                )
-            }
-        }
-    }
-}

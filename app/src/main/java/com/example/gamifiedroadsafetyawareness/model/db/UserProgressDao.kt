@@ -19,9 +19,6 @@ interface UserProgressDao {
     @Query("SELECT * FROM user_progress WHERE user_id IN (:userIds)")
     suspend fun getAll(userIds: List<String>): List<UserProgressEntity>
 
-    @Query("SELECT * FROM user_progress ORDER BY total_xp DESC LIMIT :limit")
-    suspend fun getTopByXp(limit: Int): List<UserProgressEntity>
-
     @Query("SELECT * FROM user_progress ORDER BY total_xp DESC")
     suspend fun getAllSorted(): List<UserProgressEntity>
 }

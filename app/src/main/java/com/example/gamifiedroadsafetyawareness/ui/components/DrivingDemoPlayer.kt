@@ -49,6 +49,7 @@ import androidx.media3.ui.PlayerView
 import com.example.gamifiedroadsafetyawareness.R
 import com.example.gamifiedroadsafetyawareness.model.DrivingDemoMetadata
 import com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
+import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import com.example.gamifiedroadsafetyawareness.ui.theme.BadgeGold
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.PureWhite
@@ -77,7 +78,9 @@ fun DrivingDemoPlayer(
     demo: DrivingDemoMetadata,
     initialLanguageIsFilipino: Boolean = false,
     modifier: Modifier = Modifier,
-    onDemoCompleted: (() -> Unit)? = null
+    onDemoCompleted: (() -> Unit)? = null,
+    /** Increment to restart the demonstration from the beginning (e.g. a "Replay Video" button). */
+    replayRequest: Int = 0
 ) {
     val context = LocalContext.current
 
@@ -92,12 +95,16 @@ fun DrivingDemoPlayer(
     var videoError by remember { mutableStateOf(false) }
     var showControls by remember { mutableStateOf(true) }
     var resolvedUri by remember { mutableStateOf<Uri?>(null) }
+    var retryCounter by remember { mutableIntStateOf(0) }
 
     // Resolve local cached video file
     LaunchedEffect(demo) {
-        val uri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo)
-        resolvedUri = uri
         DrivingDemoRepository.recordDemoView(demo.demoId)
+    }
+    // A retry re-extracts this scenario's own bundled video, in case the cached copy is damaged.
+    LaunchedEffect(demo, retryCounter) {
+        resolvedUri = null // the player is keyed on the URI; clearing forces a fresh player on retry
+        resolvedUri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo, forceRefresh = retryCounter > 0)
     }
 
     // Initialize ExoPlayer
@@ -113,6 +120,16 @@ fun DrivingDemoPlayer(
         } catch (e: Exception) {
             videoError = true
             null
+        }
+    }
+
+    PausePlayerWhenBackgrounded(exoPlayer)
+
+    LaunchedEffect(replayRequest, exoPlayer) {
+        val player = exoPlayer ?: return@LaunchedEffect
+        if (replayRequest > 0) {
+            player.seekTo(0L)
+            player.play()
         }
     }
 
@@ -220,7 +237,8 @@ fun DrivingDemoPlayer(
     val activeCaption = remember(currentPositionMs, isFilipino, demo.stages) {
         val stage = demo.stages.firstOrNull { currentPositionMs in it.startMs..it.endMs }
             ?: demo.stages.getOrElse((activeStageIndex - 1).coerceIn(0, demo.stages.size - 1)) { demo.stages.first() }
-        if (isFilipino) stage.captionFil else stage.captionEn
+        // A step without a Filipino caption yet shows the English one rather than an empty bar.
+        if (isFilipino && stage.captionFil.isNotBlank()) stage.captionFil else stage.captionEn
     }
 
     val playerContent: @Composable (isFull: Boolean) -> Unit = { isFull ->
@@ -343,9 +361,25 @@ fun DrivingDemoPlayer(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "3D Demonstration Loading",
+                                text = if (isFilipino) "Hindi ma-play ang video" else "The video could not be played",
                                 style = MaterialTheme.typography.titleMedium.copy(color = PureWhite, fontWeight = FontWeight.Bold)
                             )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            OutlinedButton(
+                                onClick = {
+                                    videoError = false
+                                    isVideoReady = false
+                                    resolvedUri = null // releases the failed player now
+                                    retryCounter++
+                                },
+                                border = BorderStroke(1.dp, DemoGold)
+                            ) {
+                                Text(
+                                    text = if (isFilipino) "Subukan Muli" else "Try Again",
+                                    color = DemoGold,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
                         }
                     }
                 }
@@ -387,7 +421,7 @@ fun DrivingDemoPlayer(
                                 modifier = Modifier.size(12.dp)
                             )
                             Text(
-                                text = if (isFilipino) "Tamang Kilos • Yugto $activeStageIndex/3" else "Proper Action • Stage $activeStageIndex/3",
+                                text = if (isFilipino) "Tamang Kilos • Yugto $activeStageIndex/${demo.stages.size}" else "Proper Action • Stage $activeStageIndex/${demo.stages.size}",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 10.sp
@@ -704,6 +738,7 @@ fun DrivingDemoPlayer(
                     .fillMaxSize()
                     .background(Color.Black)
             ) {
+                SecureDialogWindowEffect(enabled = true)
                 playerContent(true)
 
                 IconButton(
@@ -711,7 +746,7 @@ fun DrivingDemoPlayer(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(16.dp)
-                        .size(36.dp)
+                        .size(44.dp)
                         .background(Color.Black.copy(alpha = 0.6f), CircleShape)
                 ) {
                     Icon(

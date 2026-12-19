@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.firebase
 
 import android.util.Log
+import com.example.gamifiedroadsafetyawareness.auth.CloudCreateResult
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
 import com.example.gamifiedroadsafetyawareness.audit.AuditLog
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
@@ -13,7 +14,10 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.SetOptions
 import com.google.firebase.firestore.ktx.firestore
 import com.google.firebase.ktx.Firebase
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -522,6 +526,98 @@ class FirebaseSyncManager {
     }
 
     /**
+     * Creates users/{username} for a self-registered learner, in a transaction that fails if the
+     * document already exists, so two devices can never claim the same username. firestore.rules
+     * re-checks the names, username and age (16+) against the server clock. No password or
+     * password hash is ever written to the cloud.
+     */
+    suspend fun createLearnerProfile(
+        profile: com.example.gamifiedroadsafetyawareness.auth.NewLearnerProfile,
+        timeoutMillis: Long = 15_000
+    ): CloudCreateResult {
+        return withContext(Dispatchers.IO) {
+            try {
+                val userRef = firestore.collection(COLLECTION_USERS).document(profile.username)
+                val data = hashMapOf<String, Any?>(
+                    "username" to profile.username,
+                    "firstName" to profile.firstName,
+                    "middleName" to profile.middleName,
+                    "lastName" to profile.lastName,
+                    "displayName" to profile.displayName,
+                    "dateOfBirth" to profile.dateOfBirthIso,
+                    "role" to UserRole.USER.backendValue,
+                    "gender" to profile.gender,
+                    "contactNumber" to profile.contactNumber,
+                    "registrationSource" to "self_signup",
+                    "createdAt" to FieldValue.serverTimestamp(),
+                    "createdAtMillis" to System.currentTimeMillis(),
+                    "isOnline" to false,
+                    "isActive" to true
+                )
+                val created = kotlinx.coroutines.withTimeout(timeoutMillis) {
+                    firestore.runTransaction { tx ->
+                        if (tx.get(userRef).exists()) {
+                            false
+                        } else {
+                            tx.set(userRef, data)
+                            true
+                        }
+                    }.await()
+                }
+                if (!created) return@withContext CloudCreateResult.ALREADY_EXISTS
+
+                recordActivity(
+                    userId = profile.username,
+                    username = profile.username,
+                    displayName = profile.displayName,
+                    role = UserRole.USER.backendValue,
+                    activityType = "Registration",
+                    action = "Registered an account",
+                    description = "New account registered (${UserRole.USER.backendValue}) — ${profile.displayName}",
+                    status = "Created"
+                )
+                CloudCreateResult.CREATED
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                Log.w(tag, "createLearnerProfile timed out")
+                CloudCreateResult.UNAVAILABLE
+            } catch (e: com.google.firebase.firestore.FirebaseFirestoreException) {
+                Log.w(tag, "createLearnerProfile failed: ${e.code}")
+                if (e.code == com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+                    CloudCreateResult.REJECTED
+                } else {
+                    CloudCreateResult.UNAVAILABLE
+                }
+            } catch (e: Exception) {
+                Log.w(tag, "createLearnerProfile error: ${e.javaClass.simpleName}")
+                CloudCreateResult.UNAVAILABLE
+            }
+        }
+    }
+
+    /**
+     * Asks the server (not the offline cache) whether users/{username} exists.
+     * Returns true if taken, false if free, null if it could not be checked.
+     */
+    suspend fun isUsernameTakenInCloud(username: String, timeoutMillis: Long = 6_000): Boolean? {
+        val trimmed = username.trim().lowercase()
+        if (trimmed.isBlank()) return null
+        return withContext(Dispatchers.IO) {
+            try {
+                kotlinx.coroutines.withTimeout(timeoutMillis) {
+                    firestore.collection(COLLECTION_USERS).document(trimmed)
+                        .get(com.google.firebase.firestore.Source.SERVER)
+                        .await()
+                        .exists()
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (e is kotlinx.coroutines.TimeoutCancellationException) null else throw e
+            } catch (e: Exception) {
+                null
+            }
+        }
+    }
+
+    /**
      * Sync a display name change to Cloud Firestore users collection.
      * Called when a user updates their display name from the Profile screen.
      */
@@ -707,51 +803,6 @@ class FirebaseSyncManager {
     }
 
     /**
-     * Fetch real-time cloud leaderboard ranks across all registered devices.
-     * Administrative accounts are excluded from learner leaderboard rankings.
-     */
-    suspend fun getCloudLeaderboard(limit: Long = 25): List<CloudLeaderboardEntry> {
-        return try {
-            val snapshot = firestore.collection(COLLECTION_USER_PROGRESS)
-                .orderBy("totalXp", Query.Direction.DESCENDING)
-                .limit(limit + 10)
-                .get()
-                .await()
-
-            snapshot.documents
-                .mapNotNull { doc ->
-                    val userId = doc.safeString("userId", "Anonymous")
-                    val role = doc.safeString("role", "").lowercase()
-                    if (userId.equals("admin", ignoreCase = true) || userId.equals("superadmin", ignoreCase = true) ||
-                        role == "admin" || role == "officer" || role == "super_admin" || role == "superadmin") {
-                        null
-                    } else {
-                        doc
-                    }
-                }
-                .take(limit.toInt())
-                .mapIndexedNotNull { index, doc ->
-                    try {
-                        val userId = doc.safeString("userId", "Anonymous")
-                        CloudLeaderboardEntry(
-                            rank = index + 1,
-                            userId = userId,
-                            displayName = doc.safeString("displayName", userId),
-                            totalXp = doc.safeInt("totalXp", 0),
-                            currentLevel = doc.safeInt("currentLevel", 1),
-                            streak = doc.safeInt("currentStreak", 0)
-                        )
-                    } catch (e: Exception) {
-                        null
-                    }
-                }
-        } catch (e: Exception) {
-            Log.w(tag, "Could not fetch cloud leaderboard: ${e.message}")
-            emptyList()
-        }
-    }
-
-    /**
      * Fetch all users tracked in Cloud Firestore along with their online presence and stats.
      */
     suspend fun getCloudUsers(): List<CloudUserStatus> {
@@ -795,19 +846,24 @@ class FirebaseSyncManager {
             return@callbackFlow
         }
 
-        val listener = firestore.collection(COLLECTION_USERS).document(trimmed)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeUserRole listener error for $trimmed: ${error.message}")
-                    return@addSnapshotListener
+        val listener = try {
+            firestore.collection(COLLECTION_USERS).document(trimmed)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeUserRole listener error for $trimmed: ${error.message}")
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null && snapshot.exists()) {
+                        val rawRole = snapshot.safeString("role", snapshot.safeString("accountRole", "user"))
+                        val role = UserRole.fromRoleString(rawRole)
+                        trySend(role)
+                    }
                 }
-                if (snapshot != null && snapshot.exists()) {
-                    val rawRole = snapshot.safeString("role", snapshot.safeString("accountRole", "user"))
-                    val role = UserRole.fromRoleString(rawRole)
-                    trySend(role)
-                }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeUserRole unavailable: ${e.message}")
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
@@ -920,106 +976,124 @@ class FirebaseSyncManager {
      * Real-time stream of all users tracked in Cloud Firestore along with their online presence and stats.
      */
     fun observeCloudUsers(): Flow<List<CloudUserStatus>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_USERS)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeCloudUsers snapshot error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
+        val listener = try {
+            firestore.collection(COLLECTION_USERS)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeCloudUsers snapshot error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null) {
+                        val users = snapshot.documents.mapNotNull { doc ->
+                            try {
+                                CloudUserStatus(
+                                    username = doc.safeString("username", doc.id),
+                                    displayName = doc.safeString("displayName", doc.id),
+                                    role = doc.safeString("role", "USER"),
+                                    isOnline = doc.safeBoolean("isOnline", false),
+                                    lastLoginAt = doc.safeLong("lastLoginAt", 0L),
+                                    lastLogoutAt = doc.safeLong("lastLogoutAt", 0L),
+                                    deviceInfo = doc.safeString("deviceInfo", ""),
+                                    loginCount = doc.safeInt("loginCount", 0)
+                                )
+                            } catch (e: Exception) {
+                                null
+                            }
+                        }.sortedByDescending { it.lastLoginAt }
+                        trySend(users)
+                    }
                 }
-                if (snapshot != null) {
-                    val users = snapshot.documents.mapNotNull { doc ->
-                        try {
-                            CloudUserStatus(
-                                username = doc.safeString("username", doc.id),
-                                displayName = doc.safeString("displayName", doc.id),
-                                role = doc.safeString("role", "USER"),
-                                isOnline = doc.safeBoolean("isOnline", false),
-                                lastLoginAt = doc.safeLong("lastLoginAt", 0L),
-                                lastLogoutAt = doc.safeLong("lastLogoutAt", 0L),
-                                deviceInfo = doc.safeString("deviceInfo", ""),
-                                loginCount = doc.safeInt("loginCount", 0)
-                            )
-                        } catch (e: Exception) {
-                            null
-                        }
-                    }.sortedByDescending { it.lastLoginAt }
-                    trySend(users)
-                }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeCloudUsers unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
      * Real-time stream of user login, logout, and security events from all connected mobile phones.
      */
     fun observeRecentCloudLogins(limit: Long = 100): Flow<List<CloudLoginEntry>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_USER_LOGINS)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(limit)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeRecentCloudLogins error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-                if (snapshot != null) {
-                    val logins = snapshot.documents.mapNotNull { doc ->
-                        try {
-                            CloudLoginEntry(
-                                username = doc.safeString("username"),
-                                displayName = doc.safeString("displayName"),
-                                role = doc.safeString("role", "USER"),
-                                eventType = doc.safeString("eventType", "LOGIN"),
-                                status = doc.safeString("status", "SUCCESS"),
-                                failureReason = doc.getString("failureReason"),
-                                deviceInfo = doc.safeString("deviceInfo"),
-                                timestamp = doc.safeLong("timestamp", 0L)
-                            )
-                        } catch (e: Exception) {
-                            null
-                        }
+        val listener = try {
+            firestore.collection(COLLECTION_USER_LOGINS)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(limit)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeRecentCloudLogins error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
                     }
-                    trySend(logins)
+                    if (snapshot != null) {
+                        val logins = snapshot.documents.mapNotNull { doc ->
+                            try {
+                                CloudLoginEntry(
+                                    username = doc.safeString("username"),
+                                    displayName = doc.safeString("displayName"),
+                                    role = doc.safeString("role", "USER"),
+                                    eventType = doc.safeString("eventType", "LOGIN"),
+                                    status = doc.safeString("status", "SUCCESS"),
+                                    failureReason = doc.getString("failureReason"),
+                                    deviceInfo = doc.safeString("deviceInfo"),
+                                    timestamp = doc.safeLong("timestamp", 0L)
+                                )
+                            } catch (e: Exception) {
+                                null
+                            }
+                        }
+                        trySend(logins)
+                    }
                 }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeRecentCloudLogins unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
      * Real-time stream of quiz attempts and exam results submitted from all phones.
      */
     fun observeCloudQuizAttempts(limit: Long = 50): Flow<List<CloudQuizAttemptEntry>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_QUIZ_ATTEMPTS)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(limit)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeCloudQuizAttempts error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-                if (snapshot != null) {
-                    val attempts = snapshot.documents.mapNotNull { doc ->
-                        try {
-                            CloudQuizAttemptEntry(
-                                userId = doc.safeString("userId"),
-                                quizId = doc.safeString("quizId"),
-                                score = doc.safeInt("score", 0),
-                                totalQuestions = doc.safeInt("totalQuestions", 0),
-                                percentage = doc.safeInt("percentage", 0),
-                                passed = doc.safeBoolean("passed", false),
-                                timeSpentSeconds = doc.safeInt("timeSpentSeconds", 0),
-                                timestamp = doc.safeLong("timestamp", 0L)
-                            )
-                        } catch (e: Exception) {
-                            null
-                        }
+        val listener = try {
+            firestore.collection(COLLECTION_QUIZ_ATTEMPTS)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(limit)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeCloudQuizAttempts error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
                     }
-                    trySend(attempts)
+                    if (snapshot != null) {
+                        val attempts = snapshot.documents.mapNotNull { doc ->
+                            try {
+                                CloudQuizAttemptEntry(
+                                    userId = doc.safeString("userId"),
+                                    quizId = doc.safeString("quizId"),
+                                    score = doc.safeInt("score", 0),
+                                    totalQuestions = doc.safeInt("totalQuestions", 0),
+                                    percentage = doc.safeInt("percentage", 0),
+                                    passed = doc.safeBoolean("passed", false),
+                                    timeSpentSeconds = doc.safeInt("timeSpentSeconds", 0),
+                                    timestamp = doc.safeLong("timestamp", 0L)
+                                )
+                            } catch (e: Exception) {
+                                null
+                            }
+                        }
+                        trySend(attempts)
+                    }
                 }
-            }
-        awaitClose { listener.remove() }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeCloudQuizAttempts unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+        awaitClose { listener?.remove() }
     }
 
     /**
@@ -1089,9 +1163,16 @@ class FirebaseSyncManager {
     /**
      * Real-time sync listener for module & quiz availability settings published by the web admin.
      */
+    // Process-wide listener registrations: attached at most once, so repeated startup runs
+    // (activity relaunch, retry) don't stack duplicate Firestore listeners and reads.
+    @Volatile private var moduleSettingsRegistration: com.google.firebase.firestore.ListenerRegistration? = null
+    @Volatile private var appConfigRegistration: com.google.firebase.firestore.ListenerRegistration? = null
+
+    @Synchronized
     fun listenToModuleSettings() {
+        if (moduleSettingsRegistration != null) return
         try {
-            firestore.collection("system_settings").document("modules")
+            moduleSettingsRegistration = firestore.collection("system_settings").document("modules")
                 .addSnapshotListener { snapshot, error ->
                     if (error != null || snapshot == null || !snapshot.exists()) return@addSnapshotListener
                     val data = snapshot.data ?: return@addSnapshotListener
@@ -1132,9 +1213,12 @@ class FirebaseSyncManager {
     /**
      * Real-time sync listener for central App Configuration from system_settings/app_config.
      */
+    @Synchronized
     fun listenToAppConfig() {
+        listenToDateTimeConfig()
+        if (appConfigRegistration != null) return
         try {
-            firestore.collection("system_settings").document("app_config")
+            appConfigRegistration = firestore.collection("system_settings").document("app_config")
                 .addSnapshotListener { snapshot, error ->
                     if (error != null) {
                         Log.w(tag, "App config listen error: ${error.message}")
@@ -1149,6 +1233,61 @@ class FirebaseSyncManager {
                 }
         } catch (e: Exception) {
             Log.w(tag, "Failed to attach app config listener: ${e.message}")
+        }
+    }
+
+    private var dateTimeConfigRegistration: com.google.firebase.firestore.ListenerRegistration? = null
+
+    /**
+     * Real-time sync listener for central Date & Time configuration from system_settings/datetime_config.
+     */
+    @Synchronized
+    fun listenToDateTimeConfig() {
+        if (dateTimeConfigRegistration != null) return
+        try {
+            dateTimeConfigRegistration = firestore.collection("system_settings").document("datetime_config")
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "DateTime config listen error: ${error.message}")
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null && snapshot.exists()) {
+                        val remote = com.example.gamifiedroadsafetyawareness.model.DateTimeState(
+                            timezoneId = snapshot.getString("timezoneId")
+                                ?: com.example.gamifiedroadsafetyawareness.model.DateTimeService.DEFAULT_TIMEZONE_ID,
+                            demoEnabled = snapshot.getBoolean("demoEnabled") ?: false,
+                            demoOffsetMillis = snapshot.getLong("demoOffsetMillis") ?: 0L,
+                            updatedBy = snapshot.getString("updatedBy") ?: "",
+                            updatedAtUtc = snapshot.getLong("updatedAtUtc") ?: 0L
+                        )
+                        com.example.gamifiedroadsafetyawareness.model.DateTimeService.applyRemoteState(remote)
+                    }
+                }
+        } catch (e: Exception) {
+            Log.w(tag, "Failed to attach datetime config listener: ${e.message}")
+        }
+    }
+
+    /**
+     * Persists centralized Date & Time configuration to Cloud Firestore (system_settings/datetime_config).
+     */
+    fun saveDateTimeConfig(state: com.example.gamifiedroadsafetyawareness.model.DateTimeState) {
+        try {
+            val payload = hashMapOf(
+                "timezoneId" to state.timezoneId,
+                "demoEnabled" to state.demoEnabled,
+                "demoOffsetMillis" to state.demoOffsetMillis,
+                "updatedBy" to state.updatedBy,
+                "updatedAtUtc" to state.updatedAtUtc,
+                "serverUpdatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+            )
+            firestore.collection("system_settings").document("datetime_config")
+                .set(payload, SetOptions.merge())
+                .addOnFailureListener { e ->
+                    Log.w(tag, "Failed to save datetime config: ${e.message}")
+                }
+        } catch (e: Exception) {
+            Log.w(tag, "Failed to save datetime config: ${e.message}")
         }
     }
 
@@ -1657,46 +1796,52 @@ class FirebaseSyncManager {
      * Real-time stream of driver AI coaching queries from Cloud Firestore.
      */
     fun observeAiInteractions(limit: Long = 50): Flow<List<AiInteractionEntry>> = callbackFlow {
-        val listener = firestore.collection(COLLECTION_AI_INTERACTIONS)
-            .orderBy("timestamp", Query.Direction.DESCENDING)
-            .limit(limit)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Log.w(tag, "observeAiInteractions error: ${error.message}")
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-                if (snapshot == null) {
-                    trySend(emptyList())
-                    return@addSnapshotListener
-                }
-
-                val entries = snapshot.documents.mapNotNull { doc ->
-                    try {
-                        val ts = doc.get("timestamp")
-                        val timeMillis = when (ts) {
-                            is com.google.firebase.Timestamp -> ts.toDate().time
-                            is Number -> ts.toLong()
-                            else -> 0L
-                        }
-                        AiInteractionEntry(
-                            id = doc.id,
-                            userId = doc.safeString("userId"),
-                            prompt = doc.safeString("prompt"),
-                            response = doc.safeString("response"),
-                            topic = doc.safeString("topic"),
-                            language = doc.safeString("language", "EN"),
-                            timestamp = timeMillis,
-                            source = doc.safeString("source", "mobile_app")
-                        )
-                    } catch (e: Exception) {
-                        null
+        val listener = try {
+            firestore.collection(COLLECTION_AI_INTERACTIONS)
+                .orderBy("timestamp", Query.Direction.DESCENDING)
+                .limit(limit)
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.w(tag, "observeAiInteractions error: ${error.message}")
+                        trySend(emptyList())
+                        return@addSnapshotListener
                     }
-                }
-                trySend(entries)
-            }
+                    if (snapshot == null) {
+                        trySend(emptyList())
+                        return@addSnapshotListener
+                    }
 
-        awaitClose { listener.remove() }
+                    val entries = snapshot.documents.mapNotNull { doc ->
+                        try {
+                            val ts = doc.get("timestamp")
+                            val timeMillis = when (ts) {
+                                is com.google.firebase.Timestamp -> ts.toDate().time
+                                is Number -> ts.toLong()
+                                else -> 0L
+                            }
+                            AiInteractionEntry(
+                                id = doc.id,
+                                userId = doc.safeString("userId"),
+                                prompt = doc.safeString("prompt"),
+                                response = doc.safeString("response"),
+                                topic = doc.safeString("topic"),
+                                language = doc.safeString("language", "EN"),
+                                timestamp = timeMillis,
+                                source = doc.safeString("source", "mobile_app")
+                            )
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                    trySend(entries)
+                }
+        } catch (e: Throwable) {
+            Log.w(tag, "observeAiInteractions unavailable: ${e.message}")
+            trySend(emptyList())
+            null
+        }
+
+        awaitClose { listener?.remove() }
     }
 
     /**
@@ -1743,6 +1888,14 @@ class FirebaseSyncManager {
                 false
             }
         }
+    }
+
+    // Outlives any single screen so fire-and-forget cloud writes complete after navigation.
+    private val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** Deletes the cloud records for [username] without tying the work to a UI scope. */
+    fun deleteCloudUserInBackground(username: String, adminUsername: String) {
+        backgroundScope.launch { deleteCloudUser(username, adminUsername) }
     }
 
     /**
@@ -1908,18 +2061,6 @@ class FirebaseSyncManager {
             }
     }
 }
-
-/**
- * Data model for cloud-synchronized driver leaderboard ranking
- */
-data class CloudLeaderboardEntry(
-    val rank: Int,
-    val userId: String,
-    val displayName: String,
-    val totalXp: Int,
-    val currentLevel: Int,
-    val streak: Int
-)
 
 /**
  * Data model for cloud-synchronized user login monitoring

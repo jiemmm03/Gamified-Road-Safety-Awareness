@@ -44,7 +44,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 fun UserMessageBubble(text: String, modifier: Modifier = Modifier) {
     Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
         AppCard(
-            modifier = Modifier.widthIn(max = 320.dp),
+            modifier = Modifier.widthIn(max = 420.dp).fillMaxWidth(0.84f),
             containerColor = MaterialTheme.colorScheme.primary,
             elevation = 2
         ) {
@@ -87,7 +87,7 @@ fun AiMessageBubble(
     modifier: Modifier = Modifier
 ) {
     Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-        AppCard(modifier = Modifier.fillMaxWidth(0.92f), elevation = 2) {
+        AppCard(modifier = Modifier.widthIn(max = 680.dp).fillMaxWidth(0.92f), elevation = 2) {
             Column(modifier = Modifier.padding(14.dp)) {
 
                 // ── AI header row ────────────────────────────────────────────────

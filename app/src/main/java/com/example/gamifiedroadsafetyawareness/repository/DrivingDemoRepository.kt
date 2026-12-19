@@ -10,6 +10,8 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
@@ -30,21 +32,36 @@ object DrivingDemoRepository {
 
     private const val TAG = "DrivingDemoRepository"
     private const val DEMO_COLLECTION = "driving_demonstrations"
+    private val DIAGRAM_STEP_TITLES_FIL = listOf("Sitwasyon", "Panganib", "Tamang Kilos", "Ligtas na Resulta")
 
     // In-memory catalog initialized from authoritative SimulationAssetRegistry
     private val demoCatalog = ConcurrentHashMap<String, DrivingDemoMetadata>()
     private val scenarioIndexMap = ConcurrentHashMap<Int, String>()
+    private val extractMutex = Mutex()
 
     init {
         initializeCatalog()
     }
 
     private fun initializeCatalog() {
-        for (i in 1..20) {
+        for (i in SimulationAssetRegistry.demonstrationScenarioNumbers()) {
             val meta = SimulationAssetRegistry.getMetadata(i)
             val demoId = "demo_${String.format(Locale.US, "%02d", i)}"
+            // Bird's-eye instructional animation: its own four on-screen steps and timings, no
+            // separate "what went wrong" clip, and labelled as generated (not verified footage).
+            val diagram = com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[i]
 
-            val stages = listOf(
+            val stages = diagram?.steps?.map { step ->
+                DemoStage(
+                    stageNumber = step.number,
+                    titleEn = step.titleEn,
+                    titleFil = DIAGRAM_STEP_TITLES_FIL.getOrElse(step.number - 1) { step.titleEn },
+                    captionEn = step.captionEn,
+                    captionFil = "", // Filipino captions to be supplied by the owner; the player falls back to English.
+                    startMs = step.startMs,
+                    endMs = step.endMs
+                )
+            } ?: listOf(
                 DemoStage(
                     stageNumber = 1,
                     titleEn = "Road Situation & Hazard Identification",
@@ -75,7 +92,7 @@ object DrivingDemoRepository {
             )
 
             val topics = extractTopicsForScenario(i)
-            val sc = com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.getOrNull(i - 1)
+            val sc = com.example.gamifiedroadsafetyawareness.model.ChatScenarios.all.firstOrNull { it.scenarioNumber == i }
 
             val demo = DrivingDemoMetadata(
                 demoId = demoId,
@@ -88,9 +105,9 @@ object DrivingDemoRepository {
                 hazardCategoryFil = meta.hazardCategory,
                 legalReference = meta.legalReference,
                 legalReferenceFil = meta.legalReferenceFil,
-                videoAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}.mp4",
+                videoAssetPath = SimulationAssetRegistry.properVideoAssetPath(i),
                 remoteVideoUrl = null,
-                posterAssetPath = "scenarios/scenario_${String.format(Locale.US, "%02d", i)}.jpg",
+                posterAssetPath = SimulationAssetRegistry.posterAssetPath(i),
                 remotePosterUrl = null,
                 stages = stages,
                 isEnabled = true,
@@ -103,16 +120,20 @@ object DrivingDemoRepository {
                 scenarioTitle = sc?.title ?: meta.title,
                 properManeuverVideoUrl = null,
                 whatWentWrongVideoUrl = null,
-                properManeuverAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}_proper.mp4",
-                whatWentWrongAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", i)}_wrong.mp4",
+                properManeuverAssetPath = SimulationAssetRegistry.properVideoAssetPath(i),
+                whatWentWrongAssetPath = if (i in 1..20) SimulationAssetRegistry.wrongVideoAssetPath(i) else "",
                 incorrectAnswerMapping = sc?.options?.filter { !it.isCorrect }?.associate { it.label to it.riskLevel } ?: emptyMap(),
-                hazardDescription = sc?.hazardIdentified ?: meta.hazardIdentified,
-                recommendedAction = sc?.recommendedAction ?: meta.safeActionSummary,
-                safetyPrinciple = sc?.safetyPrinciple ?: meta.legalReference,
-                weatherCondition = sc?.weather ?: "Clear Daylight",
-                roadCondition = sc?.roadGripReduction ?: "0% Grip Loss",
-                videoDurationSec = 15,
-                videoStatus = "VERIFIED_FPV_PHOTOREAL_V8"
+                hazardDescription = sc?.hazardIdentified?.ifBlank { meta.hazardIdentified } ?: meta.hazardIdentified,
+                recommendedAction = sc?.recommendedAction?.ifBlank { meta.safeActionSummary } ?: meta.safeActionSummary,
+                safetyPrinciple = sc?.safetyPrinciple?.ifBlank { meta.legalReference } ?: meta.legalReference,
+                weatherCondition = sc?.weather?.ifBlank { "Clear Daylight" } ?: "Clear Daylight",
+                roadCondition = sc?.roadGripReduction?.ifBlank { "0% Grip Loss" } ?: "0% Grip Loss",
+                videoDurationSec = diagram?.let { (it.durationMs / 1000L).toInt() } ?: 15,
+                videoStatus = when {
+                    diagram != null -> "GENERATED_DIAGRAM_ANIMATION"
+                    i in 1..20 -> "VERIFIED_FPV_PHOTOREAL_V8"
+                    else -> "VERIFIED_FPV_PHOTOREAL_3D"
+                }
             )
 
             demoCatalog[demoId] = demo
@@ -142,6 +163,12 @@ object DrivingDemoRepository {
             18 -> listOf("ambulance", "code-3", "emergency vehicle", "narrow bridge", "shoulder")
             19 -> listOf("blind curve", "night fog", "overloaded truck", "encroachment", "right shoulder")
             20 -> listOf("tire blowout", "front-left wheel", "70 km/h", "counter-steer", "no hard brake")
+            31 -> listOf("uphill", "hill start", "steep incline", "rollback", "brake and accelerator")
+            35 -> listOf("sloping roadside", "parking brake", "curb", "wheel position", "park gear")
+            40 -> listOf("motorcycle blind spot", "shoulder check", "left lane change", "mirrors")
+            41 -> listOf("motorcycle traffic", "dense urban traffic", "predictable lane", "early signal")
+            42 -> listOf("intersection conflict", "uncontrolled four-way", "fast cross traffic", "defensive yield")
+            43 -> listOf("wrong-way vehicle", "opposing vehicle in lane", "safe space", "provincial road")
             else -> listOf("defensive driving", "safety")
         }
     }
@@ -163,9 +190,10 @@ object DrivingDemoRepository {
     /**
      * Retrieve a demonstration by scenario number (1..20).
      */
-    fun getDemoByScenarioNumber(scenarioNumber: Int): DrivingDemoMetadata {
-        val demoId = scenarioIndexMap[scenarioNumber] ?: "demo_01"
-        return demoCatalog[demoId] ?: demoCatalog["demo_01"]!!
+    /** The demonstration recorded for this scenario, or null if it has none (never another scenario's video). */
+    fun getDemoByScenarioNumber(scenarioNumber: Int): DrivingDemoMetadata? {
+        val demoId = scenarioIndexMap[scenarioNumber] ?: return null
+        return demoCatalog[demoId]
     }
 
     /**
@@ -202,84 +230,148 @@ object DrivingDemoRepository {
             }
         }
 
-        return getDemoByScenarioNumber(matchedScenario)
+        // matchedScenario is always 1..20, and each of those has a catalogued demo.
+        return checkNotNull(getDemoByScenarioNumber(matchedScenario)) { "No demo catalogued for scenario $matchedScenario" }
+    }
+
+    /**
+     * Phase 10: Returns true ONLY when the playable demonstration file is actually present in local
+     * disk cache (never claims offline availability based solely on a URL or database row).
+     */
+    fun isVideoCachedLocally(
+        context: Context,
+        scenarioNumber: Int,
+        isProperManeuver: Boolean = true
+    ): Boolean {
+        val suffix = if (isProperManeuver) "proper" else "wrong"
+        val dir = demoCacheDir(context)
+        val localExtracted = File(dir, "scenario_${String.format(Locale.US, "%02d", scenarioNumber)}_$suffix.mp4")
+        val remoteCached = File(dir, "remote_scenario_${String.format(Locale.US, "%02d", scenarioNumber)}_$suffix.mp4")
+        return (localExtracted.isFile && localExtracted.length() > 50_000L) ||
+            (remoteCached.isFile && remoteCached.length() > 50_000L)
     }
 
     /**
      * Resolves the playable video URI for ExoPlayer.
-     * Extracts asset MP4 to app cache if not already cached, providing a direct File URI.
-     * Supports both "The Proper Maneuver" and "What Went Wrong" separate video demonstrations.
+     * Supports remote Firebase Storage / HTTPS URLs with local disk caching, bounded retries on
+     * transient network failures, zero duplicate downloads, and graceful offline fallback to bundled
+     * Play Asset Delivery MP4 assets.
      */
     suspend fun resolvePlayableVideoUri(
         context: Context,
         demo: DrivingDemoMetadata,
-        isProperManeuver: Boolean = true
+        isProperManeuver: Boolean = true,
+        // Set on a retry after a playback error: discard the cached copy (it may be damaged) and
+        // re-extract this scenario's own bundled video. Never substitutes another scenario's video.
+        forceRefresh: Boolean = false
     ): Uri {
         return withContext(Dispatchers.IO) {
-            // 1. If remote video URL is configured and network is preferred, return remote URI
-            if (!demo.remoteVideoUrl.isNullOrBlank()) {
-                return@withContext Uri.parse(demo.remoteVideoUrl)
+            val remoteUrl = if (isProperManeuver) {
+                demo.properManeuverVideoUrl?.takeIf { it.isNotBlank() } ?: demo.remoteVideoUrl?.takeIf { it.isNotBlank() }
+            } else {
+                demo.whatWentWrongVideoUrl?.takeIf { it.isNotBlank() }
             }
+            val assetPath = if (isProperManeuver) demo.properManeuverAssetPath else demo.whatWentWrongAssetPath
 
-            val suffix = if (isProperManeuver) "proper" else "wrong"
-            val cacheDir = File(context.cacheDir, "demonstrations")
-            if (!cacheDir.exists()) cacheDir.mkdirs()
+            // Serialized: two players (dialog + inline card) may request the same video at once.
+            extractMutex.withLock {
+                val suffix = if (isProperManeuver) "proper" else "wrong"
+                val cacheDir = demoCacheDir(context)
 
-            // Version 8 guarantees that all previous cached videos are invalidated and superseded by First-Person Photoreal v8
-            val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.mp4")
-            if (targetFile.exists() && targetFile.length() > 50000L) {
-                return@withContext Uri.fromFile(targetFile)
-            }
-
-            // Cleanup obsolete legacy versions to prevent storage bloat
-            try {
-                listOf("_v1.mp4", "_v2.mp4", "_v3.mp4", "_v4.mp4", "_v5.mp4", "_v6.mp4", "_v7.mp4").forEach { oldVer ->
-                    val oldFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}$oldVer")
-                    if (oldFile.exists()) oldFile.delete()
-                }
-            } catch (_: Exception) {}
-
-            // 2. Try extract candidate from assets
-            val candidatePaths = listOf(
-                "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}.mp4",
-                "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4",
-                demo.videoAssetPath
-            )
-
-            for (path in candidatePaths) {
-                try {
-                    context.assets.open(path).use { input ->
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}_v8.tmp")
-                        FileOutputStream(tempFile).use { output ->
-                            input.copyTo(output)
-                        }
-                        if (targetFile.exists()) {
-                            targetFile.delete()
-                        }
-                        if (tempFile.renameTo(targetFile)) {
-                            return@withContext Uri.fromFile(targetFile)
-                        } else if (tempFile.exists() && tempFile.length() > 50000L) {
-                            tempFile.copyTo(targetFile, overwrite = true)
-                            tempFile.delete()
-                            if (targetFile.exists() && targetFile.length() > 50000L) {
-                                return@withContext Uri.fromFile(targetFile)
+                // 1. Remote override with persistent local disk cache, retry, and graceful offline fallback
+                if (!remoteUrl.isNullOrBlank()) {
+                    val remoteTarget = File(cacheDir, "remote_scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.mp4")
+                    if (forceRefresh && remoteTarget.exists()) remoteTarget.delete()
+                    if (remoteTarget.isFile && remoteTarget.length() > 50_000L) {
+                        return@withContext Uri.fromFile(remoteTarget)
+                    }
+                    var attempt = 0
+                    while (attempt < 2) {
+                        attempt++
+                        try {
+                            val tempRemote = File(cacheDir, "remote_scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.tmp")
+                            val conn = (java.net.URL(remoteUrl).openConnection() as java.net.HttpURLConnection).apply {
+                                connectTimeout = 5_000
+                                readTimeout = 10_000
+                                instanceFollowRedirects = true
                             }
+                            try {
+                                if (conn.responseCode in 200..299) {
+                                    conn.inputStream.use { input ->
+                                        FileOutputStream(tempRemote).use { output -> input.copyTo(output) }
+                                    }
+                                    if (tempRemote.length() > 50_000L) {
+                                        if (remoteTarget.exists()) remoteTarget.delete()
+                                        if (!tempRemote.renameTo(remoteTarget)) {
+                                            tempRemote.copyTo(remoteTarget, overwrite = true)
+                                            tempRemote.delete()
+                                        }
+                                        return@withContext Uri.fromFile(remoteTarget)
+                                    }
+                                }
+                            } finally {
+                                conn.disconnect()
+                            }
+                        } catch (e: Exception) {
+                            Log.w(TAG, "Remote video fetch attempt $attempt failed for $remoteUrl", e)
                         }
                     }
-                } catch (e: Exception) {
-                    Log.w(TAG, "Failed extracting candidate asset $path", e)
+                    // If remote media is missing/offline and no bundled asset exists, return remote URI for ExoPlayer error handling
+                    if (assetPath.isBlank()) {
+                        return@withContext Uri.parse(remoteUrl)
+                    }
+                }
+
+                val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.mp4")
+                if (forceRefresh && targetFile.exists()) targetFile.delete()
+                if (targetFile.exists() && targetFile.length() > 50000L) {
+                    return@withContext Uri.fromFile(targetFile)
+                }
+
+                // 2. Extract the single bundled asset for this demonstration variant
+                if (assetPath.isNotBlank()) {
+                    try {
+                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.tmp")
+                        context.assets.open(assetPath).use { input ->
+                            FileOutputStream(tempFile).use { output -> input.copyTo(output) }
+                        }
+                        if (targetFile.exists()) targetFile.delete()
+                        if (!tempFile.renameTo(targetFile)) {
+                            tempFile.copyTo(targetFile, overwrite = true)
+                            tempFile.delete()
+                        }
+                        if (targetFile.length() > 50000L) {
+                            return@withContext Uri.fromFile(targetFile)
+                        }
+                    } catch (e: Exception) {
+                        Log.w(TAG, "Failed extracting asset $assetPath", e)
+                    }
                 }
             }
 
-            // 3. Fallback to direct asset Uri with proper suffix first
-            val directAssetPath = "demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_${suffix}.mp4"
-            try {
-                context.assets.open(directAssetPath).close()
-                Uri.parse("asset:///$directAssetPath")
-            } catch (_: Exception) {
-                Uri.parse("asset:///demonstrations/scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}.mp4")
-            }
+            // 3. Fallback: stream directly from the APK asset (stored uncompressed)
+            Uri.parse("asset:///$assetPath")
         }
+    }
+
+    /**
+     * Cache folder for extracted demonstration videos, keyed to this installation's last update.
+     * Installing a build with replaced videos therefore never plays a stale cached copy, and
+     * copies left by older builds (including the legacy *_vN.mp4 files) are deleted.
+     */
+    private fun demoCacheDir(context: Context): File {
+        val root = File(context.cacheDir, "demonstrations")
+        val installStamp = try {
+            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        } catch (_: Exception) {
+            0L
+        }
+        val current = File(root, "build_$installStamp")
+        if (!current.exists()) {
+            root.listFiles()?.forEach { stale -> if (stale != current) stale.deleteRecursively() }
+            current.mkdirs()
+        }
+        return current
     }
 
     /**

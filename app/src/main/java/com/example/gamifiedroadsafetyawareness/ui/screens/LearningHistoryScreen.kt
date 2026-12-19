@@ -38,6 +38,7 @@ import com.example.gamifiedroadsafetyawareness.model.XpManager
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -90,6 +91,7 @@ fun LearningHistoryScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -98,7 +100,7 @@ fun LearningHistoryScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         LazyRow(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = windowInfo.horizontalPadding),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(HistoryFilter.entries.toList()) { option ->
@@ -107,7 +109,7 @@ fun LearningHistoryScreen(
         }
         Spacer(modifier = Modifier.height(8.dp))
         LazyRow(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = windowInfo.horizontalPadding),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(DateRangeFilter.entries.toList()) { option ->
@@ -131,7 +133,7 @@ fun LearningHistoryScreen(
             }
         } else {
             LazyColumn(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = windowInfo.horizontalPadding),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(filtered, key = { it.id }) { attempt ->

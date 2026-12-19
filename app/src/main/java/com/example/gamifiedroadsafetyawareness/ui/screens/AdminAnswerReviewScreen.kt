@@ -71,7 +71,9 @@ import com.example.gamifiedroadsafetyawareness.ui.components.SearchFilterBar
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
 import com.example.gamifiedroadsafetyawareness.ui.theme.InfoBlue
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.NeutralGray
+import com.example.gamifiedroadsafetyawareness.ui.theme.ResponsiveFourItemGrid
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -107,7 +109,12 @@ fun AdminAnswerReviewScreen(
 
     // User drill-down data
     var searchQuery by remember { mutableStateOf("") }
-    val allUsers = remember { authManager.getAllAccounts().filter { it.role == "USER" } }
+    val localUsers = remember { authManager.getAllAccounts().filter { it.role.equals("USER", ignoreCase = true) } }
+    var cloudUsers by remember { mutableStateOf<List<com.example.gamifiedroadsafetyawareness.model.UserAccount>>(emptyList()) }
+    val allUsers = remember(localUsers, cloudUsers) {
+        val localSet = localUsers.map { it.username.lowercase() }.toSet()
+        localUsers + cloudUsers.filter { it.username.lowercase() !in localSet }
+    }
     val filteredUsers = remember(allUsers, searchQuery) {
         if (searchQuery.isBlank()) allUsers
         else allUsers.filter { it.username.contains(searchQuery, ignoreCase = true) }
@@ -127,7 +134,40 @@ fun AdminAnswerReviewScreen(
 
     // Load dashboard on start
     LaunchedEffect(Unit) {
-        globalStats = xpManager.getGlobalAnswerStats()
+        val localStats = xpManager.getGlobalAnswerStats()
+        if (localStats.totalAttempts > 0) {
+            globalStats = localStats
+        } else {
+            val cloudStats = try {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    val sync = com.example.gamifiedroadsafetyawareness.firebase.FirebaseSyncManager.getInstance()
+                    cloudUsers = sync.getCloudUsers().map { cu ->
+                        com.example.gamifiedroadsafetyawareness.model.UserAccount(
+                            username = cu.username,
+                            passwordHash = "",
+                            role = com.example.gamifiedroadsafetyawareness.auth.UserRole.fromRoleString(cu.role).backendValue,
+                            displayName = cu.displayName.ifBlank { cu.username },
+                            permissions = emptySet(),
+                            createdAt = cu.lastLoginAt,
+                            isActive = true
+                        )
+                    }
+                    val attempts = sync.getCloudQuizAttempts(limit = 50)
+                    val totalAnswers = attempts.sumOf { it.totalQuestions }
+                    val totalCorrect = attempts.sumOf { it.score }
+                    val totalIncorrect = (totalAnswers - totalCorrect).coerceAtLeast(0)
+                    GlobalAnswerStatsRow(
+                        totalAttempts = attempts.size,
+                        totalAnswers = totalAnswers,
+                        correctAnswers = totalCorrect,
+                        incorrectAnswers = totalIncorrect
+                    )
+                }
+            } catch (_: Exception) {
+                localStats
+            }
+            globalStats = cloudStats
+        }
         incorrectAnalytics = xpManager.getIncorrectAnswerAnalytics()
     }
 
@@ -153,11 +193,12 @@ fun AdminAnswerReviewScreen(
         }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         // ── Header ──────────────────────────────────────────────────────────────
@@ -207,46 +248,45 @@ fun AdminAnswerReviewScreen(
                     }
                 } else {
                     item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            DashMetric(
-                                label = "Total Attempts",
-                                value = "${stats.totalAttempts}",
-                                icon = Icons.Rounded.Quiz,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.weight(1f)
-                            )
-                            DashMetric(
-                                label = "Total Answers",
-                                value = "${stats.totalAnswers}",
-                                icon = Icons.Rounded.Analytics,
-                                color = InfoBlue,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-                    item {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            DashMetric(
-                                label = "Correct",
-                                value = "${stats.correctAnswers}",
-                                icon = Icons.Rounded.CheckCircle,
-                                color = EmeraldGreen,
-                                modifier = Modifier.weight(1f)
-                            )
-                            DashMetric(
-                                label = "Incorrect",
-                                value = "${stats.incorrectAnswers}",
-                                icon = Icons.Rounded.Cancel,
-                                color = TrafficRed,
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
+                        ResponsiveFourItemGrid(
+                            spacing = windowInfo.gridSpacing,
+                            first = { mod ->
+                                DashMetric(
+                                    label = "Total Attempts",
+                                    value = "${stats.totalAttempts}",
+                                    icon = Icons.Rounded.Quiz,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = mod
+                                )
+                            },
+                            second = { mod ->
+                                DashMetric(
+                                    label = "Total Answers",
+                                    value = "${stats.totalAnswers}",
+                                    icon = Icons.Rounded.Analytics,
+                                    color = InfoBlue,
+                                    modifier = mod
+                                )
+                            },
+                            third = { mod ->
+                                DashMetric(
+                                    label = "Correct",
+                                    value = "${stats.correctAnswers}",
+                                    icon = Icons.Rounded.CheckCircle,
+                                    color = EmeraldGreen,
+                                    modifier = mod
+                                )
+                            },
+                            fourth = { mod ->
+                                DashMetric(
+                                    label = "Incorrect",
+                                    value = "${stats.incorrectAnswers}",
+                                    icon = Icons.Rounded.Cancel,
+                                    color = TrafficRed,
+                                    modifier = mod
+                                )
+                            }
+                        )
                     }
                     item {
                         val accuracy = if (stats.totalAnswers > 0) {

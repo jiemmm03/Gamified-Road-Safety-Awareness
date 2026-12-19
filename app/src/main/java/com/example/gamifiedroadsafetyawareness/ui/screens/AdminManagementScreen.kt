@@ -28,14 +28,16 @@ fun AdminManagementScreen(
     onReviewAnswers: () -> Unit = {},
     onViewAiActivity: () -> Unit = {},
     onSystemSettings: () -> Unit = {},
+    onVerifyIds: () -> Unit = {},
     onSuperAdminSecurity: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── Header ──────────────────────────────────────────────────────────
@@ -98,6 +100,13 @@ fun AdminManagementScreen(
                     icon = Icons.Rounded.RateReview,
                     iconTint = MaterialTheme.colorScheme.secondary,
                     onClick = onReviewAnswers
+                ),
+                AdminHubCardSpec(
+                    title = "ID Verification",
+                    description = "Review learner ID photos on this phone, then approve, reject, or ask for a new photo.",
+                    icon = Icons.Rounded.VerifiedUser,
+                    iconTint = Color(0xFF2E7D32),
+                    onClick = onVerifyIds
                 ),
                 AdminHubCardSpec(
                     title = "AI Activity Feed",

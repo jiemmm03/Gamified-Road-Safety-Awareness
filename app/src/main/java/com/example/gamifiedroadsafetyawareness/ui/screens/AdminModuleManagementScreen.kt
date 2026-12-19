@@ -44,6 +44,7 @@ import com.example.gamifiedroadsafetyawareness.ui.theme.*
  * - Edit existing module metadata and XP rewards.
  * - Delete modules with confirmation dialog and audit logging.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AdminModuleManagementScreen(
     currentAdminUsername: String,
@@ -76,11 +77,12 @@ fun AdminModuleManagementScreen(
         modulesList.count { GamificationConstants.ContentSettings.isModuleEnabled(it.id) }
     }
 
+    val windowInfo = LocalResponsiveWindow.current
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = Dimens.dashboardHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Dimens.cardVerticalSpacing)
     ) {
         // ── 1. Top Header & Action ──────────────────────────────────────────────
@@ -186,62 +188,60 @@ fun AdminModuleManagementScreen(
         var modType by remember { mutableStateOf(ModuleType.EASY) }
 
         Dialog(onDismissRequest = { showCreateDialog = false }) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ResponsiveModalSurface(
+                header = {
                     Text("Create Learning Module", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-
-                    OutlinedTextField(value = modTitle, onValueChange = { modTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = modDesc, onValueChange = { modDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(ModuleType.EASY, ModuleType.MEDIUM, ModuleType.HARD).forEach { t ->
-                            FilterChip(selected = modType == t, onClick = { modType = t }, label = { Text(t.label) }, modifier = Modifier.weight(1f))
-                        }
+                },
+                footer = {
+                    OutlinedButton(onClick = { showCreateDialog = false }, modifier = Modifier.weight(1f)) {
+                        Text("Cancel")
                     }
+                    Button(
+                        onClick = {
+                            if (modTitle.isBlank()) return@Button
+                            val newId = "mod_${System.currentTimeMillis()}"
+                            val newMod = LearningModule(
+                                id = newId,
+                                title = modTitle.trim(),
+                                description = modDesc.trim(),
+                                progressPercentage = 0f,
+                                status = "Up Next",
+                                moduleType = modType,
+                                xpReward = 0
+                            )
+                            modulesList.add(newMod)
+                            GamificationConstants.ContentSettings.setModuleEnabled(newId, true)
+                            auditManager.logAction(
+                                userId = currentAdminUsername,
+                                fullName = currentAdminUsername,
+                                username = currentAdminUsername,
+                                role = "ADMIN",
+                                actionType = ActionType.RECORD_CREATED,
+                                module = AuditModule.CONTENT_DATA,
+                                description = "Admin created new learning module: $modTitle",
+                                result = AuditResult.SUCCESS,
+                                riskLevel = RiskLevel.MEDIUM
+                            )
+                            Toast.makeText(context, "Module created successfully", Toast.LENGTH_SHORT).show()
+                            refreshTrigger++
+                            showCreateDialog = false
+                        },
+                        modifier = Modifier.weight(1f),
+                        enabled = modTitle.isNotBlank()
+                    ) {
+                        Text("Create Module")
+                    }
+                }
+            ) {
+                OutlinedTextField(value = modTitle, onValueChange = { modTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = modDesc, onValueChange = { modDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
 
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        OutlinedButton(onClick = { showCreateDialog = false }, modifier = Modifier.weight(1f)) {
-                            Text("Cancel")
-                        }
-                        Button(
-                            onClick = {
-                                if (modTitle.isBlank()) return@Button
-                                val newId = "mod_${System.currentTimeMillis()}"
-                                val newMod = LearningModule(
-                                    id = newId,
-                                    title = modTitle.trim(),
-                                    description = modDesc.trim(),
-                                    progressPercentage = 0f,
-                                    status = "Up Next",
-                                    moduleType = modType,
-                                    xpReward = 0
-                                )
-                                modulesList.add(newMod)
-                                GamificationConstants.ContentSettings.setModuleEnabled(newId, true)
-                                auditManager.logAction(
-                                    userId = currentAdminUsername,
-                                    fullName = currentAdminUsername,
-                                    username = currentAdminUsername,
-                                    role = "ADMIN",
-                                    actionType = ActionType.RECORD_CREATED,
-                                    module = AuditModule.CONTENT_DATA,
-                                    description = "Admin created new learning module: $modTitle",
-                                    result = AuditResult.SUCCESS,
-                                    riskLevel = RiskLevel.MEDIUM
-                                )
-                                Toast.makeText(context, "Module created successfully", Toast.LENGTH_SHORT).show()
-                                refreshTrigger++
-                                showCreateDialog = false
-                            },
-                            modifier = Modifier.weight(1f),
-                            enabled = modTitle.isNotBlank()
-                        ) {
-                            Text("Create Module")
-                        }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(ModuleType.EASY, ModuleType.MEDIUM, ModuleType.HARD).forEach { t ->
+                        FilterChip(selected = modType == t, onClick = { modType = t }, label = { Text(t.label) })
                     }
                 }
             }
@@ -256,53 +256,48 @@ fun AdminModuleManagementScreen(
         var editXp by remember { mutableStateOf(target.xpReward.toString()) }
 
         Dialog(onDismissRequest = { moduleToEdit = null }) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ResponsiveModalSurface(
+                header = {
                     Text("Edit Module: ${target.title}", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold))
-
-                    OutlinedTextField(value = editTitle, onValueChange = { editTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-                    OutlinedTextField(value = editDesc, onValueChange = { editDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        OutlinedButton(onClick = { moduleToEdit = null }, modifier = Modifier.weight(1f)) {
-                            Text("Cancel")
-                        }
-                        Button(
-                            onClick = {
-                                val idx = modulesList.indexOfFirst { it.id == target.id }
-                                if (idx >= 0) {
-                                    modulesList[idx] = target.copy(
-                                        title = editTitle.trim(),
-                                        description = editDesc.trim(),
-                                        xpReward = editXp.toIntOrNull() ?: target.xpReward
-                                    )
-                                }
-                                auditManager.logAction(
-                                    userId = currentAdminUsername,
-                                    fullName = currentAdminUsername,
-                                    username = currentAdminUsername,
-                                    role = "ADMIN",
-                                    actionType = ActionType.RECORD_EDITED,
-                                    module = AuditModule.CONTENT_DATA,
-                                    description = "Edited module: $editTitle",
-                                    result = AuditResult.SUCCESS,
-                                    riskLevel = RiskLevel.LOW
+                },
+                footer = {
+                    OutlinedButton(onClick = { moduleToEdit = null }, modifier = Modifier.weight(1f)) {
+                        Text("Cancel")
+                    }
+                    Button(
+                        onClick = {
+                            val idx = modulesList.indexOfFirst { it.id == target.id }
+                            if (idx >= 0) {
+                                modulesList[idx] = target.copy(
+                                    title = editTitle.trim(),
+                                    description = editDesc.trim(),
+                                    xpReward = editXp.toIntOrNull() ?: target.xpReward
                                 )
-                                Toast.makeText(context, "Module updated", Toast.LENGTH_SHORT).show()
-                                refreshTrigger++
-                                moduleToEdit = null
-                            },
-                            modifier = Modifier.weight(1f),
-                            enabled = editTitle.isNotBlank()
-                        ) {
-                            Text("Save Changes")
-                        }
+                            }
+                            auditManager.logAction(
+                                userId = currentAdminUsername,
+                                fullName = currentAdminUsername,
+                                username = currentAdminUsername,
+                                role = "ADMIN",
+                                actionType = ActionType.RECORD_EDITED,
+                                module = AuditModule.CONTENT_DATA,
+                                description = "Edited module: $editTitle",
+                                result = AuditResult.SUCCESS,
+                                riskLevel = RiskLevel.LOW
+                            )
+                            Toast.makeText(context, "Module updated", Toast.LENGTH_SHORT).show()
+                            refreshTrigger++
+                            moduleToEdit = null
+                        },
+                        modifier = Modifier.weight(1f),
+                        enabled = editTitle.isNotBlank()
+                    ) {
+                        Text("Save Changes")
                     }
                 }
+            ) {
+                OutlinedTextField(value = editTitle, onValueChange = { editTitle = it }, label = { Text("Module Title*") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(value = editDesc, onValueChange = { editDesc = it }, label = { Text("Description*") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
             }
         }
     }
@@ -432,10 +427,10 @@ private fun ModuleManagementCard(
                 }
 
                 Row {
-                    IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
                         Icon(Icons.Rounded.Edit, contentDescription = "Edit", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                     }
-                    IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
+                    IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
                         Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = TrafficRed, modifier = Modifier.size(18.dp))
                     }
                 }

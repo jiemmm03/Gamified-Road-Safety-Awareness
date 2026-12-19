@@ -25,15 +25,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gamifiedroadsafetyawareness.model.DecisionOption
-import com.example.gamifiedroadsafetyawareness.ui.components.AnimatedXpCounter
 import com.example.gamifiedroadsafetyawareness.ui.components.AppButton
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
 import com.example.gamifiedroadsafetyawareness.ui.components.AppOutlinedButton
 import com.example.gamifiedroadsafetyawareness.model.GamificationConstants
 import com.example.gamifiedroadsafetyawareness.ui.components.CelebrationBurst
-import com.example.gamifiedroadsafetyawareness.ui.components.LevelUpModal
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.TrafficRed
 
 @Composable
@@ -47,12 +46,12 @@ fun FeedbackScreen(
     onReturnHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showLevelUpModal by remember(leveledUp) { mutableStateOf(leveledUp) }
     val isCorrect = selectedOption?.isCorrect == true
     val themeColor = if (isCorrect) EmeraldGreen else TrafficRed
     val icon = if (isCorrect) "✅" else "❌"
     val title = if (isCorrect) "DECISION APPROVED" else "CRITICAL ERROR"
 
+    val windowInfo = LocalResponsiveWindow.current
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -62,7 +61,7 @@ fun FeedbackScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

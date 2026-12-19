@@ -27,6 +27,7 @@ import com.example.gamifiedroadsafetyawareness.ui.components.CompetencyBarChart
 import com.example.gamifiedroadsafetyawareness.ui.theme.AmberYellow
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale
 import com.example.gamifiedroadsafetyawareness.ui.theme.EmeraldGreen
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 import com.example.gamifiedroadsafetyawareness.ui.theme.PoliceBlue
 
 @Composable
@@ -36,13 +37,14 @@ fun AnalyticsScreen(
     modifier: Modifier = Modifier
 ) {
     val user = MockData.currentUser
+    val windowInfo = LocalResponsiveWindow.current
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(horizontal = windowInfo.horizontalPadding, vertical = windowInfo.verticalPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
 

@@ -17,9 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
 
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Star
@@ -78,46 +81,6 @@ fun PoliceBadgeInsignia(
     }
 }
 
-/**
- * Official Officer Rank Chip with gold stars / brass styling
- */
-@Composable
-fun OfficerRankChip(
-    rankTitle: String,
-    level: Int,
-    modifier: Modifier = Modifier,
-    isDarkNavy: Boolean = false
-) {
-    Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = if (isDarkNavy) TacticalNavy.copy(alpha = 0.85f) else BadgeGold.copy(alpha = 0.15f),
-        border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.5f)),
-        modifier = modifier
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Star,
-                contentDescription = null,
-                tint = BadgeGold,
-                modifier = Modifier.size(13.dp)
-            )
-            Text(
-                text = "LVL $level • ${rankTitle.uppercase()}",
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.5.sp,
-                    fontSize = 10.sp
-                ),
-                color = if (isDarkNavy) PureWhite else NavyPrimary
-            )
-        }
-    }
-}
-
 @Composable
 fun AppButton(
     text: String,
@@ -132,7 +95,7 @@ fun AppButton(
         enabled = enabled,
         modifier = modifier
             .fillMaxWidth()
-            .height(Dimens.buttonHeight)
+            .heightIn(min = Dimens.buttonHeight)
             .shadow(
                 elevation = if (enabled) Dimens.elevationMedium else Dimens.elevationNone,
                 shape = AppShapeTokens.Button,
@@ -142,7 +105,8 @@ fun AppButton(
             containerColor = containerColor,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
         ),
-        shape = AppShapeTokens.Button
+        shape = AppShapeTokens.Button,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     ) {
         val contentColor = if (enabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
         if (icon != null) {
@@ -157,7 +121,10 @@ fun AppButton(
         Text(
             text = text,
             style = MaterialTheme.typography.labelLarge,
-            color = contentColor
+            color = contentColor,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -173,14 +140,18 @@ fun AppOutlinedButton(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
-            .height(Dimens.buttonHeight),
+            .heightIn(min = Dimens.buttonHeight),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
         border = BorderStroke(1.dp, borderColor),
-        shape = AppShapeTokens.Button
+        shape = AppShapeTokens.Button,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.labelLarge
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center
         )
     }
 }
@@ -193,14 +164,16 @@ fun ScreenScaffold(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scrollState = rememberScrollState()
+    val windowInfo = LocalResponsiveWindow.current
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(backgroundColor)
             .statusBarsPadding()
             .navigationBarsPadding()
+            .imePadding()
             .then(if (scrollable) Modifier.verticalScroll(scrollState) else Modifier)
-            .padding(horizontal = Dimens.screenHorizontalPadding),
+            .padding(horizontal = windowInfo.horizontalPadding),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         content()
@@ -242,68 +215,6 @@ fun SearchFilterBar(
 }
 
 /**
- * Standardized Dashboard Metric / Statistic Card
- * Numbers: 24–32sp, Bold, centered
- * Labels: 12–14sp, Medium, centered
- */
-@Composable
-fun StatCard(
-    value: String,
-    label: String,
-    modifier: Modifier = Modifier,
-    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
-    iconTint: Color = BadgeGold,
-    valueColor: Color = MaterialTheme.colorScheme.onSurface,
-    containerColor: Color = MaterialTheme.colorScheme.surface,
-    borderColor: Color = MaterialTheme.colorScheme.outline
-) {
-    AppCard(
-        modifier = modifier,
-        containerColor = containerColor,
-        borderColor = borderColor
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(Dimens.cardPadding),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            if (icon != null) {
-                Box(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(AppShapeTokens.Badge)
-                        .background(iconTint.copy(alpha = 0.12f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = iconTint,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.height(Dimens.spacingSmall))
-            }
-            Text(
-                text = value,
-                style = com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale.statValue,
-                color = valueColor,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(Dimens.spacingTiny))
-            Text(
-                text = label,
-                style = com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale.statLabel,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-        }
-    }
-}
-
-/**
  * Standardized Eyebrow Label (Uppercase, 11–13sp, semi-bold, 1.2sp letter spacing)
  */
 @Composable
@@ -323,118 +234,6 @@ fun AppEyebrowLabel(
 }
 
 /**
- * Standardized Section Title with Left Alignment & Optional Action/Badge
- */
-@Composable
-fun SectionHeader(
-    title: String,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    eyebrow: String? = null,
-    action: @Composable (() -> Unit)? = null
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = Dimens.spacingSmall),
-        horizontalAlignment = Alignment.Start
-    ) {
-        if (!eyebrow.isNullOrBlank()) {
-            Text(
-                text = eyebrow.uppercase(),
-                style = com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale.eyebrowLabel,
-                color = BadgeGold,
-                modifier = Modifier.padding(bottom = Dimens.spacingTiny)
-            )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            if (action != null) {
-                action()
-            }
-        }
-        if (!subtitle.isNullOrBlank()) {
-            Spacer(modifier = Modifier.height(Dimens.spacingTiny))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
-
-/**
- * Standardized Centered Page Header
- */
-@Composable
-fun PageHeader(
-    title: String,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    eyebrow: String? = null,
-    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
-    iconTint: Color = BadgeGold
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = Dimens.spacingMedium),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        if (icon != null) {
-            Box(
-                modifier = Modifier
-                    .size(Dimens.iconContainerSize)
-                    .clip(AppShapeTokens.Button)
-                    .background(iconTint.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = iconTint,
-                    modifier = Modifier.size(26.dp)
-                )
-            }
-            Spacer(modifier = Modifier.height(Dimens.spacingSmall))
-        }
-        if (!eyebrow.isNullOrBlank()) {
-            Text(
-                text = eyebrow.uppercase(),
-                style = com.example.gamifiedroadsafetyawareness.ui.theme.AppTypeScale.eyebrowLabel,
-                color = BadgeGold,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                modifier = Modifier.padding(bottom = Dimens.spacingTiny)
-            )
-        }
-        Text(
-            text = title,
-            style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        if (!subtitle.isNullOrBlank()) {
-            Spacer(modifier = Modifier.height(Dimens.spacingTiny))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-        }
-    }
-}
-
-/**
  * Generic Cancel/Confirm dialog for destructive or otherwise consequential actions,
  * so this pattern isn't hand-rolled per screen.
  */
@@ -451,7 +250,19 @@ fun ConfirmActionDialog(
         onDismissRequest = onDismiss,
         shape = AppShapeTokens.Dialog,
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-        text = { Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+        text = {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 300.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Text(
+                    message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
         confirmButton = {
             TextButton(onClick = onConfirm) {
                 Text(
@@ -467,137 +278,5 @@ fun ConfirmActionDialog(
             }
         }
     )
-}
-
-/**
- * Standardized Empty State layout for list / search / data views.
- */
-@Composable
-fun AppEmptyState(
-    title: String,
-    message: String,
-    modifier: Modifier = Modifier,
-    icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
-    actionLabel: String? = null,
-    onAction: (() -> Unit)? = null
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(Dimens.spacingLarge),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        if (icon != null) {
-            Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(AppShapeTokens.Badge)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(32.dp)
-                )
-            }
-            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-        }
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        if (actionLabel != null && onAction != null) {
-            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-            AppButton(
-                text = actionLabel,
-                onClick = onAction,
-                modifier = Modifier.wrapContentWidth()
-            )
-        }
-    }
-}
-
-/**
- * Standardized Error State layout with retry action.
- */
-@Composable
-fun AppErrorState(
-    title: String = "Something went wrong",
-    message: String = "An unexpected error occurred. Please try again.",
-    modifier: Modifier = Modifier,
-    onRetry: (() -> Unit)? = null
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(Dimens.spacingLarge),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.error,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        Spacer(modifier = Modifier.height(Dimens.spacingTiny))
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
-        if (onRetry != null) {
-            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-            AppButton(
-                text = "Retry",
-                onClick = onRetry,
-                containerColor = MaterialTheme.colorScheme.error,
-                modifier = Modifier.wrapContentWidth()
-            )
-        }
-    }
-}
-
-/**
- * Standardized Full-Screen or In-Card Loading indicator.
- */
-@Composable
-fun AppLoadingState(
-    message: String? = null,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(Dimens.spacingLarge),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        CircularProgressIndicator(
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(36.dp)
-        )
-        if (!message.isNullOrBlank()) {
-            Spacer(modifier = Modifier.height(Dimens.spacingMedium))
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
 }
 

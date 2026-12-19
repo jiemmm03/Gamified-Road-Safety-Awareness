@@ -21,7 +21,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 code shrinking/optimization + unused-resource removal.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -38,6 +40,28 @@ android {
     }
     androidResources {
         noCompress += listOf("mp4", "webm")
+    }
+    // Demonstration videos ship in the install-time asset pack (Play Asset Delivery) for app bundles.
+    assetPacks += listOf(":demo_videos")
+    // Plain debug APKs (Android Studio "Run", assembleDebug) cannot carry asset packs, so debug builds
+    // also bundle the videos directly to keep local testing working. Release builds rely on the pack.
+    sourceSets {
+        getByName("debug") {
+            assets.srcDir("../demo_videos/src/main/assets")
+        }
+    }
+    packaging {
+        resources {
+            // License/metadata files from dependencies that are never read at runtime.
+            excludes += listOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "/META-INF/LICENSE*",
+                "/META-INF/NOTICE*",
+                "/META-INF/*.kotlin_module",
+                "DebugProbesKt.bin",
+                "kotlin-tooling-metadata.json"
+            )
+        }
     }
 }
 
@@ -66,6 +90,14 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.storage)
+    implementation(libs.firebase.functions)
+    implementation(libs.firebase.messaging)
+
+    // ID verification: Google Play services document scanner (edge detection, crop, retake, gallery
+    // import) and on-device text recognition. Both use models delivered by Play services, not the APK.
+    implementation(libs.mlkit.document.scanner)
+    implementation(libs.mlkit.text.recognition)
 
     // AndroidX Media3 ExoPlayer (3D Instructional Demonstration Video Engine)
     implementation(libs.androidx.media3.exoplayer)

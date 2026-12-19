@@ -40,6 +40,50 @@ object SimulationAssetRegistry {
         val issues: List<String>
     )
 
+    /**
+     * Phase 11 Automated Media Validation Status.
+     * A question is NEVER marked COMPLETE based only on a metadata reference—both the WebP image
+     * and MP4 demonstration video must physically exist, pass format/header validation, and map
+     * to the scenario's own stable ID.
+     */
+    enum class SimulationMediaStatus {
+        COMPLETE,
+        MISSING_IMAGE,
+        MISSING_VIDEO,
+        INVALID_MEDIA,
+        MISMATCHED_MEDIA,
+        PENDING_GENERATION
+    }
+
+    /**
+     * Phase 7 Individual Question-to-Media Record.
+     */
+    data class QuestionMediaRecord(
+        val questionId: String,
+        val scenarioNumber: Int,
+        val simId: String,
+        val scenarioImage: String,
+        val demonstrationVideo: String,
+        val difficulty: SimulationDifficulty,
+        val mediaStatus: SimulationMediaStatus,
+        val mediaVersion: Int = 1
+    )
+
+    private data class FpvSim40Captions(
+        val simId: String,
+        val visualPerspective: String,
+        val hazardIdentifiedEn: String,
+        val hazardIdentifiedFil: String,
+        val safeActionEn: String,
+        val safeActionFil: String,
+        val step1En: String,
+        val step1Fil: String,
+        val step2En: String,
+        val step2Fil: String,
+        val step3En: String,
+        val step3Fil: String
+    )
+
     private val registry: Map<Int, SimulationAssetMetadata> = mapOf(
         1 to SimulationAssetMetadata(
             scenarioId = "sim_01",
@@ -483,8 +527,221 @@ object SimulationAssetRegistry {
         )
     )
 
+    // Photorealistic 3D first-person driver POV demonstrations for repaired active scenarios (31, 35)
+    // and approved unique target scenarios (40, 41, 42, 43).
+    private val fpvSim40Demos: Map<Int, FpvSim40Captions> = mapOf(
+        31 to FpvSim40Captions(
+            simId = "SIM-029",
+            visualPerspective = "Driver POV • Steep Uphill Road",
+            hazardIdentifiedEn = "Vehicle stopped in uphill traffic congestion with risk of rolling backward into trailing vehicle.",
+            hazardIdentifiedFil = "Nakahinto ang sasakyan sa matarik na ahon dahil sa trapiko at maaaring umatras sa nasa likod.",
+            safeActionEn = "Use the appropriate hill-start technique for the vehicle while controlling the brake and accelerator.",
+            safeActionFil = "Gamitin ang tamang hill-start technique habang kontrolado ang preno at silinyador.",
+            step1En = "Approaching congested vehicles stopped on a steep uphill Philippine road in GEAR D.",
+            step1Fil = "Papalapit sa nakahintong trapiko sa matarik na paahong kalsada habang nasa GEAR D.",
+            step2En = "Hold brake pressure, check mirrors, and smoothly coordinate brake release with accelerator torque for zero rollback.",
+            step2Fil = "Panatilihin ang preno, suriin ang salamin, at banayad na pagtugmain ang preno at gas upang hindi umatras.",
+            step3En = "Vehicle climbs smoothly up the steep grade with full directional stability and safe following distance.",
+            step3Fil = "Maayos at ligtas na umakyat ang sasakyan nang walang pag-atras at may ligtas na agwat."
+        ),
+        35 to FpvSim40Captions(
+            simId = "SIM-036",
+            visualPerspective = "Driver POV • Sloping Roadside Curb",
+            hazardIdentifiedEn = "Temporary roadside parking on an uphill slope where an unsecured vehicle could roll backward.",
+            hazardIdentifiedFil = "Pansamantalang pagparada sa matarik na gilid ng kalsada kung saan maaaring gumulong ang sasakyan.",
+            safeActionEn = "Choose a safe and lawful parking location, apply the parking brake, select the appropriate gear or Park position, and position the wheels appropriately for the slope.",
+            safeActionFil = "Pumili ng ligtas at legal na paradahan, ikabit ang parking brake, ilagay sa Park o tamang kambyo, at ipihit nang tama ang gulong sa tarik.",
+            step1En = "Approaching a lawful curbside parking space on an uphill sloping municipal street; signaling right.",
+            step1Fil = "Papalapit sa legal na paradahan sa gilid ng paahong kalsada habang naka-signal pakanan.",
+            step2En = "Pull smoothly parallel to the right concrete curb, come to a full stop, apply the parking brake, and shift to GEAR P.",
+            step2Fil = "Pumarada nang tuwid sa tabi ng kanang bangketa, ganap na huminto, ikabit ang parking brake, at ilagay sa GEAR P.",
+            step3En = "Turn front wheels left (away from the uphill curb) so the right-front tire chocks safely against the curb.",
+            step3Fil = "Ipihit pakaliwa ang gulong (palayo sa bangketa sa ahon) upang sumandal nang ligtas ang gulong sa curb."
+        ),
+        40 to FpvSim40Captions(
+            simId = "SIM-003",
+            visualPerspective = "Driver POV & Left Shoulder Check • Multi-Lane Avenue",
+            hazardIdentifiedEn = "Motorcycle traveling inside the rear-left blind spot despite side mirrors appearing clear.",
+            hazardIdentifiedFil = "Motorsiklong nasa rear-left blind spot kahit mukhang walang sasakyan sa side mirror.",
+            safeActionEn = "Maintain your lane, allow the motorcycle to pass, check mirrors and blind spots again, and change lanes only when safe.",
+            safeActionFil = "Manatili sa linya, paunahin ang motorsiklo, muling suriin ang salamin at blind spot, at lumipat lamang kapag ligtas.",
+            step1En = "Preparing to change to the left lane on a city road; side mirror initially appears clear.",
+            step1Fil = "Naghahandang lumipat sa kaliwang linya; mukhang malinis sa unang tingin ang side mirror.",
+            step2En = "Driver performs a left shoulder check revealing a motorcycle in the blind spot, and holds current lane.",
+            step2Fil = "Lumingon sa kaliwang balikat (shoulder check), nakita ang motorsiklo sa blind spot, at nanatili sa linya.",
+            step3En = "After the motorcycle passes ahead, driver re-checks mirror and blind spot, signals left, and merges safely.",
+            step3Fil = "Pagkalagpas ng motorsiklo, muling sinuri ang salamin at blind spot, nag-signal, at ligtas na lumipat ng linya."
+        ),
+        41 to FpvSim40Captions(
+            simId = "SIM-010",
+            visualPerspective = "Driver POV & Dual Mirrors • Dense Urban Traffic",
+            hazardIdentifiedEn = "Multiple motorcycles filtering closely alongside both left and right flanks in dense urban traffic.",
+            hazardIdentifiedFil = "Mga motorsiklong dumadaan nang malapit sa magkabilang gilid ng sasakyan sa masikip na trapiko.",
+            safeActionEn = "Maintain a predictable lane position, avoid sudden movements, and signal intentions early.",
+            safeActionFil = "Panatilihin ang tuwid at predictable na posisyon sa linya, iwasan ang biglang kabig, at mag-signal nang maaga.",
+            step1En = "Traveling through dense Philippine urban traffic as motorcycles filter closely on both left and right sides.",
+            step1Fil = "Binabaybay ang masikip na trapiko sa lungsod habang may mga motorsiklo sa kaliwa at kanang gilid.",
+            step2En = "Driver holds a steady, predictable lane center without sudden steering or braking while monitoring both mirrors.",
+            step2Fil = "Pinanatili ng driver ang matatag na gitna ng linya nang walang biglang liko habang nakamasid sa mga salamin.",
+            step3En = "Motorcycles pass cleanly on both sides and driver activates turn signals early to communicate future movements.",
+            step3Fil = "Ligtas na nakalagpas ang mga motorsiklo at maagang nag-signal ang driver para sa susunod na galaw."
+        ),
+        42 to FpvSim40Captions(
+            simId = "SIM-011",
+            visualPerspective = "Driver POV • Uncontrolled 4-Way Intersection",
+            hazardIdentifiedEn = "Vehicle approaching from the left at an uncontrolled four-way intersection appearing too fast to yield.",
+            hazardIdentifiedFil = "Sasakyang mabilis na paparating mula sa kaliwa sa isang intersection na walang traffic light o stop sign.",
+            safeActionEn = "Slow down, prepare to stop, assess the traffic situation, and proceed only when safe under the applicable right-of-way rules.",
+            safeActionFil = "Magbagal, maghandang huminto, suriin ang sitwasyon ng trapiko, at tumuloy lamang kapag ganap nang ligtas.",
+            step1En = "Approaching an uncontrolled four-way municipal intersection as a fast vehicle charges in from the left.",
+            step1Fil = "Papalapit sa four-way intersection na walang signal habang may mabilis na sasakyan mula sa kaliwa.",
+            step2En = "Driver slows down and stops defensively before the conflict zone rather than assuming the other vehicle will stop.",
+            step2Fil = "Nagbagal at huminto nang ligtas ang driver sa halip na ipilit ang right-of-way sa mabilis na sasakyan.",
+            step3En = "After the fast vehicle clears and a left-right-left scan confirms safety, driver proceeds smoothly across.",
+            step3Fil = "Nang makalagpas ang sasakyan at masuring ligtas ang kaliwa't kanan, maayos na tumawid ang driver."
+        ),
+        43 to FpvSim40Captions(
+            simId = "SIM-032",
+            visualPerspective = "Driver POV • Two-Way Provincial Road",
+            hazardIdentifiedEn = "Wrong-way vehicle approaching head-on inside your travel lane on a two-way provincial road.",
+            hazardIdentifiedFil = "Kasalubong na sasakyang nasa maling linya (wrong-way) at pasalubong sa iyong dinaraanan.",
+            safeActionEn = "Reduce speed, remain predictable, assess available safe space, and avoid dangerous sudden maneuvers.",
+            safeActionFil = "Magbawas ng bilis, manatiling predictable, suriin ang ligtas na espasyo, at iwasan ang biglang mapanganib na kabig.",
+            step1En = "Cruising on a two-way provincial road when an oncoming SUV approaches directly inside your lane.",
+            step1Fil = "Tumatakbo sa provincial road nang may kasalubong na SUV na pasalubong mismo sa iyong linya.",
+            step2En = "Driver brakes smoothly to reduce speed, stays predictable, avoids swerving into opposing traffic, and checks clear right space.",
+            step2Fil = "Banayad na nagpreno upang bumagal, nanatiling kontrolado, hindi kumabig sa kaliwa, at sinuri ang kanang espasyo.",
+            step3En = "Vehicle guides smoothly into verified clear right margin until the wrong-way hazard passes, then rejoins lane.",
+            step3Fil = "Maingat na gumilid sa malinis na kanang espasyo hanggang makalagpas ang panganib bago bumalik sa linya."
+        )
+    )
+
+    // Single source of truth for bundled simulation asset paths.
+    // The "proper maneuver" demonstration IS the main scenario video (they were byte-identical
+    // duplicates), so both resolve to scenario_NN.mp4 and only one copy ships in the APK.
+    fun properVideoAssetPath(scenarioNumber: Int): String =
+        String.format(java.util.Locale.US, "demonstrations/scenario_%02d.mp4", scenarioNumber)
+
+    fun wrongVideoAssetPath(scenarioNumber: Int): String =
+        String.format(java.util.Locale.US, "demonstrations/scenario_%02d_wrong.mp4", scenarioNumber)
+
+    fun posterAssetPath(scenarioNumber: Int): String =
+        String.format(java.util.Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber)
+
+    /** True if this scenario has a photorealistic 3D first-person driver POV video (1..20 or repaired/new FPV). */
+    fun hasPhotorealFpvDemonstration(scenarioNumber: Int): Boolean =
+        registry.containsKey(scenarioNumber) || fpvSim40Demos.containsKey(scenarioNumber)
+
+    /**
+     * True if this scenario has its own scene image and demonstration video: a photorealistic 3D FPV one
+     * (1..20 or fpvSim40Demos) or its own bird's-eye instructional animation (DiagramDemonstrations).
+     * Never another scenario's.
+     */
+    fun hasDemonstration(scenarioNumber: Int): Boolean =
+        registry.containsKey(scenarioNumber) ||
+            DiagramDemonstrations.all.containsKey(scenarioNumber) ||
+            fpvSim40Demos.containsKey(scenarioNumber)
+
+    /** Every scenario number that has its own demonstration, ascending. */
+    fun demonstrationScenarioNumbers(): List<Int> =
+        (registry.keys + DiagramDemonstrations.all.keys + fpvSim40Demos.keys).sorted()
+
+    /**
+     * Registered metadata, or, for a scenario outside 1..20, metadata built strictly from that
+     * scenario's own content (and its own FPV 3D caption record if present). Never another scenario's
+     * text or legal reference.
+     */
     fun getMetadata(scenarioNumber: Int): SimulationAssetMetadata {
-        return registry[scenarioNumber] ?: registry.values.first()
+        registry[scenarioNumber]?.let { return it }
+        val s = ChatScenarios.all.firstOrNull { it.scenarioNumber == scenarioNumber }
+        val fpv = fpvSim40Demos[scenarioNumber]
+        return SimulationAssetMetadata(
+            scenarioId = s?.id.orEmpty(),
+            scenarioNumber = scenarioNumber,
+            title = s?.title.orEmpty(),
+            difficulty = s?.difficulty ?: SimulationDifficulty.MEDIUM,
+            visualPerspective = fpv?.visualPerspective ?: "Driver POV",
+            legalReference = s?.legalReference.orEmpty(),
+            legalReferenceFil = s?.legalReferenceFil.orEmpty(),
+            hazardCategory = s?.topicTag.orEmpty(),
+            hazardIdentified = s?.hazardIdentified?.ifBlank { fpv?.hazardIdentifiedEn.orEmpty() }.orEmpty(),
+            hazardIdentifiedFil = fpv?.hazardIdentifiedFil.orEmpty(),
+            safeActionSummary = s?.recommendedAction?.ifBlank { fpv?.safeActionEn.orEmpty() }.orEmpty(),
+            safeActionSummaryFil = s?.recommendedActionFil?.ifBlank { fpv?.safeActionFil.orEmpty() }.orEmpty(),
+            unsafeConsequenceSummary = "",
+            unsafeConsequenceSummaryFil = "",
+            step1CaptionEn = fpv?.step1En.orEmpty(),
+            step1CaptionFil = fpv?.step1Fil.orEmpty(),
+            step2CaptionEn = fpv?.step2En.orEmpty(),
+            step2CaptionFil = fpv?.step2Fil.orEmpty(),
+            step3CaptionEn = fpv?.step3En.orEmpty(),
+            step3CaptionFil = fpv?.step3Fil.orEmpty()
+        )
+    }
+
+    /**
+     * Phase 7 & Phase 11: Validates physical WebP and MP4 files on disk for every active question
+     * and returns its verified [QuestionMediaRecord]. Never marks COMPLETE from references alone.
+     */
+    fun validateAllQuestionMediaRecords(
+        appAssetsDir: java.io.File,
+        packAssetsDir: java.io.File
+    ): List<QuestionMediaRecord> {
+        return ChatScenarios.all.sortedBy { it.scenarioNumber }.map { scenario ->
+            val n = scenario.scenarioNumber
+            val expectedId = String.format(java.util.Locale.US, "sim_%02d", n)
+            val imgRel = posterAssetPath(n)
+            val vidRel = properVideoAssetPath(n)
+            val imgFile = java.io.File(appAssetsDir, imgRel)
+            val vidFile = java.io.File(packAssetsDir, vidRel).takeIf { it.exists() }
+                ?: java.io.File(appAssetsDir, vidRel)
+
+            val status = when {
+                scenario.id != expectedId -> SimulationMediaStatus.MISMATCHED_MEDIA
+                !hasDemonstration(n) && !imgFile.exists() && !vidFile.exists() -> SimulationMediaStatus.PENDING_GENERATION
+                !imgFile.isFile -> SimulationMediaStatus.MISSING_IMAGE
+                !isValidWebpFile(imgFile) -> SimulationMediaStatus.INVALID_MEDIA
+                !vidFile.isFile -> SimulationMediaStatus.MISSING_VIDEO
+                !isValidMp4File(vidFile) -> SimulationMediaStatus.INVALID_MEDIA
+                !hasDemonstration(n) -> SimulationMediaStatus.MISMATCHED_MEDIA
+                else -> SimulationMediaStatus.COMPLETE
+            }
+
+            QuestionMediaRecord(
+                questionId = scenario.id,
+                scenarioNumber = n,
+                simId = scenario.simId,
+                scenarioImage = imgRel,
+                demonstrationVideo = vidRel,
+                difficulty = scenario.difficulty,
+                mediaStatus = status,
+                mediaVersion = 1
+            )
+        }
+    }
+
+    private fun isValidWebpFile(file: java.io.File): Boolean {
+        if (!file.isFile || file.length() < 10_000L) return false
+        return try {
+            val header = ByteArray(12)
+            val read = file.inputStream().use { it.read(header) }
+            read == 12 &&
+                String(header, 0, 4, Charsets.US_ASCII) == "RIFF" &&
+                String(header, 8, 4, Charsets.US_ASCII) == "WEBP"
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun isValidMp4File(file: java.io.File): Boolean {
+        if (!file.isFile || file.length() < 100_000L) return false
+        return try {
+            val header = ByteArray(12)
+            val read = file.inputStream().use { it.read(header) }
+            read == 12 && String(header, 4, 4, Charsets.US_ASCII) == "ftyp"
+        } catch (_: Exception) {
+            false
+        }
     }
 
     fun getAllMetadata(): List<SimulationAssetMetadata> {

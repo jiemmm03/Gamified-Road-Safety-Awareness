@@ -231,63 +231,6 @@ class GamificationEngine(private val db: AppDatabase) {
         savedAttempt
     }
 
-    /**
-     * Admin-only manual XP adjustment. Creates a full audit trail entry.
-     */
-    suspend fun awardManualAdjustment(
-        userId: String,
-        xpDelta: Int,
-        adminNote: String,
-        adminUserId: String
-    ): XpAwardResult = db.withTransaction {
-        val existing = db.userProgressDao().get(userId) ?: UserProgressEntity(userId = userId)
-        val previousLevel = existing.currentLevel
-        val previousXp = existing.totalXp
-
-        val newTotalXp = (existing.totalXp + xpDelta).coerceAtLeast(0)
-        val newLevel = GamificationConstants.getLevelForXp(newTotalXp)
-
-        val updated = existing.copy(
-            totalXp = newTotalXp,
-            currentXp = GamificationConstants.getCurrentLevelXp(newTotalXp, newLevel),
-            currentLevel = newLevel,
-            updatedAt = System.currentTimeMillis()
-        )
-        db.userProgressDao().upsert(updated)
-        try {
-            FirebaseSyncManager.getInstance().syncUserProgress(
-                progress = updated,
-                displayName = userId
-            )
-        } catch (_: Exception) {}
-
-        db.xpHistoryDao().insert(
-            XpHistoryEntity(
-                userId = userId,
-                activityType = "ADMIN_ADJUSTMENT",
-                activityName = "Manual XP adjustment by $adminUserId",
-                xpEarned = if (xpDelta > 0) xpDelta else 0,
-                bonusXp = 0,
-                multiplier = 1.0f,
-                streakCount = 0,
-                totalAwarded = xpDelta,
-                previousXp = previousXp,
-                newXp = newTotalXp,
-                previousLevel = previousLevel,
-                newLevel = newLevel,
-                adminNote = adminNote
-            )
-        )
-
-        XpAwardResult(
-            baseXp = xpDelta,
-            totalAwarded = xpDelta,
-            totalXp = newTotalXp,
-            previousLevel = previousLevel,
-            newLevel = newLevel
-        )
-    }
-
     private suspend fun finalizeAward(
         userId: String,
         activityType: String,

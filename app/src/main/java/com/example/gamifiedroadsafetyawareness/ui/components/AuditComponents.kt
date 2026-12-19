@@ -3,8 +3,10 @@ package com.example.gamifiedroadsafetyawareness.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -160,7 +162,8 @@ fun AuditLogItem(
 @Composable
 fun AuditDetailPanel(
     log: AuditLog,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onRemove: (() -> Unit)? = null
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -170,8 +173,10 @@ fun AuditDetailPanel(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = Dimens.dashboardHorizontalPadding, vertical = 8.dp)
                 .padding(bottom = 32.dp)
+                .navigationBarsPadding()
         ) {
             val iconAndColor = getActionIconAndColor(log.actionType)
             val humanAction = getHumanReadableAction(log.actionType)
@@ -304,6 +309,19 @@ fun AuditDetailPanel(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (onRemove != null) {
+                Spacer(modifier = Modifier.height(Dimens.spacingMedium))
+                OutlinedButton(
+                    onClick = onRemove,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = TrafficRed
+                    ),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, TrafficRed.copy(alpha = 0.5f))
+                ) {
+                    Text("Remove from Timeline")
+                }
+            }
         }
     }
 }
@@ -475,33 +493,12 @@ private fun getActionIconAndColor(action: ActionType): Pair<ImageVector, Color> 
  * - Older → "Aug 27, 2026 • 10:15 AM"
  */
 internal fun formatFriendlyTimestamp(timestamp: Long): String {
-    val now = Calendar.getInstance()
-    val then = Calendar.getInstance().apply { timeInMillis = timestamp }
-
-    val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
-    val timeStr = timeFormat.format(Date(timestamp))
-
-    val isToday = now.get(Calendar.YEAR) == then.get(Calendar.YEAR) &&
-            now.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR)
-
-    val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
-    val isYesterday = yesterday.get(Calendar.YEAR) == then.get(Calendar.YEAR) &&
-            yesterday.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR)
-
-    return when {
-        isToday -> "Today • $timeStr"
-        isYesterday -> "Yesterday • $timeStr"
-        else -> {
-            val dateFormat = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
-            "${dateFormat.format(Date(timestamp))} • $timeStr"
-        }
-    }
+    return com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(timestamp)
 }
 
 /**
  * Full date/time for detail panel: "August 27, 2026 • 8:24 PM"
  */
 private fun formatDateFull(timestamp: Long): String {
-    val sdf = SimpleDateFormat("MMMM d, yyyy • h:mm a", Locale.getDefault())
-    return sdf.format(Date(timestamp))
+    return com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(timestamp)
 }
