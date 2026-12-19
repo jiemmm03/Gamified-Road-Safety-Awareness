@@ -90,6 +90,14 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.storage)
+    implementation(libs.firebase.functions)
+    implementation(libs.firebase.messaging)
+
+    // ID verification: Google Play services document scanner (edge detection, crop, retake, gallery
+    // import) and on-device text recognition. Both use models delivered by Play services, not the APK.
+    implementation(libs.mlkit.document.scanner)
+    implementation(libs.mlkit.text.recognition)
 
     // AndroidX Media3 ExoPlayer (3D Instructional Demonstration Video Engine)
     implementation(libs.androidx.media3.exoplayer)

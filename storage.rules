@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// ID photos are never readable by any app: reviewers see them only through the getIdDocumentImage
+// Cloud Function, which checks their role and records each access. There are no public URLs.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // A signed-in learner may upload new photos into their own folder. Uploads cannot be read,
+    // replaced or deleted by any client; submitIdDocument checks them and moves them away.
+    match /id_uploads/{uid}/{uploadId}/{fileName} {
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && 'email' in request.auth.token
+        && request.auth.token.email is string
+        && request.auth.token.email.matches('^[a-z0-9_]{3,30}@learners[.]gamifiedroadsafetyawareness[.]firebaseapp[.]com$')
+        && uploadId.matches('^[A-Za-z0-9_-]{8,64}$')
+        && fileName in ['front.jpg', 'back.jpg']
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType == 'image/jpeg';
+      allow read, update, delete: if false;
+    }
+
+    // Everything else, including id_documents/, is closed to clients.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

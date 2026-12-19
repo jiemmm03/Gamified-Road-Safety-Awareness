@@ -282,6 +282,8 @@ class AuthManager(context: Context) {
 
         // Successful password match — clear failed attempts
         clearFailedAttempts(trimmedUser)
+        // Sign in to (or create) the matching Firebase login, needed for ID verification.
+        FirebaseIdentity.linkInBackground(trimmedUser, password)
 
         val rawRole = userPrefs.getString("${trimmedUser}_role", "user") ?: "user"
         val displayName = userPrefs.getString("${trimmedUser}_display", trimmedUser) ?: trimmedUser
@@ -370,6 +372,7 @@ class AuthManager(context: Context) {
             .remove(KEY_LOGGED_IN_ROLE)
             .putBoolean(KEY_REMEMBER_ME, false)
             .apply()
+        FirebaseIdentity.signOutInBackground()
     }
 
     fun isRememberMe(): Boolean = prefs.getBoolean(KEY_REMEMBER_ME, true)
@@ -504,6 +507,7 @@ class AuthManager(context: Context) {
 
         // Use PBKDF2 for the new password
         hashAndStorePassword(trimmedUser, newPassword)
+        FirebaseIdentity.updatePasswordInBackground(trimmedUser, currentPassword, newPassword)
         // S-03: Clear forced password change flag after successful change
         clearMustChangePassword(trimmedUser)
 
@@ -697,8 +701,21 @@ class AuthManager(context: Context) {
             userPrefs.getString("${username}_hash", null) != null ||
                 (userPrefs.getStringSet("all_users", emptySet()) ?: emptySet()).contains(username)
 
-        override suspend fun createCloudProfile(profile: NewLearnerProfile): CloudCreateResult =
-            syncManager.createLearnerProfile(profile)
+        override suspend fun createCloudProfile(profile: NewLearnerProfile, password: String): CloudCreateResult {
+            // The Firebase login comes first: it also refuses a username that already has one.
+            val identity = FirebaseIdentity.createAccount(profile.username, password)
+            when (identity) {
+                FirebaseIdentity.CreateResult.ALREADY_EXISTS -> return CloudCreateResult.ALREADY_EXISTS
+                FirebaseIdentity.CreateResult.UNAVAILABLE -> return CloudCreateResult.UNAVAILABLE
+                // Not set up in the console yet: register anyway; the login is linked at a later sign-in.
+                FirebaseIdentity.CreateResult.NOT_CONFIGURED, FirebaseIdentity.CreateResult.CREATED -> Unit
+            }
+            val result = syncManager.createLearnerProfile(profile)
+            if (result != CloudCreateResult.CREATED && identity == FirebaseIdentity.CreateResult.CREATED) {
+                FirebaseIdentity.deleteCurrentAccount()
+            }
+            return result
+        }
 
         override fun storeLocalAccount(profile: NewLearnerProfile, password: String) =
             storeNewLearnerLocally(profile, password)

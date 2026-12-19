@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
@@ -108,6 +109,13 @@ import com.example.gamifiedroadsafetyawareness.ui.screens.FeedbackScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.LoginScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.MyProgressScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.ProfileScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.IdVerificationScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.AdminIdVerificationScreen
+import com.example.gamifiedroadsafetyawareness.ui.screens.IdOwnerProfile
+import com.example.gamifiedroadsafetyawareness.idverification.IdVerificationRepository
+import com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus
+import com.example.gamifiedroadsafetyawareness.auth.FirebaseIdentity
+import com.example.gamifiedroadsafetyawareness.ui.screens.rememberFirebaseUsername
 import com.example.gamifiedroadsafetyawareness.ui.screens.QuizScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SignUpScreen
 import com.example.gamifiedroadsafetyawareness.ui.screens.SimulationScreen
@@ -189,6 +197,8 @@ sealed class Screen(
     object SuperAdminSecurity : Screen("super_admin_security", "Super Admin Security", { Icons.Rounded.Security }, Permission.VIEW_ADMIN_PANEL)
     object KnowledgeLevelSelector : Screen("knowledge_levels", "Knowledge Levels", { Icons.Rounded.School }, Permission.VIEW_ASSESSMENT)
     object AdminKnowledgeLevel : Screen("admin_knowledge_levels", "Knowledge Level Admin", { Icons.Rounded.School }, Permission.MANAGE_CONTENT)
+    object IdVerification : Screen("id_verification", "ID Verification", { Icons.Rounded.VerifiedUser }, Permission.VIEW_PROFILE)
+    object AdminIdVerification : Screen("admin_id_verification", "ID Verification", { Icons.Rounded.VerifiedUser }, Permission.VIEW_ADMIN_PANEL)
 }
 
 // ─── Context-Aware Focus Mode ────────────────────────────────────────────────
@@ -1040,6 +1050,12 @@ private fun RoadSafetyAuthenticatedHost(
                         authManager.getAllAccounts().find { it.username == loggedInUsername }?.createdAt
                             ?: System.currentTimeMillis()
                     }
+                    // Live ID-verification status for the badge; null until the Firebase login is linked.
+                    val linkedUser = rememberFirebaseUsername()
+                    val idUid = if (linkedUser == loggedInUsername) FirebaseIdentity.currentUid() else null
+                    val idRecord by remember(idUid) {
+                        idUid?.let { IdVerificationRepository().observeRecord(it) } ?: kotlinx.coroutines.flow.flowOf(null)
+                    }.collectAsState(initial = null)
                     ProfileScreen(
                         displayName = loggedInDisplayName,
                         username = loggedInUsername,
@@ -1050,6 +1066,32 @@ private fun RoadSafetyAuthenticatedHost(
                         onNavigateToAccountSecurity = { navigateTo(Screen.AccountSecurity) },
                         onNavigateToSettings = { navigateTo(Screen.Settings) },
                         onLogout = { performLogout() },
+                        idStatus = idRecord?.status ?: VerificationStatus.NOT_SUBMITTED,
+                        onOpenIdVerification = { navigateTo(Screen.IdVerification) },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.IdVerification -> {
+                    val owner = remember(loggedInUsername) {
+                        val account = authManager.getAllAccounts().find { it.username == loggedInUsername }
+                        IdOwnerProfile(
+                            firstName = account?.firstName.orEmpty(),
+                            middleName = account?.middleName,
+                            lastName = account?.lastName.orEmpty(),
+                            dateOfBirth = account?.dateOfBirth
+                        )
+                    }
+                    IdVerificationScreen(
+                        username = loggedInUsername,
+                        owner = owner,
+                        onRelogin = { performLogout() },
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+                Screen.AdminIdVerification -> {
+                    AdminIdVerificationScreen(
+                        username = loggedInUsername,
+                        onRelogin = { performLogout() },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -1161,6 +1203,9 @@ private fun RoadSafetyAuthenticatedHost(
                         },
                         onSystemSettings = {
                             navigateTo(Screen.AdminSystemSettings)
+                        },
+                        onVerifyIds = {
+                            navigateTo(Screen.AdminIdVerification)
                         },
                         onSuperAdminSecurity = if (currentUserRole == UserRole.SUPER_ADMIN) {
                             { navigateTo(Screen.SuperAdminSecurity) }

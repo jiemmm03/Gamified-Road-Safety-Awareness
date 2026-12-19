@@ -45,7 +45,7 @@ class RegistrationTest {
 
         override fun localUsernameExists(username: String) = username in local
 
-        override suspend fun createCloudProfile(profile: NewLearnerProfile): CloudCreateResult {
+        override suspend fun createCloudProfile(profile: NewLearnerProfile, password: String): CloudCreateResult {
             cloudCalls++
             if (cloudResult != CloudCreateResult.CREATED) return cloudResult
             if (!cloud.add(profile.username)) return CloudCreateResult.ALREADY_EXISTS

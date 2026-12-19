@@ -16,7 +16,8 @@ enum class CloudCreateResult {
 /** Where accounts live. [AuthManager] provides the real one; tests use a fake. */
 interface RegistrationBackend {
     fun localUsernameExists(username: String): Boolean
-    suspend fun createCloudProfile(profile: NewLearnerProfile): CloudCreateResult
+    /** Creates the Firebase login and the Firestore profile; on failure neither is left behind. */
+    suspend fun createCloudProfile(profile: NewLearnerProfile, password: String): CloudCreateResult
     /** Saves the account on this device with a salted PBKDF2 hash; the password itself is never stored. */
     fun storeLocalAccount(profile: NewLearnerProfile, password: String)
     fun login(username: String, password: String): LoginResult
@@ -73,7 +74,7 @@ class RegistrationService(
 
         if (backend.localUsernameExists(profile.username)) return RegistrationOutcome.UsernameTaken
 
-        when (backend.createCloudProfile(profile)) {
+        when (backend.createCloudProfile(profile, input.password)) {
             CloudCreateResult.CREATED -> Unit
             CloudCreateResult.ALREADY_EXISTS -> return RegistrationOutcome.UsernameTaken
             CloudCreateResult.REJECTED -> return RegistrationOutcome.RejectedByServer

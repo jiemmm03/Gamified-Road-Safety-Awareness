@@ -14,6 +14,7 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -50,6 +51,9 @@ fun ProfileScreen(
     onNavigateToAccountSecurity: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
     onLogout: () -> Unit,
+    idStatus: com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus =
+        com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus.NOT_SUBMITTED,
+    onOpenIdVerification: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var isEditingName by remember(displayName) { mutableStateOf(false) }
@@ -193,11 +197,62 @@ fun ProfileScreen(
                 HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 DetailRow("Jurisdiction", "Municipality of Dagami, Leyte")
                 HorizontalDivider(modifier = Modifier.padding(vertical = com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                DetailRow("Authentication Status", "Verified ✅")
+                DetailRow("ID Verification", idStatus.label)
             }
         }
 
         Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingLarge))
+
+        AppCard(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onOpenIdVerification),
+            elevation = 2
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.cardPadding),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(statusColor(idStatus).copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.VerifiedUser,
+                        contentDescription = null,
+                        tint = statusColor(idStatus)
+                    )
+                }
+                Spacer(modifier = Modifier.width(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedium))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Identity verification",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Optional: verify with a driver's license or student ID",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    StatusPill(idStatus)
+                }
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(com.example.gamifiedroadsafetyawareness.ui.theme.Dimens.spacingMedSmall))
 
         AppCard(
             modifier = Modifier

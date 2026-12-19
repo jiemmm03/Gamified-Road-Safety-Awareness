@@ -35,7 +35,10 @@ object ScreenCaptureProtectionManager {
         "simulation",
         "feedback",
         "module_summary",
-        "module_review"
+        "module_review",
+        // Identity documents must never end up in screenshots or screen recordings.
+        "id_verification",
+        "admin_id_verification"
     )
 
     /**

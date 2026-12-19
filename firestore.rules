@@ -53,6 +53,82 @@ service cloud.firestore {
         && ageInRange(data.dateOfBirth);
     }
 
+    // ── ID verification ────────────────────────────────────────────────────
+    // Every verification record, the audit trail and the notifications are written only by Cloud
+    // Functions (Admin SDK). Clients can read their own records; reviewers can read all of them.
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Reviewers are listed in admins/{uid}; that list is changed only with the Admin SDK.
+    function isReviewer() {
+      let path = /databases/$(database)/documents/admins/$(request.auth.uid);
+      return signedIn() && exists(path)
+        && get(path).data.role in ['admin', 'super_admin']
+        && get(path).data.get('active', true) != false;
+    }
+
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    match /id_verifications/{uid} {
+      allow read: if isOwner(uid) || isReviewer();
+      allow write: if false;
+
+      match /submissions/{submissionId} {
+        allow read: if isOwner(uid) || isReviewer();
+        allow write: if false;
+
+        match /notes/{noteId} {
+          allow read: if isReviewer();
+          allow write: if false;
+        }
+      }
+
+      match /history/{eventId} {
+        allow read: if isOwner(uid) || isReviewer();
+        allow write: if false;
+      }
+    }
+
+    match /verification_audit/{entryId} {
+      allow read: if isReviewer();
+      allow write: if false;
+    }
+
+    match /id_document_hashes/{hash} {
+      allow read, write: if false;
+    }
+
+    match /id_consents/{uid}/records/{recordId} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // Learners may only mark their own notifications as read.
+    match /user_notifications/{uid}/items/{itemId} {
+      allow read: if isOwner(uid);
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+      allow create, delete: if false;
+    }
+
+    // Push-notification tokens for the learner's own phones.
+    match /fcm_tokens/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['tokens', 'updatedAt'])
+        && request.resource.data.tokens is list
+        && request.resource.data.tokens.size() <= 10;
+    }
+
     // User profiles & active online presence
     match /users/{userId} {
       allow read: if true;
