@@ -680,6 +680,89 @@ class AuthManager(context: Context) {
         return true
     }
 
+    /** Attempt timestamps for the registration rate limit, kept on this device. */
+    private val registrationAttemptLog = object : RegistrationAttemptLog {
+        private val key = "registration_attempts"
+        override fun attemptsSince(sinceMillis: Long): List<Long> =
+            (prefs.getString(key, "") ?: "").split(',').mapNotNull { it.toLongOrNull() }.filter { it >= sinceMillis }
+
+        override fun record(atMillis: Long) {
+            val kept = attemptsSince(atMillis - RegistrationService.ATTEMPT_WINDOW_MS) + atMillis
+            prefs.edit().putString(key, kept.joinToString(",")).apply()
+        }
+    }
+
+    private val registrationBackend = object : RegistrationBackend {
+        override fun localUsernameExists(username: String): Boolean =
+            userPrefs.getString("${username}_hash", null) != null ||
+                (userPrefs.getStringSet("all_users", emptySet()) ?: emptySet()).contains(username)
+
+        override suspend fun createCloudProfile(profile: NewLearnerProfile): CloudCreateResult =
+            syncManager.createLearnerProfile(profile)
+
+        override fun storeLocalAccount(profile: NewLearnerProfile, password: String) =
+            storeNewLearnerLocally(profile, password)
+
+        override fun login(username: String, password: String): LoginResult =
+            this@AuthManager.login(username, password)
+    }
+
+    private val registrationService = RegistrationService(registrationBackend, registrationAttemptLog)
+
+    /**
+     * Self-registration from the sign-up screen. Runs every check again (the screen's checks are
+     * only for feedback), off the main thread, and logs the new learner in on success.
+     */
+    suspend fun registerLearner(input: RegistrationInput): RegistrationOutcome =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            registrationService.register(input)
+        }
+
+    /** true if taken on this device or in the cloud, false if free, null if the cloud could not be asked. */
+    suspend fun isUsernameTaken(username: String): Boolean? {
+        val trimmed = RegistrationRules.normalizeUsername(username)
+        if (registrationBackend.localUsernameExists(trimmed)) return true
+        return syncManager.isUsernameTakenInCloud(trimmed)
+    }
+
+    private fun storeNewLearnerLocally(profile: NewLearnerProfile, password: String) {
+        val user = profile.username
+        val role = UserRole.USER
+        val editor = userPrefs.edit()
+            .putString("${user}_hash", hashWithPbkdf2(password, generateSalt()))
+            .putString("${user}_role", role.backendValue)
+            .putString("${user}_display", profile.displayName)
+            .putString("${user}_first_name", profile.firstName)
+            .putString("${user}_last_name", profile.lastName)
+            .putString("${user}_dob", profile.dateOfBirthIso)
+            .putLong("${user}_created", System.currentTimeMillis())
+            .putStringSet("${user}_permissions", RolePermissions.getPermissions(role).map { it.name }.toSet())
+            .putString("${user}_gender", profile.gender)
+            .putString("${user}_contact", profile.contactNumber)
+            .remove("${user}_age")
+        if (profile.middleName != null) editor.putString("${user}_middle_name", profile.middleName)
+        else editor.remove("${user}_middle_name")
+        editor.apply()
+
+        val userList = (userPrefs.getStringSet("all_users", emptySet()) ?: emptySet()).toMutableSet()
+        userList.add(user)
+        userPrefs.edit().putStringSet("all_users", userList).apply()
+
+        auditManager.logAction(
+            userId = user,
+            fullName = profile.displayName,
+            username = user,
+            role = role.backendValue,
+            actionType = ActionType.USER_CREATED,
+            module = Module.USER_MANAGEMENT,
+            description = "New account registered: ${profile.displayName} (@$user, ${role.displayLabel})",
+            newValue = "Role: ${role.backendValue}",
+            remarks = "Self-registered via sign-up",
+            result = AuditResult.SUCCESS,
+            riskLevel = RiskLevel.MEDIUM
+        )
+    }
+
     fun registerAndLogin(
         username: String,
         password: String,
@@ -711,6 +794,10 @@ class AuthManager(context: Context) {
             .remove("${trimmedUser}_gender")          // was missing — personal data
             .remove("${trimmedUser}_contact")         // was missing — personal data
             .remove("${trimmedUser}_age")             // was missing — personal data
+            .remove("${trimmedUser}_first_name")
+            .remove("${trimmedUser}_middle_name")
+            .remove("${trimmedUser}_last_name")
+            .remove("${trimmedUser}_dob")
             .remove("${trimmedUser}_must_change_password") // S-03 flag cleanup
             .apply()
 
@@ -764,6 +851,9 @@ class AuthManager(context: Context) {
         return userList.map { username ->
             val roleStr = userPrefs.getString("${username}_role", "user") ?: "user"
             val userRole = UserRole.fromRoleString(roleStr)
+            val dateOfBirth = userPrefs.getString("${username}_dob", null)?.let {
+                runCatching { java.time.LocalDate.parse(it) }.getOrNull()
+            }
             UserAccount(
                 username = username,
                 passwordHash = userPrefs.getString("${username}_hash", "") ?: "",
@@ -773,8 +863,13 @@ class AuthManager(context: Context) {
                 createdAt = userPrefs.getLong("${username}_created", 0L),
                 isActive = userPrefs.getBoolean("${username}_active", true),
                 gender = userPrefs.getString("${username}_gender", "") ?: "",
-                age = if (userPrefs.contains("${username}_age")) userPrefs.getInt("${username}_age", 0) else null,
-                contactNumber = userPrefs.getString("${username}_contact", "") ?: ""
+                age = dateOfBirth?.let { RegistrationRules.ageOn(it, RegistrationRules.todayInPhilippines()) }
+                    ?: if (userPrefs.contains("${username}_age")) userPrefs.getInt("${username}_age", 0) else null,
+                contactNumber = userPrefs.getString("${username}_contact", "") ?: "",
+                firstName = userPrefs.getString("${username}_first_name", "") ?: "",
+                middleName = userPrefs.getString("${username}_middle_name", null),
+                lastName = userPrefs.getString("${username}_last_name", "") ?: "",
+                dateOfBirth = dateOfBirth
             )
         }.sortedBy { it.username }
     }

@@ -17,3 +17,7 @@ local.properties
 
 
 __pycache__/
+
+node_modules/
+firebase-debug.log
+firestore-debug.log

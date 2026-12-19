@@ -139,8 +139,13 @@ data class UserAccount(
     val createdAt: Long = System.currentTimeMillis(),
     val isActive: Boolean = true,
     val gender: String = "", // "MALE" or "FEMALE"
+    /** For accounts with a date of birth this is worked out from it, never typed in. */
     val age: Int? = null,
-    val contactNumber: String = ""
+    val contactNumber: String = "",
+    val firstName: String = "",
+    val middleName: String? = null,
+    val lastName: String = "",
+    val dateOfBirth: java.time.LocalDate? = null
 )
 
 object MockData {

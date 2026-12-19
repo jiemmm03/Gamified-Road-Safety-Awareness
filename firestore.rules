@@ -3,9 +3,76 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ── Registration checks ────────────────────────────────────────────────
+    // Mirror RegistrationRules.kt so a request sent straight to Firestore cannot skip the app's
+    // checks. "Today" is the Philippine date (UTC+8), as in the app.
+    function regFields() {
+      return ['firstName', 'middleName', 'lastName', 'dateOfBirth'];
+    }
+
+    function validName(name) {
+      return name is string && name.size() >= 1 && name.size() <= 50
+        && name.matches('^\\p{L}([\\p{L} .\'-]*[\\p{L}.])?$')
+        && !name.matches('.*  .*');
+    }
+
+    function validMiddleName(data) {
+      return !('middleName' in data) || data.middleName == null || validName(data.middleName);
+    }
+
+    function validDateOfBirth(dob) {
+      return dob is string && dob.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && isRealDate(int(dob[0:4]), int(dob[5:7]), int(dob[8:10]));
+    }
+
+    function isRealDate(y, m, d) {
+      return y >= 1900 && m >= 1 && m <= 12 && d >= 1
+        && d <= [31, (y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)) ? 29 : 28,
+                 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+    }
+
+    // At least 16 and at most 120 whole years old on today's Philippine date.
+    // A 29 February birthday counts from 1 March, exactly as RegistrationRules.ageOn does.
+    function ageInRange(dob) {
+      let today = request.time + duration.value(8, 'h');
+      let y = int(dob[0:4]);
+      let m = int(dob[5:7]);
+      let d = int(dob[8:10]);
+      let passed = today.month() > m || (today.month() == m && today.day() >= d);
+      let age = today.year() - y - (passed ? 0 : 1);
+      return age >= 16 && age <= 120;
+    }
+
+    function validRegistrationData(data, userId) {
+      return data.username == userId
+        && userId.matches('^[a-z0-9_]{3,30}$')
+        && validName(data.firstName)
+        && validName(data.lastName)
+        && validMiddleName(data)
+        && validDateOfBirth(data.dateOfBirth)
+        && ageInRange(data.dateOfBirth);
+    }
+
     // User profiles & active online presence
     match /users/{userId} {
-      allow read, write: if true;
+      allow read: if true;
+
+      // A new profile that carries registration fields must be a valid learner registration:
+      // role "user", no password stored, names and username valid, 16 or older.
+      // Profiles without them (default and admin-created accounts) are unchanged from before.
+      allow create: if !request.resource.data.keys().hasAny(regFields())
+        || (validRegistrationData(request.resource.data, userId)
+            && request.resource.data.role == 'user'
+            && !('password' in request.resource.data));
+
+      // Presence, login and admin edits pass as before. A change to a name or the date of birth
+      // must leave the profile valid.
+      allow update: if !request.resource.data.diff(resource.data).affectedKeys()
+                          .hasAny(regFields().concat(['username']))
+        || !request.resource.data.keys().hasAny(regFields())
+        || validRegistrationData(request.resource.data, userId);
+
+      allow delete: if true;
     }
 
     // User login, logout, and authentication timeline

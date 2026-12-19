@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.firebase
 
 import android.util.Log
+import com.example.gamifiedroadsafetyawareness.auth.CloudCreateResult
 import com.example.gamifiedroadsafetyawareness.auth.UserRole
 import com.example.gamifiedroadsafetyawareness.audit.AuditLog
 import com.example.gamifiedroadsafetyawareness.model.db.QuizAttemptEntity
@@ -521,6 +522,98 @@ class FirebaseSyncManager {
             )
         } catch (e: Exception) {
             Log.e(tag, "syncRegisteredUser exception: ${e.message}")
+        }
+    }
+
+    /**
+     * Creates users/{username} for a self-registered learner, in a transaction that fails if the
+     * document already exists, so two devices can never claim the same username. firestore.rules
+     * re-checks the names, username and age (16+) against the server clock. No password or
+     * password hash is ever written to the cloud.
+     */
+    suspend fun createLearnerProfile(
+        profile: com.example.gamifiedroadsafetyawareness.auth.NewLearnerProfile,
+        timeoutMillis: Long = 15_000
+    ): CloudCreateResult {
+        return withContext(Dispatchers.IO) {
+            try {
+                val userRef = firestore.collection(COLLECTION_USERS).document(profile.username)
+                val data = hashMapOf<String, Any?>(
+                    "username" to profile.username,
+                    "firstName" to profile.firstName,
+                    "middleName" to profile.middleName,
+                    "lastName" to profile.lastName,
+                    "displayName" to profile.displayName,
+                    "dateOfBirth" to profile.dateOfBirthIso,
+                    "role" to UserRole.USER.backendValue,
+                    "gender" to profile.gender,
+                    "contactNumber" to profile.contactNumber,
+                    "registrationSource" to "self_signup",
+                    "createdAt" to FieldValue.serverTimestamp(),
+                    "createdAtMillis" to System.currentTimeMillis(),
+                    "isOnline" to false,
+                    "isActive" to true
+                )
+                val created = kotlinx.coroutines.withTimeout(timeoutMillis) {
+                    firestore.runTransaction { tx ->
+                        if (tx.get(userRef).exists()) {
+                            false
+                        } else {
+                            tx.set(userRef, data)
+                            true
+                        }
+                    }.await()
+                }
+                if (!created) return@withContext CloudCreateResult.ALREADY_EXISTS
+
+                recordActivity(
+                    userId = profile.username,
+                    username = profile.username,
+                    displayName = profile.displayName,
+                    role = UserRole.USER.backendValue,
+                    activityType = "Registration",
+                    action = "Registered an account",
+                    description = "New account registered (${UserRole.USER.backendValue}) — ${profile.displayName}",
+                    status = "Created"
+                )
+                CloudCreateResult.CREATED
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                Log.w(tag, "createLearnerProfile timed out")
+                CloudCreateResult.UNAVAILABLE
+            } catch (e: com.google.firebase.firestore.FirebaseFirestoreException) {
+                Log.w(tag, "createLearnerProfile failed: ${e.code}")
+                if (e.code == com.google.firebase.firestore.FirebaseFirestoreException.Code.PERMISSION_DENIED) {
+                    CloudCreateResult.REJECTED
+                } else {
+                    CloudCreateResult.UNAVAILABLE
+                }
+            } catch (e: Exception) {
+                Log.w(tag, "createLearnerProfile error: ${e.javaClass.simpleName}")
+                CloudCreateResult.UNAVAILABLE
+            }
+        }
+    }
+
+    /**
+     * Asks the server (not the offline cache) whether users/{username} exists.
+     * Returns true if taken, false if free, null if it could not be checked.
+     */
+    suspend fun isUsernameTakenInCloud(username: String, timeoutMillis: Long = 6_000): Boolean? {
+        val trimmed = username.trim().lowercase()
+        if (trimmed.isBlank()) return null
+        return withContext(Dispatchers.IO) {
+            try {
+                kotlinx.coroutines.withTimeout(timeoutMillis) {
+                    firestore.collection(COLLECTION_USERS).document(trimmed)
+                        .get(com.google.firebase.firestore.Source.SERVER)
+                        .await()
+                        .exists()
+                }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (e is kotlinx.coroutines.TimeoutCancellationException) null else throw e
+            } catch (e: Exception) {
+                null
+            }
         }
     }
 
