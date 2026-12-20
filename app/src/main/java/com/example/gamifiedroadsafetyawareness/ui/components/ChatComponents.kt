@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import androidx.compose.foundation.background
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -51,7 +53,7 @@ fun UserMessageBubble(text: String, modifier: Modifier = Modifier) {
             Text(
                 text = text,
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 15.sp,
+                    fontSize = AppFontSize.bodyLarge,
                     lineHeight = 22.sp
                 ),
                 color = MaterialTheme.colorScheme.onPrimary,
@@ -114,7 +116,7 @@ fun AiMessageBubble(
 
                     if (topicTag.isNotBlank()) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
                         ) {
                             Text(
@@ -137,7 +139,7 @@ fun AiMessageBubble(
                     if (answerLabel.isNotBlank()) {
                         Text(
                             text = answerLabel,
-                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 16.sp),
+                            style = MaterialTheme.typography.titleSmall.copy(fontSize = AppFontSize.title),
                             fontWeight = FontWeight.Bold,
                             color = when {
                                 answerLabel.contains("✅") || answerLabel.contains("Tama") ->
@@ -158,7 +160,7 @@ fun AiMessageBubble(
                         Text(
                             text = text,
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                fontSize = 15.sp,
+                                fontSize = AppFontSize.bodyLarge,
                                 lineHeight = 22.sp
                             ),
                             color = MaterialTheme.colorScheme.onSurface
@@ -189,7 +191,7 @@ fun AiMessageBubble(
                                 Text(
                                     text = explanation,
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontSize = 15.sp,
+                                        fontSize = AppFontSize.bodyLarge,
                                         lineHeight = 22.sp
                                     ),
                                     color = MaterialTheme.colorScheme.onSurface
@@ -204,7 +206,7 @@ fun AiMessageBubble(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(AppShapeTokens.RadiusSm)
                                 .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f))
                                 .padding(10.dp),
                             verticalAlignment = Alignment.Top
@@ -227,7 +229,7 @@ fun AiMessageBubble(
                                 Text(
                                     text = safetyTip,
                                     style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontSize = 14.5.sp,
+                                        fontSize = AppFontSize.bodyLarge,
                                         lineHeight = 21.sp
                                     ),
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -250,7 +252,7 @@ fun AiMessageBubble(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Legal Reference: $reference",
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.label),
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -261,7 +263,7 @@ fun AiMessageBubble(
                     Text(
                         text = text,
                         style = MaterialTheme.typography.bodyMedium.copy(
-                            fontSize = 15.sp,
+                            fontSize = AppFontSize.bodyLarge,
                             lineHeight = 22.sp
                         ),
                         color = MaterialTheme.colorScheme.onSurface
@@ -286,7 +288,7 @@ fun AnswerOptionsColumn(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 52.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapeTokens.RadiusMd,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 colors = ButtonDefaults.outlinedButtonColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
@@ -296,7 +298,7 @@ fun AnswerOptionsColumn(
                 Text(
                     text = option,
                     style = MaterialTheme.typography.bodyMedium.copy(
-                        fontSize = 15.sp,
+                        fontSize = AppFontSize.bodyLarge,
                         lineHeight = 21.sp
                     ),
                     fontWeight = FontWeight.Medium,

@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -358,7 +360,7 @@ fun QuizScreen(
                     Button(
                         onClick = onNavigateBack,
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = AppShapeTokens.RadiusMd
                     ) {
                         Text(if (isFilipino) "Bumalik sa mga Modyul" else "Back to Modules")
                     }
@@ -446,7 +448,7 @@ fun QuizScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp)),
+                        .clip(AppShapeTokens.RadiusXs),
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant,
                     strokeCap = StrokeCap.Round
@@ -512,7 +514,7 @@ fun QuizScreen(
                                         min = if (windowInfo.isCompactHeight) 104.dp else 132.dp,
                                         max = if (windowInfo.isCompactHeight) 132.dp else 196.dp
                                     ),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapeTokens.RadiusMd,
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                             ) {
@@ -539,7 +541,7 @@ fun QuizScreen(
 
                         Text(
                             text = currentQuestionText,
-                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp),
+                            style = MaterialTheme.typography.titleLarge.copy(fontSize = AppFontSize.display),
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             lineHeight = 29.sp
@@ -647,7 +649,7 @@ fun QuizScreen(
                             containerColor = MaterialTheme.colorScheme.primary,
                             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant
                         ),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = AppShapeTokens.RadiusMd
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.CheckCircle,
@@ -657,7 +659,7 @@ fun QuizScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = if (isFilipino) "Suriin ang Sagot" else "Check Answer",
-                            fontSize = 18.sp,
+                            fontSize = AppFontSize.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -673,7 +675,7 @@ fun QuizScreen(
                     val correctText = currentOptionsList.getOrElse(question.correctAnswerIndex) { "" }
 
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         color = if (isUserCorrect) EmeraldGreen.copy(alpha = 0.1f) else TrafficRed.copy(alpha = 0.1f),
                         border = BorderStroke(1.dp, if (isUserCorrect) EmeraldGreen.copy(alpha = 0.4f) else TrafficRed.copy(alpha = 0.4f)),
                         modifier = Modifier.fillMaxWidth()
@@ -713,7 +715,7 @@ fun QuizScreen(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
                                     text = if (isFilipino) "Tamang Sagot: $correctText" else "Correct Answer: $correctText",
-                                    fontSize = 17.sp,
+                                    fontSize = AppFontSize.titleLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = EmeraldGreen,
                                     lineHeight = 22.sp
@@ -723,7 +725,7 @@ fun QuizScreen(
                             Spacer(modifier = Modifier.height(10.dp))
                             Text(
                                 text = if (isFilipino) "Paliwanag: $explanationText" else "Why: $explanationText",
-                                fontSize = 16.sp,
+                                fontSize = AppFontSize.title,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 lineHeight = 23.sp
                             )
@@ -736,13 +738,13 @@ fun QuizScreen(
                                 ) {
                                     Text(
                                         text = if (isFilipino) "💡 Ligtas na Payo: " else "💡 Safe Tip: ",
-                                        fontSize = 14.sp,
+                                        fontSize = AppFontSize.body,
                                         fontWeight = FontWeight.Bold,
                                         color = AmberYellow
                                     )
                                     Text(
                                         text = safetyTipText,
-                                        fontSize = 14.sp,
+                                        fontSize = AppFontSize.body,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         lineHeight = 20.sp
                                     )
@@ -753,7 +755,7 @@ fun QuizScreen(
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
                                     text = if (isFilipino) "Sanggunian: ${question.officialReference}" else "Reference: ${question.officialReference}",
-                                    fontSize = 13.sp,
+                                    fontSize = AppFontSize.bodySmall,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f)
                                 )
@@ -780,7 +782,7 @@ fun QuizScreen(
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 52.dp),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = AppShapeTokens.RadiusMd
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
@@ -790,7 +792,7 @@ fun QuizScreen(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = if (isFilipino) "Nakaraan" else "Previous",
-                            fontSize = 16.sp,
+                            fontSize = AppFontSize.title,
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -812,7 +814,7 @@ fun QuizScreen(
                             .weight(1.2f)
                             .heightIn(min = 52.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = RoundedCornerShape(14.dp)
+                        shape = AppShapeTokens.RadiusMd
                     ) {
                         Text(
                             text = if (!isLastQuestion) {
@@ -820,11 +822,11 @@ fun QuizScreen(
                             } else {
                                 if (isFilipino) "Tapusin" else "Finish Quiz"
                             },
-                            fontSize = 17.sp,
+                            fontSize = AppFontSize.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = PureWhite,
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
@@ -894,7 +896,7 @@ private fun QuizOptionRow(
         QuizOptionState.NEUTRAL -> MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
         else -> accentColor
     }
-    val shape = RoundedCornerShape(14.dp)
+    val shape = AppShapeTokens.RadiusMd
 
     Row(
         modifier = modifier
@@ -909,13 +911,13 @@ private fun QuizOptionRow(
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
+                .clip(AppShapeTokens.RadiusMd)
                 .background(accentColor.copy(alpha = 0.16f)),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = label,
-                fontSize = 16.sp,
+                fontSize = AppFontSize.title,
                 color = accentColor,
                 fontWeight = FontWeight.Bold
             )
@@ -924,7 +926,7 @@ private fun QuizOptionRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp),
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = AppFontSize.titleLarge),
                 fontWeight = if (state == QuizOptionState.SELECTED) FontWeight.Bold else FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
                 lineHeight = 24.sp

@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
@@ -436,7 +437,7 @@ fun DifficultyBadge(difficulty: String) {
     }
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
+            .clip(AppShapeTokens.RadiusSm)
             .background(color.copy(alpha = 0.15f))
             .padding(horizontal = 8.dp, vertical = 2.dp)
     ) {

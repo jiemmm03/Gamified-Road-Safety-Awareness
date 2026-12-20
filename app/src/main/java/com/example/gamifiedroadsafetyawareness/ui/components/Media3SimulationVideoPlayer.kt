@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import android.content.Context
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -480,7 +482,7 @@ fun Media3SimulationVideoPlayer(
                                 onClick = { resolvedUri = null; retryCounter++ },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoadSafeGold, contentColor = RoadSafeNavyDark)
                             ) {
-                                Text(text = if (isFilipino) "Subukang Muli" else "Retry Playback", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                Text(text = if (isFilipino) "Subukang Muli" else "Retry Playback", fontWeight = FontWeight.Bold, fontSize = AppFontSize.label)
                             }
                         }
                     }
@@ -508,7 +510,7 @@ fun Media3SimulationVideoPlayer(
                 ) {
                     // Badge: Mode & Scenario #
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = if (isProperManeuver) RoadSafeGreen.copy(alpha = 0.9f) else RoadSafeRed.copy(alpha = 0.9f)
                     ) {
                         Row(
@@ -529,7 +531,7 @@ fun Media3SimulationVideoPlayer(
                                     else -> "PROPER 3D DEMO • #%02d".format(scenarioNumber)
                                 },
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 10.sp,
+                                    fontSize = AppFontSize.micro,
                                     fontWeight = FontWeight.Bold,
                                     letterSpacing = 0.5.sp
                                 ),
@@ -545,7 +547,7 @@ fun Media3SimulationVideoPlayer(
                     ) {
                         // Playback Speed Toggle (1.0x -> 0.75x -> 0.5x -> 1.0x)
                         Surface(
-                            shape = RoundedCornerShape(4.dp),
+                            shape = AppShapeTokens.RadiusXs,
                             color = Color.Black.copy(alpha = 0.6f),
                             modifier = Modifier.clickable {
                                 playbackSpeed = when (playbackSpeed) {
@@ -558,7 +560,7 @@ fun Media3SimulationVideoPlayer(
                             Text(
                                 text = "${playbackSpeed}x",
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 10.sp,
+                                    fontSize = AppFontSize.micro,
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = RoadSafeGoldLight,
@@ -609,7 +611,7 @@ fun Media3SimulationVideoPlayer(
                         Text(
                             text = activeCaption,
                             style = MaterialTheme.typography.bodySmall.copy(
-                                fontSize = 11.5.sp,
+                                fontSize = AppFontSize.label,
                                 fontWeight = FontWeight.Medium,
                                 lineHeight = 15.sp
                             ),
@@ -711,7 +713,7 @@ fun Media3SimulationVideoPlayer(
                                 Text(
                                     text = "%02d:%02d / %02d:%02d".format(curSec / 60, curSec % 60, totSec / 60, totSec % 60),
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 9.sp,
+                                        fontSize = AppFontSize.micro,
                                         fontWeight = FontWeight.SemiBold
                                     ),
                                     color = PureWhite.copy(alpha = 0.8f)
@@ -720,14 +722,14 @@ fun Media3SimulationVideoPlayer(
 
                             // Legal Tag Pill
                             Surface(
-                                shape = RoundedCornerShape(4.dp),
+                                shape = AppShapeTokens.RadiusXs,
                                 color = RoadSafeNavyMid.copy(alpha = 0.85f),
                                 border = androidx.compose.foundation.BorderStroke(0.5.dp, RoadSafeGold.copy(alpha = 0.5f))
                             ) {
                                 Text(
                                     text = metadata.legalReference.substringBefore(" (").take(22),
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 8.5.sp,
+                                        fontSize = AppFontSize.micro,
                                         fontWeight = FontWeight.Bold
                                     ),
                                     color = RoadSafeGoldLight,
@@ -746,7 +748,7 @@ fun Media3SimulationVideoPlayer(
         content(false)
         Spacer(modifier = Modifier.height(6.dp))
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = AppShapeTokens.RadiusMd,
             color = RoadSafeNavyDark,
             border = androidx.compose.foundation.BorderStroke(
                 1.dp,
@@ -757,7 +759,7 @@ fun Media3SimulationVideoPlayer(
             Text(
                 text = activeCaption,
                 style = MaterialTheme.typography.bodySmall.copy(
-                    fontSize = 11.5.sp,
+                    fontSize = AppFontSize.label,
                     fontWeight = FontWeight.Medium,
                     lineHeight = 15.5.sp
                 ),

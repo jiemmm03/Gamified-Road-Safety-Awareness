@@ -28,12 +28,24 @@ val AppShapes = Shapes(
  * These reference the same underlying shape values for clarity.
  */
 object AppShapeTokens {
+    // ── Corner radius scale: the only radii screens should use ──
+    /** 4 dp: progress bars, tiny tags. */
+    val RadiusXs = RoundedCornerShape(4.dp)
+    /** 8 dp: badges, small chips, thumbnails. */
+    val RadiusSm = RoundedCornerShape(8.dp)
+    /** 12 dp: buttons, inputs, inner panels. */
+    val RadiusMd = RoundedCornerShape(12.dp)
+    /** 16 dp: cards. */
+    val RadiusLg = RoundedCornerShape(16.dp)
+    /** 20 dp: dialogs, large hero cards. */
+    val RadiusXl = RoundedCornerShape(20.dp)
+
     val Card = RoundedCornerShape(16.dp)
     val CardLarge = RoundedCornerShape(20.dp)
     val Button = RoundedCornerShape(12.dp)
-    val ButtonSmall = RoundedCornerShape(10.dp)
+    val ButtonSmall = RoundedCornerShape(12.dp)
     val InputField = RoundedCornerShape(12.dp)
-    val Chip = RoundedCornerShape(10.dp)
+    val Chip = RoundedCornerShape(8.dp)
     val Dialog = RoundedCornerShape(20.dp)
     val TopBarButton = RoundedCornerShape(12.dp)
     val BottomNavSurface = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)

@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.graphics.Bitmap
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -51,6 +53,7 @@ import com.example.gamifiedroadsafetyawareness.idverification.VerificationRecord
 import com.example.gamifiedroadsafetyawareness.idverification.VerificationStatus
 import com.example.gamifiedroadsafetyawareness.security.SecureDialogWindowEffect
 import com.example.gamifiedroadsafetyawareness.ui.components.AppCard
+import com.example.gamifiedroadsafetyawareness.ui.components.WrapRow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -120,7 +123,7 @@ fun AdminIdVerificationScreen(
 
 @Composable
 private fun AccessCard(title: String, body: String, actionLabel: String?, onAction: () -> Unit) {
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = LocalResponsiveWindow.current.horizontalPadding, vertical = LocalResponsiveWindow.current.verticalPadding)) {
         AppCard(modifier = Modifier.fillMaxWidth(), elevation = 2) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -171,7 +174,7 @@ private fun ReviewerHome(repo: IdVerificationRepository, reviewerUid: String) {
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             placeholder = { Text("Search by name or username") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = LocalResponsiveWindow.current.horizontalPadding, vertical = 8.dp)
         )
         val list = queue
         when {
@@ -191,7 +194,7 @@ private fun ReviewerHome(repo: IdVerificationRepository, reviewerUid: String) {
                     )
                 }
                 LazyColumn(
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                    contentPadding = PaddingValues(horizontal = LocalResponsiveWindow.current.horizontalPadding, vertical = 4.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(shown, key = { it.uid }) { record ->
@@ -269,7 +272,7 @@ private fun ReviewDetail(repo: IdVerificationRepository, initial: VerificationRe
         }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = LocalResponsiveWindow.current.horizontalPadding, vertical = LocalResponsiveWindow.current.verticalPadding), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back to list") }
             Column(Modifier.weight(1f)) {
@@ -280,7 +283,7 @@ private fun ReviewDetail(repo: IdVerificationRepository, initial: VerificationRe
         }
 
         message?.let {
-            Text(it, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(12.dp))
+            Text(it, modifier = Modifier.fillMaxWidth().clip(AppShapeTokens.RadiusMd).background(MaterialTheme.colorScheme.secondaryContainer).padding(12.dp))
         }
 
         val sub = submission
@@ -301,7 +304,7 @@ private fun ReviewDetail(repo: IdVerificationRepository, initial: VerificationRe
                                 bitmap = bmp.asImageBitmap(),
                                 contentDescription = "${side.label} of the ID",
                                 contentScale = ContentScale.Fit,
-                                modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).clip(RoundedCornerShape(8.dp)).clickable { zoomed = bmp }
+                                modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).clip(AppShapeTokens.RadiusSm).clickable { zoomed = bmp }
                             )
                         } else if (!sub.imagesDeleted) {
                             Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -515,7 +518,7 @@ private fun ZoomDialog(bitmap: Bitmap, onDismiss: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DecisionDialog(
     kind: DecisionKind,
@@ -537,7 +540,7 @@ private fun DecisionDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(kind.title) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (kind == DecisionKind.APPROVE) {
                     Text("Approve only after checking the photos against the profile yourself. The learner will be told their ID is verified.")
                     if (submission.flags.any(FlagLabels::isSuspicious)) {
@@ -551,7 +554,7 @@ private fun DecisionDialog(
                 }
                 if (kind.needsReason) {
                     Text("The learner will see this reason.", style = MaterialTheme.typography.bodySmall)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    WrapRow(horizontalSpacing = 6.dp, verticalSpacing = 0.dp) {
                         for (r in QUICK_REASONS) {
                             AssistChip(onClick = { reason = r }, label = { Text(r, style = MaterialTheme.typography.labelSmall) })
                         }

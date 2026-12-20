@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
@@ -204,7 +206,7 @@ fun SimulationScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(6.dp)
-                        .clip(RoundedCornerShape(3.dp)),
+                        .clip(AppShapeTokens.RadiusXs),
                     color = when (currentScenario.difficulty) {
                         SimulationDifficulty.EASY -> EmeraldGreen
                         SimulationDifficulty.MEDIUM -> AmberYellow
@@ -265,9 +267,9 @@ fun SimulationScreen(
                         .fillMaxWidth()
                         .heightIn(min = 148.dp, max = windowInfo.simulationSceneMaxHeight)
                         .aspectRatio(16f / 9f)
-                        .clip(RoundedCornerShape(18.dp))
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
-                        .shadow(4.dp, RoundedCornerShape(18.dp))
+                        .clip(AppShapeTokens.RadiusLg)
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), AppShapeTokens.RadiusLg)
+                        .shadow(4.dp, AppShapeTokens.RadiusLg)
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -477,7 +479,7 @@ private fun SimulationHeader(
     ) {
         // Score Tag
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = AppShapeTokens.RadiusMd,
             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
         ) {
@@ -512,7 +514,7 @@ private fun DifficultyPill(difficulty: SimulationDifficulty) {
     }
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = color.copy(alpha = 0.15f),
         border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {
@@ -561,7 +563,7 @@ private fun DecisionChoiceCard(
 
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(14.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = backgroundColor,
         border = BorderStroke(if (isSelected || isSubmitted) 2.dp else 1.dp, borderColor),
         modifier = Modifier.fillMaxWidth()
@@ -668,7 +670,7 @@ private fun AiFeedbackSection(
                         } else {
                             if (isFilipino) "Suriin ang panganib sa iyong sagot at panoorin ang 3D demonstration sa ibaba:" else "Review why your response is unsafe, then learn through the 3D demonstration below:"
                         },
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.caption),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -678,7 +680,7 @@ private fun AiFeedbackSection(
 
             // Explanation of User's Decision
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = AppShapeTokens.RadiusMd,
                 color = if (isCorrect) EmeraldGreen.copy(alpha = 0.12f) else TrafficRed.copy(alpha = 0.12f),
                 border = BorderStroke(1.dp, if (isCorrect) EmeraldGreen.copy(alpha = 0.4f) else TrafficRed.copy(alpha = 0.4f)),
                 modifier = Modifier.fillMaxWidth()
@@ -709,7 +711,7 @@ private fun AiFeedbackSection(
             // Explicit Correct Answer Banner when learner submits an incorrect choice (Phase 8 requirement)
             if (!isCorrect) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     color = EmeraldGreen.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.45f)),
                     modifier = Modifier.fillMaxWidth()
@@ -742,7 +744,7 @@ private fun AiFeedbackSection(
             }
             if (legalRef.isNotBlank()) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth()
@@ -761,12 +763,12 @@ private fun AiFeedbackSection(
                         Column {
                             Text(
                                 text = if (isFilipino) "BATAS TRAPIKO AT OPISYAL NA ALITUNTUNIN" else "PHILIPPINE TRAFFIC LAW & STATUTORY MANDATE",
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = AppFontSize.micro),
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
                                 text = legalRef,
-                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 11.sp),
+                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold, fontSize = AppFontSize.caption),
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -833,10 +835,10 @@ private fun AiFeedbackSection(
                             containerColor = EmeraldGreen,
                             contentColor = PureWhite
                         ),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(50.dp)
+                            .heightIn(min = Dimens.buttonHeight)
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.PlayCircle,
@@ -848,7 +850,7 @@ private fun AiFeedbackSection(
                         Text(
                             text = if (isFilipino) "PANOORIN ANG 3D DEMONSTRASYON" else "WATCH CORRECT DRIVING DEMONSTRATION",
                             fontWeight = FontWeight.Bold,
-                            fontSize = 13.5.sp
+                            fontSize = AppFontSize.body
                         )
                     }
 
@@ -935,7 +937,7 @@ private fun ProperManeuverDemoCard(
 
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = AppShapeTokens.RadiusLg,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.5.dp, if (isHazardReviewMode) TrafficRed.copy(alpha = 0.5f) else EmeraldGreen.copy(alpha = 0.5f)),
         shadowElevation = 3.dp
@@ -990,7 +992,7 @@ private fun ProperManeuverDemoCard(
                             } else {
                                 if (isFilipino) "Panoorin ang tamang kilos mula sa photorealistic 3D simulation" else "Watch the defensive driving maneuver demonstrated in realistic 3D"
                             },
-                            style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                            style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.caption),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -1005,19 +1007,19 @@ private fun ProperManeuverDemoCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = if (!isHazardReviewMode) EmeraldGreen.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.2.dp, if (!isHazardReviewMode) EmeraldGreen else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(AppShapeTokens.RadiusSm)
                         .clickable { isHazardReviewMode = false }
                 ) {
                     Text(
                         text = if (isFilipino) "🛡️ Ang Tamang Paraan" else "🛡️ The Proper Maneuver",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = if (!isHazardReviewMode) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 10.5.sp
+                            fontSize = AppFontSize.caption
                         ),
                         color = if (!isHazardReviewMode) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 6.dp),
@@ -1028,19 +1030,19 @@ private fun ProperManeuverDemoCard(
                 }
 
                 if (hasWrongClip) Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = if (isHazardReviewMode) TrafficRed.copy(alpha = 0.16f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
                     border = BorderStroke(1.2.dp, if (isHazardReviewMode) TrafficRed else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(AppShapeTokens.RadiusSm)
                         .clickable { isHazardReviewMode = true }
                 ) {
                     Text(
                         text = if (isFilipino) "⚠️ Maling Kilos (Panganib)" else "⚠️ What Went Wrong",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = if (isHazardReviewMode) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 10.5.sp
+                            fontSize = AppFontSize.caption
                         ),
                         color = if (isHazardReviewMode) TrafficRed else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(vertical = 6.dp),
@@ -1060,7 +1062,7 @@ private fun ProperManeuverDemoCard(
                 isFilipino = isFilipino,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp)),
+                    .clip(AppShapeTokens.RadiusMd),
                 playbackSuspended = playbackSuspended
             )
 
@@ -1068,7 +1070,7 @@ private fun ProperManeuverDemoCard(
 
             // Key Takeaway & Defensive Driving Principle Callout
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapeTokens.RadiusMd,
                 color = (if (isHazardReviewMode) TrafficRed else EmeraldGreen).copy(alpha = 0.09f),
                 border = BorderStroke(1.5.dp, (if (isHazardReviewMode) TrafficRed else EmeraldGreen).copy(alpha = 0.5f)),
                 modifier = Modifier.fillMaxWidth()
@@ -1092,7 +1094,7 @@ private fun ProperManeuverDemoCard(
                             },
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 10.5.sp
+                                fontSize = AppFontSize.caption
                             ),
                             color = if (isHazardReviewMode) TrafficRed else EmeraldGreen
                         )
@@ -1104,7 +1106,7 @@ private fun ProperManeuverDemoCard(
                         } else {
                             if (isFilipino) metadata.step2CaptionFil else metadata.step2CaptionEn
                         },
-                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.label),
                         color = MaterialTheme.colorScheme.onSurface,
                         lineHeight = 16.sp
                     )
@@ -1297,7 +1299,7 @@ private fun SimulationCompleteView(
                     incorrectScenarios.forEach { sc ->
                         val meta = SimulationAssetRegistry.getMetadata(sc.scenarioNumber)
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                             modifier = Modifier
@@ -1313,7 +1315,7 @@ private fun SimulationCompleteView(
                                 Spacer(modifier = Modifier.height(3.dp))
                                 Text(
                                     text = "💡 ${sc.recommendedAction.ifBlank { if (isFilipino) meta.safeActionSummaryFil else meta.safeActionSummary }}",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.caption),
                                     color = EmeraldGreen
                                 )
                                 val lawRef = if (isFilipino) {
@@ -1325,7 +1327,7 @@ private fun SimulationCompleteView(
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = "⚖️ $lawRef",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                 }
@@ -1388,7 +1390,7 @@ private fun SimulationTelemetryStrip(
         else -> EmeraldGreen
     }
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
         modifier = Modifier.fillMaxWidth()
@@ -1441,7 +1443,7 @@ private fun SimulationTelemetryStrip(
             if (roadGrip.isNotBlank()) {
                 Text(
                     text = "Road Grip: $roadGrip",
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -1537,7 +1539,7 @@ fun VisualSimulationScene(
             verticalAlignment = Alignment.Top
         ) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
+                shape = AppShapeTokens.RadiusMd,
                 color = Color.Black.copy(alpha = 0.78f)
             ) {
                 Row(
@@ -1555,7 +1557,7 @@ fun VisualSimulationScene(
                         text = "${metadata.visualPerspective.uppercase(Locale.US)} • SCENARIO ${String.format(Locale.US, "%02d", scenarioNumber)}",
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            fontSize = 9.sp,
+                            fontSize = AppFontSize.micro,
                             letterSpacing = 0.5.sp
                         ),
                         color = PureWhite
@@ -1619,7 +1621,7 @@ fun VisualSimulationScene(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = Color.Black.copy(alpha = 0.75f)
                     ) {
                         Text(

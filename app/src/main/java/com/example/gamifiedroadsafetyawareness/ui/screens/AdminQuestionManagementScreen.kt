@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.widget.Toast
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -154,7 +156,7 @@ fun AdminQuestionManagementScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = "Add Question", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text(text = "Add Question", fontSize = AppFontSize.bodySmall, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -371,7 +373,7 @@ private fun DifficultyKpiPill(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = if (isSelected) color.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
         border = BorderStroke(1.dp, if (isSelected) color else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
         modifier = modifier.clickable { onClick() }
@@ -387,7 +389,7 @@ private fun DifficultyKpiPill(
             )
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -428,7 +430,7 @@ private fun QuestionAdminCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = NavyPrimary.copy(alpha = 0.12f),
                         border = BorderStroke(1.dp, NavyPrimary.copy(alpha = 0.3f))
                     ) {
@@ -441,7 +443,7 @@ private fun QuestionAdminCard(
                     }
 
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = diffColor.copy(alpha = 0.12f),
                         border = BorderStroke(1.dp, diffColor.copy(alpha = 0.35f))
                     ) {
@@ -455,13 +457,13 @@ private fun QuestionAdminCard(
 
                     if (question.imageRes != null) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = MaterialTheme.colorScheme.primaryContainer,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
                         ) {
                             Text(
                                 text = "Sign Graphic",
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
@@ -531,7 +533,7 @@ private fun QuestionAdminCard(
                         val isCorrect = optIdx == question.correctAnswerIndex
                         val optLetter = ('A' + optIdx).toString()
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = if (isCorrect) EmeraldGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                             border = BorderStroke(1.dp, if (isCorrect) EmeraldGreen.copy(alpha = 0.4f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f)),
                             modifier = Modifier.fillMaxWidth()
@@ -566,7 +568,7 @@ private fun QuestionAdminCard(
                     if (question.explanation.isNotBlank()) {
                         Spacer(modifier = Modifier.height(6.dp))
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = InfoBlue.copy(alpha = 0.08f),
                             border = BorderStroke(1.dp, InfoBlue.copy(alpha = 0.25f)),
                             modifier = Modifier.fillMaxWidth()
@@ -613,7 +615,7 @@ private fun QuestionEditorDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
+            shape = AppShapeTokens.RadiusLg,
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier
                 .widthIn(max = 560.dp)

@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -56,7 +58,7 @@ fun DrivingDemoDialog(
                 .widthIn(max = 680.dp)
                 .fillMaxWidth(0.95f)
                 .fillMaxHeight(0.92f)
-                .clip(RoundedCornerShape(20.dp)),
+                .clip(AppShapeTokens.RadiusXl),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp
         ) {
@@ -113,7 +115,7 @@ fun DrivingDemoDialog(
                             )
                             Text(
                                 text = if (isFilipino) demo.titleFil else demo.title,
-                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.5.sp),
+                                style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.label),
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -174,7 +176,7 @@ fun DrivingDemoDialog(
                     // Context Alert (If launched due to incorrect answer)
                     if (triggerContext != null && triggerContext.isIncorrectTrigger && triggerContext.whyIncorrectExplanation.isNotBlank()) {
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = AppShapeTokens.RadiusMd,
                             color = TrafficRed.copy(alpha = 0.08f),
                             border = BorderStroke(1.2.dp, TrafficRed.copy(alpha = 0.35f)),
                             modifier = Modifier.fillMaxWidth()
@@ -223,7 +225,7 @@ fun DrivingDemoDialog(
                     val legalCitation = if (isFilipino) demo.legalReferenceFil else demo.legalReference
                     if (legalCitation.isNotBlank()) {
                         Surface(
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapeTokens.RadiusMd,
                             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
                             modifier = Modifier.fillMaxWidth()
@@ -244,7 +246,7 @@ fun DrivingDemoDialog(
                                         text = if (isFilipino) "BATAS AT PAMANTAYAN SA PILIPINAS" else "PHILIPPINE TRAFFIC LAW MANDATE",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 9.5.sp
+                                            fontSize = AppFontSize.micro
                                         ),
                                         color = MaterialTheme.colorScheme.primary
                                     )
@@ -252,7 +254,7 @@ fun DrivingDemoDialog(
                                         text = legalCitation,
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             fontWeight = FontWeight.SemiBold,
-                                            fontSize = 11.sp
+                                            fontSize = AppFontSize.caption
                                         ),
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
@@ -295,7 +297,7 @@ private fun FeedbackSection(
     accent: Color
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = accent.copy(alpha = 0.08f),
         border = BorderStroke(1.2.dp, accent.copy(alpha = 0.35f)),
         modifier = Modifier.fillMaxWidth()

@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -83,7 +84,7 @@ private fun CompetencyBarRow(metric: CompetencyMetric) {
                 color = barColor,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                softWrap = false
+                softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -91,19 +92,19 @@ private fun CompetencyBarRow(metric: CompetencyMetric) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(10.dp)
-                .clip(RoundedCornerShape(5.dp))
+                .clip(AppShapeTokens.RadiusXs)
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .border(
                     width = if (metric.isFocusArea) 1.dp else 0.dp,
                     color = if (metric.isFocusArea) barColor.copy(alpha = 0.6f) else Color.Transparent,
-                    shape = RoundedCornerShape(5.dp)
+                    shape = AppShapeTokens.RadiusXs
                 )
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(animatedFraction.coerceIn(0f, 1f))
                     .height(10.dp)
-                    .clip(RoundedCornerShape(5.dp))
+                    .clip(AppShapeTokens.RadiusXs)
                     .background(barColor)
             )
         }

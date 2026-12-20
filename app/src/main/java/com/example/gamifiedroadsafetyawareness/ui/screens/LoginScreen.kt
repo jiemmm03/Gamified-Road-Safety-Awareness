@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import com.example.gamifiedroadsafetyawareness.ui.components.WrapRow
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -356,24 +357,25 @@ fun LoginScreen(
 
                         Spacer(modifier = Modifier.height(Dimens.spacingMedium))
 
-                        Row(
+                        WrapRow(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically
+                            horizontalSpacing = Dimens.spacingTiny,
+                            verticalSpacing = 0.dp,
+                            center = true
                         ) {
                             Text(
                                 text = stringResource(R.string.login_no_account),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            Spacer(modifier = Modifier.width(Dimens.spacingTiny))
                             Text(
                                 text = stringResource(R.string.login_create_account),
                                 style = MaterialTheme.typography.bodySmall.copy(
                                     fontWeight = FontWeight.Bold
                                 ),
                                 color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.clickable { onNavigateToSignUp() }
+                                // Padding makes the link a comfortable tap target.
+                                modifier = Modifier.clickable { onNavigateToSignUp() }.padding(vertical = 12.dp, horizontal = 4.dp)
                             )
                         }
 

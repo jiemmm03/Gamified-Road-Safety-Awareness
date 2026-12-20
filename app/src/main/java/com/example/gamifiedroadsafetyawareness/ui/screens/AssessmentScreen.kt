@@ -1,6 +1,10 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.text.style.TextAlign
+import com.example.gamifiedroadsafetyawareness.ui.components.WrapRow
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.Dimens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -97,13 +101,13 @@ fun AssessmentScreen(
                 elevation = 4
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
-                    Row(
+                    WrapRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalSpacing = 8.dp,
+                        verticalSpacing = 6.dp
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = MaterialTheme.colorScheme.primary
                         ) {
                             Text(
@@ -116,7 +120,7 @@ fun AssessmentScreen(
                         }
 
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = BadgeGold.copy(alpha = 0.2f),
                             border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
                         ) {
@@ -150,17 +154,17 @@ fun AssessmentScreen(
                         onClick = onLaunchSimulation,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(48.dp),
+                            .heightIn(min = Dimens.buttonHeight),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = AppShapeTokens.RadiusMd
                     ) {
                         Text(
                             text = "START SIMULATION",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimary,
-                            maxLines = 1,
-                            softWrap = false
+                            maxLines = 2,
+                            textAlign = TextAlign.Center
                         )
                     }
                 }
@@ -175,12 +179,13 @@ fun AssessmentScreen(
                 elevation = 4
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
-                    Row(
+                    WrapRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.Start)
+                        horizontalSpacing = 8.dp,
+                        verticalSpacing = 6.dp
                     ) {
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = BadgeGold.copy(alpha = 0.25f),
                             border = BorderStroke(1.dp, BadgeGold)
                         ) {
@@ -195,7 +200,7 @@ fun AssessmentScreen(
                         }
 
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = PureWhite.copy(alpha = 0.15f)
                         ) {
                             Text(
@@ -222,7 +227,8 @@ fun AssessmentScreen(
                         lineHeight = 20.sp
                     )
                     Spacer(modifier = Modifier.height(14.dp))
-                    if (windowInfo.isExtraCompactWidth) {
+                    // Side by side only when both labels fit; otherwise stack the buttons full width.
+                    if (windowInfo.widthDp < 400 || windowInfo.fontScale >= 1.5f) {
                         Column(
                             modifier = Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -233,7 +239,7 @@ fun AssessmentScreen(
                                     .fillMaxWidth()
                                     .heightIn(min = 48.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = AppShapeTokens.RadiusMd
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.PlayArrow,
@@ -256,7 +262,7 @@ fun AssessmentScreen(
                                     .heightIn(min = 48.dp),
                                 border = BorderStroke(1.dp, BadgeGold),
                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = PureWhite),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = AppShapeTokens.RadiusMd
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.School,
@@ -284,7 +290,7 @@ fun AssessmentScreen(
                                     .weight(1f)
                                     .heightIn(min = 48.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = AppShapeTokens.RadiusMd
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.PlayArrow,
@@ -298,8 +304,8 @@ fun AssessmentScreen(
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = NavyPrimary,
-                                    maxLines = 1,
-                                    softWrap = false
+                                    maxLines = 2,
+                                    textAlign = TextAlign.Center
                                 )
                             }
 
@@ -310,7 +316,7 @@ fun AssessmentScreen(
                                     .heightIn(min = 48.dp),
                                 border = BorderStroke(1.dp, BadgeGold),
                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = PureWhite),
-                                shape = RoundedCornerShape(12.dp)
+                                shape = AppShapeTokens.RadiusMd
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.School,
@@ -324,8 +330,8 @@ fun AssessmentScreen(
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = PureWhite,
-                                    maxLines = 1,
-                                    softWrap = false
+                                    maxLines = 2,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
@@ -427,7 +433,7 @@ fun ModuleCard(
                 if (isCompleted) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = EmeraldGreen.copy(alpha = 0.15f),
                         border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.35f))
                     ) {
@@ -454,7 +460,7 @@ fun ModuleCard(
                     Spacer(modifier = Modifier.width(8.dp))
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(AppShapeTokens.RadiusSm)
                             .background(BadgeGold)
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
@@ -487,7 +493,7 @@ fun ModuleCard(
             ) {
                 // Simplified clean metadata chip: "Educational Module"
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                 ) {
@@ -529,10 +535,10 @@ fun ModuleCard(
                     ) {
                         OutlinedButton(
                             onClick = onStartClick,
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapeTokens.RadiusMd,
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)),
                             contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                            modifier = Modifier.height(40.dp)
+                            modifier = Modifier.heightIn(min = Dimens.buttonHeightSmall)
                         ) {
                             Text(
                                 text = "RETAKE",
@@ -540,7 +546,7 @@ fun ModuleCard(
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
 
@@ -549,9 +555,9 @@ fun ModuleCard(
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary
                             ),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapeTokens.RadiusMd,
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                            modifier = Modifier.height(40.dp)
+                            modifier = Modifier.heightIn(min = Dimens.buttonHeightSmall)
                         ) {
                             Text(
                                 text = "RESULTS",
@@ -559,7 +565,7 @@ fun ModuleCard(
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -570,11 +576,11 @@ fun ModuleCard(
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary
                         ),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         contentPadding = PaddingValues(horizontal = 22.dp, vertical = 10.dp),
                         modifier = Modifier
                             .defaultMinSize(minWidth = 96.dp)
-                            .height(42.dp)
+                            .heightIn(min = Dimens.buttonHeightSmall)
                     ) {
                         Text(
                             text = buttonLabel,
@@ -582,7 +588,7 @@ fun ModuleCard(
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1,
-                            softWrap = false
+                            softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
                 }

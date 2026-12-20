@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.foundation.background
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -189,7 +190,7 @@ fun ModuleSummaryScreen(
 private fun StatusPill(text: String, color: Color) {
     Box(
         modifier = Modifier
-            .background(color.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
+            .background(color.copy(alpha = 0.12f), AppShapeTokens.RadiusSm)
             .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Text(text = text, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.Bold)

@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.os.Build
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
@@ -211,7 +213,7 @@ fun CloudMonitoringScreen(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = AppShapeTokens.RadiusLg,
                     color = MaterialTheme.colorScheme.surface,
                     border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.35f)),
                     shadowElevation = 2.dp
@@ -253,7 +255,7 @@ fun CloudMonitoringScreen(
                                 )
                             }
                             Surface(
-                                shape = RoundedCornerShape(20.dp),
+                                shape = AppShapeTokens.RadiusXl,
                                 color = EmeraldGreen.copy(alpha = 0.12f),
                                 border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f))
                             ) {
@@ -272,7 +274,7 @@ fun CloudMonitoringScreen(
                                         text = "LIVE STREAM",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 9.sp
+                                            fontSize = AppFontSize.micro
                                         ),
                                         color = EmeraldGreen
                                     )
@@ -328,7 +330,7 @@ fun CloudMonitoringScreen(
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                 ) {
                     Row(
@@ -540,7 +542,7 @@ fun CloudMonitoringScreen(
                         }
                     }
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         color = if (user.isOnline) EmeraldGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant,
                         border = BorderStroke(
                             1.dp,
@@ -567,7 +569,7 @@ fun CloudMonitoringScreen(
 
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
                 ) {
                     Column(
@@ -672,7 +674,7 @@ private fun CloudMetricBox(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
     ) {
         Column(
@@ -691,7 +693,7 @@ private fun CloudMetricBox(
                 text = value,
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.ExtraBold,
-                    fontSize = 15.sp
+                    fontSize = AppFontSize.bodyLarge
                 ),
                 color = valueColor,
                 maxLines = 1,
@@ -700,7 +702,7 @@ private fun CloudMetricBox(
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 8.5.sp,
+                    fontSize = AppFontSize.micro,
                     fontWeight = FontWeight.Medium
                 ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -730,7 +732,7 @@ private fun TabButton(
 
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = bgColor,
         shadowElevation = if (isSelected) 2.dp else 0.dp,
         onClick = onClick
@@ -753,7 +755,7 @@ private fun TabButton(
                 text = title,
                 style = MaterialTheme.typography.labelMedium.copy(
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                    fontSize = 11.5.sp
+                    fontSize = AppFontSize.label
                 ),
                 color = contentColor,
                 maxLines = 1,
@@ -774,7 +776,7 @@ private fun CloudUserCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() },
-        shape = RoundedCornerShape(14.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
         shadowElevation = 1.dp
@@ -827,14 +829,14 @@ private fun CloudUserCard(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = if (user.role == "ADMIN") BadgeGold.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant
                     ) {
                         Text(
                             text = user.role,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 9.sp,
+                                fontSize = AppFontSize.micro,
                                 fontWeight = FontWeight.Bold
                             ),
                             color = if (user.role == "ADMIN") BadgeGold else MaterialTheme.colorScheme.onSurfaceVariant
@@ -849,14 +851,14 @@ private fun CloudUserCard(
                 if (user.deviceInfo.isNotBlank()) {
                     Text(
                         text = "📱 ${user.deviceInfo}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp, fontWeight = FontWeight.SemiBold),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.caption, fontWeight = FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
                 if (user.lastLoginAt > 0) {
                     Text(
                         text = "Last active: ${com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(user.lastLoginAt, dateTimeState)}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                     )
                 }
@@ -864,7 +866,7 @@ private fun CloudUserCard(
 
             // Presence Chip
             Surface(
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapeTokens.RadiusMd,
                 color = if (user.isOnline) EmeraldGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                 border = BorderStroke(
                     1.dp,
@@ -876,7 +878,7 @@ private fun CloudUserCard(
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 10.sp
+                        fontSize = AppFontSize.micro
                     ),
                     color = if (user.isOnline) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -892,7 +894,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, statusColor.copy(alpha = 0.35f)),
         shadowElevation = 1.dp
@@ -933,7 +935,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
                         overflow = TextOverflow.Ellipsis
                     )
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = statusColor.copy(alpha = 0.12f)
                     ) {
                         Text(
@@ -941,7 +943,7 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 9.sp
+                                fontSize = AppFontSize.micro
                             ),
                             color = statusColor
                         )
@@ -957,14 +959,14 @@ private fun CloudQuizAttemptCard(quiz: CloudQuizAttemptEntry) {
                 if (quiz.timeSpentSeconds > 0) {
                     Text(
                         text = "⏱ Time Spent: ${quiz.timeSpentSeconds}s",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                     )
                 }
 
                 Text(
                     text = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTime(quiz.timestamp, dateTimeState),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                 )
             }
@@ -986,7 +988,7 @@ private fun CloudLoginCard(login: CloudLoginEntry) {
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, statusColor.copy(alpha = 0.35f)),
         shadowElevation = 1.dp
@@ -1029,7 +1031,7 @@ private fun CloudLoginCard(login: CloudLoginEntry) {
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = statusColor.copy(alpha = 0.12f)
                     ) {
                         Text(
@@ -1037,7 +1039,7 @@ private fun CloudLoginCard(login: CloudLoginEntry) {
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 9.sp
+                                fontSize = AppFontSize.micro
                             ),
                             color = statusColor
                         )
@@ -1062,14 +1064,14 @@ private fun CloudLoginCard(login: CloudLoginEntry) {
                 if (login.deviceInfo.isNotBlank()) {
                     Text(
                         text = "📱 ${login.deviceInfo}",
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                        style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                     )
                 }
 
                 Text(
                     text = com.example.gamifiedroadsafetyawareness.model.DateTimeService.formatDisplayDateTimeWithSeconds(login.timestamp, dateTimeState),
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                 )
             }
@@ -1086,7 +1088,7 @@ private fun EmptyCloudView(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
     ) {
@@ -1117,7 +1119,7 @@ private fun EmptyCloudView(
             Spacer(modifier = Modifier.height(8.dp))
             Button(
                 onClick = onTestPing,
-                shape = RoundedCornerShape(10.dp)
+                shape = AppShapeTokens.RadiusMd
             ) {
                 Icon(Icons.Rounded.CloudUpload, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))

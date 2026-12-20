@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.widget.Toast
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -227,7 +228,7 @@ fun AdminKnowledgeLevelScreen(
                                 letterSpacing = 0.8.sp
                             )
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = PureWhite.copy(alpha = 0.15f)
                             ) {
                                 Text(
@@ -357,7 +358,7 @@ fun AdminKnowledgeLevelScreen(
             if (allQuestionsWithMeta.isEmpty()) {
                 item {
                     Surface(
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                         modifier = Modifier.fillMaxWidth()
                     ) {
@@ -592,7 +593,7 @@ private fun AdminQuestionItemCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = NavyPrimary.copy(alpha = 0.1f)
                     ) {
                         Text(
@@ -605,7 +606,7 @@ private fun AdminQuestionItemCard(
                     }
 
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = tierColor.copy(alpha = 0.12f)
                     ) {
                         Text(
@@ -619,7 +620,7 @@ private fun AdminQuestionItemCard(
 
                     if (isCustom) {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = BadgeGold.copy(alpha = 0.2f)
                         ) {
                             Text(
@@ -690,7 +691,7 @@ private fun AdminQuestionItemCard(
 
             if (question.explanation.isNotBlank()) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -740,7 +741,7 @@ private fun AddKnowledgeQuestionDialog(
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(18.dp),
+            shape = AppShapeTokens.RadiusLg,
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,
             modifier = Modifier
@@ -858,7 +859,7 @@ private fun AddKnowledgeQuestionDialog(
                             val isSelected = correctIndex == idx
                             Surface(
                                 onClick = { correctIndex = idx },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = if (isSelected) EmeraldGreen else MaterialTheme.colorScheme.surfaceVariant,
                                 modifier = Modifier.weight(1f)
                             ) {

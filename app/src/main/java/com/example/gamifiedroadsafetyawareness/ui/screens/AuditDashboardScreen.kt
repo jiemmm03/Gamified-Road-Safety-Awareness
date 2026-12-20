@@ -339,7 +339,8 @@ fun AuditDashboardScreen(
                     Text(
                         text = "Activity Timeline",
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onBackground
+                        color = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = { sortAscending = !sortAscending }) {
                         Icon(

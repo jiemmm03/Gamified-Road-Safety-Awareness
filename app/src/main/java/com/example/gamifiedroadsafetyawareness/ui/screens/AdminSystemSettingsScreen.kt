@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -141,7 +142,7 @@ fun AdminSystemSettingsScreen(
                             Box(
                                 modifier = Modifier
                                     .size(36.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(AppShapeTokens.RadiusSm)
                                     .background(NavyPrimary.copy(alpha = 0.12f)),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -154,7 +155,7 @@ fun AdminSystemSettingsScreen(
                         }
 
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = if (maintenanceMode) TrafficRed.copy(alpha = 0.15f) else EmeraldGreen.copy(alpha = 0.15f),
                             border = BorderStroke(1.dp, if (maintenanceMode) TrafficRed else EmeraldGreen)
                         ) {
@@ -770,7 +771,7 @@ private fun NumberConfigRow(
             modifier = Modifier.width(90.dp),
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            shape = RoundedCornerShape(8.dp)
+            shape = AppShapeTokens.RadiusSm
         )
     }
 }

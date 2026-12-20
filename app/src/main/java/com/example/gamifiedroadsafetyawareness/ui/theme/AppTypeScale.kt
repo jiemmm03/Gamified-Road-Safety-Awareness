@@ -46,3 +46,24 @@ object AppTypeScale {
         letterSpacing = 0.1.sp
     )
 }
+
+/**
+ * The only font sizes allowed outside the Material type scale. Use these instead of literal
+ * `N.sp` values so every screen shares the same steps. 10 sp is the readability floor:
+ * nothing in the app may be smaller. All sizes are in sp, so they follow the phone's font-size setting.
+ */
+object AppFontSize {
+    /** Chart axes, tiny badges, timestamps. Minimum size in the app. */
+    val micro = 10.sp
+    /** Captions and secondary labels. */
+    val caption = 11.sp
+    /** Chips, small buttons, helper text. */
+    val label = 12.sp
+    val bodySmall = 13.sp
+    val body = 14.sp
+    val bodyLarge = 15.sp
+    val title = 16.sp
+    val titleLarge = 18.sp
+    val headline = 20.sp
+    val display = 22.sp
+}

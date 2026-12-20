@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -165,7 +167,7 @@ fun DashboardScreen(
                             fontWeight = FontWeight.Bold,
                             color = BadgeGold,
                             letterSpacing = 0.5.sp,
-                            fontSize = 11.sp
+                            fontSize = AppFontSize.caption
                         )
                     )
                     Spacer(modifier = Modifier.height(2.dp))
@@ -173,7 +175,7 @@ fun DashboardScreen(
                         text = "$greeting $userName!",
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            fontSize = 22.sp
+                            fontSize = AppFontSize.display
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -252,7 +254,7 @@ fun DashboardScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column {
+                            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                                 Text(
                                     text = "LEARNING CURRICULUM PROGRESS",
                                     style = AppTypeScale.eyebrowLabel,
@@ -266,7 +268,7 @@ fun DashboardScreen(
                             }
 
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = if (allModulesFinished) EmeraldGreen.copy(alpha = 0.15f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f),
                                 border = BorderStroke(1.dp, if (allModulesFinished) EmeraldGreen.copy(alpha = 0.3f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.3f))
                             ) {
@@ -292,7 +294,7 @@ fun DashboardScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp)),
+                                .clip(AppShapeTokens.RadiusXs),
                             color = BadgeGold,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant,
                             strokeCap = StrokeCap.Round
@@ -307,7 +309,8 @@ fun DashboardScreen(
                             Text(
                                 text = "$completedModulesCount completed · ${totalModules - completedModulesCount} remaining",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp)
                             )
                             Text(
                                 text = "$passedQuizzesCount Quizzes Passed",
@@ -435,14 +438,14 @@ fun DashboardScreen(
                 ) {
                     Column(modifier = Modifier.padding(Dimens.cardPadding)) {
                         Surface(
-                            shape = RoundedCornerShape(4.dp),
+                            shape = AppShapeTokens.RadiusXs,
                             color = if (allModulesFinished) EmeraldGreen.copy(alpha = 0.12f) else MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
                         ) {
                             Text(
                                 text = if (allModulesFinished) "ALL MODULES MASTERED" else "NEXT INSTRUCTIONAL MODULE",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 10.sp
+                                    fontSize = AppFontSize.micro
                                 ),
                                 color = if (allModulesFinished) EmeraldGreen else MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -513,7 +516,7 @@ fun DashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = BadgeGold.copy(alpha = 0.25f),
                                 border = BorderStroke(1.dp, BadgeGold)
                             ) {
@@ -621,7 +624,7 @@ fun DashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = EmeraldGreen.copy(alpha = 0.15f),
                                 border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.35f))
                             ) {
@@ -885,13 +888,13 @@ private fun AssessmentLevelPill(
 ) {
     Surface(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(AppShapeTokens.RadiusSm)
             .clickable(
                 role = Role.Button,
                 onClickLabel = "Start $title Assessment",
                 onClick = onClick
             ),
-        shape = RoundedCornerShape(8.dp),
+        shape = AppShapeTokens.RadiusSm,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, color.copy(alpha = 0.4f))
     ) {
@@ -909,7 +912,7 @@ private fun AssessmentLevelPill(
             Spacer(modifier = Modifier.height(2.dp))
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -927,12 +930,12 @@ private fun SignCategoryChip(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(6.dp),
+        shape = AppShapeTokens.RadiusSm,
         color = containerColor
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.5.sp, fontWeight = FontWeight.Bold),
+            style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.caption, fontWeight = FontWeight.Bold),
             color = textColor,
             textAlign = TextAlign.Center,
             maxLines = 1,
@@ -951,13 +954,13 @@ private fun StatCell(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = value,
-            style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+            style = AppTypeScale.statValue.copy(fontSize = AppFontSize.titleLarge),
             color = color
         )
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+            style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -983,7 +986,7 @@ private fun RecentActivityRow(attempt: QuizAttemptEntity) {
     }
 
     Surface(
-        shape = RoundedCornerShape(8.dp),
+        shape = AppShapeTokens.RadiusSm,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
         modifier = Modifier.fillMaxWidth()
@@ -1005,13 +1008,13 @@ private fun RecentActivityRow(attempt: QuizAttemptEntity) {
                 )
                 Text(
                     text = "$relativeTime • ${attempt.timeSpentSeconds}s duration",
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = AppShapeTokens.RadiusSm,
                 color = resultColor.copy(alpha = 0.12f),
                 border = BorderStroke(1.dp, resultColor.copy(alpha = 0.35f))
             ) {
@@ -1019,7 +1022,7 @@ private fun RecentActivityRow(attempt: QuizAttemptEntity) {
                     text = if (attempt.passed) "Passed · ${attempt.scorePercent}%" else "Failed · ${attempt.scorePercent}%",
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 10.sp
+                        fontSize = AppFontSize.micro
                     ),
                     color = resultColor,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
