@@ -23,7 +23,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * Core Capabilities:
  * 1. Complete Catalog of 20 3D Driving Demonstrations with statutory citations (R.A. 4136, DPWH, LTO).
- * 2. Smart Context-Aware Question Matching: Maps any quiz question or hazard to its best 3D demo.
+ * 2. Stable mapping: each question has only its own demonstration (no keyword or position matching).
  * 3. Offline-First Disk Caching: Extracts MP4 videos from assets to local cache to guarantee zero
  *    decoder buffering deadlock and instant random seeking on all Android devices.
  * 4. Google Cloud Firestore Synchronization: Tracks view/completion engagement and supports remote overrides.
@@ -129,10 +129,12 @@ object DrivingDemoRepository {
                 weatherCondition = sc?.weather?.ifBlank { "Clear Daylight" } ?: "Clear Daylight",
                 roadCondition = sc?.roadGripReduction?.ifBlank { "0% Grip Loss" } ?: "0% Grip Loss",
                 videoDurationSec = diagram?.let { (it.durationMs / 1000L).toInt() } ?: 15,
+                // Kind of video only. Whether it may be shown is decided by VideoReleaseGate from the
+                // reviewed release manifest, never by this label.
                 videoStatus = when {
                     diagram != null -> "GENERATED_DIAGRAM_ANIMATION"
-                    i in 1..20 -> "VERIFIED_FPV_PHOTOREAL_V8"
-                    else -> "VERIFIED_FPV_PHOTOREAL_3D"
+                    i in 1..20 -> "FPV_PHOTOREAL_V8"
+                    else -> "FPV_PHOTOREAL_3D"
                 }
             )
 
@@ -197,44 +199,6 @@ object DrivingDemoRepository {
     }
 
     /**
-     * Context-aware matching: Finds the most educational 3D demonstration
-     * corresponding to a quiz question's content or question ID.
-     */
-    fun getDemoForQuestion(questionId: Int, questionText: String): DrivingDemoMetadata {
-        val qLower = questionText.lowercase(Locale.ROOT)
-
-        // 1. Check keyword topic matching against Dagami 20-scenario catalog
-        val matchedScenario = when {
-            qLower.contains("market") || qLower.contains("crosswalk") || qLower.contains("vendor") -> 1
-            qLower.contains("amber") || qLower.contains("traffic light") || qLower.contains("dilaw") -> 2
-            qLower.contains("school") || qLower.contains("paaralan") || qLower.contains("20 km/h") -> 3
-            qLower.contains("stop sign") || qLower.contains("multicab") || qLower.contains("octagonal") -> 4
-            qLower.contains("cyclist") || qLower.contains("bicycle") || qLower.contains("right turn") -> 5
-            qLower.contains("tailgat") || qLower.contains("brake-check") || qLower.contains("delivery van") -> 6
-            qLower.contains("monsoon") || qLower.contains("oily") || (qLower.contains("rain") && qLower.contains("low-beam")) -> 7
-            qLower.contains("jeepney") || qLower.contains("threshold braking") -> 8
-            qLower.contains("palay") || qLower.contains("solid yellow") || qLower.contains("overtaking") -> 9
-            qLower.contains("jaywalker") || qLower.contains("parked bus") || qLower.contains("bumper") -> 10
-            qLower.contains("high-beam") || qLower.contains("high beam") || qLower.contains("glare") || qLower.contains("silaw") -> 11
-            qLower.contains("carabao") || qLower.contains("kalabaw") || qLower.contains("livestock") -> 12
-            qLower.contains("rotonda") || qLower.contains("roundabout") -> 13
-            qLower.contains("10-wheeler") || qLower.contains("no-zone") || qLower.contains("lane-splitting") -> 14
-            qLower.contains("phone") || qLower.contains("smartphone") || qLower.contains("10913") || qLower.contains("distract") -> 15
-            qLower.contains("brake fade") || qLower.contains("hydraulic") || qLower.contains("downshift") -> 16
-            qLower.contains("hydroplan") || qLower.contains("aquaplan") || qLower.contains("standing water") -> 17
-            qLower.contains("ambulance") || qLower.contains("emergency") || qLower.contains("siren") -> 18
-            qLower.contains("fog") || qLower.contains("hamog") || qLower.contains("blind curve") -> 19
-            qLower.contains("tire") || qLower.contains("gulong") || qLower.contains("blowout") -> 20
-            else -> {
-                ((questionId - 1).coerceAtLeast(0) % 20) + 1
-            }
-        }
-
-        // matchedScenario is always 1..20, and each of those has a catalogued demo.
-        return checkNotNull(getDemoByScenarioNumber(matchedScenario)) { "No demo catalogued for scenario $matchedScenario" }
-    }
-
-    /**
      * Phase 10: Returns true ONLY when the playable demonstration file is actually present in local
      * disk cache (never claims offline availability based solely on a URL or database row).
      */
@@ -251,106 +215,86 @@ object DrivingDemoRepository {
             (remoteCached.isFile && remoteCached.length() > 50_000L)
     }
 
+    /** Files whose SHA-256 was checked against the release manifest in this process. */
+    private val verifiedFiles = ConcurrentHashMap<String, String>()
+
     /**
-     * Resolves the playable video URI for ExoPlayer.
-     * Supports remote Firebase Storage / HTTPS URLs with local disk caching, bounded retries on
-     * transient network failures, zero duplicate downloads, and graceful offline fallback to bundled
-     * Play Asset Delivery MP4 assets.
+     * Resolves the playable video URI for ExoPlayer, or null when this scenario's video must not be
+     * shown. Release gate (Part 18): only a bundled video whose manifest status is APPROVED,
+     * INTEGRATED or RELEASE_VERIFIED, and whose bytes hash to the approved SHA-256, is ever returned.
+     * Remote URLs are not used: their content cannot be checked against an approved hash. Never
+     * substitutes another scenario's video.
      */
     suspend fun resolvePlayableVideoUri(
         context: Context,
         demo: DrivingDemoMetadata,
         isProperManeuver: Boolean = true,
         // Set on a retry after a playback error: discard the cached copy (it may be damaged) and
-        // re-extract this scenario's own bundled video. Never substitutes another scenario's video.
+        // re-extract this scenario's own bundled video.
         forceRefresh: Boolean = false
-    ): Uri {
+    ): Uri? {
+        val assetPath = if (isProperManeuver) demo.properManeuverAssetPath else demo.whatWentWrongAssetPath
+        if (!VideoReleaseGate.isReleasable(context, assetPath)) {
+            Log.w(TAG, "Not released, not shown: $assetPath")
+            return null
+        }
+        val expected = VideoReleaseGate.expectedSha256(context, assetPath) ?: return null
         return withContext(Dispatchers.IO) {
-            val remoteUrl = if (isProperManeuver) {
-                demo.properManeuverVideoUrl?.takeIf { it.isNotBlank() } ?: demo.remoteVideoUrl?.takeIf { it.isNotBlank() }
-            } else {
-                demo.whatWentWrongVideoUrl?.takeIf { it.isNotBlank() }
-            }
-            val assetPath = if (isProperManeuver) demo.properManeuverAssetPath else demo.whatWentWrongAssetPath
-
             // Serialized: two players (dialog + inline card) may request the same video at once.
-            extractMutex.withLock {
+            extractMutex.withLock<Uri?> {
                 val suffix = if (isProperManeuver) "proper" else "wrong"
+                val name = "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix"
                 val cacheDir = demoCacheDir(context)
-
-                // 1. Remote override with persistent local disk cache, retry, and graceful offline fallback
-                if (!remoteUrl.isNullOrBlank()) {
-                    val remoteTarget = File(cacheDir, "remote_scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.mp4")
-                    if (forceRefresh && remoteTarget.exists()) remoteTarget.delete()
-                    if (remoteTarget.isFile && remoteTarget.length() > 50_000L) {
-                        return@withContext Uri.fromFile(remoteTarget)
-                    }
-                    var attempt = 0
-                    while (attempt < 2) {
-                        attempt++
-                        try {
-                            val tempRemote = File(cacheDir, "remote_scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.tmp")
-                            val conn = (java.net.URL(remoteUrl).openConnection() as java.net.HttpURLConnection).apply {
-                                connectTimeout = 5_000
-                                readTimeout = 10_000
-                                instanceFollowRedirects = true
-                            }
-                            try {
-                                if (conn.responseCode in 200..299) {
-                                    conn.inputStream.use { input ->
-                                        FileOutputStream(tempRemote).use { output -> input.copyTo(output) }
-                                    }
-                                    if (tempRemote.length() > 50_000L) {
-                                        if (remoteTarget.exists()) remoteTarget.delete()
-                                        if (!tempRemote.renameTo(remoteTarget)) {
-                                            tempRemote.copyTo(remoteTarget, overwrite = true)
-                                            tempRemote.delete()
-                                        }
-                                        return@withContext Uri.fromFile(remoteTarget)
-                                    }
-                                }
-                            } finally {
-                                conn.disconnect()
-                            }
-                        } catch (e: Exception) {
-                            Log.w(TAG, "Remote video fetch attempt $attempt failed for $remoteUrl", e)
-                        }
-                    }
-                    // If remote media is missing/offline and no bundled asset exists, return remote URI for ExoPlayer error handling
-                    if (assetPath.isBlank()) {
-                        return@withContext Uri.parse(remoteUrl)
-                    }
+                val targetFile = File(cacheDir, "$name.mp4")
+                if (forceRefresh) {
+                    verifiedFiles.remove(targetFile.path)
+                    targetFile.delete()
                 }
 
-                val targetFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.mp4")
-                if (forceRefresh && targetFile.exists()) targetFile.delete()
-                if (targetFile.exists() && targetFile.length() > 50000L) {
-                    return@withContext Uri.fromFile(targetFile)
+                // 1. Cached copy: hashed once per process; a copy that does not match is deleted.
+                if (targetFile.isFile) {
+                    val ok = verifiedFiles[targetFile.path] == expected ||
+                        runCatching { targetFile.inputStream().use(VideoReleaseGate::sha256) }.getOrNull() == expected
+                    if (ok) {
+                        verifiedFiles[targetFile.path] = expected
+                        return@withLock Uri.fromFile(targetFile)
+                    }
+                    Log.w(TAG, "Cached $name does not match the approved hash; re-extracting")
+                    verifiedFiles.remove(targetFile.path)
+                    targetFile.delete()
                 }
 
-                // 2. Extract the single bundled asset for this demonstration variant
-                if (assetPath.isNotBlank()) {
-                    try {
-                        val tempFile = File(cacheDir, "scenario_${String.format(Locale.US, "%02d", demo.scenarioNumber)}_$suffix.tmp")
-                        context.assets.open(assetPath).use { input ->
+                // 2. Extract this scenario's own bundled asset, hashing while copying.
+                val tempFile = File(cacheDir, "$name.tmp")
+                try {
+                    val digest = java.security.MessageDigest.getInstance("SHA-256")
+                    context.assets.open(assetPath).use { raw ->
+                        java.security.DigestInputStream(raw, digest).use { input ->
                             FileOutputStream(tempFile).use { output -> input.copyTo(output) }
                         }
-                        if (targetFile.exists()) targetFile.delete()
+                    }
+                    val actual = digest.digest().joinToString("") { "%02x".format(it) }
+                    if (actual == expected) {
                         if (!tempFile.renameTo(targetFile)) {
                             tempFile.copyTo(targetFile, overwrite = true)
-                            tempFile.delete()
                         }
-                        if (targetFile.length() > 50000L) {
-                            return@withContext Uri.fromFile(targetFile)
-                        }
-                    } catch (e: Exception) {
-                        Log.w(TAG, "Failed extracting asset $assetPath", e)
+                        tempFile.delete()
+                        verifiedFiles[targetFile.path] = expected
+                        return@withLock Uri.fromFile(targetFile)
                     }
+                    tempFile.delete()
+                    Log.e(TAG, "Bundled $assetPath does not match the approved hash; not shown")
+                    return@withLock null
+                } catch (e: Exception) {
+                    tempFile.delete()
+                    Log.w(TAG, "Failed extracting asset $assetPath", e)
                 }
-            }
 
-            // 3. Fallback: stream directly from the APK asset (stored uncompressed)
-            Uri.parse("asset:///$assetPath")
+                // 3. Extraction failed (e.g. no cache space): stream the uncompressed asset directly,
+                // but only after its bytes are confirmed to be the approved file.
+                val streamed = runCatching { context.assets.open(assetPath).use(VideoReleaseGate::sha256) }.getOrNull()
+                if (streamed == expected) Uri.parse("asset:///$assetPath") else null
+            }
         }
     }
 

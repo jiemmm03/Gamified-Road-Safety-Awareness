@@ -98,6 +98,8 @@ fun DrivingDemoPlayer(
     var showControls by remember { mutableStateOf(true) }
     var resolvedUri by remember { mutableStateOf<Uri?>(null) }
     var retryCounter by remember { mutableIntStateOf(0) }
+    // Release gate: this video is not approved (or fails its hash check), so it is never shown.
+    var videoUnavailable by remember { mutableStateOf(false) }
 
     // Resolve local cached video file
     LaunchedEffect(demo) {
@@ -106,7 +108,10 @@ fun DrivingDemoPlayer(
     // A retry re-extracts this scenario's own bundled video, in case the cached copy is damaged.
     LaunchedEffect(demo, retryCounter) {
         resolvedUri = null // the player is keyed on the URI; clearing forces a fresh player on retry
-        resolvedUri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo, forceRefresh = retryCounter > 0)
+        val uri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo, forceRefresh = retryCounter > 0)
+        videoUnavailable = uri == null
+        if (uri == null) videoError = true
+        resolvedUri = uri
     }
 
     // Initialize ExoPlayer
@@ -363,9 +368,15 @@ fun DrivingDemoPlayer(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = if (isFilipino) "Hindi ma-play ang video" else "The video could not be played",
-                                style = MaterialTheme.typography.titleMedium.copy(color = PureWhite, fontWeight = FontWeight.Bold)
+                                text = if (videoUnavailable) {
+                                    if (isFilipino) "Hindi pa available ang video na ito" else "This demonstration video is not available yet"
+                                } else {
+                                    if (isFilipino) "Hindi ma-play ang video" else "The video could not be played"
+                                },
+                                style = MaterialTheme.typography.titleMedium.copy(color = PureWhite, fontWeight = FontWeight.Bold),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
+                            if (!videoUnavailable) {
                             Spacer(modifier = Modifier.height(10.dp))
                             OutlinedButton(
                                 onClick = {
@@ -381,6 +392,7 @@ fun DrivingDemoPlayer(
                                     color = DemoGold,
                                     fontWeight = FontWeight.Bold
                                 )
+                            }
                             }
                         }
                     }

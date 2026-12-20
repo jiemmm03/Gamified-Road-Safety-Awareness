@@ -47,7 +47,7 @@ data class DrivingDemoMetadata(
     val weatherCondition: String = "Clear Daylight",
     val roadCondition: String = "Dry Asphalt",
     val videoDurationSec: Int = 12,
-    val videoStatus: String = "VERIFIED_3D_MOTION"
+    val videoStatus: String = "UNREVIEWED"
 ) {
     val durationMs: Long
         get() = stages.lastOrNull()?.endMs ?: 12000L
