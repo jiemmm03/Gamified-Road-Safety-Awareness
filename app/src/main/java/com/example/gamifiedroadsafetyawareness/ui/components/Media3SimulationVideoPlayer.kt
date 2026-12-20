@@ -323,7 +323,8 @@ fun Media3SimulationVideoPlayer(
     // Current phase calculation (4 phases: 0-3s approach, 3-7s hazard, 7-17s maneuver, 17-25s legal)
     val progressRatio = (currentPositionMs.toFloat() / totalDurationMs.toFloat()).coerceIn(0f, 1f)
     val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata, diagram) {
-        if (diagram != null) {
+        // Diagram steps describe the correct-answer animation only, never the "what went wrong" clip.
+        if (diagram != null && isProperManeuver) {
             val step = diagram.steps.lastOrNull { currentPositionMs >= it.startMs } ?: diagram.steps.first()
             return@remember step.captionEn
         }

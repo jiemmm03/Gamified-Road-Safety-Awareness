@@ -190,9 +190,13 @@ class SimulationAssetRegistryTest {
         val appAssets = java.io.File("src/main/assets").takeIf { it.exists() } ?: java.io.File("app/src/main/assets")
         val packAssets = java.io.File("../demo_videos/src/main/assets").takeIf { it.exists() } ?: java.io.File("demo_videos/src/main/assets")
         val diagrams = com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all
-        assertEquals(17, diagrams.size)
+        // 17 for questions without recorded footage, plus 6 re-made after the release gate rejected
+        // the recorded video (sim_02, 05, 08, 10, 13, 40).
+        val remade = setOf(2, 5, 8, 10, 13, 40)
+        assertEquals(23, diagrams.size)
+        assertTrue(diagrams.keys.containsAll(remade))
         for ((n, entry) in diagrams) {
-            assertTrue("Diagram demos are only for the new questions", n > 20)
+            assertTrue("Diagram demos are for new questions or rejected recordings", n > 20 || n in remade)
             val s = ChatScenarios.all.single { it.scenarioNumber == n }
             assertEquals("Scenario $n video was made for ${entry.simId}", s.simId, entry.simId)
             // Four steps covering the whole video without gaps, each with its own caption.
@@ -213,7 +217,8 @@ class SimulationAssetRegistryTest {
             assertEquals("ftyp", String(box, 4, 4, Charsets.US_ASCII))
             // Honest labelling: generated animation, never "verified" footage; no fake "wrong" clip.
             assertEquals("GENERATED_DIAGRAM_ANIMATION", demo.videoStatus)
-            assertEquals("", demo.whatWentWrongAssetPath)
+            // The original 20 keep their own "what went wrong" clip; newer questions have none.
+            assertEquals(if (n <= 20) SimulationAssetRegistry.wrongVideoAssetPath(n) else "", demo.whatWentWrongAssetPath)
             assertEquals(entry.steps.size, demo.stages.size)
         }
     }

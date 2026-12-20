@@ -100,13 +100,29 @@ class VideoReleaseGateTest {
     @Test
     fun rejectedVideosAreNeverResolvedForPlayback() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val blocked = manifest().values.filter { !VideoReleaseGate.isReleasable(it) }
-        assumeTrue("no blocked videos in this manifest", blocked.isNotEmpty())
-        for (e in blocked) {
+        val real = manifest()
+        // Blocked entries in the shipped manifest, if any, must not resolve.
+        for (e in real.values.filter { !VideoReleaseGate.isReleasable(it) }) {
             val n = Regex("scenario_(\\d+)").find(e.asset)!!.groupValues[1].toInt()
             val demo = DrivingDemoRepository.getDemoByScenarioNumber(n)!!
             val uri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver = !e.asset.endsWith("_wrong.mp4"))
             assertNull("${e.asset} (${e.status}) must not be playable", uri)
+        }
+        // Independent of the current manifest: every non-production status blocks playback even when
+        // the file and its SHA-256 are intact.
+        try {
+            for (status in allStatuses - setOf("APPROVED", "INTEGRATED", "RELEASE_VERIFIED")) {
+                for (wrong in listOf(false, true)) {
+                    val asset = if (wrong) SimulationAssetRegistry.wrongVideoAssetPath(2) else SimulationAssetRegistry.properVideoAssetPath(2)
+                    val orig = real.getValue(asset)
+                    VideoReleaseGate.overrideForTest(real + (asset to orig.copy(status = status)))
+                    val demo = DrivingDemoRepository.getDemoByScenarioNumber(2)!!
+                    val uri = DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver = !wrong, forceRefresh = true)
+                    assertNull("$asset with status $status must not be playable", uri)
+                }
+            }
+        } finally {
+            VideoReleaseGate.resetForTest()
         }
     }
 

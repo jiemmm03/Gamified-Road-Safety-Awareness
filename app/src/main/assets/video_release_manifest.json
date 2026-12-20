@@ -11,16 +11,16 @@
   {
    "asset": "demonstrations/scenario_01_wrong.mp4",
    "questionId": "sim_01",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "28a71a77b34655172e81cc3bddd6ec69ae961b7c13740f5072e33d754e1f6d2f",
-   "sizeBytes": 4953959
+   "status": "RELEASE_VERIFIED",
+   "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
+   "sizeBytes": 519355
   },
   {
    "asset": "demonstrations/scenario_02.mp4",
    "questionId": "sim_02",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496",
-   "sizeBytes": 3329214
+   "status": "RELEASE_VERIFIED",
+   "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
+   "sizeBytes": 680169
   },
   {
    "asset": "demonstrations/scenario_02_wrong.mp4",
@@ -60,9 +60,9 @@
   {
    "asset": "demonstrations/scenario_05.mp4",
    "questionId": "sim_05",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "256df6c57c21fe95fc38e1acb9834948a3bfecb2d9f2cc14be9ea82a2cb8f137",
-   "sizeBytes": 4456309
+   "status": "RELEASE_VERIFIED",
+   "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
+   "sizeBytes": 966186
   },
   {
    "asset": "demonstrations/scenario_05_wrong.mp4",
@@ -81,9 +81,9 @@
   {
    "asset": "demonstrations/scenario_06_wrong.mp4",
    "questionId": "sim_06",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "c80cfce03f078fac39b1155579d0f4faf9d4c63bf35ab2fe02a392dbc9d4c7dd",
-   "sizeBytes": 4957125
+   "status": "RELEASE_VERIFIED",
+   "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
+   "sizeBytes": 966407
   },
   {
    "asset": "demonstrations/scenario_07.mp4",
@@ -102,16 +102,16 @@
   {
    "asset": "demonstrations/scenario_08.mp4",
    "questionId": "sim_08",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b",
-   "sizeBytes": 3408249
+   "status": "RELEASE_VERIFIED",
+   "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
+   "sizeBytes": 755166
   },
   {
    "asset": "demonstrations/scenario_08_wrong.mp4",
    "questionId": "sim_08",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "f358b0a7dd312ffb7f9065ca1b77c0cf68184a2048ce6ee649ba1a3ef531777f",
-   "sizeBytes": 4772491
+   "status": "RELEASE_VERIFIED",
+   "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
+   "sizeBytes": 629316
   },
   {
    "asset": "demonstrations/scenario_09.mp4",
@@ -123,23 +123,23 @@
   {
    "asset": "demonstrations/scenario_09_wrong.mp4",
    "questionId": "sim_09",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "87318e2838e4242411869fb29de739514f883dae47f27353b432f2920fb83681",
-   "sizeBytes": 4953751
+   "status": "RELEASE_VERIFIED",
+   "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
+   "sizeBytes": 955861
   },
   {
    "asset": "demonstrations/scenario_10.mp4",
    "questionId": "sim_10",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153",
-   "sizeBytes": 4474025
+   "status": "RELEASE_VERIFIED",
+   "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
+   "sizeBytes": 785153
   },
   {
    "asset": "demonstrations/scenario_10_wrong.mp4",
    "questionId": "sim_10",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "f1a050d3d312d66dbb664fc58e042f9ece1867c83257466975ed8e81961b5a00",
-   "sizeBytes": 4927663
+   "status": "RELEASE_VERIFIED",
+   "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
+   "sizeBytes": 681119
   },
   {
    "asset": "demonstrations/scenario_11.mp4",
@@ -172,9 +172,9 @@
   {
    "asset": "demonstrations/scenario_13.mp4",
    "questionId": "sim_13",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70",
-   "sizeBytes": 4713446
+   "status": "RELEASE_VERIFIED",
+   "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
+   "sizeBytes": 768377
   },
   {
    "asset": "demonstrations/scenario_13_wrong.mp4",
@@ -193,9 +193,9 @@
   {
    "asset": "demonstrations/scenario_14_wrong.mp4",
    "questionId": "sim_14",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "719ed3ee296ea92bc31ae760ae53c71994e9235c6a316370a467c7514a1d326c",
-   "sizeBytes": 4953409
+   "status": "RELEASE_VERIFIED",
+   "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
+   "sizeBytes": 871257
   },
   {
    "asset": "demonstrations/scenario_15.mp4",
@@ -249,9 +249,9 @@
   {
    "asset": "demonstrations/scenario_18_wrong.mp4",
    "questionId": "sim_18",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "a3c7dd6fce40c765a9edb5fb5979ad5ff76f98ea21ad9f25417f23f01110abf5",
-   "sizeBytes": 4486714
+   "status": "RELEASE_VERIFIED",
+   "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
+   "sizeBytes": 4045385
   },
   {
    "asset": "demonstrations/scenario_19.mp4",
@@ -263,9 +263,9 @@
   {
    "asset": "demonstrations/scenario_19_wrong.mp4",
    "questionId": "sim_19",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "a82df59f602793474d4f4e4bd76353965c4a04b811fb682419941ef8baa7b6b5",
-   "sizeBytes": 3008704
+   "status": "RELEASE_VERIFIED",
+   "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
+   "sizeBytes": 575333
   },
   {
    "asset": "demonstrations/scenario_20.mp4",
@@ -417,9 +417,9 @@
   {
    "asset": "demonstrations/scenario_40.mp4",
    "questionId": "sim_40",
-   "status": "REGENERATION_REQUIRED",
-   "sha256": "01a5004ee4b1e88363518deff630aa6cef20c83295c0df366bc2fd0a5083dcfb",
-   "sizeBytes": 5276949
+   "status": "RELEASE_VERIFIED",
+   "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
+   "sizeBytes": 1101921
   },
   {
    "asset": "demonstrations/scenario_41.mp4",

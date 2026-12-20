@@ -88,4 +88,9 @@ object VideoReleaseGate {
     internal fun resetForTest() {
         entries = null
     }
+
+    /** For tests only: replaces the loaded manifest. */
+    internal fun overrideForTest(map: Map<String, Entry>) {
+        entries = map
+    }
 }

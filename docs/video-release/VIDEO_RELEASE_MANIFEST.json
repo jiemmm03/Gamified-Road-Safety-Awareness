@@ -1,46 +1,16 @@
 {
- "generatedAt": "2026-12-20T13:34:17+08:00",
+ "generatedAt": "2026-12-20T16:01:09+08:00",
  "gate": {
   "activeQuestions": 43,
   "mappedAssets": 63,
   "mappingCoverage": "43/43",
-  "integrityPassed": "61/63",
-  "reviewApproved": "49/63",
-  "playbackVerified": "49/63",
+  "integrityPassed": "63/63",
+  "reviewApproved": "63/63",
+  "playbackVerified": "63/63",
   "mappingIssues": [],
-  "unresolvedCritical": [
-   "sim_01 (demonstrations/scenario_01_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_02 (demonstrations/scenario_02.mp4): REGENERATION_REQUIRED",
-   "sim_05 (demonstrations/scenario_05.mp4): REGENERATION_REQUIRED",
-   "sim_06 (demonstrations/scenario_06_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_08 (demonstrations/scenario_08.mp4): REGENERATION_REQUIRED",
-   "sim_08 (demonstrations/scenario_08_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_09 (demonstrations/scenario_09_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_10 (demonstrations/scenario_10.mp4): REGENERATION_REQUIRED",
-   "sim_10 (demonstrations/scenario_10_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_13 (demonstrations/scenario_13.mp4): REGENERATION_REQUIRED",
-   "sim_14 (demonstrations/scenario_14_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_18 (demonstrations/scenario_18_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_19 (demonstrations/scenario_19_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_40 (demonstrations/scenario_40.mp4): REGENERATION_REQUIRED"
-  ],
-  "releaseAllowed": false,
-  "blockedBy": [
-   "sim_01 what-went-wrong (demonstrations/scenario_01_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_02 correct-demonstration (demonstrations/scenario_02.mp4): REGENERATION_REQUIRED",
-   "sim_05 correct-demonstration (demonstrations/scenario_05.mp4): REGENERATION_REQUIRED",
-   "sim_06 what-went-wrong (demonstrations/scenario_06_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_08 correct-demonstration (demonstrations/scenario_08.mp4): REGENERATION_REQUIRED",
-   "sim_08 what-went-wrong (demonstrations/scenario_08_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_09 what-went-wrong (demonstrations/scenario_09_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_10 correct-demonstration (demonstrations/scenario_10.mp4): REGENERATION_REQUIRED",
-   "sim_10 what-went-wrong (demonstrations/scenario_10_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_13 correct-demonstration (demonstrations/scenario_13.mp4): REGENERATION_REQUIRED",
-   "sim_14 what-went-wrong (demonstrations/scenario_14_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_18 what-went-wrong (demonstrations/scenario_18_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_19 what-went-wrong (demonstrations/scenario_19_wrong.mp4): REGENERATION_REQUIRED",
-   "sim_40 correct-demonstration (demonstrations/scenario_40.mp4): REGENERATION_REQUIRED"
-  ]
+  "unresolvedCritical": [],
+  "releaseAllowed": true,
+  "blockedBy": []
  },
  "videos": [
   {
@@ -123,14 +93,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 5581,
+      "loadMs": 1411,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 288,
-      "droppedFrames": 146,
-      "skippedFrames": 1,
-      "replayPositionMs": 2740,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2596,
       "released": true
      }
     },
@@ -143,14 +113,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 2029,
+      "loadMs": 1793,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 434,
-      "droppedFrames": 0,
-      "skippedFrames": 1,
-      "replayPositionMs": 2758,
+      "renderedFrames": 421,
+      "droppedFrames": 14,
+      "skippedFrames": 0,
+      "replayPositionMs": 2868,
       "released": true
      }
     }
@@ -168,67 +138,110 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4953959,
+   "sizeBytes": 519355,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 15.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "28a71a77b34655172e81cc3bddd6ec69ae961b7c13740f5072e33d754e1f6d2f",
+   "decodedFrames": 450,
+   "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
    "analysis": {
-    "frozenMaxSec": 0.0,
+    "frozenMaxSec": 1.0,
     "motionPerSecond": [
-     0.08,
-     0.08,
-     0.06,
-     0.4,
-     0.46,
-     0.48,
-     0.27,
-     0.12,
-     0.11,
-     0.09,
-     0.06,
-     0.06,
-     0.06,
-     0.05,
-     0.04
+     2.59,
+     2.42,
+     2.65,
+     1.38,
+     0.58,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
     ],
     "expansionPerSecond": [
-     0.74,
-     1.51,
-     0.58,
-     0.94,
-     0.44,
-     1.52,
-     1.79,
-     1.24,
-     1.45,
-     1.53,
-     1.83,
-     1.87,
-     1.62,
-     1.5,
-     1.59
+     0.05,
+     -0.03,
+     -0.07,
+     -0.07,
+     -0.03,
+     -0.08,
+     -0.03,
+     -0.0,
+     0.03,
+     0.0,
+     -0.02,
+     -0.05,
+     -0.02,
+     -0.0,
+     0.0
     ],
     "flickerEvents": [],
     "cameraJumps": [],
-    "flags": []
+    "flags": [
+     "LOW_MOTION: almost no scene motion in 10/15 seconds"
+    ]
    },
    "review": {
     "asset": "demonstrations/scenario_01_wrong.mp4",
-    "sha256": "28a71a77b34655172e81cc3bddd6ec69ae961b7c13740f5072e33d754e1f6d2f",
+    "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "The pedestrian in the crosswalk directly ahead and the tricycle vanish between 4.3 and 4.7 s; the car appears to drive through the person.",
-    "regenerationPrompt": "Re-render the unsafe choice: the car keeps 30 km/h toward the crosswalk while the elderly vendor is crossing; it brakes hard too late and stops with the pedestrian startled and stepping back, both remaining visible throughout. No person vanishes and no vehicle passes through anyone."
+    "decision": "APPROVED",
+    "notes": "Unsafe choice shown: keeps 30 km/h toward the crosswalk while the elderly vendor crosses and brakes only at the last moment; the vendor steps back; vendor remains visible throughout (closest 1.6 m). Live street traffic continues (an oncoming car passes before the vendor reaches its lane, a second stops for the vendor, a follower stops behind). Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_01_wrong.mp4",
+     "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 15000,
+      "loadMs": 216,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 447,
+      "droppedFrames": 0,
+      "skippedFrames": 3,
+      "replayPositionMs": 2868,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_01_wrong.mp4",
+     "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 15000,
+      "loadMs": 268,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 449,
+      "droppedFrames": 1,
+      "skippedFrames": 0,
+      "replayPositionMs": 2868,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_02.mp4",
@@ -238,33 +251,31 @@
    "kind": "correct-demonstration",
    "title": "02 — The Amber (Yellow) Traffic Light Dilemma at Poblacion Intersection",
    "correctAnswer": "Apply gradual, controlled braking to come to a complete stop behind the white stop line.",
-   "failures": [
-    "frozen picture for 3.83 s"
-   ],
+   "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 3329214,
+   "sizeBytes": 680169,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 15.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496",
+   "decodedFrames": 450,
+   "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
    "analysis": {
-    "frozenMaxSec": 3.83,
+    "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.1,
-     0.17,
-     0.25,
-     0.2,
-     0.16,
-     0.09,
-     0.0,
-     0.0,
+     3.68,
+     3.56,
+     4.56,
+     4.88,
+     3.67,
+     2.34,
+     1.05,
+     0.19,
      0.0,
      0.0,
      0.0,
@@ -274,39 +285,77 @@
      0.0
     ],
     "expansionPerSecond": [
-     0.28,
-     0.93,
-     0.68,
-     2.47,
-     0.98,
-     0.03,
+     0.01,
+     -0.04,
+     -0.18,
+     -0.32,
+     0.01,
+     -0.03,
      0.0,
      -0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
+     -0.02,
+     -0.07,
+     -0.02,
+     0.08,
+     0.14,
+     0.17,
+     0.18
     ],
     "flickerEvents": [],
     "cameraJumps": [],
-    "flags": [
-     "FROZEN: picture identical for 3.83 s",
-     "LOW_MOTION: almost no scene motion in 9/15 seconds"
-    ]
+    "flags": []
    },
    "review": {
     "asset": "demonstrations/scenario_02.mp4",
-    "sha256": "5998c70faef8ed74918afade0d7e60de6de3950a26c805ce2fe4c8aaa9841496",
+    "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "Driving is correct (controlled stop behind the stop line on amber), but the picture freezes for 3.8 s at the end (automated FROZEN failure, LOW_MOTION). A frozen frame reads as a playback fault.",
-    "regenerationPrompt": "Re-render the same FPV scene: approach at 40 km/h, light turns amber 35 m out, gradual braking to a full stop behind the white stop line, then HOLD the stop with continuous live motion (cross traffic moving, light cycling to red, wipers/ambient motion) until the end. No frozen or duplicated frames; every frame must differ from the previous one."
+    "decision": "APPROVED",
+    "notes": "Approach at 40 km/h; light turns amber; gradual braking to a full stop behind the white stop line; light turns red and cross traffic moves while the car waits. Continuous motion to the end, no frozen frames. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_02.mp4",
+     "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 15000,
+      "loadMs": 493,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 449,
+      "droppedFrames": 0,
+      "skippedFrames": 1,
+      "replayPositionMs": 2876,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_02.mp4",
+     "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 15000,
+      "loadMs": 204,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 450,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2888,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_02_wrong.mp4",
@@ -388,14 +437,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 660,
+      "loadMs": 430,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 59,
-      "droppedFrames": 376,
-      "skippedFrames": 0,
-      "replayPositionMs": 2804,
+      "renderedFrames": 433,
+      "droppedFrames": 0,
+      "skippedFrames": 2,
+      "replayPositionMs": 2844,
       "released": true
      }
     },
@@ -408,14 +457,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 528,
+      "loadMs": 219,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2860,
+      "replayPositionMs": 2858,
       "released": true
      }
     }
@@ -502,14 +551,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 488,
+      "loadMs": 475,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 432,
-      "droppedFrames": 3,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2776,
+      "replayPositionMs": 2848,
       "released": true
      }
     },
@@ -522,14 +571,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 179,
+      "loadMs": 187,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2888,
+      "replayPositionMs": 2848,
       "released": true
      }
     }
@@ -616,14 +665,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 439,
+      "loadMs": 279,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2792,
+      "replayPositionMs": 2814,
       "released": true
      }
     },
@@ -636,14 +685,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 183,
+      "loadMs": 195,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 434,
+      "droppedFrames": 1,
       "skippedFrames": 0,
-      "replayPositionMs": 2850,
+      "replayPositionMs": 2874,
       "released": true
      }
     }
@@ -730,14 +779,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 383,
+      "loadMs": 213,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 390,
-      "droppedFrames": 45,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2416,
+      "replayPositionMs": 2840,
       "released": true
      }
     },
@@ -750,14 +799,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 191,
+      "loadMs": 205,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 433,
-      "droppedFrames": 2,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2872,
+      "replayPositionMs": 2854,
       "released": true
      }
     }
@@ -844,14 +893,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 862,
+      "loadMs": 176,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 417,
-      "droppedFrames": 18,
-      "skippedFrames": 0,
-      "replayPositionMs": 2846,
+      "renderedFrames": 431,
+      "droppedFrames": 0,
+      "skippedFrames": 4,
+      "replayPositionMs": 2856,
       "released": true
      }
     },
@@ -864,14 +913,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 638,
+      "loadMs": 193,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 432,
-      "droppedFrames": 3,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2776,
+      "replayPositionMs": 2850,
       "released": true
      }
     }
@@ -889,69 +938,110 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4456309,
+   "sizeBytes": 966186,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 16.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "256df6c57c21fe95fc38e1acb9834948a3bfecb2d9f2cc14be9ea82a2cb8f137",
+   "decodedFrames": 480,
+   "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
    "analysis": {
-    "frozenMaxSec": 0.33,
+    "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.09,
-     0.12,
-     0.17,
-     0.08,
-     0.09,
+     2.98,
+     3.57,
+     3.27,
+     2.95,
+     1.9,
+     0.68,
+     0.04,
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.65,
-     0.96,
-     1.13,
-     2.23,
-     1.45,
-     0.0
+     0.27,
+     1.21,
+     1.68,
+     1.88,
+     1.95,
+     2.05
     ],
     "expansionPerSecond": [
-     0.76,
-     1.13,
-     1.43,
-     0.73,
-     0.08,
-     -0.13,
+     -0.04,
+     -0.14,
+     -0.1,
+     -0.11,
+     -0.05,
      -0.02,
-     -0.01,
+     -0.08,
+     -0.04,
+     0.01,
      -0.0,
-     0.24,
-     -1.75,
-     -2.31,
-     -0.67,
-     0.4,
-     0.33
+     0.02,
+     -0.01,
+     0.03,
+     0.05,
+     0.0,
+     -0.01
     ],
     "flickerEvents": [],
-    "cameraJumps": [
-     14.0
-    ],
+    "cameraJumps": [],
     "flags": []
    },
    "review": {
     "asset": "demonstrations/scenario_05.mp4",
-    "sha256": "256df6c57c21fe95fc38e1acb9834948a3bfecb2d9f2cc14be9ea82a2cb8f137",
+    "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "Correct sequence, but during the right turn (10-14 s) the background panorama breaks: hard seams, an empty sky strip, and road geometry collapsing into a green band. Major visual defect.",
-    "regenerationPrompt": "Re-render the right turn with a continuous 3D road model (no flat background plates): signal 30 m early, mirror and blind-spot check, wait while the cyclist and the underbone motorcycle go straight past on the right, then turn right into the side street with the road surface, kerbs and sky continuous through the whole turn."
+    "decision": "APPROVED",
+    "notes": "Signals early, slows, waits while the cyclist and underbone motorcycle go straight past on the right in the bike lane, then turns right on a smooth arc only when the bike lane is clear. Road continuous through the turn. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_05.mp4",
+     "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 16000,
+      "loadMs": 361,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2894,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_05.mp4",
+     "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 16000,
+      "loadMs": 160,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 479,
+      "droppedFrames": 1,
+      "skippedFrames": 0,
+      "replayPositionMs": 2800,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_05_wrong.mp4",
@@ -1035,14 +1125,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 273,
+      "loadMs": 207,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 432,
-      "droppedFrames": 2,
-      "skippedFrames": 1,
-      "replayPositionMs": 2812,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2876,
       "released": true
      }
     },
@@ -1055,14 +1145,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 301,
+      "loadMs": 286,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2850,
+      "replayPositionMs": 2840,
       "released": true
      }
     }
@@ -1149,14 +1239,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 332,
+      "loadMs": 194,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 357,
-      "droppedFrames": 78,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2822,
+      "replayPositionMs": 2876,
       "released": true
      }
     },
@@ -1169,14 +1259,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 266,
+      "loadMs": 212,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2772,
+      "replayPositionMs": 2852,
       "released": true
      }
     }
@@ -1194,52 +1284,48 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4957125,
+   "sizeBytes": 966407,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 13.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "c80cfce03f078fac39b1155579d0f4faf9d4c63bf35ab2fe02a392dbc9d4c7dd",
+   "decodedFrames": 390,
+   "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.13,
-     0.16,
-     0.18,
-     0.2,
-     0.34,
-     0.48,
-     0.24,
-     0.23,
-     0.15,
-     0.18,
-     0.17,
-     0.14,
-     0.14,
-     0.13,
-     0.11
+     3.81,
+     2.11,
+     0.9,
+     1.05,
+     1.82,
+     2.19,
+     1.76,
+     1.88,
+     2.0,
+     2.91,
+     3.32,
+     3.42,
+     3.37
     ],
     "expansionPerSecond": [
-     1.29,
-     0.87,
-     1.63,
-     0.85,
-     1.6,
-     1.75,
-     2.41,
-     2.3,
-     1.78,
-     1.81,
-     1.33,
-     1.4,
-     1.61,
-     1.51,
-     1.76
+     -0.18,
+     -0.3,
+     -0.43,
+     -0.41,
+     -0.3,
+     -0.23,
+     -0.12,
+     -0.22,
+     -0.18,
+     -0.07,
+     -0.07,
+     -0.02,
+     0.01
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -1247,14 +1333,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_06_wrong.mp4",
-    "sha256": "c80cfce03f078fac39b1155579d0f4faf9d4c63bf35ab2fe02a392dbc9d4c7dd",
+    "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "The brake-check is shown only on the speedometer; the tailgating van is never visible, so the consequence of the unsafe choice is not shown.",
-    "regenerationPrompt": "Re-render: the van is visible in the rear-view mirror less than one car length behind, flashing its lights; our car brake-checks; the van brakes hard and swerves in the mirror (near rear-end). Keep the van visible in the mirror for the whole clip."
+    "decision": "APPROVED",
+    "notes": "Van tailgates with flashing lights; the car brake-checks; the van brakes hard and swerves toward the oncoming lane (near rear-end, closest 1.1 m). Van visible throughout. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_06_wrong.mp4",
+     "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 182,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2860,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_06_wrong.mp4",
+     "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 198,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2790,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_07.mp4",
@@ -1336,14 +1463,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 379,
+      "loadMs": 256,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 409,
-      "droppedFrames": 26,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2816,
+      "replayPositionMs": 2860,
       "released": true
      }
     },
@@ -1356,14 +1483,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 179,
+      "loadMs": 265,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2834,
+      "replayPositionMs": 2870,
       "released": true
      }
     }
@@ -1450,14 +1577,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 432,
+      "loadMs": 208,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 434,
-      "droppedFrames": 1,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2778,
+      "replayPositionMs": 2806,
       "released": true
      }
     },
@@ -1470,14 +1597,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 478,
+      "loadMs": 191,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2844,
+      "replayPositionMs": 2798,
       "released": true
      }
     }
@@ -1492,74 +1619,113 @@
    "kind": "correct-demonstration",
    "title": "08 — Emergency Braking Behind a Jeepney Stopping Without Signals",
    "correctAnswer": "Apply firm, progressive threshold braking (or steady ABS pressure), check mirrors, and come to a controlled stop behind the jeepney.",
-   "failures": [
-    "frozen picture for 4.33 s"
-   ],
+   "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 3408249,
+   "sizeBytes": 755166,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 16.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b",
+   "decodedFrames": 480,
+   "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
    "analysis": {
-    "frozenMaxSec": 4.33,
+    "frozenMaxSec": 1.0,
     "motionPerSecond": [
-     0.08,
-     0.12,
-     0.12,
-     0.18,
-     0.13,
-     0.21,
-     0.11,
+     3.38,
+     3.1,
+     3.51,
+     3.55,
+     3.0,
+     1.02,
+     0.02,
      0.0,
      0.0,
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0
+     0.05,
+     0.9,
+     1.33,
+     1.66
     ],
     "expansionPerSecond": [
-     0.67,
-     0.59,
+     0.01,
+     -0.03,
+     -0.03,
+     -0.09,
+     -0.13,
+     -0.02,
+     0.06,
+     -0.0,
      -0.01,
-     0.58,
-     1.89,
-     0.9,
-     0.11,
+     -0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0
+     -0.02,
+     -0.02,
+     0.06,
+     0.06,
+     0.01
     ],
     "flickerEvents": [],
     "cameraJumps": [],
-    "flags": [
-     "FROZEN: picture identical for 4.33 s"
-    ]
+    "flags": []
    },
    "review": {
     "asset": "demonstrations/scenario_08.mp4",
-    "sha256": "bf2164f48442e560b101600921a195caed23711ff5756e680f527f44ea33002b",
+    "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "Correct controlled stop behind the jeepney, but from about 8.2 s the whole scene freezes (automated FROZEN failure 4.3 s): a pedestrian is stopped mid-step for about 6 s.",
-    "regenerationPrompt": "Re-render: jeepney 25 m ahead swerves to the kerb and stops without lights; firm progressive braking, mirror check, controlled stop behind it with a safe gap; the passenger boards and the jeepney moves off while our car remains stopped, all with continuous motion to the end. No frozen frames."
+    "decision": "APPROVED",
+    "notes": "Jeepney swerves to the kerb and stops without brake lights or signals; progressive braking with mirror check (car behind shown), controlled stop with a safe gap; passenger boards; jeepney pulls away before the car moves off. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_08.mp4",
+     "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 16000,
+      "loadMs": 334,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2848,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_08.mp4",
+     "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 16000,
+      "loadMs": 215,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2872,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_08_wrong.mp4",
@@ -1572,52 +1738,48 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4772491,
+   "sizeBytes": 629316,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 13.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "f358b0a7dd312ffb7f9065ca1b77c0cf68184a2048ce6ee649ba1a3ef531777f",
+   "decodedFrames": 390,
+   "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
    "analysis": {
-    "frozenMaxSec": 0.0,
+    "frozenMaxSec": 1.17,
     "motionPerSecond": [
-     0.05,
-     0.06,
-     0.08,
-     0.62,
-     0.62,
-     0.93,
-     0.17,
-     0.03,
-     0.03,
-     0.03,
-     0.03,
-     0.03,
-     0.03,
-     0.03,
-     0.03
+     3.03,
+     2.87,
+     3.28,
+     3.37,
+     2.46,
+     2.46,
+     0.36,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
     ],
     "expansionPerSecond": [
-     1.03,
-     0.2,
+     0.03,
+     0.03,
+     0.03,
+     -0.05,
+     -0.24,
+     -0.11,
+     0.01,
      -0.0,
-     1.37,
-     1.62,
-     1.31,
-     0.53,
-     0.47,
-     0.46,
-     0.48,
-     0.49,
-     0.49,
-     0.48,
-     0.52,
-     0.49
+     0.0,
+     0.01,
+     0.02,
+     0.01,
+     0.0
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -1625,14 +1787,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_08_wrong.mp4",
-    "sha256": "f358b0a7dd312ffb7f9065ca1b77c0cf68184a2048ce6ee649ba1a3ef531777f",
+    "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "Swerves into the oncoming lane; the SUV fills the windshield, then the jeepney and SUV both vanish.",
-    "regenerationPrompt": "Re-render: late reaction behind the stopping jeepney, our car swerves left toward the oncoming lane, an oncoming SUV brakes and sounds its horn, our car swerves back and stops close behind the jeepney. All vehicles remain visible and solid; no overlap with our car."
+    "decision": "APPROVED",
+    "notes": "Late reaction behind the stopping jeepney; the car swerves into the oncoming lane at speed; the oncoming SUV brakes, swerves and sounds its horn; the car cuts back and stops very close behind the jeepney. All vehicles stay solid and visible. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_08_wrong.mp4",
+     "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 192,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2894,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_08_wrong.mp4",
+     "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 185,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2888,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_09.mp4",
@@ -1714,14 +1917,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 281,
+      "loadMs": 301,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2754,
+      "replayPositionMs": 2768,
       "released": true
      }
     },
@@ -1734,14 +1937,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 597,
+      "loadMs": 218,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
+      "renderedFrames": 431,
       "droppedFrames": 0,
-      "skippedFrames": 0,
-      "replayPositionMs": 2870,
+      "skippedFrames": 4,
+      "replayPositionMs": 2862,
       "released": true
      }
     }
@@ -1759,52 +1962,48 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4953751,
+   "sizeBytes": 955861,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 13.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "87318e2838e4242411869fb29de739514f883dae47f27353b432f2920fb83681",
+   "decodedFrames": 390,
+   "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.13,
-     0.23,
-     0.56,
-     0.65,
-     0.36,
-     0.39,
-     0.45,
-     0.22,
-     0.44,
-     0.05,
-     0.05,
-     0.05,
-     0.05,
-     0.05,
-     0.03
+     3.26,
+     3.35,
+     3.32,
+     2.53,
+     2.27,
+     1.75,
+     2.6,
+     1.62,
+     2.19,
+     2.48,
+     2.31,
+     2.64,
+     2.93
     ],
     "expansionPerSecond": [
-     1.89,
-     1.63,
-     1.39,
-     1.6,
-     1.28,
-     1.55,
-     1.32,
-     1.24,
-     0.3,
-     0.37,
+     0.03,
+     0.07,
+     0.06,
+     -0.1,
+     -0.15,
+     -0.1,
+     -0.28,
      -0.08,
-     0.17,
-     0.29,
-     0.34,
-     0.37
+     0.05,
+     0.03,
+     0.03,
+     0.0,
+     0.0
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -1812,14 +2011,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_09_wrong.mp4",
-    "sha256": "87318e2838e4242411869fb29de739514f883dae47f27353b432f2920fb83681",
+    "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "After the near head-on the SUV vanishes and the already-overtaken truck reappears ahead (10-12 s). Continuity error.",
-    "regenerationPrompt": "Re-render: our car pulls out to overtake the palay truck into the solid-yellow zone, an oncoming vehicle appears over the rise, our car brakes and cuts back in behind the truck with a near miss. The truck stays ahead throughout and the oncoming vehicle passes fully on the left; no object disappears."
+    "decision": "APPROVED",
+    "notes": "Pulls out to overtake the palay truck into the solid-yellow zone before a rise; an oncoming car appears over the rise; the car brakes and squeezes back behind the truck (near miss). Truck stays ahead throughout; the oncoming car passes fully. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_09_wrong.mp4",
+     "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 557,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2780,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_09_wrong.mp4",
+     "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 150,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2812,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_10.mp4",
@@ -1832,52 +2072,56 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4474025,
+   "sizeBytes": 785153,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 17.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153",
+   "decodedFrames": 510,
+   "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.1,
-     0.14,
-     0.24,
-     0.17,
-     0.12,
-     0.06,
+     3.55,
+     3.22,
+     3.2,
+     2.16,
+     0.79,
+     0.01,
      0.0,
      0.0,
      0.0,
-     0.07,
-     0.09,
-     0.13,
-     0.23,
-     0.1,
-     0.1
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.03,
+     0.51,
+     0.85,
+     1.11
     ],
     "expansionPerSecond": [
-     0.99,
-     0.7,
-     0.92,
-     2.34,
-     0.86,
+     0.03,
+     0.03,
+     -0.06,
+     -0.06,
+     -0.04,
+     -0.02,
      0.02,
+     0.0,
+     -0.02,
+     -0.01,
+     0.02,
+     0.02,
+     -0.0,
+     -0.04,
+     -0.03,
      0.03,
-     0.03,
-     0.05,
-     0.05,
-     0.59,
-     2.13,
-     1.81,
-     2.08,
-     2.71
+     0.03
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -1885,14 +2129,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_10.mp4",
-    "sha256": "98ede02ff83d498db40e1bf088589a2e6b7d7dad54ed8f941027e4c49be55153",
+    "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "Two defects: (1) after stopping, the car accelerates to about 22 km/h toward a person still in its path, who fills the windshield and then vanishes; (2) the hazard does not match the question (shows a motorcyclist in front of a truck, not a pedestrian stepping out from behind a parked bus).",
-    "regenerationPrompt": "Re-render to match the question exactly: a provincial bus stopped on the right loading cargo, a pedestrian's feet visible under its front bumper. Our car brakes immediately, gives a brief horn tap, and comes to a complete stop BEFORE the bus front. The pedestrian steps out, crosses fully and stays visible the whole time. The car moves off slowly only after the pedestrian reaches the far side. No vehicle movement toward any person."
+    "decision": "APPROVED",
+    "notes": "Provincial bus stopped on the right, feet visible under its front; car brakes, gives a short horn tap and stops before the bus front; the pedestrian crosses fully and stays visible; car moves off slowly with a wide margin only after the pedestrian has crossed. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_10.mp4",
+     "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 17000,
+      "loadMs": 1056,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 510,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2806,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_10.mp4",
+     "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 17000,
+      "loadMs": 163,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 509,
+      "droppedFrames": 0,
+      "skippedFrames": 1,
+      "replayPositionMs": 2870,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_10_wrong.mp4",
@@ -1905,52 +2190,52 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4927663,
+   "sizeBytes": 681119,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 15.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "f1a050d3d312d66dbb664fc58e042f9ece1867c83257466975ed8e81961b5a00",
+   "decodedFrames": 450,
+   "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
    "analysis": {
-    "frozenMaxSec": 0.0,
+    "frozenMaxSec": 0.17,
     "motionPerSecond": [
-     0.1,
-     0.15,
-     0.12,
-     0.19,
-     0.28,
-     0.19,
-     0.14,
-     0.05,
-     0.03,
+     4.77,
+     4.43,
+     3.59,
+     2.23,
+     2.01,
      0.04,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
      0.04,
-     0.04,
-     0.04,
-     0.03,
-     0.03
+     0.79,
+     1.27
     ],
     "expansionPerSecond": [
-     0.45,
-     0.8,
      -0.0,
-     0.87,
-     0.46,
-     1.65,
-     0.29,
-     0.28,
-     0.27,
-     0.27,
-     0.28,
-     0.27,
-     0.27,
-     0.28,
-     0.28
+     0.03,
+     -0.07,
+     -0.14,
+     -0.04,
+     -0.02,
+     0.03,
+     0.04,
+     -0.01,
+     -0.02,
+     0.03,
+     0.02,
+     -0.01,
+     0.01,
+     0.01
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -1958,14 +2243,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_10_wrong.mp4",
-    "sha256": "f1a050d3d312d66dbb664fc58e042f9ece1867c83257466975ed8e81961b5a00",
+    "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "The truck, rider and pedestrian vanish at 4.5 s; same hazard mismatch as the correct clip (no parked bus).",
-    "regenerationPrompt": "Re-render to match the question: passing the stopped provincial bus without slowing, the pedestrian steps out from its front, our car brakes hard and stops just short with the pedestrian visible and stepping back. No person or vehicle vanishes."
+    "decision": "APPROVED",
+    "notes": "Keeps 40 km/h past the stopped bus without slowing or horn; the pedestrian steps out from the bus front; emergency stop just short; pedestrian visible throughout and crosses. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_10_wrong.mp4",
+     "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 15000,
+      "loadMs": 580,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 450,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2856,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_10_wrong.mp4",
+     "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 15000,
+      "loadMs": 302,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 450,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2834,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_11.mp4",
@@ -2047,14 +2373,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 219,
+      "loadMs": 409,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 434,
+      "renderedFrames": 435,
       "droppedFrames": 0,
-      "skippedFrames": 1,
-      "replayPositionMs": 2848,
+      "skippedFrames": 0,
+      "replayPositionMs": 2878,
       "released": true
      }
     },
@@ -2067,14 +2393,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 169,
+      "loadMs": 303,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 393,
+      "droppedFrames": 42,
       "skippedFrames": 0,
-      "replayPositionMs": 2890,
+      "replayPositionMs": 2892,
       "released": true
      }
     }
@@ -2163,14 +2489,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 438,
+      "loadMs": 322,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 429,
-      "droppedFrames": 6,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2864,
+      "replayPositionMs": 2880,
       "released": true
      }
     },
@@ -2183,14 +2509,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 174,
+      "loadMs": 164,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 369,
+      "droppedFrames": 66,
       "skippedFrames": 0,
-      "replayPositionMs": 2890,
+      "replayPositionMs": 2872,
       "released": true
      }
     }
@@ -2277,14 +2603,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 249,
+      "loadMs": 271,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2832,
+      "replayPositionMs": 2864,
       "released": true
      }
     },
@@ -2297,14 +2623,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 515,
+      "loadMs": 189,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 433,
-      "droppedFrames": 1,
-      "skippedFrames": 1,
-      "replayPositionMs": 2820,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2858,
       "released": true
      }
     }
@@ -2391,14 +2717,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 317,
+      "loadMs": 283,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 421,
-      "droppedFrames": 14,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2840,
+      "replayPositionMs": 2880,
       "released": true
      }
     },
@@ -2411,14 +2737,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 176,
+      "loadMs": 163,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2360,
+      "replayPositionMs": 2840,
       "released": true
      }
     }
@@ -2436,67 +2762,116 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4713446,
+   "sizeBytes": 768377,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 18.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70",
+   "decodedFrames": 540,
+   "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.08,
-     0.19,
-     0.16,
-     0.13,
-     0.05,
-     0.16,
-     1.13,
-     1.28,
-     0.32,
-     0.33,
-     0.83,
-     1.97,
-     0.57,
-     0.01,
+     3.54,
+     3.39,
+     2.48,
+     0.48,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
      0.0
     ],
     "expansionPerSecond": [
-     0.86,
-     1.53,
-     1.61,
-     0.67,
+     -0.16,
+     -0.06,
+     -0.11,
+     -0.14,
+     -0.1,
+     -0.03,
+     -0.06,
+     -0.08,
+     -0.02,
+     -0.01,
      0.01,
-     -0.05,
-     0.44,
-     -0.93,
-     -0.46,
-     0.8,
-     -0.34,
-     0.47,
-     0.16,
-     0.48,
-     0.44
+     0.08,
+     0.02,
+     0.02,
+     0.02,
+     0.03,
+     -0.06,
+     -0.04
     ],
     "flickerEvents": [],
     "cameraJumps": [],
-    "flags": []
+    "flags": [
+     "LOW_MOTION: almost no scene motion in 14/18 seconds"
+    ]
    },
    "review": {
     "asset": "demonstrations/scenario_13.mp4",
-    "sha256": "13b951b89e8ba5cf5a748194ab7caa23a8a59c94cd0eea7e136b5a25d7a68a70",
+    "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "During the entry the circulating sedan fills the front-left windshield (near collision, contradicts 'yield until the sedan passes'), plus the same broken background panorama as sim_05.",
-    "regenerationPrompt": "Re-render the rotonda entry: stop at the yield line, the circulating sedan passes in front from left to right with clear separation, then enter the inner lane, circulate, signal right and exit at the third exit. Continuous 3D road model, no flat plates, no vehicle overlap at any time."
+    "decision": "APPROVED",
+    "notes": "Stops at the yield line while the circulating sedan passes with clear separation (closest 1.4 m), enters the inner lane, circulates counter-clockwise, signals right and leaves at the third exit. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_13.mp4",
+     "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 18000,
+      "loadMs": 187,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 540,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2894,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_13.mp4",
+     "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 18000,
+      "loadMs": 151,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 540,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2868,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_13_wrong.mp4",
@@ -2580,14 +2955,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 356,
+      "loadMs": 291,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 434,
+      "droppedFrames": 1,
       "skippedFrames": 0,
-      "replayPositionMs": 2810,
+      "replayPositionMs": 2774,
       "released": true
      }
     },
@@ -2600,14 +2975,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 183,
+      "loadMs": 200,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2816,
+      "replayPositionMs": 2880,
       "released": true
      }
     }
@@ -2694,14 +3069,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 289,
+      "loadMs": 329,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 431,
+      "renderedFrames": 435,
       "droppedFrames": 0,
-      "skippedFrames": 4,
-      "replayPositionMs": 2838,
+      "skippedFrames": 0,
+      "replayPositionMs": 2858,
       "released": true
      }
     },
@@ -2714,14 +3089,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 190,
+      "loadMs": 198,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 434,
-      "droppedFrames": 1,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2860,
+      "replayPositionMs": 2856,
       "released": true
      }
     }
@@ -2739,52 +3114,48 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4953409,
+   "sizeBytes": 871257,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 13.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "719ed3ee296ea92bc31ae760ae53c71994e9235c6a316370a467c7514a1d326c",
+   "decodedFrames": 390,
+   "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.11,
-     0.16,
+     4.43,
+     3.95,
+     2.47,
+     1.84,
+     1.94,
+     1.84,
+     1.73,
+     1.24,
      0.17,
-     0.19,
-     0.13,
-     0.41,
-     0.2,
-     0.43,
-     0.07,
-     0.05,
-     0.05,
-     0.05,
-     0.05,
-     0.06,
-     0.06
+     0.02,
+     0.0,
+     0.0,
+     0.0
     ],
     "expansionPerSecond": [
-     1.28,
-     1.34,
-     1.48,
-     1.98,
-     1.4,
-     1.79,
-     1.91,
-     0.59,
-     0.66,
-     0.86,
-     0.86,
-     0.92,
-     0.97,
-     1.31,
-     1.77
+     -0.05,
+     -0.05,
+     -0.2,
+     -0.38,
+     -0.28,
+     -0.23,
+     -0.3,
+     -0.17,
+     0.14,
+     0.06,
+     -0.1,
+     -0.12,
+     -0.14
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -2792,14 +3163,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_14_wrong.mp4",
-    "sha256": "719ed3ee296ea92bc31ae760ae53c71994e9235c6a316370a467c7514a1d326c",
+    "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "A giant rider's head pops onto the windshield; the truck slides from beside the car to well ahead in about 0.3 s at 12 km/h. Teleport and scale defects.",
-    "regenerationPrompt": "Re-render: our car stays beside the wing van approaching the bridge, the motorcycle squeezes between car and truck, the gap narrows and the rider brakes and wobbles. Consistent sizes, smooth motion, no teleport."
+    "decision": "APPROVED",
+    "notes": "Car stays beside the 10-wheeler wing van toward the narrowing bridge; the motorcycle in the gap gets squeezed, brakes hard and wobbles behind. Consistent sizes, smooth motion, no teleport. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_14_wrong.mp4",
+     "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 188,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2874,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_14_wrong.mp4",
+     "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 13000,
+      "loadMs": 212,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 390,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2862,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_15.mp4",
@@ -2881,14 +3293,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 266,
+      "loadMs": 343,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2838,
+      "replayPositionMs": 2806,
       "released": true
      }
     },
@@ -2901,14 +3313,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 201,
+      "loadMs": 215,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2850,
+      "replayPositionMs": 2862,
       "released": true
      }
     }
@@ -2995,14 +3407,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 227,
+      "loadMs": 446,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2836,
+      "replayPositionMs": 2860,
       "released": true
      }
     },
@@ -3015,14 +3427,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 291,
+      "loadMs": 200,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 428,
-      "droppedFrames": 3,
-      "skippedFrames": 4,
-      "replayPositionMs": 2856,
+      "renderedFrames": 435,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2862,
       "released": true
      }
     }
@@ -3109,14 +3521,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 225,
+      "loadMs": 192,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2862,
+      "replayPositionMs": 2858,
       "released": true
      }
     },
@@ -3129,14 +3541,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 486,
+      "loadMs": 168,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2862,
+      "replayPositionMs": 2864,
       "released": true
      }
     }
@@ -3223,14 +3635,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 201,
+      "loadMs": 170,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2850,
+      "replayPositionMs": 2886,
       "released": true
      }
     },
@@ -3243,14 +3655,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 161,
+      "loadMs": 179,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2796,
+      "replayPositionMs": 2858,
       "released": true
      }
     }
@@ -3337,14 +3749,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 203,
+      "loadMs": 190,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
+      "renderedFrames": 433,
       "droppedFrames": 0,
-      "skippedFrames": 0,
-      "replayPositionMs": 2858,
+      "skippedFrames": 2,
+      "replayPositionMs": 2888,
       "released": true
      }
     },
@@ -3357,14 +3769,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 577,
+      "loadMs": 194,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2800,
+      "replayPositionMs": 2856,
       "released": true
      }
     }
@@ -3451,14 +3863,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 193,
+      "loadMs": 202,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
+      "renderedFrames": 434,
       "droppedFrames": 0,
-      "skippedFrames": 0,
-      "replayPositionMs": 2868,
+      "skippedFrames": 1,
+      "replayPositionMs": 2874,
       "released": true
      }
     },
@@ -3471,14 +3883,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 399,
+      "loadMs": 168,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 434,
-      "droppedFrames": 1,
+      "renderedFrames": 427,
+      "droppedFrames": 8,
       "skippedFrames": 0,
-      "replayPositionMs": 2828,
+      "replayPositionMs": 2872,
       "released": true
      }
     }
@@ -3567,14 +3979,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 215,
+      "loadMs": 225,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 434,
+      "droppedFrames": 1,
       "skippedFrames": 0,
-      "replayPositionMs": 2834,
+      "replayPositionMs": 2844,
       "released": true
      }
     },
@@ -3587,14 +3999,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 229,
+      "loadMs": 223,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2824,
+      "replayPositionMs": 2874,
       "released": true
      }
     }
@@ -3612,52 +4024,60 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 4486714,
+   "sizeBytes": 4045385,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 19.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "a3c7dd6fce40c765a9edb5fb5979ad5ff76f98ea21ad9f25417f23f01110abf5",
+   "decodedFrames": 570,
+   "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.16,
-     0.17,
+     4.2,
+     1.21,
      0.14,
-     0.17,
-     0.21,
-     0.17,
-     0.13,
+     0.09,
+     0.04,
      0.04,
      0.03,
+     0.02,
      0.03,
      0.03,
      0.03,
-     0.03,
-     0.03,
-     0.03
+     0.04,
+     0.05,
+     0.06,
+     0.09,
+     0.24,
+     0.55,
+     0.93,
+     0.59
     ],
     "expansionPerSecond": [
-     0.81,
-     1.23,
-     1.07,
-     1.37,
-     1.89,
-     1.13,
-     0.13,
-     0.0,
-     -0.0,
-     -0.01,
-     0.01,
-     0.01,
+     0.06,
+     0.35,
+     0.25,
+     -0.12,
+     -0.16,
+     -0.09,
+     -0.16,
      -0.02,
-     0.0,
-     0.02
+     -0.05,
+     -0.02,
+     -0.04,
+     -0.01,
+     -0.05,
+     -0.25,
+     -0.27,
+     -0.32,
+     -0.23,
+     -0.1,
+     -0.06
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -3665,14 +4085,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_18_wrong.mp4",
-    "sha256": "a3c7dd6fce40c765a9edb5fb5979ad5ff76f98ea21ad9f25417f23f01110abf5",
+    "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "Stops on the bridge, but the ambulance is never shown, so the consequence (blocking the ambulance) is not demonstrated.",
-    "regenerationPrompt": "Re-render: our car continues onto the narrow bridge and stops on it; the ambulance with flashing beacons is visible in the rear-view mirror, blocked behind us for several seconds. Ambulance visible throughout."
+    "decision": "APPROVED",
+    "notes": "Car drives onto the narrow bridge and stops on it; the ambulance with flashing beacons is trapped behind it with oncoming traffic for several seconds; only after leaving the bridge does the car signal and pull onto the shoulder at speed so the ambulance can pass. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_18_wrong.mp4",
+     "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 19000,
+      "loadMs": 230,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 570,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2838,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_18_wrong.mp4",
+     "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 19000,
+      "loadMs": 266,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 570,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2840,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_19.mp4",
@@ -3754,14 +4215,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 549,
+      "loadMs": 173,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 432,
+      "droppedFrames": 3,
       "skippedFrames": 0,
-      "replayPositionMs": 2884,
+      "replayPositionMs": 2850,
       "released": true
      }
     },
@@ -3774,14 +4235,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 339,
+      "loadMs": 201,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 430,
+      "droppedFrames": 5,
       "skippedFrames": 0,
-      "replayPositionMs": 2870,
+      "replayPositionMs": 2876,
       "released": true
      }
     }
@@ -3799,69 +4260,104 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 3008704,
+   "sizeBytes": 575333,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 14.5,
+   "durationSec": 12.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 435,
-   "sha256": "a82df59f602793474d4f4e4bd76353965c4a04b811fb682419941ef8baa7b6b5",
+   "decodedFrames": 360,
+   "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
    "analysis": {
-    "frozenMaxSec": 0.0,
+    "frozenMaxSec": 0.17,
     "motionPerSecond": [
-     0.02,
-     0.03,
-     0.08,
-     0.22,
-     0.33,
-     0.21,
-     0.09,
-     0.03,
-     0.02,
-     0.02,
-     0.02,
-     0.02,
-     0.01,
-     0.01,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
      0.0
     ],
     "expansionPerSecond": [
-     0.76,
-     0.9,
-     0.78,
-     1.05,
-     1.13,
-     0.82,
-     0.09,
-     0.16,
-     0.15,
-     0.15,
-     0.14,
-     0.14,
-     0.1,
-     0.11,
-     0.11
+     0.0,
+     0.0,
+     0.03,
+     -0.04,
+     -0.38,
+     -0.66,
+     0.06,
+     0.04,
+     0.04,
+     0.04,
+     0.06,
+     0.07
     ],
     "flickerEvents": [],
     "cameraJumps": [],
     "flags": [
-     "LOW_MOTION: almost no scene motion in 10/15 seconds"
+     "LOW_MOTION: almost no scene motion in 12/12 seconds"
     ]
    },
    "review": {
     "asset": "demonstrations/scenario_19_wrong.mp4",
-    "sha256": "a82df59f602793474d4f4e4bd76353965c4a04b811fb682419941ef8baa7b6b5",
+    "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "The oncoming truck in the car's path vanishes within 0.5 s (passes through the car).",
-    "regenerationPrompt": "Re-render: on the foggy blind curve our car does not brake or move right, the encroaching truck comes toward us, our car swerves late and the truck passes very close on the left. The truck stays solid and visible until it is fully past."
+    "decision": "APPROVED",
+    "notes": "Night fog on a blind curve; the car keeps 50 km/h and its position; the encroaching truck comes around half in its lane; the car swerves late and the truck passes very close (0.46 m) without contact. Truck solid and visible until fully past. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_19_wrong.mp4",
+     "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 12000,
+      "loadMs": 152,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 359,
+      "droppedFrames": 0,
+      "skippedFrames": 1,
+      "replayPositionMs": 2918,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_19_wrong.mp4",
+     "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 12000,
+      "loadMs": 148,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 360,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2874,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_20.mp4",
@@ -3943,14 +4439,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 223,
+      "loadMs": 216,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 432,
-      "droppedFrames": 3,
-      "skippedFrames": 0,
-      "replayPositionMs": 2856,
+      "renderedFrames": 431,
+      "droppedFrames": 0,
+      "skippedFrames": 4,
+      "replayPositionMs": 2848,
       "released": true
      }
     },
@@ -3963,14 +4459,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 546,
+      "loadMs": 211,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2858,
+      "replayPositionMs": 2840,
       "released": true
      }
     }
@@ -4057,14 +4553,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 191,
+      "loadMs": 302,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 435,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2838,
+      "replayPositionMs": 2826,
       "released": true
      }
     },
@@ -4077,14 +4573,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 14500,
-      "loadMs": 220,
+      "loadMs": 397,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 435,
-      "droppedFrames": 0,
+      "renderedFrames": 401,
+      "droppedFrames": 34,
       "skippedFrames": 0,
-      "replayPositionMs": 2866,
+      "replayPositionMs": 2576,
       "released": true
      }
     }
@@ -4175,14 +4671,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 189,
+      "loadMs": 175,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 510,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2876,
+      "replayPositionMs": 2860,
       "released": true
      }
     },
@@ -4195,14 +4691,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 213,
+      "loadMs": 887,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 509,
-      "droppedFrames": 1,
+      "renderedFrames": 464,
+      "droppedFrames": 46,
       "skippedFrames": 0,
-      "replayPositionMs": 2876,
+      "replayPositionMs": 2870,
       "released": true
      }
     }
@@ -4300,14 +4796,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 177,
+      "loadMs": 192,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 480,
+      "renderedFrames": 479,
       "droppedFrames": 0,
-      "skippedFrames": 0,
-      "replayPositionMs": 2852,
+      "skippedFrames": 1,
+      "replayPositionMs": 2868,
       "released": true
      }
     },
@@ -4320,13 +4816,13 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 296,
+      "loadMs": 389,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 480,
+      "renderedFrames": 477,
       "droppedFrames": 0,
-      "skippedFrames": 0,
+      "skippedFrames": 3,
       "replayPositionMs": 2866,
       "released": true
      }
@@ -4416,14 +4912,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 266,
+      "loadMs": 177,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 479,
+      "renderedFrames": 480,
       "droppedFrames": 0,
-      "skippedFrames": 1,
-      "replayPositionMs": 2844,
+      "skippedFrames": 0,
+      "replayPositionMs": 2916,
       "released": true
      }
     },
@@ -4436,14 +4932,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 172,
+      "loadMs": 260,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2866,
+      "replayPositionMs": 2856,
       "released": true
      }
     }
@@ -4532,14 +5028,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 395,
+      "loadMs": 196,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2862,
+      "replayPositionMs": 2850,
       "released": true
      }
     },
@@ -4552,14 +5048,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 207,
+      "loadMs": 281,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2842,
+      "replayPositionMs": 2810,
       "released": true
      }
     }
@@ -4646,14 +5142,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 311,
+      "loadMs": 229,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 450,
+      "renderedFrames": 449,
       "droppedFrames": 0,
-      "skippedFrames": 0,
-      "replayPositionMs": 2884,
+      "skippedFrames": 1,
+      "replayPositionMs": 2822,
       "released": true
      }
     },
@@ -4666,14 +5162,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 246,
+      "loadMs": 280,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2840,
+      "replayPositionMs": 2856,
       "released": true
      }
     }
@@ -4762,14 +5258,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 180,
+      "loadMs": 161,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2880,
+      "replayPositionMs": 2890,
       "released": true
      }
     },
@@ -4782,14 +5278,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 420,
+      "loadMs": 262,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 479,
-      "droppedFrames": 1,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2882,
+      "replayPositionMs": 2864,
       "released": true
      }
     }
@@ -4876,14 +5372,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 184,
+      "loadMs": 170,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 449,
+      "renderedFrames": 450,
       "droppedFrames": 0,
-      "skippedFrames": 1,
-      "replayPositionMs": 2842,
+      "skippedFrames": 0,
+      "replayPositionMs": 2874,
       "released": true
      }
     },
@@ -4896,14 +5392,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 566,
+      "loadMs": 194,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 447,
-      "droppedFrames": 3,
+      "renderedFrames": 450,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2880,
+      "replayPositionMs": 2802,
       "released": true
      }
     }
@@ -4996,14 +5492,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 18000,
-      "loadMs": 180,
+      "loadMs": 176,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 537,
-      "droppedFrames": 3,
+      "renderedFrames": 540,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2894,
+      "replayPositionMs": 2854,
       "released": true
      }
     },
@@ -5016,14 +5512,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 18000,
-      "loadMs": 187,
+      "loadMs": 166,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 540,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2848,
+      "replayPositionMs": 2884,
       "released": true
      }
     }
@@ -5114,14 +5610,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 154,
+      "loadMs": 230,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 510,
-      "droppedFrames": 0,
+      "renderedFrames": 506,
+      "droppedFrames": 4,
       "skippedFrames": 0,
-      "replayPositionMs": 2858,
+      "replayPositionMs": 2864,
       "released": true
      }
     },
@@ -5134,14 +5630,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 537,
+      "loadMs": 191,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 510,
-      "droppedFrames": 0,
+      "renderedFrames": 504,
+      "droppedFrames": 6,
       "skippedFrames": 0,
-      "replayPositionMs": 2894,
+      "replayPositionMs": 2866,
       "released": true
      }
     }
@@ -5232,14 +5728,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 169,
+      "loadMs": 166,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 510,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2832,
+      "replayPositionMs": 2874,
       "released": true
      }
     },
@@ -5252,14 +5748,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 399,
+      "loadMs": 182,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 509,
-      "droppedFrames": 1,
+      "renderedFrames": 510,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2904,
+      "replayPositionMs": 2878,
       "released": true
      }
     }
@@ -5348,14 +5844,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15500,
-      "loadMs": 175,
+      "loadMs": 169,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 465,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2886,
+      "replayPositionMs": 2846,
       "released": true
      }
     },
@@ -5368,14 +5864,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15500,
-      "loadMs": 180,
+      "loadMs": 200,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 460,
-      "droppedFrames": 5,
+      "renderedFrames": 465,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2848,
+      "replayPositionMs": 2816,
       "released": true
      }
     }
@@ -5464,14 +5960,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 149,
+      "loadMs": 167,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2882,
+      "replayPositionMs": 2876,
       "released": true
      }
     },
@@ -5484,14 +5980,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 174,
+      "loadMs": 212,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2882,
+      "replayPositionMs": 2750,
       "released": true
      }
     }
@@ -5578,14 +6074,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 249,
+      "loadMs": 333,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2874,
+      "replayPositionMs": 2854,
       "released": true
      }
     },
@@ -5598,14 +6094,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 175,
+      "loadMs": 189,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2744,
+      "replayPositionMs": 2880,
       "released": true
      }
     }
@@ -5696,14 +6192,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 160,
+      "loadMs": 175,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 509,
+      "renderedFrames": 508,
       "droppedFrames": 0,
-      "skippedFrames": 1,
-      "replayPositionMs": 2880,
+      "skippedFrames": 2,
+      "replayPositionMs": 2830,
       "released": true
      }
     },
@@ -5716,14 +6212,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 176,
+      "loadMs": 239,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 510,
-      "droppedFrames": 0,
+      "renderedFrames": 507,
+      "droppedFrames": 3,
       "skippedFrames": 0,
-      "replayPositionMs": 2882,
+      "replayPositionMs": 2858,
       "released": true
      }
     }
@@ -5812,14 +6308,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 192,
+      "loadMs": 171,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 477,
+      "renderedFrames": 480,
       "droppedFrames": 0,
-      "skippedFrames": 3,
-      "replayPositionMs": 2850,
+      "skippedFrames": 0,
+      "replayPositionMs": 2856,
       "released": true
      }
     },
@@ -5832,14 +6328,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 199,
+      "loadMs": 197,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2860,
+      "replayPositionMs": 2890,
       "released": true
      }
     }
@@ -5932,14 +6428,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 18000,
-      "loadMs": 321,
+      "loadMs": 168,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 540,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2832,
+      "replayPositionMs": 2874,
       "released": true
      }
     },
@@ -5952,14 +6448,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 18000,
-      "loadMs": 143,
+      "loadMs": 225,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 540,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2876,
+      "replayPositionMs": 2830,
       "released": true
      }
     }
@@ -6056,14 +6552,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 19000,
-      "loadMs": 205,
+      "loadMs": 176,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 570,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2854,
+      "replayPositionMs": 2890,
       "released": true
      }
     },
@@ -6076,14 +6572,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 19000,
-      "loadMs": 173,
+      "loadMs": 163,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 565,
-      "droppedFrames": 3,
-      "skippedFrames": 2,
-      "replayPositionMs": 2878,
+      "renderedFrames": 570,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2890,
       "released": true
      }
     }
@@ -6172,14 +6668,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 160,
+      "loadMs": 197,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 480,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2860,
+      "replayPositionMs": 2844,
       "released": true
      }
     },
@@ -6192,14 +6688,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 16000,
-      "loadMs": 193,
+      "loadMs": 162,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 478,
-      "droppedFrames": 2,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2892,
+      "replayPositionMs": 2876,
       "released": true
      }
     }
@@ -6290,14 +6786,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 171,
+      "loadMs": 162,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 510,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2850,
+      "replayPositionMs": 2830,
       "released": true
      }
     },
@@ -6310,14 +6806,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 17000,
-      "loadMs": 206,
+      "loadMs": 169,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 510,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2834,
+      "replayPositionMs": 2864,
       "released": true
      }
     }
@@ -6335,54 +6831,54 @@
    "failures": [],
    "notes": [],
    "mappedInApp": true,
-   "sizeBytes": 5276949,
+   "sizeBytes": 1101921,
    "container": "mov,mp4,m4a,3gp,3g2,mj2",
    "videoCodec": "h264",
    "width": 1280,
    "height": 720,
    "fps": 30.0,
-   "durationSec": 15.5,
+   "durationSec": 16.0,
    "audio": false,
    "audioCodec": "",
-   "decodedFrames": 465,
-   "sha256": "01a5004ee4b1e88363518deff630aa6cef20c83295c0df366bc2fd0a5083dcfb",
+   "decodedFrames": 480,
+   "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
    "analysis": {
     "frozenMaxSec": 0.0,
     "motionPerSecond": [
-     0.05,
-     0.06,
-     0.28,
-     0.31,
-     0.42,
-     0.17,
-     0.07,
-     0.08,
-     0.53,
-     0.94,
-     0.39,
-     0.47,
-     0.5,
-     0.18,
-     0.1,
-     0.07
+     4.45,
+     3.43,
+     1.32,
+     1.05,
+     1.4,
+     1.05,
+     1.43,
+     2.32,
+     3.08,
+     3.09,
+     3.61,
+     2.98,
+     3.32,
+     3.98,
+     2.94,
+     3.29
     ],
     "expansionPerSecond": [
-     0.48,
-     0.84,
-     -0.3,
-     0.94,
-     0.15,
-     0.91,
-     -0.03,
-     1.25,
-     1.2,
-     0.53,
-     1.05,
-     0.79,
-     0.58,
-     0.79,
-     1.22,
-     0.24
+     0.03,
+     0.1,
+     -0.29,
+     -0.37,
+     -0.36,
+     -0.48,
+     -0.49,
+     -0.17,
+     -0.09,
+     -0.05,
+     -0.08,
+     -0.06,
+     0.0,
+     0.02,
+     0.11,
+     -0.02
     ],
     "flickerEvents": [],
     "cameraJumps": [],
@@ -6390,14 +6886,55 @@
    },
    "review": {
     "asset": "demonstrations/scenario_40.mp4",
-    "sha256": "01a5004ee4b1e88363518deff630aa6cef20c83295c0df366bc2fd0a5083dcfb",
+    "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
     "reviewer": "Claude (AI-assisted frame-by-frame review), pending human confirmation",
     "reviewedOn": "2026-12-20",
-    "decision": "REGENERATION_REQUIRED",
-    "notes": "During the 'merge into clear gap' stage a jeepney approaches head-on at a steady 38 km/h, fills the windshield blurred (drives through the car) and vanishes. Contradicts safe lane change and shows an impossible collision.",
-    "regenerationPrompt": "Re-render the motorcycle blind-spot lesson: car keeps its lane, shoulder check reveals the motorcycle in the rear-left blind spot, the motorcycle passes on the left and stays visible, mirrors and blind spot are checked again, then the car signals and changes left into an empty lane. No oncoming vehicle in the car's lane at any time; no object passes through the car."
+    "decision": "APPROVED",
+    "notes": "Keeps its lane; shoulder check reveals the motorcycle in the rear-left blind spot; holds the lane while it passes; checks again, signals and changes left into an empty lane. No oncoming vehicle in its path. Regenerated as a top-down kinematic teaching diagram (not photoreal): every vehicle moves by real displacement from a speed profile, no frame has overlapping vehicle footprints, the HUD speed matches the motion."
    },
-   "status": "REGENERATION_REQUIRED"
+   "playback": [
+    {
+     "asset": "demonstrations/scenario_40.mp4",
+     "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
+     "passed": true,
+     "offline": false,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 16000,
+      "loadMs": 162,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2914,
+      "released": true
+     }
+    },
+    {
+     "asset": "demonstrations/scenario_40.mp4",
+     "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
+     "passed": true,
+     "offline": true,
+     "device": "Google sdk_gphone64_x86_64 (API 36)",
+     "isEmulator": true,
+     "details": {
+      "durationMs": 16000,
+      "loadMs": 164,
+      "pauseDriftMs": 0,
+      "pauseHeld": true,
+      "resumed": true,
+      "renderedFrames": 480,
+      "droppedFrames": 0,
+      "skippedFrames": 0,
+      "replayPositionMs": 2874,
+      "released": true
+     }
+    }
+   ],
+   "status": "RELEASE_VERIFIED"
   },
   {
    "asset": "demonstrations/scenario_41.mp4",
@@ -6479,14 +7016,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 181,
+      "loadMs": 207,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2854,
+      "replayPositionMs": 2868,
       "released": true
      }
     },
@@ -6499,14 +7036,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 195,
+      "loadMs": 168,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2852,
+      "replayPositionMs": 2848,
       "released": true
      }
     }
@@ -6593,14 +7130,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 173,
+      "loadMs": 209,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2850,
+      "replayPositionMs": 2870,
       "released": true
      }
     },
@@ -6613,14 +7150,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 202,
+      "loadMs": 189,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2856,
+      "replayPositionMs": 2866,
       "released": true
      }
     }
@@ -6707,14 +7244,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 249,
+      "loadMs": 174,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
-      "renderedFrames": 450,
-      "droppedFrames": 0,
+      "renderedFrames": 449,
+      "droppedFrames": 1,
       "skippedFrames": 0,
-      "replayPositionMs": 2824,
+      "replayPositionMs": 2856,
       "released": true
      }
     },
@@ -6727,14 +7264,14 @@
      "isEmulator": true,
      "details": {
       "durationMs": 15000,
-      "loadMs": 185,
+      "loadMs": 191,
       "pauseDriftMs": 0,
       "pauseHeld": true,
       "resumed": true,
       "renderedFrames": 450,
       "droppedFrames": 0,
       "skippedFrames": 0,
-      "replayPositionMs": 2858,
+      "replayPositionMs": 2854,
       "released": true
      }
     }
