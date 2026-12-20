@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -177,7 +178,7 @@ fun MyProgressScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(8.dp)
-                                .clip(RoundedCornerShape(4.dp)),
+                                .clip(AppShapeTokens.RadiusXs),
                             color = BadgeGold,
                             trackColor = MaterialTheme.colorScheme.surfaceVariant,
                             strokeCap = StrokeCap.Round
@@ -261,7 +262,7 @@ fun MyProgressScreen(
                             )
                         }
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = EmeraldGreen.copy(alpha = 0.15f)
                         ) {
                             Text(
@@ -280,7 +281,7 @@ fun MyProgressScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp)),
+                            .clip(AppShapeTokens.RadiusXs),
                         color = EmeraldGreen,
                         trackColor = MaterialTheme.colorScheme.surfaceVariant
                     )

@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.Manifest
+import com.example.gamifiedroadsafetyawareness.ui.theme.LocalResponsiveWindow
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import android.app.Activity
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -192,26 +194,31 @@ fun IdVerificationScreen(
             handlePhoto(GmsDocumentScanningResult.fromActivityResultIntent(result.data)?.pages?.firstOrNull()?.imageUri)
         }
     }
-    val scanner = remember {
-        GmsDocumentScanning.getClient(
-            GmsDocumentScannerOptions.Builder()
-                .setGalleryImportAllowed(true)
-                .setPageLimit(1)
-                .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
-                .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
-                .build()
-        )
-    }
+    // Created on first use, not when the screen opens: if ML Kit or Google Play services is not
+    // ready, the learner can still pick a photo instead of the screen failing.
+    val scanner = remember { lazy {
+        runCatching {
+            GmsDocumentScanning.getClient(
+                GmsDocumentScannerOptions.Builder()
+                    .setGalleryImportAllowed(true)
+                    .setPageLimit(1)
+                    .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+                    .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+                    .build()
+            )
+        }.getOrNull()
+    } }
 
     fun capture(side: DocSide) {
         pendingSide = side
         val activity = context as? Activity ?: generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
             .filterIsInstance<Activity>().firstOrNull()
-        if (activity == null) {
+        val client = scanner.value
+        if (activity == null || client == null) {
             galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             return
         }
-        scanner.getStartScanIntent(activity)
+        client.getStartScanIntent(activity)
             .addOnSuccessListener { scannerLauncher.launch(IntentSenderRequest.Builder(it).build()) }
             .addOnFailureListener {
                 // Scanner needs Google Play services; fall back to picking a photo.
@@ -254,7 +261,7 @@ fun IdVerificationScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(horizontal = LocalResponsiveWindow.current.horizontalPadding, vertical = LocalResponsiveWindow.current.verticalPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
@@ -281,7 +288,7 @@ fun IdVerificationScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(AppShapeTokens.RadiusMd)
                     .background(MaterialTheme.colorScheme.errorContainer)
                     .padding(12.dp)
                     .semantics { liveRegion = LiveRegionMode.Polite }
@@ -514,8 +521,8 @@ private fun DocTypeOption(type: IdDocType, icon: ImageVector, hint: String, sele
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 64.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .border(if (selected) 2.dp else 1.dp, border, RoundedCornerShape(14.dp))
+            .clip(AppShapeTokens.RadiusMd)
+            .border(if (selected) 2.dp else 1.dp, border, AppShapeTokens.RadiusMd)
             .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface)
             .selectable(selected = selected, onClick = { onSelect(type) }, role = Role.RadioButton)
             .padding(14.dp)
@@ -564,7 +571,7 @@ private fun PhotoSlot(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(max = 220.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .clip(AppShapeTokens.RadiusMd)
                     )
                     val q = photo.quality
                     if (q.blocking.isEmpty() && q.warnings.isEmpty()) {

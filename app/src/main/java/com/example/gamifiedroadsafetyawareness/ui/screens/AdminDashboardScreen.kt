@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -306,7 +308,7 @@ fun AdminDashboardScreen(
             Spacer(modifier = Modifier.height(Dimens.spacingMedium))
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(18.dp),
+                shape = AppShapeTokens.RadiusLg,
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f)),
                 shadowElevation = 3.dp
@@ -340,7 +342,7 @@ fun AdminDashboardScreen(
                                 color = MaterialTheme.colorScheme.onSurface,
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 20.sp
+                                    fontSize = AppFontSize.headline
                                 )
                             )
                             Spacer(modifier = Modifier.height(4.dp))
@@ -351,7 +353,7 @@ fun AdminDashboardScreen(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = EmeraldGreen.copy(alpha = 0.12f),
                                 border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.4f))
                             ) {
@@ -370,7 +372,7 @@ fun AdminDashboardScreen(
                                         text = if (isFirebaseAuthConnected) "SYSTEM OPERATIONAL • LIVE SYNC ACTIVE" else "SYSTEM OPERATIONAL • LOCAL DATABASE",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 10.sp
+                                            fontSize = AppFontSize.micro
                                         ),
                                         color = EmeraldGreen
                                     )
@@ -416,7 +418,7 @@ fun AdminDashboardScreen(
                 if (metricsLoadError != null) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         color = TrafficRed.copy(alpha = 0.08f),
                         border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.25f))
                     ) {
@@ -499,10 +501,11 @@ fun AdminDashboardScreen(
                     Text(
                         text = "RECENT USER ACTIVITY",
                         style = AppTypeScale.eyebrowLabel,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp)
                     )
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -515,7 +518,7 @@ fun AdminDashboardScreen(
                                 role = Role.Button,
                                 onClickLabel = "View Quiz Review",
                                 onClick = onReviewAnswers
-                            )
+                            ).padding(vertical = 12.dp, horizontal = 4.dp)
                         )
                         Text(
                             text = "View All Activity",
@@ -527,7 +530,7 @@ fun AdminDashboardScreen(
                                 role = Role.Button,
                                 onClickLabel = "View All Activity",
                                 onClick = onNavigateToAudit
-                            )
+                            ).padding(vertical = 12.dp, horizontal = 4.dp)
                         )
                     }
                 }
@@ -599,7 +602,7 @@ fun AdminDashboardScreen(
                         Spacer(modifier = Modifier.height(Dimens.spacingSmall))
                         Text(
                             text = "⚡ Real-time activity synchronized from Room SQLite and Firestore",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                         )
                     }
@@ -626,7 +629,7 @@ fun AdminDashboardScreen(
                         listOf("7D", "30D", "All").forEachIndexed { index, label ->
                             val isSelected = selectedTimeFilter == index
                             Surface(
-                                shape = RoundedCornerShape(6.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = if (isSelected) NavyPrimary else MaterialTheme.colorScheme.surfaceVariant,
                                 border = BorderStroke(
                                     1.dp,
@@ -638,7 +641,7 @@ fun AdminDashboardScreen(
                                     text = label,
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                        fontSize = 10.sp
+                                        fontSize = AppFontSize.micro
                                     ),
                                     color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -659,7 +662,7 @@ fun AdminDashboardScreen(
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
                                     text = filteredAttemptsCount.toString(),
-                                    style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+                                    style = AppTypeScale.statValue.copy(fontSize = AppFontSize.titleLarge),
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
@@ -677,7 +680,7 @@ fun AdminDashboardScreen(
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
                                     text = "$filteredAvgScore%",
-                                    style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+                                    style = AppTypeScale.statValue.copy(fontSize = AppFontSize.titleLarge),
                                     color = if (filteredAvgScore >= 75) EmeraldGreen else AmberYellow
                                 )
                                 Text(
@@ -695,7 +698,7 @@ fun AdminDashboardScreen(
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text(
                                     text = "$filteredPassedCount / $filteredFailedCount",
-                                    style = AppTypeScale.statValue.copy(fontSize = 18.sp),
+                                    style = AppTypeScale.statValue.copy(fontSize = AppFontSize.titleLarge),
                                     color = BadgeGold
                                 )
                                 Text(
@@ -732,7 +735,7 @@ fun AdminDashboardScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .height(8.dp)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(AppShapeTokens.RadiusXs)
                                 ) {
                                     if (passRatio > 0f) {
                                         Box(
@@ -809,7 +812,7 @@ fun AdminDashboardScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 learnersNeedingAttention.forEach { item ->
                                     Surface(
-                                        shape = RoundedCornerShape(8.dp),
+                                        shape = AppShapeTokens.RadiusSm,
                                         color = TrafficRed.copy(alpha = 0.06f),
                                         border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.2f)),
                                         modifier = Modifier.fillMaxWidth()
@@ -988,7 +991,7 @@ fun AdminDashboardScreen(
                         // Cloud Monitor Navigation Card
                         Surface(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
+                            shape = AppShapeTokens.RadiusMd,
                             color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
                             onClick = onNavigateToCloudMonitor
@@ -1018,7 +1021,7 @@ fun AdminDashboardScreen(
                                         )
                                         Text(
                                             text = "Live telemetry, active device presence & sync logs",
-                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     }
@@ -1099,13 +1102,13 @@ private fun KpiCard(
                     text = value,
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 22.sp
+                        fontSize = AppFontSize.display
                     ),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = subtitle,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -1138,7 +1141,7 @@ private fun AdminActivityRow(
     }
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
         shadowElevation = 1.dp,
@@ -1181,20 +1184,20 @@ private fun AdminActivityRow(
                             text = userName,
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp
+                                fontSize = AppFontSize.body
                             ),
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
                             text = "@$userId",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = resultColor.copy(alpha = 0.12f),
                     border = BorderStroke(1.dp, resultColor.copy(alpha = 0.4f))
                 ) {
@@ -1213,7 +1216,7 @@ private fun AdminActivityRow(
                             text = if (passed) "PASSED" else "FAILED",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp,
+                                fontSize = AppFontSize.micro,
                                 letterSpacing = 0.4.sp
                             ),
                             color = resultColor
@@ -1229,7 +1232,7 @@ private fun AdminActivityRow(
                 text = activityTitle,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 13.sp
+                    fontSize = AppFontSize.bodySmall
                 ),
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -1244,7 +1247,7 @@ private fun AdminActivityRow(
                     text = "Score: $correctCount/$totalQuestions ($scorePercent%) • ${durationSeconds}s",
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Medium,
-                        fontSize = 11.sp
+                        fontSize = AppFontSize.caption
                     ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -1261,7 +1264,7 @@ private fun AdminActivityRow(
                     )
                     Text(
                         text = formattedDateTime,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -1316,7 +1319,7 @@ internal fun AdminManagementCard(
 
             Text(
                 text = description,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.caption),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -1336,7 +1339,7 @@ private fun SystemHealthPill(
     val statusColor = if (isHealthy) EmeraldGreen else AmberYellow
 
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)),
         modifier = modifier
@@ -1355,12 +1358,12 @@ private fun SystemHealthPill(
             Column {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 11.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = AppFontSize.caption),
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
                     text = status,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = AppFontSize.micro),
                     color = statusColor
                 )
             }

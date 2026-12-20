@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import android.content.Context
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -406,7 +408,7 @@ fun DrivingDemoPlayer(
                 ) {
                     // Badge: Proper Maneuver
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = EmeraldGreen.copy(alpha = 0.9f)
                     ) {
                         Row(
@@ -424,7 +426,7 @@ fun DrivingDemoPlayer(
                                 text = if (isFilipino) "Tamang Kilos • Yugto $activeStageIndex/${demo.stages.size}" else "Proper Action • Stage $activeStageIndex/${demo.stages.size}",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
-                                    fontSize = 10.sp
+                                    fontSize = AppFontSize.micro
                                 ),
                                 color = PureWhite
                             )
@@ -438,7 +440,7 @@ fun DrivingDemoPlayer(
                     ) {
                         // Language Toggle
                         Surface(
-                            shape = RoundedCornerShape(4.dp),
+                            shape = AppShapeTokens.RadiusXs,
                             color = Color.Black.copy(alpha = 0.5f),
                             border = BorderStroke(1.dp, PureWhite.copy(alpha = 0.3f)),
                             modifier = Modifier.clickable { isFilipino = !isFilipino }
@@ -447,14 +449,14 @@ fun DrivingDemoPlayer(
                                 text = if (isFilipino) "FIL" else "EN",
                                 color = DemoGoldLight,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp,
+                                fontSize = AppFontSize.caption,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
 
                         // Playback Speed Toggle
                         Surface(
-                            shape = RoundedCornerShape(4.dp),
+                            shape = AppShapeTokens.RadiusXs,
                             color = Color.Black.copy(alpha = 0.5f),
                             border = BorderStroke(1.dp, PureWhite.copy(alpha = 0.3f)),
                             modifier = Modifier.clickable {
@@ -469,7 +471,7 @@ fun DrivingDemoPlayer(
                                 text = "${playbackSpeed}x",
                                 color = PureWhite,
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp,
+                                fontSize = AppFontSize.caption,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
                         }
@@ -518,7 +520,7 @@ fun DrivingDemoPlayer(
                             text = activeCaption,
                             style = MaterialTheme.typography.bodySmall.copy(
                                 fontWeight = FontWeight.Medium,
-                                fontSize = 11.5.sp,
+                                fontSize = AppFontSize.label,
                                 color = PureWhite
                             ),
                             textAlign = TextAlign.Center,
@@ -622,7 +624,7 @@ fun DrivingDemoPlayer(
                                 Text(
                                     text = String.format(java.util.Locale.US, "%02d:%02d / %02d:%02d", curSec / 60, curSec % 60, totSec / 60, totSec % 60),
                                     style = MaterialTheme.typography.labelSmall.copy(
-                                        fontSize = 11.sp,
+                                        fontSize = AppFontSize.caption,
                                         color = PureWhite.copy(alpha = 0.85f)
                                     )
                                 )
@@ -632,7 +634,7 @@ fun DrivingDemoPlayer(
                             Text(
                                 text = demo.legalReference.take(28) + if (demo.legalReference.length > 28) "..." else "",
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 10.sp,
+                                    fontSize = AppFontSize.micro,
                                     color = DemoGoldLight.copy(alpha = 0.85f),
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -652,7 +654,7 @@ fun DrivingDemoPlayer(
 
         // Synchronized Educational Caption Bar Below Viewport
         Surface(
-            shape = RoundedCornerShape(10.dp),
+            shape = AppShapeTokens.RadiusMd,
             color = DemoNavyDark,
             border = BorderStroke(1.dp, EmeraldGreen.copy(alpha = 0.45f)),
             modifier = Modifier.fillMaxWidth()
@@ -661,7 +663,7 @@ fun DrivingDemoPlayer(
                 text = activeCaption,
                 style = MaterialTheme.typography.bodySmall.copy(
                     fontWeight = FontWeight.Medium,
-                    fontSize = 11.5.sp,
+                    fontSize = AppFontSize.label,
                     color = PureWhite,
                     lineHeight = 15.5.sp
                 ),
@@ -684,7 +686,7 @@ fun DrivingDemoPlayer(
             demo.stages.forEach { stage ->
                 val isActive = stage.stageNumber == activeStageIndex
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = if (isActive) EmeraldGreen.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                     border = BorderStroke(
                         width = if (isActive) 1.5.dp else 1.dp,
@@ -692,7 +694,7 @@ fun DrivingDemoPlayer(
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(AppShapeTokens.RadiusSm)
                         .clickable {
                             exoPlayer?.seekTo(stage.startMs)
                             exoPlayer?.play()
@@ -706,14 +708,14 @@ fun DrivingDemoPlayer(
                             text = if (isFilipino) "Yugto ${stage.stageNumber}" else "Stage ${stage.stageNumber}",
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = FontWeight.Bold,
-                                fontSize = 10.sp
+                                fontSize = AppFontSize.micro
                             ),
                             color = if (isActive) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
                             text = if (isFilipino) stage.titleFil else stage.titleEn,
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 9.sp,
+                                fontSize = AppFontSize.micro,
                                 fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal
                             ),
                             color = if (isActive) EmeraldGreen else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),

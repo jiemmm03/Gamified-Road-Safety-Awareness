@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -108,8 +110,8 @@ fun AppNavigationDrawer(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(elevation = 3.dp, shape = RoundedCornerShape(16.dp)),
-                shape = RoundedCornerShape(16.dp),
+                    .shadow(elevation = 3.dp, shape = AppShapeTokens.RadiusLg),
+                shape = AppShapeTokens.RadiusLg,
                 color = NavyPrimary,
                 border = BorderStroke(1.dp, BadgeGold.copy(alpha = 0.4f))
             ) {
@@ -140,7 +142,7 @@ fun AppNavigationDrawer(
                                     contentDescription = "RoadSafe AI Official Logo",
                                     modifier = Modifier
                                         .size(38.dp)
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(AppShapeTokens.RadiusSm)
                                 )
 
                                 Column(modifier = Modifier.weight(1f)) {
@@ -148,7 +150,7 @@ fun AppNavigationDrawer(
                                         text = "RoadSafe AI",
                                         style = MaterialTheme.typography.titleMedium.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 16.sp,
+                                            fontSize = AppFontSize.title,
                                             letterSpacing = 0.3.sp
                                         ),
                                         color = PureWhite,
@@ -157,7 +159,7 @@ fun AppNavigationDrawer(
                                     )
                                     Text(
                                         text = "Municipality of Dagami, Leyte",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                        style = MaterialTheme.typography.labelSmall,
                                         color = PureWhite.copy(alpha = 0.8f),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
@@ -229,7 +231,7 @@ fun AppNavigationDrawer(
                                     text = displayName.ifBlank { if (currentUserRole == UserRole.SUPER_ADMIN) "Super Administrator" else "Administrator" },
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 14.sp
+                                        fontSize = AppFontSize.body
                                     ),
                                     color = PureWhite,
                                     maxLines = 1,
@@ -237,7 +239,7 @@ fun AppNavigationDrawer(
                                 )
                                 Text(
                                     text = if (username.isNotBlank()) "@$username" else if (currentUserRole == UserRole.SUPER_ADMIN) "@superadmin" else "@admin",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                    style = MaterialTheme.typography.labelSmall,
                                     color = PureWhite.copy(alpha = 0.7f),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
@@ -250,7 +252,7 @@ fun AppNavigationDrawer(
                                 verticalArrangement = Arrangement.spacedBy(3.dp)
                             ) {
                                 Surface(
-                                    shape = RoundedCornerShape(8.dp),
+                                    shape = AppShapeTokens.RadiusSm,
                                     color = if (currentUserRole == UserRole.SUPER_ADMIN) Color(0xFF6B21A8).copy(alpha = 0.5f)
                                     else if (currentUserRole == UserRole.ADMIN) BadgeGold.copy(alpha = 0.25f)
                                     else PoliceBlue.copy(alpha = 0.5f),
@@ -267,7 +269,7 @@ fun AppNavigationDrawer(
                                         else "LEARNER",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.Bold,
-                                            fontSize = 9.sp,
+                                            fontSize = AppFontSize.micro,
                                             letterSpacing = 0.5.sp
                                         ),
                                         color = if (currentUserRole.isAdminRole) BadgeGold else PureWhite,
@@ -276,14 +278,14 @@ fun AppNavigationDrawer(
                                 }
 
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = AppShapeTokens.RadiusSm,
                                     color = EmeraldGreen.copy(alpha = 0.2f)
                                 ) {
                                     Text(
                                         text = "● Active",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.SemiBold,
-                                            fontSize = 9.sp
+                                            fontSize = AppFontSize.micro
                                         ),
                                         color = EmeraldGreen,
                                         modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
@@ -587,7 +589,7 @@ fun AppNavigationDrawer(
                 // ────────────────────────────────────────────────────────────────
                 Surface(
                     onClick = { showSignOutConfirm = true },
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     color = TrafficRed.copy(alpha = 0.08f),
                     border = BorderStroke(1.dp, TrafficRed.copy(alpha = 0.3f)),
                     modifier = Modifier
@@ -606,7 +608,7 @@ fun AppNavigationDrawer(
                             Box(
                                 modifier = Modifier
                                     .size(32.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(AppShapeTokens.RadiusSm)
                                     .background(TrafficRed.copy(alpha = 0.15f)),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -622,7 +624,7 @@ fun AppNavigationDrawer(
                                     text = "Logout",
                                     style = MaterialTheme.typography.titleSmall.copy(
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 14.sp
+                                        fontSize = AppFontSize.body
                                     ),
                                     color = TrafficRed
                                 )
@@ -778,7 +780,7 @@ private fun SidebarSectionHeader(title: String) {
         style = MaterialTheme.typography.labelSmall.copy(
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp,
-            fontSize = 11.sp
+            fontSize = AppFontSize.caption
         ),
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -807,7 +809,7 @@ private fun SidebarMenuItem(
 
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = backgroundColor,
         border = if (isActive) {
             BorderStroke(1.dp, PoliceBlue.copy(alpha = 0.4f))
@@ -833,7 +835,7 @@ private fun SidebarMenuItem(
                 Box(
                     modifier = Modifier
                         .size(34.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(AppShapeTokens.RadiusSm)
                         .background(
                             if (isActive) PoliceBlue.copy(alpha = 0.2f)
                             else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
@@ -853,7 +855,7 @@ private fun SidebarMenuItem(
                         text = label,
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 14.sp
+                            fontSize = AppFontSize.body
                         ),
                         color = contentColor,
                         maxLines = 1,
@@ -861,7 +863,7 @@ private fun SidebarMenuItem(
                     )
                     Text(
                         text = subtitle,
-                        style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

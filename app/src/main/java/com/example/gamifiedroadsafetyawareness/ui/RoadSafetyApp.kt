@@ -30,6 +30,8 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -771,7 +773,12 @@ private fun RoadSafetyAuthenticatedHost(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(scaffoldPadding),
+                .padding(scaffoldPadding)
+                // One keyboard rule for every screen: lift content above the on-screen keyboard,
+                // minus the bottom bar space already reserved. Screens that also call imePadding()
+                // get nothing extra, because the insets are consumed here.
+                .consumeWindowInsets(scaffoldPadding)
+                .imePadding(),
             color = MaterialTheme.colorScheme.background
         ) {
             Row(modifier = Modifier.fillMaxSize()) {
@@ -794,35 +801,35 @@ private fun RoadSafetyAuthenticatedHost(
                             selected = currentScreen == Screen.Dashboard,
                             onClick = { navigateToTab(Screen.Dashboard) },
                             icon = { Icon(Icons.Rounded.Home, contentDescription = "Home") },
-                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            label = { Text("Home", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                             colors = railColors
                         )
                         NavigationRailItem(
                             selected = currentScreen == Screen.Assessment,
                             onClick = { navigateToTab(Screen.Assessment) },
                             icon = { Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = "Modules") },
-                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            label = { Text("Modules", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                             colors = railColors
                         )
                         NavigationRailItem(
                             selected = currentScreen == Screen.Simulation || currentScreen == Screen.QuizTaking,
                             onClick = { navigateTo(Screen.Simulation) },
                             icon = { Icon(Icons.Rounded.Quiz, contentDescription = "Quiz") },
-                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            label = { Text("Quiz", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                             colors = railColors
                         )
                         NavigationRailItem(
                             selected = currentScreen == Screen.Gamification,
                             onClick = { navigateToTab(Screen.Gamification) },
                             icon = { Icon(Icons.AutoMirrored.Rounded.TrendingUp, contentDescription = "Progress") },
-                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            label = { Text("Progress", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                             colors = railColors
                         )
                         NavigationRailItem(
                             selected = currentScreen == Screen.Profile,
                             onClick = { navigateToTab(Screen.Profile) },
                             icon = { Icon(Icons.Rounded.Person, contentDescription = "Profile") },
-                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false) },
+                            label = { Text("Profile", style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) },
                             colors = railColors
                         )
                         Spacer(modifier = Modifier.weight(1f))

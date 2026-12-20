@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.app.Activity
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import android.content.Context
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
@@ -385,7 +387,7 @@ fun RoadSafeSplashScreen(
                             text = stringResource(R.string.splash_loading_message),
                             fontFamily = Inter,
                             fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
+                            fontSize = AppFontSize.body,
                             color = SplashSoftGray,
                             textAlign = TextAlign.Center
                         )
@@ -404,7 +406,7 @@ fun RoadSafeSplashScreen(
                                 text = label,
                                 fontFamily = Inter,
                                 fontWeight = FontWeight.Normal,
-                                fontSize = 12.sp,
+                                fontSize = AppFontSize.label,
                                 color = SplashSoftGray.copy(alpha = 0.72f),
                                 textAlign = TextAlign.Center
                             )
@@ -660,7 +662,7 @@ private fun StartupErrorCard(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = AppShapeTokens.RadiusLg,
         color = SplashPrimaryNavy.copy(alpha = 0.94f),
         border = BorderStroke(1.dp, SplashPrimaryGold.copy(alpha = 0.45f))
     ) {
@@ -696,7 +698,7 @@ private fun StartupErrorCard(
                     containerColor = SplashPrimaryGold,
                     contentColor = SplashDeepNavy
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = AppShapeTokens.RadiusMd,
                 contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
                 modifier = Modifier.heightIn(min = 48.dp)
             ) {

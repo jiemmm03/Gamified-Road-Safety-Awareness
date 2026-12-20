@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -222,7 +224,7 @@ private fun ScenarioKpiPill(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = if (isSelected) color.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
         border = BorderStroke(1.dp, if (isSelected) color else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
         modifier = modifier.clickable { onClick() }
@@ -238,7 +240,7 @@ private fun ScenarioKpiPill(
             )
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -277,7 +279,7 @@ private fun ScenarioAdminCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = diffColor.copy(alpha = 0.12f),
                         border = BorderStroke(1.dp, diffColor.copy(alpha = 0.35f))
                     ) {
@@ -290,13 +292,13 @@ private fun ScenarioAdminCard(
                     }
 
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = MaterialTheme.colorScheme.surfaceVariant,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
                     ) {
                         Text(
                             text = scenario.weather,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
@@ -323,7 +325,7 @@ private fun ScenarioAdminCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("3D Demo", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text("3D Demo", fontSize = AppFontSize.label, fontWeight = FontWeight.Bold)
                     }
 
                     FilledTonalButton(
@@ -341,7 +343,7 @@ private fun ScenarioAdminCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Test", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text("Test", fontSize = AppFontSize.label, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -373,7 +375,7 @@ private fun ScenarioAdminCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = if (isDemoActive) EmeraldGreen.copy(alpha = 0.08f) else TrafficRed.copy(alpha = 0.08f),
                     border = BorderStroke(1.dp, if (isDemoActive) EmeraldGreen.copy(alpha = 0.3f) else TrafficRed.copy(alpha = 0.3f)),
                     modifier = Modifier.fillMaxWidth()
@@ -400,7 +402,7 @@ private fun ScenarioAdminCard(
                             )
                             Text(
                                 text = "• ${demo.viewCount} views",
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -424,7 +426,7 @@ private fun ScenarioAdminCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = TrafficRed.copy(alpha = 0.08f),
                     modifier = Modifier.weight(1f)
                 ) {
@@ -434,12 +436,12 @@ private fun ScenarioAdminCard(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(Icons.Rounded.Speed, contentDescription = null, tint = TrafficRed, modifier = Modifier.size(14.dp))
-                        Text(scenario.roadGripReduction, fontSize = 10.sp, fontWeight = FontWeight.Medium, color = TrafficRed)
+                        Text(scenario.roadGripReduction, fontSize = AppFontSize.micro, fontWeight = FontWeight.Medium, color = TrafficRed)
                     }
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = BadgeGold.copy(alpha = 0.12f),
                     modifier = Modifier.weight(1f)
                 ) {
@@ -449,7 +451,7 @@ private fun ScenarioAdminCard(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(Icons.Rounded.Timer, contentDescription = null, tint = BadgeGold, modifier = Modifier.size(14.dp))
-                        Text("${scenario.timeLimitSeconds}s Decision Window", fontSize = 10.sp, fontWeight = FontWeight.Medium, color = BadgeGold)
+                        Text("${scenario.timeLimitSeconds}s Decision Window", fontSize = AppFontSize.micro, fontWeight = FontWeight.Medium, color = BadgeGold)
                     }
                 }
             }
@@ -487,7 +489,7 @@ private fun ScenarioAdminCard(
                     scenario.options.forEach { opt ->
                         val isSafe = opt.isCorrect
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = if (isSafe) EmeraldGreen.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                             border = BorderStroke(1.dp, if (isSafe) EmeraldGreen.copy(alpha = 0.4f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f)),
                             modifier = Modifier.fillMaxWidth()
@@ -504,12 +506,12 @@ private fun ScenarioAdminCard(
                                         color = if (isSafe) EmeraldGreen else MaterialTheme.colorScheme.onSurface
                                     )
                                     Surface(
-                                        shape = RoundedCornerShape(4.dp),
+                                        shape = AppShapeTokens.RadiusXs,
                                         color = if (isSafe) EmeraldGreen.copy(alpha = 0.15f) else TrafficRed.copy(alpha = 0.15f)
                                     ) {
                                         Text(
                                             text = opt.riskLevel,
-                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, fontWeight = FontWeight.Bold),
+                                            style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro, fontWeight = FontWeight.Bold),
                                             color = if (isSafe) EmeraldGreen else TrafficRed,
                                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                                         )

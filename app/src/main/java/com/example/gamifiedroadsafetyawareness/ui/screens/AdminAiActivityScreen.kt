@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -233,7 +235,7 @@ fun AdminAiActivityScreen(
         val entry = selectedEntryForInspect!!
         Dialog(onDismissRequest = { selectedEntryForInspect = null }) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = AppShapeTokens.RadiusLg,
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .widthIn(max = 560.dp)
@@ -283,7 +285,7 @@ fun AdminAiActivityScreen(
                             Text("Driver Question Prompt", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(modifier = Modifier.height(4.dp))
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -295,7 +297,7 @@ fun AdminAiActivityScreen(
                             Text("RoadSafe AI Coach Response", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(modifier = Modifier.height(4.dp))
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = NavyPrimary.copy(alpha = 0.08f),
                                 border = BorderStroke(1.dp, NavyPrimary.copy(alpha = 0.2f)),
                                 modifier = Modifier.fillMaxWidth()
@@ -308,7 +310,7 @@ fun AdminAiActivityScreen(
                             Text("Interaction Metadata", style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Spacer(modifier = Modifier.height(4.dp))
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -346,7 +348,7 @@ private fun AiKpiPill(
     modifier: Modifier = Modifier
 ) {
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = AppShapeTokens.RadiusMd,
         color = if (isSelected) color.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
         border = BorderStroke(1.dp, if (isSelected) color else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
         modifier = modifier.clickable { onClick() }
@@ -362,7 +364,7 @@ private fun AiKpiPill(
             )
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -410,13 +412,13 @@ private fun AiInteractionCard(
                     )
 
                     Surface(
-                        shape = RoundedCornerShape(4.dp),
+                        shape = AppShapeTokens.RadiusXs,
                         color = if (isFil) BadgeGold.copy(alpha = 0.15f) else InfoBlue.copy(alpha = 0.15f),
                         border = BorderStroke(1.dp, if (isFil) BadgeGold.copy(alpha = 0.35f) else InfoBlue.copy(alpha = 0.35f))
                     ) {
                         Text(
                             text = if (isFil) "🇵🇭 FIL" else "🇬🇧 EN",
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, fontWeight = FontWeight.Bold),
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro, fontWeight = FontWeight.Bold),
                             color = if (isFil) BadgeGold else InfoBlue,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
@@ -424,13 +426,13 @@ private fun AiInteractionCard(
 
                     if (entry.topic.isNotBlank()) {
                         Surface(
-                            shape = RoundedCornerShape(4.dp),
+                            shape = AppShapeTokens.RadiusXs,
                             color = MaterialTheme.colorScheme.surfaceVariant,
                             modifier = Modifier.padding(start = 2.dp)
                         ) {
                             Text(
                                 text = entry.topic,
-                                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
@@ -440,7 +442,7 @@ private fun AiInteractionCard(
 
                 Text(
                     text = timeFormatted,
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro),
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                 )
             }
@@ -480,7 +482,7 @@ private fun AiInteractionCard(
             ) {
                 Text(
                     text = "Tap to inspect full dialogue →",
-                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelSmall.copy(fontSize = AppFontSize.micro, fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.primary
                 )
             }

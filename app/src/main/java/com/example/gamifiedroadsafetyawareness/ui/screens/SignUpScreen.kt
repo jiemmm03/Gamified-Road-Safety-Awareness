@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import com.example.gamifiedroadsafetyawareness.ui.components.WrapRow
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -346,7 +348,7 @@ fun SignUpScreen(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = stringResource(R.string.signup_title),
-                    style = MaterialTheme.typography.displayLarge.copy(fontWeight = FontWeight.Bold, fontSize = 24.sp),
+                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
                     color = Color.White,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.semantics { heading() }
@@ -406,9 +408,9 @@ fun SignUpScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(bottom = 10.dp)
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(AppShapeTokens.RadiusMd)
                                 .background(MaterialTheme.colorScheme.errorContainer)
-                                .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), RoundedCornerShape(10.dp))
+                                .border(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.3f), AppShapeTokens.RadiusMd)
                                 .padding(10.dp)
                                 .semantics { liveRegion = LiveRegionMode.Polite }
                         )
@@ -654,10 +656,11 @@ fun SignUpScreen(
                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), thickness = 1.dp)
                     Spacer(modifier = Modifier.height(4.dp))
 
-                    Row(
+                    WrapRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalSpacing = 0.dp,
+                        verticalSpacing = 0.dp,
+                        center = true
                     ) {
                         Text(
                             text = stringResource(R.string.signup_already_have_account),
@@ -712,14 +715,14 @@ private fun PasswordGuidance(password: String) {
                     progress = { fraction },
                     color = color,
                     trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
-                    modifier = Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp))
+                    modifier = Modifier.weight(1f).height(5.dp).clip(AppShapeTokens.RadiusXs)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(text = label, style = MaterialTheme.typography.labelSmall, color = color)
             }
             Spacer(modifier = Modifier.height(4.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        WrapRow(horizontalSpacing = 12.dp, verticalSpacing = 4.dp) {
             Requirement(stringResource(R.string.signup_req_length, RegistrationRules.PASSWORD_MIN_LENGTH), password.length >= RegistrationRules.PASSWORD_MIN_LENGTH)
             Requirement(stringResource(R.string.signup_req_letter), password.any { it.isLetter() })
             Requirement(stringResource(R.string.signup_req_number), password.any { it.isDigit() })
@@ -751,9 +754,9 @@ private fun SuccessPanel(firstName: String, onContinue: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(AppShapeTokens.RadiusLg)
                 .background(MaterialTheme.colorScheme.tertiaryContainer)
-                .border(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
+                .border(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.3f), AppShapeTokens.RadiusLg)
                 .padding(16.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
             horizontalAlignment = Alignment.CenterHorizontally

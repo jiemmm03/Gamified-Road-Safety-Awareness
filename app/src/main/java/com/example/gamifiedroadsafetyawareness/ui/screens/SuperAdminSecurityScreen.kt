@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.widget.Toast
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -170,7 +172,7 @@ fun SuperAdminSecurityScreen(
                 ) {
                     Icon(Icons.Rounded.PersonAdd, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Add Admin", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Add Admin", fontSize = AppFontSize.label, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -227,17 +229,17 @@ fun SuperAdminSecurityScreen(
                     if (!account.username.equals(currentSuperAdminUsername, ignoreCase = true)) {
                         OutlinedButton(
                             onClick = { userPendingRoleChange = account },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                         ) {
-                            Text("Change Role", fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            Text("Change Role", fontSize = AppFontSize.caption, fontWeight = FontWeight.SemiBold)
                         }
                     } else {
                         Surface(
-                            shape = RoundedCornerShape(6.dp),
+                            shape = AppShapeTokens.RadiusSm,
                             color = Color(0xFF6B21A8).copy(alpha = 0.15f)
                         ) {
-                            Text("YOU", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFF9333EA), modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                            Text("YOU", fontSize = AppFontSize.micro, fontWeight = FontWeight.Bold, color = Color(0xFF9333EA), modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                         }
                     }
                 }

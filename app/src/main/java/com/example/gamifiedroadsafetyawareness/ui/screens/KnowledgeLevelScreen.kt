@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -123,7 +125,7 @@ fun KnowledgeLevelScreen(
                     // Bilingual toggle button
                     Surface(
                         onClick = { showFilipinoGlobal = !showFilipinoGlobal },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = if (showFilipinoGlobal) BadgeGold.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
                         border = BorderStroke(1.dp, if (showFilipinoGlobal) BadgeGold else Color.Transparent),
                         modifier = Modifier.padding(end = 12.dp)
@@ -184,7 +186,7 @@ fun KnowledgeLevelScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = BadgeGold.copy(alpha = 0.25f),
                                 border = BorderStroke(1.dp, BadgeGold)
                             ) {
@@ -199,7 +201,7 @@ fun KnowledgeLevelScreen(
                             }
 
                             Surface(
-                                shape = RoundedCornerShape(8.dp),
+                                shape = AppShapeTokens.RadiusSm,
                                 color = PureWhite.copy(alpha = 0.15f)
                             ) {
                                 Text(
@@ -277,9 +279,9 @@ fun KnowledgeLevelScreen(
                             onClick = onStartComprehensive,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp),
+                                .heightIn(min = Dimens.buttonHeight),
                             colors = ButtonDefaults.buttonColors(containerColor = BadgeGold),
-                            shape = RoundedCornerShape(12.dp)
+                            shape = AppShapeTokens.RadiusMd
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.PlayArrow,
@@ -294,7 +296,7 @@ fun KnowledgeLevelScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = NavyPrimary,
                                 maxLines = 1,
-                                softWrap = false
+                                softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -346,7 +348,7 @@ fun KnowledgeLevelScreen(
                 OutlinedTextField(
                     value = searchQuery,
                     onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search question, choice, sign, or law...", fontSize = 13.sp) },
+                    placeholder = { Text("Search question, choice, sign, or law...", fontSize = AppFontSize.bodySmall) },
                     leadingIcon = {
                         Icon(Icons.Rounded.Search, contentDescription = "Search", modifier = Modifier.size(18.dp))
                     },
@@ -358,7 +360,7 @@ fun KnowledgeLevelScreen(
                             }
                         } else null,
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -454,7 +456,7 @@ private fun QuestionChoiceCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = NavyPrimary.copy(alpha = 0.1f),
                         border = BorderStroke(1.dp, NavyPrimary.copy(alpha = 0.3f))
                     ) {
@@ -468,7 +470,7 @@ private fun QuestionChoiceCard(
                     }
 
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = AppShapeTokens.RadiusSm,
                         color = tierColor.copy(alpha = 0.12f),
                         border = BorderStroke(1.dp, tierColor.copy(alpha = 0.3f))
                     ) {
@@ -490,7 +492,7 @@ private fun QuestionChoiceCard(
                 }
 
                 Surface(
-                    shape = RoundedCornerShape(6.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
                 ) {
                     Text(
@@ -531,7 +533,7 @@ private fun QuestionChoiceCard(
                     val optionLabel = optionLabels.getOrElse(optIndex) { "${optIndex + 1}" }
 
                     Surface(
-                        shape = RoundedCornerShape(10.dp),
+                        shape = AppShapeTokens.RadiusMd,
                         color = if (isCorrect) EmeraldGreen.copy(alpha = 0.08f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                         border = BorderStroke(
                             1.dp,
@@ -558,7 +560,7 @@ private fun QuestionChoiceCard(
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = if (isCorrect) PureWhite else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontSize = 11.sp
+                                    fontSize = AppFontSize.caption
                                 )
                             }
 
@@ -573,7 +575,7 @@ private fun QuestionChoiceCard(
 
                             if (isCorrect) {
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = AppShapeTokens.RadiusSm,
                                     color = EmeraldGreen.copy(alpha = 0.2f)
                                 ) {
                                     Row(
@@ -592,7 +594,7 @@ private fun QuestionChoiceCard(
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = EmeraldGreen,
-                                            fontSize = 10.sp
+                                            fontSize = AppFontSize.micro
                                         )
                                     }
                                 }
@@ -605,7 +607,7 @@ private fun QuestionChoiceCard(
             // Legal Reference & Explanation (Collapsible)
             Surface(
                 onClick = { expanded = !expanded },
-                shape = RoundedCornerShape(8.dp),
+                shape = AppShapeTokens.RadiusSm,
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -647,7 +649,7 @@ private fun QuestionChoiceCard(
 
             AnimatedVisibility(visible = expanded) {
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = AppShapeTokens.RadiusSm,
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.25f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
                     modifier = Modifier.fillMaxWidth()
@@ -677,7 +679,7 @@ private fun QuestionChoiceCard(
             ) {
                 OutlinedButton(
                     onClick = onPracticeQuestion,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = AppShapeTokens.RadiusMd,
                     border = BorderStroke(1.dp, NavyPrimary.copy(alpha = 0.5f))
                 ) {
                     Icon(

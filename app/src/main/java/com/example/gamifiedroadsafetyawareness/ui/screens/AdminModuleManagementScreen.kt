@@ -1,6 +1,8 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.widget.Toast
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppShapeTokens
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -116,7 +118,7 @@ fun AdminModuleManagementScreen(
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Add Module", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Add Module", fontSize = AppFontSize.label, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -398,7 +400,7 @@ private fun ModuleManagementCard(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(AppShapeTokens.RadiusSm)
                             .background(MaterialTheme.colorScheme.secondaryContainer)
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
@@ -412,7 +414,7 @@ private fun ModuleManagementCard(
                     if (!enabled) {
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(AppShapeTokens.RadiusSm)
                                 .background(TrafficRed.copy(alpha = 0.15f))
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {

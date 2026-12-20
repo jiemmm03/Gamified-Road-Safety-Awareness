@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.screens
 
 import android.content.Context
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -216,7 +217,7 @@ fun AdminUserManagementScreen(
                     ) {
                         Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Add User", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text("Add User", fontSize = AppFontSize.label, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -420,7 +421,7 @@ fun AdminUserManagementScreen(
 
         Dialog(onDismissRequest = { showRegisterUserDialog = false }) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = AppShapeTokens.RadiusLg,
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
                     .widthIn(max = 540.dp)
@@ -538,22 +539,23 @@ private fun AdminUserListCard(account: UserAccount, onClick: () -> Unit) {
                     )
                 }
                 Spacer(modifier = Modifier.width(16.dp))
-                Column {
-                    Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f)
-            ) {
+                // The text column takes the remaining width, so long names wrap instead of being cut.
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             text = account.displayName,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 2,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
                         )
                         if (!account.isActive) {
                             Spacer(modifier = Modifier.width(6.dp))
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
+                                    .clip(AppShapeTokens.RadiusSm)
                                     .background(TrafficRed.copy(alpha = 0.15f))
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
@@ -670,7 +672,7 @@ private fun AdminUserDetailView(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Surface(
-                                shape = RoundedCornerShape(12.dp),
+                                shape = AppShapeTokens.RadiusMd,
                                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
                                 modifier = Modifier.size(54.dp)
                             ) {
@@ -1121,7 +1123,7 @@ private fun RegistrationRecordCard(account: UserAccount, registrationSource: Str
                 )
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
+                        .clip(AppShapeTokens.RadiusSm)
                         .background(MaterialTheme.colorScheme.secondaryContainer)
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 ) {

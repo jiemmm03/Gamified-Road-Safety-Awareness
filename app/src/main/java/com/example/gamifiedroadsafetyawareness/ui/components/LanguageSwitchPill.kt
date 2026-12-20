@@ -1,6 +1,7 @@
 package com.example.gamifiedroadsafetyawareness.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import com.example.gamifiedroadsafetyawareness.ui.theme.AppFontSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -50,7 +51,7 @@ fun LanguageSwitchPill(
             )
             Text(
                 text = if (isFilipino) "🇵🇭 Filipino" else "🇺🇸 English",
-                style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+                style = MaterialTheme.typography.titleSmall.copy(fontSize = AppFontSize.body),
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
