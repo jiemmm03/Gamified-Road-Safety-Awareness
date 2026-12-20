@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -19,8 +21,29 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing, only when a key is supplied: keystore.properties at the project root (never
+    // committed) or RS_KEYSTORE_* environment variables (CI secrets). Without one the release build
+    // stays unsigned exactly as before, and tools/release/build_release.sh signs a TEST copy with
+    // the local debug key.
+    val keyProps = Properties().apply {
+        val f = rootProject.file("keystore.properties")
+        if (f.isFile) f.inputStream().use { load(it) }
+    }
+    fun signingValue(prop: String, env: String): String? =
+        keyProps.getProperty(prop) ?: System.getenv(env)
+    val releaseStoreFile = signingValue("storeFile", "RS_KEYSTORE_FILE")
+    if (releaseStoreFile != null && rootProject.file(releaseStoreFile).isFile) {
+        signingConfigs.create("release") {
+            storeFile = rootProject.file(releaseStoreFile)
+            storePassword = signingValue("storePassword", "RS_KEYSTORE_PASSWORD")
+            keyAlias = signingValue("keyAlias", "RS_KEY_ALIAS")
+            keyPassword = signingValue("keyPassword", "RS_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             // R8 code shrinking/optimization + unused-resource removal.
             isMinifyEnabled = true
             isShrinkResources = true
@@ -85,7 +108,6 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.room.runtime)

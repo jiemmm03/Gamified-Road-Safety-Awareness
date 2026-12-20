@@ -333,34 +333,6 @@ class FirebaseSyncManager {
     }
 
     /**
-     * Backward-compatible delegation to [recordActivity]
-     */
-    fun recordActivityLog(
-        userId: String,
-        username: String,
-        role: String,
-        action: String,
-        activityType: String = "Session",
-        details: String = "",
-        status: String = "Active",
-        sessionId: String = "session_${System.currentTimeMillis()}",
-        device: String = "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}"
-    ) {
-        recordActivity(
-            userId = userId,
-            username = username,
-            displayName = username,
-            role = role,
-            activityType = activityType,
-            action = action,
-            description = details,
-            status = status,
-            sessionId = sessionId,
-            deviceId = device
-        )
-    }
-
-    /**
      * Record a user login event and update the user's active presence in Cloud Firestore for monitoring.
      * Guaranteed to be called ONLY on successful explicit authentication.
      */
@@ -747,29 +719,6 @@ class FirebaseSyncManager {
     }
 
     /**
-     * Record system settings change (e.g. language change).
-     */
-    fun recordSettingsActivity(
-        userId: String,
-        username: String,
-        displayName: String,
-        role: String,
-        action: String,
-        description: String
-    ) {
-        recordActivity(
-            userId = userId,
-            username = username,
-            displayName = displayName,
-            role = role,
-            activityType = "Settings",
-            action = action,
-            description = description,
-            status = "Updated"
-        )
-    }
-
-    /**
      * Fetch recent user login events from Cloud Firestore for administrative monitoring.
      */
     suspend fun getRecentCloudLogins(limit: Long = 50): List<CloudLoginEntry> {
@@ -959,16 +908,6 @@ class FirebaseSyncManager {
         } catch (e: Exception) {
             Log.w(tag, "fetchCloudUserDataBlocking failed for $trimmed: ${e.message}")
             null
-        }
-    }
-
-    /**
-     * Fetch user's authoritative role directly from Firestore with safe default.
-     */
-    suspend fun fetchUserRole(username: String): UserRole {
-        return when (val res = fetchUserRoleDetailed(username)) {
-            is RoleFetchResult.Success -> res.role
-            else -> UserRole.USER
         }
     }
 

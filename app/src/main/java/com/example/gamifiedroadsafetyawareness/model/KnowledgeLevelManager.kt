@@ -40,47 +40,6 @@ class KnowledgeLevelManager private constructor(private val context: Context) {
     }
 
     /**
-     * Observes real-time progression status across all 60 Knowledge Levels for a specific user.
-     * Rule: Level 1 is unlocked by default. Level N (2..60) unlocks when Level N-1 is completed.
-     */
-    fun observeLevelStatuses(userId: String): Flow<List<KnowledgeLevelStatus>> {
-        return dao.observeProgressForUser(userId).map { progressList ->
-            val progressMap = progressList.associateBy { it.levelNumber }
-            val statuses = mutableListOf<KnowledgeLevelStatus>()
-
-            var previousLevelCompleted = true // Level 1 is always unlocked
-
-            for (levelNum in 1..60) {
-                val record = progressMap[levelNum]
-                val levelDef = KnowledgeLevelDatabase.getLevel(levelNum)
-                val totalQ = levelDef.questions.size
-
-                val isCompleted = record?.isCompleted == true
-                val isUnlocked = true // All 60 levels open and accessible
-
-                statuses.add(
-                    KnowledgeLevelStatus(
-                        levelNumber = levelNum,
-                        isCompleted = isCompleted,
-                        isUnlocked = isUnlocked,
-                        bestScore = record?.bestScore ?: 0,
-                        totalQuestions = if (record != null && record.totalQuestions > 0) record.totalQuestions else totalQ,
-                        attemptsCount = record?.attemptsCount ?: 0,
-                        xpEarned = record?.xpEarned ?: 0,
-                        accuracyPercent = record?.accuracyPercent ?: 0f,
-                        completedAt = record?.completedAt ?: 0L
-                    )
-                )
-
-                // For next level to unlock, current level must be completed
-                previousLevelCompleted = isCompleted
-            }
-
-            statuses
-        }
-    }
-
-    /**
      * Retrieve the exact question set assigned to Level N.
      * Strictly retrieves Level N questions only — never mixes questions across levels.
      */

@@ -521,8 +521,6 @@ private fun RoadSafetyAuthenticatedHost(
     val showBottomBar  = showUserPrimaryNav && !windowInfo.useNavigationRail
     val showFullTopBar = !isAuthScreen && !isInFocusMode
     val showFocusTopBar= !isAuthScreen && isInFocusMode
-    // Keep the original name so the rest of the file (drawer gesturesEnabled) still compiles
-    val showTopBar = !isAuthScreen
     ProvideLocalizedContext(languageCode = languageCode) {
         when (currentScreen) {
             Screen.Login -> {

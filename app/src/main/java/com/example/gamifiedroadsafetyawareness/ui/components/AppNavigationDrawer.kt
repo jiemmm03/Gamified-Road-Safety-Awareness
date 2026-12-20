@@ -74,19 +74,6 @@ fun AppNavigationDrawer(
     var showSignOutConfirm by remember { mutableStateOf(false) }
     var showHelpDialog by remember { mutableStateOf(false) }
 
-    // Auto-expand Management section if current screen is one of the management sub-screens
-    val isManagementScreenActive = currentScreen == Screen.AdminManagement ||
-        currentScreen == Screen.AdminUserManagement ||
-        currentScreen == Screen.AdminModuleManagement ||
-        currentScreen == Screen.AdminQuestionManagement ||
-        currentScreen == Screen.AdminKnowledgeLevel ||
-        currentScreen == Screen.AdminSimulationManagement ||
-        currentScreen == Screen.AdminAnswerReview
-
-    var isManagementExpanded by remember(isManagementScreenActive) {
-        mutableStateOf(isManagementScreenActive)
-    }
-
     val windowInfo = LocalResponsiveWindow.current
     ModalDrawerSheet(
         modifier = modifier

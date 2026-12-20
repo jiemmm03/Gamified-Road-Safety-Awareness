@@ -21,3 +21,15 @@ __pycache__/
 node_modules/
 firebase-debug.log
 firestore-debug.log
+
+# JVM crash dumps and replay logs
+hs_err_pid*.log
+replay_pid*.log
+
+# Release signing secrets (never commit)
+keystore.properties
+*.jks
+*.keystore
+
+# Release outputs (tools/release/build_release.sh)
+/dist

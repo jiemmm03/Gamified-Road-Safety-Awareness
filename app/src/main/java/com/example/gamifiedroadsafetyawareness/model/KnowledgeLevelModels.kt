@@ -98,18 +98,3 @@ data class KnowledgeLevel(
     val questions: List<QuizQuestion> = emptyList(),
     val isPublished: Boolean = true
 )
-
-/**
- * Aggregated status of a learner across a specific Knowledge Level.
- */
-data class KnowledgeLevelStatus(
-    val levelNumber: Int,
-    val isCompleted: Boolean = false,
-    val isUnlocked: Boolean = false,
-    val bestScore: Int = 0,
-    val totalQuestions: Int = 0,
-    val attemptsCount: Int = 0,
-    val xpEarned: Int = 0,
-    val accuracyPercent: Float = 0f,
-    val completedAt: Long = 0L
-)

@@ -41,8 +41,6 @@ object KnowledgeLevelDatabase {
         return getLevel(levelNumber).questions
     }
 
-    fun getStages(): List<KnowledgeStage> = KnowledgeStage.entries
-
     private fun fallbackLevel(levelNumber: Int): KnowledgeLevel {
         val stage = KnowledgeStage.fromLevel(levelNumber)
         val question = all60Questions.getOrElse(levelNumber - 1) { all60Questions.first() }

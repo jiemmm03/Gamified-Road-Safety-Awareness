@@ -53,8 +53,6 @@ object GamificationConstants {
         fun setModuleXp(moduleId: String, xp: Int) =
             setConfigInt("module_xp_$moduleId", xp)
 
-        fun getAllModuleXp(): Map<String, Int> =
-            DEFAULTS.keys.associateWith { getModuleXp(it) }
     }
 
     // ── Module/Quiz enable-disable (admin-configurable "publish" toggle) ───────
@@ -80,13 +78,6 @@ object GamificationConstants {
             _moduleSettingsFlow.value = current
         }
 
-        fun getAllSettings(): Map<String, Boolean> {
-            val all = mutableMapOf<String, Boolean>()
-            DEFAULT_ENABLED.keys.forEach { id ->
-                all[id] = isModuleEnabled(id)
-            }
-            return all
-        }
     }
 
     // ── Quiz XP ────────────────────────────────────────────────────────────────
@@ -98,10 +89,7 @@ object GamificationConstants {
         val TIME_CHALLENGE get() = getConfigInt("quiz_time_challenge", 25)
 
         fun setCorrectAnswer(xp: Int) = setConfigInt("quiz_correct_answer", xp)
-        fun setPerfectScore(xp: Int) = setConfigInt("quiz_perfect_score", xp)
         fun setCompletion(xp: Int) = setConfigInt("quiz_completion", xp)
-        fun setFirstAttemptPerfect(xp: Int) = setConfigInt("quiz_first_attempt_perfect", xp)
-        fun setTimeChallenge(xp: Int) = setConfigInt("quiz_time_challenge", xp)
     }
 
     // ── Simulation XP ──────────────────────────────────────────────────────────
@@ -133,8 +121,6 @@ object GamificationConstants {
             getConfigInt("streak_bonus_$milestone", DEFAULT_STREAK_BONUS_TABLE.getValue(milestone))
         }
 
-    fun setStreakBonus(milestone: Int, xp: Int) = setConfigInt("streak_bonus_$milestone", xp)
-
     private val DEFAULT_STREAK_MULTIPLIER_TABLE = listOf(
         5 to 1.2f,
         10 to 1.5f,
@@ -148,10 +134,6 @@ object GamificationConstants {
             val stored = prefs?.getFloat("streak_multiplier_$threshold", defaultMult) ?: defaultMult
             threshold to stored
         }
-
-    fun setStreakMultiplier(threshold: Int, multiplier: Float) {
-        prefs?.edit()?.putFloat("streak_multiplier_$threshold", multiplier)?.apply()
-    }
 
     private val DEFAULT_DAILY_STREAK_REWARD_TABLE = mapOf(
         1 to 20,
@@ -168,8 +150,6 @@ object GamificationConstants {
         get() = DEFAULT_DAILY_STREAK_REWARD_TABLE.keys.associateWith { day ->
             getConfigInt("daily_streak_reward_$day", DEFAULT_DAILY_STREAK_REWARD_TABLE.getValue(day))
         }
-
-    fun setDailyStreakReward(day: Int, xp: Int) = setConfigInt("daily_streak_reward_$day", xp)
 
     const val FREEZE_EARN_INTERVAL_DAYS = 7
 
@@ -272,8 +252,6 @@ object GamificationConstants {
         fun getBonusXp(achievementId: String, defaultXp: Int): Int =
             getConfigInt("achievement_xp_$achievementId", defaultXp)
 
-        fun setBonusXp(achievementId: String, xp: Int) =
-            setConfigInt("achievement_xp_$achievementId", xp)
     }
 
     // ── Module Unlock Requirements ─────────────────────────────────────────────
@@ -295,8 +273,4 @@ object GamificationConstants {
         setConfigInt("level_threshold_$level", xp)
     }
 
-    fun getLevelThresholds(): List<Pair<Int, Int>> =
-        DEFAULT_LEVEL_THRESHOLDS.map { (level, defaultXp) ->
-            level to getConfigInt("level_threshold_$level", defaultXp)
-        }
 }

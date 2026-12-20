@@ -30,17 +30,6 @@ enum class UserRole(val backendValue: String, val displayLabel: String) {
             return parseRoleOrNull(raw) ?: USER
         }
 
-        fun getDisplayRoleName(role: UserRole): String = when (role) {
-            SUPER_ADMIN -> "Super Administrator (SUPER ADMIN)"
-            ADMIN -> "Traffic Officer (ADMIN)"
-            USER -> "Driver / Learner (USER)"
-        }
-
-        fun getFriendlyTitle(role: UserRole): String = when (role) {
-            SUPER_ADMIN -> "Super Administrator"
-            ADMIN -> "Traffic Officer"
-            USER -> "Driver / Learner"
-        }
     }
 }
 
