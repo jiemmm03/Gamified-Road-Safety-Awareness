@@ -1,0 +1,2522 @@
+[
+ {
+  "asset": "demonstrations/scenario_01.mp4",
+  "sha256": "c236415afc05254929294de3a5275adffbdc4cf3b848f5ba002196ca02535cd7",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 1411,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2596,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_01.mp4",
+  "sha256": "c236415afc05254929294de3a5275adffbdc4cf3b848f5ba002196ca02535cd7",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 1793,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 421,
+   "droppedFrames": 14,
+   "skippedFrames": 0,
+   "replayPositionMs": 2868,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_01_wrong.mp4",
+  "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 216,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 447,
+   "droppedFrames": 0,
+   "skippedFrames": 3,
+   "replayPositionMs": 2868,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_01_wrong.mp4",
+  "sha256": "0cad854508cdd443a8603ea1e4c2035d4153a4a978680bba7f8ab031f88a6a9a",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 268,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 449,
+   "droppedFrames": 1,
+   "skippedFrames": 0,
+   "replayPositionMs": 2868,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_02.mp4",
+  "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 493,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 449,
+   "droppedFrames": 0,
+   "skippedFrames": 1,
+   "replayPositionMs": 2876,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_02.mp4",
+  "sha256": "c94bfbc703684adcd5258149f755b59d511730df42b950fed16f47cddd9e1992",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 204,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2888,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_02_wrong.mp4",
+  "sha256": "e02c6d71f23ea58c3334ae64ed15436780094d37172c396d1303375f60247062",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 430,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 433,
+   "droppedFrames": 0,
+   "skippedFrames": 2,
+   "replayPositionMs": 2844,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_02_wrong.mp4",
+  "sha256": "e02c6d71f23ea58c3334ae64ed15436780094d37172c396d1303375f60247062",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 219,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2858,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_03.mp4",
+  "sha256": "53f41165e1069e19ba364da17b0362e0d80f83a35acca2901ed36bc825b4a82a",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 475,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2848,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_03.mp4",
+  "sha256": "53f41165e1069e19ba364da17b0362e0d80f83a35acca2901ed36bc825b4a82a",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 187,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2848,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_03_wrong.mp4",
+  "sha256": "67f9256e616f7bed1d3bc3884dd4e8e7bd31319ed9a5172e5a3a0958b58121c5",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 279,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2814,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_03_wrong.mp4",
+  "sha256": "67f9256e616f7bed1d3bc3884dd4e8e7bd31319ed9a5172e5a3a0958b58121c5",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 195,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 434,
+   "droppedFrames": 1,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_04.mp4",
+  "sha256": "29b06d1ea57a13316afea26851316b1ba53efeacc8d007eb04615250099b240b",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 213,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2840,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_04.mp4",
+  "sha256": "29b06d1ea57a13316afea26851316b1ba53efeacc8d007eb04615250099b240b",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 205,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2854,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_04_wrong.mp4",
+  "sha256": "ab7bb3634625a4c67902bf50dd56852c35265a3532097d6747c4937796468cc6",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 176,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 431,
+   "droppedFrames": 0,
+   "skippedFrames": 4,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_04_wrong.mp4",
+  "sha256": "ab7bb3634625a4c67902bf50dd56852c35265a3532097d6747c4937796468cc6",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 193,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2850,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_05.mp4",
+  "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 361,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2894,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_05.mp4",
+  "sha256": "39bfcd1dff3c61e8af72f98f7145631f792361e55cb9ac65f1d3f0877027b13d",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 160,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 479,
+   "droppedFrames": 1,
+   "skippedFrames": 0,
+   "replayPositionMs": 2800,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_05_wrong.mp4",
+  "sha256": "23bcbb2c0cb2b08abc6cdf8ac693189b276b88483f5e083156c5c1797045a256",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 207,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2876,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_05_wrong.mp4",
+  "sha256": "23bcbb2c0cb2b08abc6cdf8ac693189b276b88483f5e083156c5c1797045a256",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 286,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2840,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_06.mp4",
+  "sha256": "8ade7f89cb5621c7bc91536b2e4e9132c9b529e66c8afb18d6fdbc4d57149727",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 194,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2876,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_06.mp4",
+  "sha256": "8ade7f89cb5621c7bc91536b2e4e9132c9b529e66c8afb18d6fdbc4d57149727",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 212,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2852,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_06_wrong.mp4",
+  "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 182,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2860,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_06_wrong.mp4",
+  "sha256": "0e2d874c4c14c4c2823de84a97079de7d173630fdc4e137049c8874e35fe4352",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 198,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2790,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_07.mp4",
+  "sha256": "7ec37866539c27cc5fb9ecd2f665afb4b793766fcb687a29f339d657fa8e7656",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 256,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2860,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_07.mp4",
+  "sha256": "7ec37866539c27cc5fb9ecd2f665afb4b793766fcb687a29f339d657fa8e7656",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 265,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2870,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_07_wrong.mp4",
+  "sha256": "bffaa9d161338a04a819b0f5046afb700b53ef9fb11eccdf57ff93cf9ab0fa18",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 208,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2806,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_07_wrong.mp4",
+  "sha256": "bffaa9d161338a04a819b0f5046afb700b53ef9fb11eccdf57ff93cf9ab0fa18",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 191,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2798,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_08.mp4",
+  "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 334,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2848,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_08.mp4",
+  "sha256": "bf7523a312802695414e43c6ff6149b76b01b46b18ebed3cdd23f53b496f4008",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 215,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2872,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_08_wrong.mp4",
+  "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 192,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2894,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_08_wrong.mp4",
+  "sha256": "f09a8ef354775849e69620afbb769d9cf315717d93fbbe1fb112c740d48c5f0f",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 185,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2888,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_09.mp4",
+  "sha256": "138fff750aa67614be6b05ac620d8678daa3653e3f437305cba7a5c278606d4e",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 301,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2768,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_09.mp4",
+  "sha256": "138fff750aa67614be6b05ac620d8678daa3653e3f437305cba7a5c278606d4e",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 218,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 431,
+   "droppedFrames": 0,
+   "skippedFrames": 4,
+   "replayPositionMs": 2862,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_09_wrong.mp4",
+  "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 557,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2780,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_09_wrong.mp4",
+  "sha256": "5366f1b13d8109febe6fa73a367b07cb3f5d0207900c552a7ee24381e58cca5f",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 150,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2812,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_10.mp4",
+  "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 1056,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 510,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2806,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_10.mp4",
+  "sha256": "fad3bb70bad5ee8de8331466b85e6143116a1893c614f99ed384b7ef66f4378c",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 163,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 509,
+   "droppedFrames": 0,
+   "skippedFrames": 1,
+   "replayPositionMs": 2870,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_10_wrong.mp4",
+  "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 580,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_10_wrong.mp4",
+  "sha256": "276cbe986f6da0cdfc161ca235ba22f9bbc046b55990164e4474034305178ac9",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 302,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2834,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_11.mp4",
+  "sha256": "1d5c50cac87e57d6bd9b86c2a08ba59e3e11487fc6c9f1888d49bfa81dd10845",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 409,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2878,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_11.mp4",
+  "sha256": "1d5c50cac87e57d6bd9b86c2a08ba59e3e11487fc6c9f1888d49bfa81dd10845",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 303,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 393,
+   "droppedFrames": 42,
+   "skippedFrames": 0,
+   "replayPositionMs": 2892,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_11_wrong.mp4",
+  "sha256": "164a7346f0de1edb4bffa9c0dd81fd7bfd6dad516fa3ab6b8cda960e17aad942",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 322,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2880,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_11_wrong.mp4",
+  "sha256": "164a7346f0de1edb4bffa9c0dd81fd7bfd6dad516fa3ab6b8cda960e17aad942",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 164,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 369,
+   "droppedFrames": 66,
+   "skippedFrames": 0,
+   "replayPositionMs": 2872,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_12.mp4",
+  "sha256": "e6f133cf7dad9147c3b0819d49e870178fa2ba06e6c1e24b79a1b684da554fb3",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 271,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2864,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_12.mp4",
+  "sha256": "e6f133cf7dad9147c3b0819d49e870178fa2ba06e6c1e24b79a1b684da554fb3",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 189,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2858,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_12_wrong.mp4",
+  "sha256": "3729f859b9aa0681e3b1d7fc7b177ef86860348ace31e4f65cd44d88c627cf2d",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 283,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2880,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_12_wrong.mp4",
+  "sha256": "3729f859b9aa0681e3b1d7fc7b177ef86860348ace31e4f65cd44d88c627cf2d",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 163,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2840,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_13.mp4",
+  "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 18000,
+   "loadMs": 187,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 540,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2894,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_13.mp4",
+  "sha256": "57d6fc766d5bc640e129f8243b518247ee1a2dd63f02f30a799faec2259bc895",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 18000,
+   "loadMs": 151,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 540,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2868,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_13_wrong.mp4",
+  "sha256": "9317554708af5d28b69dffba70cbe858eb8e94d4bb358668cdf75f66002c5749",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 291,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 434,
+   "droppedFrames": 1,
+   "skippedFrames": 0,
+   "replayPositionMs": 2774,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_13_wrong.mp4",
+  "sha256": "9317554708af5d28b69dffba70cbe858eb8e94d4bb358668cdf75f66002c5749",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 200,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2880,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_14.mp4",
+  "sha256": "7130c09ccd53a244873e2b476e0037ca8d1c57a27a1055eadf80aff8b70b9e59",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 329,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2858,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_14.mp4",
+  "sha256": "7130c09ccd53a244873e2b476e0037ca8d1c57a27a1055eadf80aff8b70b9e59",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 198,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_14_wrong.mp4",
+  "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 188,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_14_wrong.mp4",
+  "sha256": "02552cd020f3922dd7d93e880f4e48fbf580aed4993c7b6b84b41770f1a9c948",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 13000,
+   "loadMs": 212,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 390,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2862,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_15.mp4",
+  "sha256": "5c9c1700225e6eaf658d9e2158ced5d43c1ebfcac6770ae5f0d750ed46d08f72",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 343,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2806,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_15.mp4",
+  "sha256": "5c9c1700225e6eaf658d9e2158ced5d43c1ebfcac6770ae5f0d750ed46d08f72",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 215,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2862,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_15_wrong.mp4",
+  "sha256": "0db4b3157f43dabb3a19dd637af80266ff4ca677fa5d784bb384d5fe4589acdd",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 446,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2860,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_15_wrong.mp4",
+  "sha256": "0db4b3157f43dabb3a19dd637af80266ff4ca677fa5d784bb384d5fe4589acdd",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 200,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2862,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_16.mp4",
+  "sha256": "522bdebd4e411edbd54ed7e2d93d17558ac00691ac7048f9b9c9f582b4d64e94",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 192,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2858,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_16.mp4",
+  "sha256": "522bdebd4e411edbd54ed7e2d93d17558ac00691ac7048f9b9c9f582b4d64e94",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 168,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2864,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_16_wrong.mp4",
+  "sha256": "292f8d05ffc2269f8eae33995eb6b4db9a50078cbadcf33b095598290810de6e",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 170,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2886,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_16_wrong.mp4",
+  "sha256": "292f8d05ffc2269f8eae33995eb6b4db9a50078cbadcf33b095598290810de6e",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 179,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2858,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_17.mp4",
+  "sha256": "16dd94406439309b0afd354e1202e55ba82902e2e5b21fcbb9da9202fdd4a79d",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 190,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 433,
+   "droppedFrames": 0,
+   "skippedFrames": 2,
+   "replayPositionMs": 2888,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_17.mp4",
+  "sha256": "16dd94406439309b0afd354e1202e55ba82902e2e5b21fcbb9da9202fdd4a79d",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 194,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_17_wrong.mp4",
+  "sha256": "de3df986c3ea1143a4cae76fe2824bc8d93565cc0e5e43fae873a1d585c76a0e",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 202,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 434,
+   "droppedFrames": 0,
+   "skippedFrames": 1,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_17_wrong.mp4",
+  "sha256": "de3df986c3ea1143a4cae76fe2824bc8d93565cc0e5e43fae873a1d585c76a0e",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 168,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 427,
+   "droppedFrames": 8,
+   "skippedFrames": 0,
+   "replayPositionMs": 2872,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_18.mp4",
+  "sha256": "8b1fbdd4192b4991e430acaf89861431ccfb3943872c0c96b2907039df10646d",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 225,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 434,
+   "droppedFrames": 1,
+   "skippedFrames": 0,
+   "replayPositionMs": 2844,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_18.mp4",
+  "sha256": "8b1fbdd4192b4991e430acaf89861431ccfb3943872c0c96b2907039df10646d",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 223,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_18_wrong.mp4",
+  "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 19000,
+   "loadMs": 230,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 570,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2838,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_18_wrong.mp4",
+  "sha256": "688679230e5a57e3fc09a0d00732e1a86a3b5c4d4236f2da945160f6a4ec1f1e",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 19000,
+   "loadMs": 266,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 570,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2840,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_19.mp4",
+  "sha256": "9a5395cb8a948119915a3693a77e6cc98d0796990c925c6db91c1bb67450b6de",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 173,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 432,
+   "droppedFrames": 3,
+   "skippedFrames": 0,
+   "replayPositionMs": 2850,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_19.mp4",
+  "sha256": "9a5395cb8a948119915a3693a77e6cc98d0796990c925c6db91c1bb67450b6de",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 201,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 430,
+   "droppedFrames": 5,
+   "skippedFrames": 0,
+   "replayPositionMs": 2876,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_19_wrong.mp4",
+  "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 12000,
+   "loadMs": 152,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 359,
+   "droppedFrames": 0,
+   "skippedFrames": 1,
+   "replayPositionMs": 2918,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_19_wrong.mp4",
+  "sha256": "8fc8351f35e965d60a8f7f89cd1e0476d3986a09bbcab45b77b3a5bc3c46fbc3",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 12000,
+   "loadMs": 148,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 360,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_20.mp4",
+  "sha256": "07d0aa34f4ec56a347651e61769e79ca69891677b35cdcb0c5ee69d21e5f837a",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 216,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 431,
+   "droppedFrames": 0,
+   "skippedFrames": 4,
+   "replayPositionMs": 2848,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_20.mp4",
+  "sha256": "07d0aa34f4ec56a347651e61769e79ca69891677b35cdcb0c5ee69d21e5f837a",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 211,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2840,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_20_wrong.mp4",
+  "sha256": "874cdcd50b8a6c505321ad2fb58dc9d5e564170d0f771897ecec93ee17228132",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 302,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 435,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2826,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_20_wrong.mp4",
+  "sha256": "874cdcd50b8a6c505321ad2fb58dc9d5e564170d0f771897ecec93ee17228132",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 14500,
+   "loadMs": 397,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 401,
+   "droppedFrames": 34,
+   "skippedFrames": 0,
+   "replayPositionMs": 2576,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_21.mp4",
+  "sha256": "9c3ba11f98cd110cd834c2b805070a2f7e41a59ba26f3c986f226dd68e04a9dd",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 175,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 510,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2860,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_21.mp4",
+  "sha256": "9c3ba11f98cd110cd834c2b805070a2f7e41a59ba26f3c986f226dd68e04a9dd",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 887,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 464,
+   "droppedFrames": 46,
+   "skippedFrames": 0,
+   "replayPositionMs": 2870,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_22.mp4",
+  "sha256": "036c1bd70de3b8e932f758744db50a7e588db60852a5d0f849b2ecb255703a99",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 192,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 479,
+   "droppedFrames": 0,
+   "skippedFrames": 1,
+   "replayPositionMs": 2868,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_22.mp4",
+  "sha256": "036c1bd70de3b8e932f758744db50a7e588db60852a5d0f849b2ecb255703a99",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 389,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 477,
+   "droppedFrames": 0,
+   "skippedFrames": 3,
+   "replayPositionMs": 2866,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_23.mp4",
+  "sha256": "db746f33b215361d2a87ffc66cf12ebbd93111ea2a6f6deed961859253a6eb13",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 177,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2916,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_23.mp4",
+  "sha256": "db746f33b215361d2a87ffc66cf12ebbd93111ea2a6f6deed961859253a6eb13",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 260,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_24.mp4",
+  "sha256": "45e88358bae305db971ebe88548fb401d0c91923ec4eedaee8a48382f6700557",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 196,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2850,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_24.mp4",
+  "sha256": "45e88358bae305db971ebe88548fb401d0c91923ec4eedaee8a48382f6700557",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 281,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2810,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_25.mp4",
+  "sha256": "b3614a7007ac10a2efdc46be5772d1aab5656ff3ed899be189a5df4f894e6693",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 229,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 449,
+   "droppedFrames": 0,
+   "skippedFrames": 1,
+   "replayPositionMs": 2822,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_25.mp4",
+  "sha256": "b3614a7007ac10a2efdc46be5772d1aab5656ff3ed899be189a5df4f894e6693",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 280,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_26.mp4",
+  "sha256": "ae634efbfe6f04cda091bbcd9a63bf2baf655ef2c5a02946e5e63953d29ad118",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 161,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2890,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_26.mp4",
+  "sha256": "ae634efbfe6f04cda091bbcd9a63bf2baf655ef2c5a02946e5e63953d29ad118",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 262,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2864,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_27.mp4",
+  "sha256": "b87de0fa061f1d7c1bd79735bd6cac8d1e9fb2cd2b23028a654d03c3c18fd3f4",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 170,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_27.mp4",
+  "sha256": "b87de0fa061f1d7c1bd79735bd6cac8d1e9fb2cd2b23028a654d03c3c18fd3f4",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 194,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2802,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_28.mp4",
+  "sha256": "d6e3806ea275fd3d51d3390fb4d56b2049e5292c3a78908241258428e29f24f2",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 18000,
+   "loadMs": 176,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 540,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2854,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_28.mp4",
+  "sha256": "d6e3806ea275fd3d51d3390fb4d56b2049e5292c3a78908241258428e29f24f2",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 18000,
+   "loadMs": 166,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 540,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2884,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_29.mp4",
+  "sha256": "8439c65856db17a1921c633fb0a82c2dca5c62079c6b8b12b782938cf8124bd2",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 230,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 506,
+   "droppedFrames": 4,
+   "skippedFrames": 0,
+   "replayPositionMs": 2864,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_29.mp4",
+  "sha256": "8439c65856db17a1921c633fb0a82c2dca5c62079c6b8b12b782938cf8124bd2",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 191,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 504,
+   "droppedFrames": 6,
+   "skippedFrames": 0,
+   "replayPositionMs": 2866,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_30.mp4",
+  "sha256": "5bc5eb52f65741d0545d1587f2668d228f6040c96d4c316fc9dd7ef66a23e1d2",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 166,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 510,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_30.mp4",
+  "sha256": "5bc5eb52f65741d0545d1587f2668d228f6040c96d4c316fc9dd7ef66a23e1d2",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 182,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 510,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2878,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_31.mp4",
+  "sha256": "c33b92cce8368c6f2ce1402326a6395bfedcb19d77de49156b54bc9b8134ac1d",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15500,
+   "loadMs": 169,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 465,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2846,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_31.mp4",
+  "sha256": "c33b92cce8368c6f2ce1402326a6395bfedcb19d77de49156b54bc9b8134ac1d",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15500,
+   "loadMs": 200,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 465,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2816,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_32.mp4",
+  "sha256": "3309d4eb358738cf51e842a0055531ca37d8fa78582a927ae2330f2da85d5001",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 167,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2876,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_32.mp4",
+  "sha256": "3309d4eb358738cf51e842a0055531ca37d8fa78582a927ae2330f2da85d5001",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 212,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2750,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_33.mp4",
+  "sha256": "0829f4687958ace3f35bf5c922567f9a9b438a25257010cbbc5c4aca0859e979",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 333,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2854,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_33.mp4",
+  "sha256": "0829f4687958ace3f35bf5c922567f9a9b438a25257010cbbc5c4aca0859e979",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 189,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2880,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_34.mp4",
+  "sha256": "ac82f2ea2f76b36a5f34e45db8eed6b71ff91303baaf3b52e5126648ee16a136",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 175,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 508,
+   "droppedFrames": 0,
+   "skippedFrames": 2,
+   "replayPositionMs": 2830,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_34.mp4",
+  "sha256": "ac82f2ea2f76b36a5f34e45db8eed6b71ff91303baaf3b52e5126648ee16a136",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 239,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 507,
+   "droppedFrames": 3,
+   "skippedFrames": 0,
+   "replayPositionMs": 2858,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_35.mp4",
+  "sha256": "f5492834755aa5adf4e1f835c16d748c9092995e6cdde9c10793a1f7651c6e03",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 171,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_35.mp4",
+  "sha256": "f5492834755aa5adf4e1f835c16d748c9092995e6cdde9c10793a1f7651c6e03",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 197,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2890,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_36.mp4",
+  "sha256": "a6ffb0d1f17548b265307e87e25bec648c6cf5fc4ffd297885defac6e4e0157b",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 18000,
+   "loadMs": 168,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 540,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_36.mp4",
+  "sha256": "a6ffb0d1f17548b265307e87e25bec648c6cf5fc4ffd297885defac6e4e0157b",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 18000,
+   "loadMs": 225,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 540,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2830,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_37.mp4",
+  "sha256": "7efcd5453080b8cec97eab9199fcb6d9a9092a98e7c654b0e050c866a2de1f3e",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 19000,
+   "loadMs": 176,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 570,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2890,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_37.mp4",
+  "sha256": "7efcd5453080b8cec97eab9199fcb6d9a9092a98e7c654b0e050c866a2de1f3e",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 19000,
+   "loadMs": 163,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 570,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2890,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_38.mp4",
+  "sha256": "15b6f6503072d1e4cc0514998b66018b8d391b2eb386e00be6d8a964f8eb4be1",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 197,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2844,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_38.mp4",
+  "sha256": "15b6f6503072d1e4cc0514998b66018b8d391b2eb386e00be6d8a964f8eb4be1",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 162,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2876,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_39.mp4",
+  "sha256": "8b95c9c62ef9ac868aa913fe072c6f53e460d052bbc7293a80601f383336f57d",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 162,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 510,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2830,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_39.mp4",
+  "sha256": "8b95c9c62ef9ac868aa913fe072c6f53e460d052bbc7293a80601f383336f57d",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 17000,
+   "loadMs": 169,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 510,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2864,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_40.mp4",
+  "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 162,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2914,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_40.mp4",
+  "sha256": "fe9acad88e12ce9b6e450fdcd36e8d160b7d613fb694d20ab2b5fa59825f11f1",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 16000,
+   "loadMs": 164,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 480,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2874,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_41.mp4",
+  "sha256": "7278075915807772692ebef50848df88c0cb9c894451c35051b12f986b28c1a4",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 207,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2868,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_41.mp4",
+  "sha256": "7278075915807772692ebef50848df88c0cb9c894451c35051b12f986b28c1a4",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 168,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2848,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_42.mp4",
+  "sha256": "b455d0030d8eda527148ee5112b48bc42a525f9483e4da17b8809205425ee80c",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 209,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2870,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_42.mp4",
+  "sha256": "b455d0030d8eda527148ee5112b48bc42a525f9483e4da17b8809205425ee80c",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 189,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2866,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_43.mp4",
+  "sha256": "d95f40be5ffae66ab2b84bd5f0ac4fabbd84039df81622c3f513c5705af4aee6",
+  "passed": true,
+  "offline": false,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 174,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 449,
+   "droppedFrames": 1,
+   "skippedFrames": 0,
+   "replayPositionMs": 2856,
+   "released": true
+  }
+ },
+ {
+  "asset": "demonstrations/scenario_43.mp4",
+  "sha256": "d95f40be5ffae66ab2b84bd5f0ac4fabbd84039df81622c3f513c5705af4aee6",
+  "passed": true,
+  "offline": true,
+  "device": "Google sdk_gphone64_x86_64 (API 36)",
+  "isEmulator": true,
+  "details": {
+   "durationMs": 15000,
+   "loadMs": 191,
+   "pauseDriftMs": 0,
+   "pauseHeld": true,
+   "resumed": true,
+   "renderedFrames": 450,
+   "droppedFrames": 0,
+   "skippedFrames": 0,
+   "replayPositionMs": 2854,
+   "released": true
+  }
+ }
+]

@@ -928,11 +928,13 @@ private fun ProperManeuverDemoCard(
     val diagram = remember(scenario.scenarioNumber) {
         com.example.gamifiedroadsafetyawareness.model.DiagramDemonstrations.all[scenario.scenarioNumber]
     }
+    // The "what went wrong" tab exists only when that clip has passed the release gate.
+    val gateContext = androidx.compose.ui.platform.LocalContext.current
     val hasWrongClip = remember(scenario.scenarioNumber) {
         com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository
             .getDemoByScenarioNumber(scenario.scenarioNumber)
             ?.whatWentWrongAssetPath
-            ?.isNotEmpty() == true
+            ?.let { com.example.gamifiedroadsafetyawareness.repository.VideoReleaseGate.isReleasable(gateContext, it) } == true
     }
 
     Surface(

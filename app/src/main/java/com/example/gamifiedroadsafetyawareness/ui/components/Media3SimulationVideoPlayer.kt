@@ -186,6 +186,8 @@ fun Media3SimulationVideoPlayer(
     var isVideoReady by remember { mutableStateOf(false) }
     var showControls by remember { mutableStateOf(true) }
     var resolvedUri by remember { mutableStateOf<Uri?>(null) }
+    // Release gate: this video is not approved (or fails its hash check), so it is never shown.
+    var videoUnavailable by remember { mutableStateOf(false) }
 
     LaunchedEffect(scenarioNumber, isProperManeuver, retryCounter) {
         isVideoReady = false
@@ -194,12 +196,12 @@ fun Media3SimulationVideoPlayer(
         // keyed on it, so without this a retry would keep the player that failed.
         resolvedUri = null
         val demo = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.getDemoByScenarioNumber(scenarioNumber)
-        if (demo == null) {
-            resolvedUri = null
-            videoError = true
-        } else {
-            resolvedUri = com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, demo, isProperManeuver, forceRefresh = retryCounter > 0)
+        val uri = demo?.let {
+            com.example.gamifiedroadsafetyawareness.repository.DrivingDemoRepository.resolvePlayableVideoUri(context, it, isProperManeuver, forceRefresh = retryCounter > 0)
         }
+        videoUnavailable = uri == null
+        videoError = uri == null
+        resolvedUri = uri
     }
 
     // Prepare ExoPlayer instance if video asset is present
@@ -321,7 +323,8 @@ fun Media3SimulationVideoPlayer(
     // Current phase calculation (4 phases: 0-3s approach, 3-7s hazard, 7-17s maneuver, 17-25s legal)
     val progressRatio = (currentPositionMs.toFloat() / totalDurationMs.toFloat()).coerceIn(0f, 1f)
     val activeCaption = remember(progressRatio, isFilipino, isProperManeuver, metadata, diagram) {
-        if (diagram != null) {
+        // Diagram steps describe the correct-answer animation only, never the "what went wrong" clip.
+        if (diagram != null && isProperManeuver) {
             val step = diagram.steps.lastOrNull { currentPositionMs >= it.startMs } ?: diagram.steps.first()
             return@remember step.captionEn
         }
@@ -474,15 +477,22 @@ fun Media3SimulationVideoPlayer(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = if (isFilipino) "Hindi ma-load ang 3D video. Subukang muli." else "Unable to play 3D video. Tap below to retry.",
-                                style = MaterialTheme.typography.bodySmall.copy(color = PureWhite, fontWeight = FontWeight.SemiBold)
+                                text = if (videoUnavailable) {
+                                    if (isFilipino) "Hindi pa available ang video na ito. Sundin ang mga hakbang sa ibaba." else "This demonstration video is not available yet. Follow the steps below."
+                                } else {
+                                    if (isFilipino) "Hindi ma-load ang 3D video. Subukang muli." else "Unable to play 3D video. Tap below to retry."
+                                },
+                                style = MaterialTheme.typography.bodySmall.copy(color = PureWhite, fontWeight = FontWeight.SemiBold),
+                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
                             )
+                            if (!videoUnavailable) {
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
                                 onClick = { resolvedUri = null; retryCounter++ },
                                 colors = ButtonDefaults.buttonColors(containerColor = RoadSafeGold, contentColor = RoadSafeNavyDark)
                             ) {
                                 Text(text = if (isFilipino) "Subukang Muli" else "Retry Playback", fontWeight = FontWeight.Bold, fontSize = AppFontSize.label)
+                            }
                             }
                         }
                     }

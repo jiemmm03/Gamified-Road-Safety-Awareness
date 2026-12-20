@@ -16,6 +16,66 @@ object DiagramDemonstrations {
 
     val all: Map<Int, Entry> = listOf(
         Entry(
+            scenarioNumber = 2,
+            simId = "SIM-002",
+            title = "Amber light at an intersection",
+            durationMs = 15000L,
+            steps = listOf(
+                Step(1, "Situation", "You approach a signalised intersection in Poblacion at 40 km/h. No vehicle is close behind you.", 0L, 2500L),
+                Step(2, "Hazard", "The light turns steady amber while you are still about 35 metres from the stop line.", 2500L, 3400L),
+                Step(3, "Correct action", "Brake gradually and in control, and stop completely behind the white stop line.", 3400L, 9000L),
+                Step(4, "Safe outcome", "Wait behind the line while the light is red. Cross traffic now has the right of way.", 9000L, 15000L)
+            )
+        ),
+        Entry(
+            scenarioNumber = 5,
+            simId = "",
+            title = "Right turn across a bike lane",
+            durationMs = 16000L,
+            steps = listOf(
+                Step(1, "Situation", "You plan to turn right into a side street. A bicycle lane runs along the right edge of the road.", 0L, 2200L),
+                Step(2, "Hazard", "In your mirror: a cyclist and an underbone motorcycle are riding straight along the right edge.", 2200L, 4000L),
+                Step(3, "Correct action", "Signal early, check your mirror and blind spot, slow down and let both go straight past first.", 4000L, 10200L),
+                Step(4, "Safe outcome", "Turn right only when the bicycle lane is clear.", 10200L, 16000L)
+            )
+        ),
+        Entry(
+            scenarioNumber = 8,
+            simId = "SIM-025",
+            title = "Jeepney stops without signals",
+            durationMs = 16000L,
+            steps = listOf(
+                Step(1, "Situation", "You follow a passenger jeepney on a town road at 40 km/h.", 0L, 2800L),
+                Step(2, "Hazard", "The jeepney suddenly swerves to the curb and stops for a passenger, with no brake lights or signals.", 2800L, 3900L),
+                Step(3, "Correct action", "Brake firmly and progressively, check your mirror, and stop under control behind the jeepney.", 3900L, 6600L),
+                Step(4, "Safe outcome", "Stopped with a safe gap. Move off only after the jeepney has pulled away.", 6600L, 16000L)
+            )
+        ),
+        Entry(
+            scenarioNumber = 10,
+            simId = "SIM-018",
+            title = "Pedestrian behind a parked bus",
+            durationMs = 17000L,
+            steps = listOf(
+                Step(1, "Situation", "You are passing a provincial bus stopped at the roadside, loading cargo.", 0L, 2400L),
+                Step(2, "Hazard", "You see a person's feet under the front of the bus: someone is about to step out into your lane.", 2400L, 2900L),
+                Step(3, "Correct action", "Brake at once, give a short horn tap, and stop before the front of the bus. Let the person cross.", 2900L, 13400L),
+                Step(4, "Safe outcome", "Move off slowly only when the person has crossed, and pass the bus with a wide margin.", 13400L, 17000L)
+            )
+        ),
+        Entry(
+            scenarioNumber = 13,
+            simId = "SIM-023",
+            title = "Rotonda: yield before entering",
+            durationMs = 18000L,
+            steps = listOf(
+                Step(1, "Situation", "You approach a rotonda and will take the third exit (turning left).", 0L, 2400L),
+                Step(2, "Hazard", "A sedan is already circulating in the rotonda, coming from your left toward your path.", 2400L, 4200L),
+                Step(3, "Correct action", "Stop at the yield line and let the circulating sedan pass. Then enter the inner lane.", 4200L, 12000L),
+                Step(4, "Safe outcome", "Circulate in the inner lane and signal right before you leave at the third exit.", 12000L, 18000L)
+            )
+        ),
+        Entry(
             scenarioNumber = 21,
             simId = "SIM-006",
             title = "Road obstruction",
@@ -217,6 +277,18 @@ object DiagramDemonstrations {
                 Step(2, "Hazard", "Hazards: a jeepney stopping ahead, a motorcycle from the right, pedestrians about to cross.", 2500L, 5000L),
                 Step(3, "Correct action", "Reduce speed, keep back from the jeepney, watch every hazard and yield.", 5000L, 11400L),
                 Step(4, "Safe outcome", "Proceed only when the path is clear and it is safe.", 11400L, 17000L)
+            )
+        ),
+        Entry(
+            scenarioNumber = 40,
+            simId = "SIM-003",
+            title = "Motorcycle in the blind spot",
+            durationMs = 16000L,
+            steps = listOf(
+                Step(1, "Situation", "You want to change to the left lane. Your mirrors look clear.", 0L, 2200L),
+                Step(2, "Hazard", "A shoulder check shows a motorcycle in your rear-left blind spot.", 2200L, 4800L),
+                Step(3, "Correct action", "Stay in your lane and let the motorcycle pass. Check mirrors and blind spot again.", 4800L, 9800L),
+                Step(4, "Safe outcome", "When the left lane is clear, signal and change lanes smoothly.", 9800L, 16000L)
             )
         )
     ).associateBy { it.scenarioNumber }
