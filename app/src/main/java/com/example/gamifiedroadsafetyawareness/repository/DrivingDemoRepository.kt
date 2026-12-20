@@ -183,36 +183,12 @@ object DrivingDemoRepository {
     }
 
     /**
-     * Retrieve a demonstration by its unique demo ID.
-     */
-    fun getDemoById(demoId: String): DrivingDemoMetadata? {
-        return demoCatalog[demoId]
-    }
-
-    /**
      * Retrieve a demonstration by scenario number (1..20).
      */
     /** The demonstration recorded for this scenario, or null if it has none (never another scenario's video). */
     fun getDemoByScenarioNumber(scenarioNumber: Int): DrivingDemoMetadata? {
         val demoId = scenarioIndexMap[scenarioNumber] ?: return null
         return demoCatalog[demoId]
-    }
-
-    /**
-     * Phase 10: Returns true ONLY when the playable demonstration file is actually present in local
-     * disk cache (never claims offline availability based solely on a URL or database row).
-     */
-    fun isVideoCachedLocally(
-        context: Context,
-        scenarioNumber: Int,
-        isProperManeuver: Boolean = true
-    ): Boolean {
-        val suffix = if (isProperManeuver) "proper" else "wrong"
-        val dir = demoCacheDir(context)
-        val localExtracted = File(dir, "scenario_${String.format(Locale.US, "%02d", scenarioNumber)}_$suffix.mp4")
-        val remoteCached = File(dir, "remote_scenario_${String.format(Locale.US, "%02d", scenarioNumber)}_$suffix.mp4")
-        return (localExtracted.isFile && localExtracted.length() > 50_000L) ||
-            (remoteCached.isFile && remoteCached.length() > 50_000L)
     }
 
     /** Files whose SHA-256 was checked against the release manifest in this process. */
@@ -366,61 +342,4 @@ object DrivingDemoRepository {
         }
     }
 
-    /**
-     * Admin metadata update.
-     */
-    fun updateDemoMetadata(demo: DrivingDemoMetadata) {
-        demoCatalog[demo.demoId] = demo
-        try {
-            val firestore = FirebaseFirestore.getInstance()
-            firestore.collection(DEMO_COLLECTION).document(demo.demoId)
-                .set(
-                    mapOf(
-                        "title" to demo.title,
-                        "description" to demo.description,
-                        "legalReference" to demo.legalReference,
-                        "remoteVideoUrl" to demo.remoteVideoUrl,
-                        "isEnabled" to demo.isEnabled
-                    ),
-                    SetOptions.merge()
-                )
-        } catch (_: Throwable) {
-            // Offline fallback
-        }
-    }
-
-    /**
-     * Synchronize all 20 simulation demonstration metadata mappings to Google Cloud Firestore.
-     */
-    fun syncMetadataToFirestore() {
-        try {
-            val firestore = FirebaseFirestore.getInstance()
-            for (demo in demoCatalog.values) {
-                val data = mapOf(
-                    "scenarioId" to demo.scenarioId,
-                    "questionId" to demo.questionId,
-                    "scenarioTitle" to demo.scenarioTitle,
-                    "properManeuverVideoUrl" to demo.properManeuverVideoUrl,
-                    "whatWentWrongVideoUrl" to demo.whatWentWrongVideoUrl,
-                    "properManeuverAssetPath" to demo.properManeuverAssetPath,
-                    "whatWentWrongAssetPath" to demo.whatWentWrongAssetPath,
-                    "incorrectAnswerMapping" to demo.incorrectAnswerMapping,
-                    "hazardDescription" to demo.hazardDescription,
-                    "recommendedAction" to demo.recommendedAction,
-                    "safetyPrinciple" to demo.safetyPrinciple,
-                    "weatherCondition" to demo.weatherCondition,
-                    "roadCondition" to demo.roadCondition,
-                    "videoDuration" to demo.videoDurationSec,
-                    "videoStatus" to demo.videoStatus,
-                    "viewCount" to demo.viewCount,
-                    "completionCount" to demo.completionCount,
-                    "lastSync" to FieldValue.serverTimestamp()
-                )
-                firestore.collection(DEMO_COLLECTION).document(demo.demoId)
-                    .set(data, SetOptions.merge())
-            }
-        } catch (_: Throwable) {
-            // Offline fallback
-        }
-    }
 }

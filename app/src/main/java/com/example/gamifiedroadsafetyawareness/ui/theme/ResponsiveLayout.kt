@@ -440,23 +440,3 @@ fun ResponsiveModalSurface(
         }
     }
 }
-
-/**
- * Horizontally scrollable wrapper for wide tabular records or multi-chip strips when wrapping
- * is undesirable.
- */
-@Composable
-fun ResponsiveHorizontalScrollRow(
-    modifier: Modifier = Modifier,
-    spacing: Dp = 8.dp,
-    content: @Composable RowScope.() -> Unit
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(spacing),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content
-    )
-}

@@ -88,6 +88,7 @@ class AuthManager(context: Context) {
     }
 
     // ── S-03: Check if user must change their default password ─────────────
+    // NOTE: not yet enforced by the login flow (see optimization audit report).
     fun mustChangePassword(username: String): Boolean {
         val trimmedUser = username.trim().lowercase()
         return userPrefs.getBoolean("${trimmedUser}_must_change_password", false)
@@ -188,9 +189,6 @@ class AuthManager(context: Context) {
         val elapsed = System.currentTimeMillis() - getLastFailedTime(username)
         return (lockoutDuration - elapsed).coerceAtLeast(0L)
     }
-
-    fun getLockoutRemainingSeconds(username: String): Int =
-        (getLockoutRemainingMs(username.trim().lowercase()) / 1000).toInt()
 
     private fun registerFromCloud(
         username: String,
@@ -778,20 +776,6 @@ class AuthManager(context: Context) {
             result = AuditResult.SUCCESS,
             riskLevel = RiskLevel.MEDIUM
         )
-    }
-
-    fun registerAndLogin(
-        username: String,
-        password: String,
-        role: UserRole,
-        displayName: String,
-        gender: String = "",
-        age: Int? = null,
-        contactNumber: String = ""
-    ): LoginResult {
-        val created = registerAccount(username, password, role, displayName, gender, age, contactNumber)
-        if (!created) return LoginResult.InvalidCredentials
-        return login(username, password)
     }
 
     fun deleteAccount(username: String): Boolean {

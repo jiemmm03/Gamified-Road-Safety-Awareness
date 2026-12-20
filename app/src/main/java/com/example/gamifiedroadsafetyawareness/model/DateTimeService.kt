@@ -44,10 +44,6 @@ object DateTimeService {
         DateTimeFormatter.ofPattern("MMMM d, yyyy – h:mm:ss a", Locale.ENGLISH)
     private val displayDateFormatter =
         DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)
-    private val displayTimeFormatter =
-        DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
-    private val exportDateTimeFormatter =
-        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH)
 
     private var prefs: SharedPreferences? = null
 
@@ -128,29 +124,6 @@ object DateTimeService {
             .format(displayDateFormatter)
     }
 
-    fun formatDisplayTime(
-        actualUtcMillis: Long,
-        currentState: DateTimeState = _state.value,
-        fallback: String = "—"
-    ): String {
-        if (actualUtcMillis <= 0L) return fallback
-        val effective = displayMillis(actualUtcMillis, currentState)
-        return Instant.ofEpochMilli(effective)
-            .atZone(currentZoneId(currentState))
-            .format(displayTimeFormatter)
-    }
-
-    fun formatExportDateTime(
-        actualUtcMillis: Long,
-        currentState: DateTimeState = _state.value
-    ): String {
-        if (actualUtcMillis <= 0L) return ""
-        val effective = displayMillis(actualUtcMillis, currentState)
-        return Instant.ofEpochMilli(effective)
-            .atZone(currentZoneId(currentState))
-            .format(exportDateTimeFormatter)
-    }
-
     /**
      * Enables demo mode by computing the offset between [targetDate] + [targetTime]
      * in the configured timezone and the current actual UTC time.
@@ -179,22 +152,6 @@ object DateTimeService {
         val newState = _state.value.copy(
             demoEnabled = false,
             demoOffsetMillis = 0L,
-            updatedBy = adminUsername,
-            updatedAtUtc = actualNowMillis()
-        )
-        persistAndEmit(newState)
-        return newState
-    }
-
-    /** Updates the configured display timezone (e.g. "Asia/Manila"). */
-    fun setTimezone(timezoneId: String, adminUsername: String): DateTimeState {
-        val validZone = try {
-            ZoneId.of(timezoneId).id
-        } catch (_: Exception) {
-            DEFAULT_TIMEZONE_ID
-        }
-        val newState = _state.value.copy(
-            timezoneId = validZone,
             updatedBy = adminUsername,
             updatedAtUtc = actualNowMillis()
         )

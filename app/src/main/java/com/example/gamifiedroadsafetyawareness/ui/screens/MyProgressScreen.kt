@@ -77,7 +77,6 @@ fun MyProgressScreen(
     val perfectQuizzes = attempts.count { it.scorePercent == 100 }
 
     val scenariosCompleted = progress?.scenariosCompleted ?: 0
-    val totalQuestionsAnswered = progress?.completedQuestionsCount ?: 0
 
     val windowInfo = LocalResponsiveWindow.current
     LazyColumn(

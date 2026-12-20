@@ -90,5 +90,4 @@ data class AppConfig(
     val lastUpdatedTimestamp: Long = System.currentTimeMillis(),
     val lastUpdatedBy: String = "system"
 ) {
-    fun isModuleDisabled(moduleId: String): Boolean = disabledModuleIds.contains(moduleId)
 }

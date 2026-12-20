@@ -150,19 +150,4 @@ object AchievementDefinitions {
         }
     )
 
-    /**
-     * Converts already-unlocked achievement IDs into [BadgeItem]s for the badge gallery.
-     * Locked achievements display as locked.
-     */
-    fun toBadgeItems(unlockedIds: Set<String>): List<BadgeItem> =
-        ALL.map { definition ->
-            BadgeItem(
-                id = definition.id,
-                title = definition.title,
-                icon = definition.icon,
-                description = definition.description,
-                isUnlocked = definition.id in unlockedIds,
-                progressText = if (definition.id in unlockedIds) "Unlocked · +${definition.bonusXp} XP" else "Locked"
-            )
-        }
 }

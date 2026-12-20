@@ -628,10 +628,6 @@ object SimulationAssetRegistry {
     fun posterAssetPath(scenarioNumber: Int): String =
         String.format(java.util.Locale.US, "scenarios/scenario_%02d.webp", scenarioNumber)
 
-    /** True if this scenario has a photorealistic 3D first-person driver POV video (1..20 or repaired/new FPV). */
-    fun hasPhotorealFpvDemonstration(scenarioNumber: Int): Boolean =
-        registry.containsKey(scenarioNumber) || fpvSim40Demos.containsKey(scenarioNumber)
-
     /**
      * True if this scenario has its own scene image and demonstration video: a photorealistic 3D FPV one
      * (1..20 or fpvSim40Demos) or its own bird's-eye instructional animation (DiagramDemonstrations).
@@ -742,10 +738,6 @@ object SimulationAssetRegistry {
         } catch (_: Exception) {
             false
         }
-    }
-
-    fun getAllMetadata(): List<SimulationAssetMetadata> {
-        return (1..20).mapNotNull { registry[it] }
     }
 
     fun validateRegistry(): ValidationResult {

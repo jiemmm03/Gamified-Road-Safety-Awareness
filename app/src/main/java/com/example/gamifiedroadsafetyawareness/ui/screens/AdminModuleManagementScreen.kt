@@ -186,7 +186,6 @@ fun AdminModuleManagementScreen(
     if (showCreateDialog) {
         var modTitle by remember { mutableStateOf("") }
         var modDesc by remember { mutableStateOf("") }
-        var modXp by remember { mutableStateOf("100") }
         var modType by remember { mutableStateOf(ModuleType.EASY) }
 
         Dialog(onDismissRequest = { showCreateDialog = false }) {

@@ -10,6 +10,8 @@ on:
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle.properties'
+      - 'demo_videos/**'
+      - 'tools/release/**'
   workflow_dispatch:
 
 permissions:
@@ -34,11 +36,36 @@ jobs:
       - name: Grant Execute Permission for Gradlew
         run: chmod +x gradlew
 
-      - name: Build Android Debug APK
-        run: ./gradlew assembleDebug --no-daemon
-
-      - name: Prepare APK Asset
+      # With the release-key secrets set (RS_KEYSTORE_BASE64, RS_KEYSTORE_PASSWORD, RS_KEY_ALIAS,
+      # RS_KEY_PASSWORD) CI publishes the optimized, signed release build: a universal APK that
+      # includes the simulation videos. Without them it keeps publishing the debug build as before.
+      - name: Decode Release Keystore
+        id: keystore
+        env:
+          RS_KEYSTORE_BASE64: ${{ secrets.RS_KEYSTORE_BASE64 }}
         run: |
+          if [ -n "$RS_KEYSTORE_BASE64" ]; then
+            echo "$RS_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "file=$RUNNER_TEMP/release.jks" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Signed Release APK (with videos)
+        if: steps.keystore.outputs.file != ''
+        env:
+          RS_KEYSTORE_FILE: ${{ steps.keystore.outputs.file }}
+          RS_KEYSTORE_PASSWORD: ${{ secrets.RS_KEYSTORE_PASSWORD }}
+          RS_KEY_ALIAS: ${{ secrets.RS_KEY_ALIAS }}
+          RS_KEY_PASSWORD: ${{ secrets.RS_KEY_PASSWORD }}
+        run: |
+          bash tools/release/build_release.sh
+          mkdir -p release-assets
+          cp dist/RoadSafe-AI.apk release-assets/RoadSafe-AI.apk
+
+      - name: Build Android Debug APK (no release key configured)
+        if: steps.keystore.outputs.file == ''
+        run: |
+          echo "::warning::No release keystore secrets; publishing the debug build."
+          ./gradlew assembleDebug --no-daemon
           mkdir -p release-assets
           cp app/build/outputs/apk/debug/app-debug.apk release-assets/RoadSafe-AI.apk
 
